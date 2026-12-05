@@ -595,7 +595,7 @@
           "<h3>이 결과를 가지고 1시간 상담을 받아보세요</h3>" +
           "<p>20,000원 · 온라인 비대면 1시간. 지금 상태와 보유 자료를 함께 보고 다음 순서를 정리합니다.</p>" +
           '<div class="cta-row">' +
-            '<a class="btn btn-primary" href="https://open.kakao.com/o/s07mtxai" target="_blank" rel="noopener">카카오톡으로 상담 신청</a>' +
+            '<a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 상담 신청</a>' +
             '<a class="btn btn-ghost" href="mailto:pokoh@naver.com?subject=' + mailSubject + "&body=" + mailBody + '">이메일로 문의</a>' +
             '<button type="button" class="btn btn-text" id="restart-quiz">다시 진단하기</button>' +
           "</div>" +
@@ -728,7 +728,7 @@
     }
     html += '<div class="modal-cta"><p>우리 가게 자료로 직접 해보고 싶다면 무료 진단부터 시작해 보세요.</p>' +
       '<a class="btn btn-primary btn-sm" href="#diagnosis" data-close-modal>무료 진단 시작하기</a>' +
-      '<a class="btn btn-ghost btn-sm" href="https://open.kakao.com/o/s07mtxai" target="_blank" rel="noopener">카카오톡 상담</a></div>';
+      '<a class="btn btn-ghost btn-sm" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡 상담</a></div>';
 
     el.modalBody.innerHTML = html;
     el.modal.hidden = false;
