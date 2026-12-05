@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://levistyle.github.io/ddlelab-biz/sitemap.xml

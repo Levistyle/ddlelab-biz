@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소상공인 매출·리뷰 1분 무료 진단 | 뜰랩 비즈</title>
+  <meta name="description" content="포스기 정산표와 리뷰만 있어도 됩니다. 5문항 1분 자가진단으로 우리 가게의 매출·리뷰 관리 상태를 확인하고, 지금 손봐야 할 3가지와 AI에 바로 붙여넣을 프롬프트를 받아보세요.">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="뜰랩 비즈">
+  <meta property="og:title" content="우리 가게 매출과 리뷰, 감으로만 보고 계신가요? | 1분 무료 진단">
+  <meta property="og:description" content="5문항으로 매출·리뷰 관리 상태를 진단하고, 지금 손봐야 할 3가지와 AI 프롬프트를 받아보세요. 소상공인 데이터 실무 스튜디오 뜰랩 비즈.">
+  <meta property="og:url" content="https://levistyle.github.io/ddlelab-biz/">
+  <meta property="og:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="우리 가게 매출과 리뷰, 감으로만 보고 계신가요? | 1분 무료 진단">
+  <meta name="twitter:description" content="5문항으로 매출·리뷰 관리 상태를 진단하고, 지금 손봐야 할 3가지와 AI 프롬프트를 받아보세요.">
+  <meta name="twitter:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "#organization",
+        "name": "뜰랩 비즈",
+        "alternateName": "뜰.Lab Biz",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "email": "pokoh@naver.com",
+        "sameAs": ["https://cafe.naver.com/ddlelab"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "뜰랩 비즈",
+        "url": "https://levistyle.github.io/ddlelab-biz/",
+        "inLanguage": "ko",
+        "description": "소상공인 매출·리뷰 1분 무료 진단"
+      },
+      {
+        "@type": "Service",
+        "name": "소상공인 매출·리뷰 데이터 진단 및 분석",
+        "provider": { "@type": "Organization", "name": "뜰랩 비즈" },
+        "areaServed": "KR",
+        "serviceType": "소상공인 데이터 진단·분석 컨설팅",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "진단·분석 서비스",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "1시간 맞춤 진단 상담",
+              "price": "20000",
+              "priceCurrency": "KRW",
+              "description": "업종과 보유 데이터를 점검하고 AI 활용·경영 전략 방향을 세팅하는 온라인 비대면 1시간 상담",
+              "availability": "https://schema.org/InStock"
+            },
+            {
+              "@type": "Offer",
+              "name": "우리 가게 맞춤형 실적 관리 세팅 3회 패키지",
+              "price": "150000",
+              "priceCurrency": "KRW",
+              "description": "저녁 온라인 3회 진행. 보유 데이터 정리·활용 세팅과 추가 데이터 확보 가이드",
+              "availability": "https://schema.org/InStock"
+            },
+            {
+              "@type": "Offer",
+              "name": "매출·리뷰 데이터 분석 대행 및 대시보드 제작",
+              "description": "매출 성과 분석, 네이버 플레이스·배달앱·스마트스토어 텍스트 리뷰 분석, 루커 스튜디오 맞춤 대시보드 제작. 상담 후 견적"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "진단은 정말 무료인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 5문항 자가진단과 결과는 무료이며 회원가입도 필요하지 않습니다. 결과 화면에서 상담을 신청하는 것도 선택입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 자료를 준비해야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "포스기·배달앱 정산 내역, 엑셀 매출표, 네이버 플레이스·스마트스토어 리뷰 정도면 충분합니다. 자료가 거의 없어도 상담에서 무엇부터 만들지 정리합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "고객 개인정보가 걱정됩니다.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "진단은 브라우저 안에서만 계산되고 입력값이 서버로 전송되지 않습니다. 상담과 분석에서도 고객 이름·연락처·카드 정보는 빼고 진행합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "매출이 오르는 것을 보장하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "보장하지 않습니다. 지금 상태를 숫자로 확인하고 무엇부터 손볼지 정하는 것이 목적입니다. 결과를 과장하지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "상담은 어떻게 진행되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "현재는 온라인 비대면으로 진행합니다. 카카오톡 오픈채팅이나 이메일로 문의하시면 일정과 준비할 자료를 안내드립니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#diagnosis">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="뜰랩 비즈 홈">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#14684a"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">뜰랩 비즈</span>
+          <span class="brand-sub">데이터 실무 스튜디오</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#diagnosis">무료 진단</a>
+        <a href="#cases">사례·인사이트</a>
+        <a href="#service">상담·분석</a>
+        <a href="#process">진행 방식</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#diagnosis">무료 진단 시작</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">소상공인 데이터 실무 스튜디오</p>
+          <h1>우리 가게 매출과 리뷰,<br>감으로만 보고 계신가요?</h1>
+          <p class="lead">
+            포스기 정산표, 배달앱 리뷰, 엑셀 매출표. 이미 있는 자료만으로도 충분합니다.
+            5개 질문에 답하면 <strong>지금 가장 먼저 손봐야 할 3가지</strong>와
+            AI에 바로 붙여넣을 수 있는 프롬프트를 드립니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#diagnosis">1분 무료 진단 시작하기</a>
+            <a class="btn btn-ghost btn-lg" href="#service">상담·분석 안내 보기</a>
+          </div>
+          <ul class="hero-facts">
+            <li>5문항 · 약 1분</li>
+            <li>입력값 서버 전송 없음</li>
+            <li>결과 즉시 확인</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="preview-card" aria-label="진단 결과 화면 예시">
+            <figcaption class="preview-head">
+              <span class="preview-dot" aria-hidden="true"></span>
+              진단 결과 예시
+            </figcaption>
+            <div class="preview-main">
+              <div class="preview-ring">
+                <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#e6ece8" stroke-width="10"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#14684a" stroke-width="10"
+                          stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="100"
+                          transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="preview-score">
+                  <strong>68</strong><span>/100</span>
+                </div>
+              </div>
+              <div class="preview-info">
+                <span class="tag">데이터 잠재형</span>
+                <p>고객 반응은 보고 있지만, 매출 숫자는 아직 정리되지 않은 상태</p>
+              </div>
+            </div>
+            <ul class="preview-bars">
+              <li><span>데이터 기록</span><span class="bar"><i style="width:57%"></i></span><em>20</em></li>
+              <li><span>리뷰 관리</span><span class="bar"><i style="width:60%"></i></span><em>15</em></li>
+              <li><span>매출 흐름</span><span class="bar"><i style="width:75%"></i></span><em>15</em></li>
+            </ul>
+            <div class="preview-prompt">
+              <span>AI 프롬프트</span>
+              <p>지금 내 상황에서 가장 먼저 확인해야 할 숫자 3개와…</p>
+            </div>
+          </figure>
+          <span class="preview-badge">무료</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진단 -->
+    <section class="section" id="diagnosis">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">무료 자가진단</p>
+          <h2>1분이면 우리 가게의 데이터 상태가 보입니다</h2>
+          <p class="section-desc">정답은 없습니다. 지금 상태에 가장 가까운 것을 골라주세요. 선택한 내용은 브라우저 안에서만 계산되며 어디에도 저장되지 않습니다.</p>
+        </div>
+
+        <div class="quiz-card reveal" id="quiz">
+          <div class="quiz-head">
+            <div class="quiz-step">
+              <span class="quiz-count" id="quiz-count">1 / 5</span>
+              <span class="quiz-topic" id="quiz-topic">업종</span>
+            </div>
+            <div class="progress" id="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="진단 진행률">
+              <div class="progress-bar" id="quiz-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quiz-body">
+            <!-- app.js가 문항을 렌더링합니다 -->
+          </div>
+
+          <div class="quiz-foot">
+            <button type="button" class="btn btn-text" id="quiz-back" disabled>← 이전</button>
+            <p class="quiz-note">회원가입 없이 무료입니다.</p>
+          </div>
+        </div>
+
+        <div class="result" id="result" hidden aria-live="polite">
+          <!-- app.js가 결과를 렌더링합니다 -->
+        </div>
+
+        <p class="quiz-disclaimer">진단 결과는 입력하신 선택지를 바탕으로 한 참고 자료이며, 매출이나 성과를 보장하지 않습니다.</p>
+      </div>
+    </section>
+
+    <!-- 사례 -->
+    <section class="section section-tint" id="cases">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">사례 &amp; 인사이트</p>
+          <h2>매출표와 리뷰, 실제로 다루는 순서</h2>
+          <p class="section-desc">현장에서 자주 막히는 지점을 기준으로 정리했습니다. 카드를 누르면 전체 내용과 실무 팁을 볼 수 있습니다.</p>
+        </div>
+        <div class="chips reveal" id="case-filters" role="group" aria-label="사례 분류"></div>
+        <div class="case-grid" id="case-grid"></div>
+      </div>
+    </section>
+
+    <!-- 서비스 -->
+    <section class="section" id="service">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">상담 · 분석</p>
+          <h2>혼자 정리하기 어려운 부분만 골라 맡기세요</h2>
+          <p class="section-desc">진단 결과를 가지고 오시면 상담이 훨씬 짧아집니다. 모든 상담은 온라인 비대면으로 진행합니다.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-top">
+              <span class="service-num">01</span>
+              <span class="service-kind">1회 상담</span>
+            </div>
+            <h3>1시간 맞춤 진단 상담</h3>
+            <p class="service-price"><strong>20,000</strong>원 <span>/ 1시간</span></p>
+            <p class="service-desc">업종과 지금 가진 데이터를 함께 점검하고, AI 활용과 경영 전략의 방향을 세팅합니다.</p>
+            <ul class="service-list">
+              <li>업종별 매출·리뷰 관리 포인트 점검</li>
+              <li>보유 자료로 바로 할 수 있는 분석 범위 정리</li>
+              <li>AI 활용 방향과 다음 1개월 우선순위 설정</li>
+              <li>온라인 비대면 1시간</li>
+            </ul>
+            <a class="btn btn-outline btn-full" href="https://open.kakao.com/o/s07mtxai" target="_blank" rel="noopener">카카오톡으로 상담 신청</a>
+          </article>
+
+          <article class="service-card service-card-featured reveal">
+            <span class="service-flag">3회 패키지</span>
+            <div class="service-top">
+              <span class="service-num">02</span>
+              <span class="service-kind">세팅 패키지</span>
+            </div>
+            <h3>우리 가게 맞춤형 실적 관리 세팅</h3>
+            <p class="service-price"><strong>150,000</strong>원 <span>/ 3회</span></p>
+            <p class="service-desc">우리 가게에 맞는 실적 관리 방식을 함께 만들고, 데이터를 어떻게 활용할지까지 세팅합니다.</p>
+            <ul class="service-list">
+              <li>저녁 시간 온라인 3회 진행</li>
+              <li>보유 데이터 정리·활용 세팅</li>
+              <li>추가로 확보할 데이터와 수집 방법 안내</li>
+              <li>회차마다 진행 결과 공유와 의견 청취</li>
+            </ul>
+            <a class="btn btn-primary btn-full" href="https://open.kakao.com/o/s07mtxai" target="_blank" rel="noopener">카카오톡으로 상담 신청</a>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-top">
+              <span class="service-num">03</span>
+              <span class="service-kind">분석 대행</span>
+            </div>
+            <h3>매출·리뷰 분석 대행 &amp; 대시보드</h3>
+            <p class="service-price"><strong class="quote">상담 후 견적</strong></p>
+            <p class="service-desc">정리된 자료를 바탕으로 분석과 보고, 필요하면 대시보드까지 제작합니다.</p>
+            <ul class="service-list">
+              <li>매출 성과 분석</li>
+              <li>네이버 플레이스·배달앱·스마트스토어 텍스트 리뷰 분석</li>
+              <li>루커 스튜디오 맞춤 대시보드 제작</li>
+              <li>분석 결과 보고 및 해석 정리</li>
+            </ul>
+            <a class="btn btn-outline btn-full" href="mailto:pokoh@naver.com?subject=%5B%EB%B6%84%EC%84%9D%20%EB%8C%80%ED%96%89%20%EB%AC%B8%EC%9D%98%5D">이메일로 문의하기</a>
+          </article>
+        </div>
+
+        <p class="service-note">진행 일정과 준비할 자료는 상담에서 안내드립니다. 분석 대행은 자료 범위와 기간을 확인한 뒤 견적을 드립니다.</p>
+      </div>
+    </section>
+
+    <!-- 진행 방식 -->
+    <section class="section section-tint" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">진행 방식</p>
+          <h2>진단에서 세팅까지, 네 단계</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">1</span>
+            <h3>무료 진단</h3>
+            <p>5문항으로 지금 상태를 확인하고, 필요한 액션 3가지와 AI 프롬프트를 받습니다.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">2</span>
+            <h3>문의</h3>
+            <p>카카오톡 오픈채팅이나 이메일로 진단 결과와 함께 문의합니다. 결과 화면을 캡처해 보내주셔도 됩니다.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">3</span>
+            <h3>상담</h3>
+            <p>업종과 보유 자료를 확인하고, 필요한 과정과 일정을 정합니다.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">4</span>
+            <h3>진행</h3>
+            <p>상담이면 1시간, 패키지면 3회에 걸쳐 정리·세팅하고, 대행은 분석 결과를 전달합니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap wrap-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">자주 묻는 질문</p>
+          <h2>시작하기 전에 확인하세요</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq reveal">
+            <summary>진단은 정말 무료인가요?</summary>
+            <p>네. 5문항 자가진단과 결과는 무료이며 회원가입도 필요하지 않습니다. 결과 화면에서 상담을 신청하는 것도 선택입니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>어떤 자료를 준비해야 하나요?</summary>
+            <p>포스기·배달앱 정산 내역, 엑셀 매출표, 네이버 플레이스·스마트스토어 리뷰 정도면 충분합니다. 자료가 거의 없어도 상담에서 무엇부터 만들지 정리합니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>고객 개인정보가 걱정됩니다.</summary>
+            <p>진단은 브라우저 안에서만 계산되고 입력값이 서버로 전송되지 않습니다. 상담과 분석에서도 고객 이름·연락처·카드 정보는 빼고 진행합니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>매출이 오르는 것을 보장하나요?</summary>
+            <p>보장하지 않습니다. 지금 상태를 숫자로 확인하고 무엇부터 손볼지 정하는 것이 목적입니다. 결과를 과장하지 않습니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>상담은 어떻게 진행되나요?</summary>
+            <p>현재는 온라인 비대면으로 진행합니다. 카카오톡 오픈채팅이나 이메일로 문의하시면 일정과 준비할 자료를 안내드립니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 문의 -->
+    <section class="section section-contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">문의</p>
+          <h2>진단 결과를 가지고<br>이야기해 보세요</h2>
+          <p>어디서부터 손봐야 할지 모르겠다면, 진단 결과 한 장이면 충분합니다. 가게 상황에 맞춰 다음 순서를 정리해 드립니다.</p>
+        </div>
+        <div class="contact-card reveal">
+          <a class="contact-primary" href="https://open.kakao.com/o/s07mtxai" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 상담하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:pokoh@naver.com" class="contact-email">pokoh@naver.com</a>
+            </div>
+            <button type="button" class="copy-btn" data-copy-text="pokoh@naver.com" data-copy-label="이메일">복사</button>
+          </div>
+          <a class="contact-link" href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">
+            <span class="contact-label">뜰랩 카페 둘러보기</span>
+            <span class="contact-action">cafe.naver.com/ddlelab <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#9fe0c0"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#0f2e24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="footer-name">뜰랩 비즈 <span>뜰.Lab Biz</span></p>
+          <p class="footer-desc">소상공인 매출·리뷰 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#diagnosis">무료 진단</a>
+        <a href="#cases">사례·인사이트</a>
+        <a href="#service">상담·분석</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:pokoh@naver.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>진단 결과는 참고 자료이며 매출·성과를 보장하지 않습니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>© 2026 뜰랩 비즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 사례 상세 모달 -->
+  <div class="modal" id="case-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">×</button>
+      <div class="modal-head">
+        <span class="chip chip-static" id="modal-category"></span>
+        <span class="modal-meta" id="modal-meta"></span>
+      </div>
+      <h2 id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/insights.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
