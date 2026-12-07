@@ -74,7 +74,13 @@
             {
               "@type": "Offer",
               "name": "매출·리뷰 데이터 분석 대행 및 대시보드 제작",
-              "description": "매출 성과 분석, 네이버 플레이스·배달앱·스마트스토어 텍스트 리뷰 분석, 루커 스튜디오 맞춤 대시보드 제작. 상담 후 견적"
+              "description": "매출 성과 분석, 네이버 플레이스·배달앱·스마트스토어 텍스트 리뷰 분석, 루커 스튜디오 맞춤 대시보드 제작. 자료 범위 확인 후 견적, 작업 기간 2~4주",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "500000",
+                "maxPrice": "1000000",
+                "priceCurrency": "KRW"
+              }
             }
           ]
         }
@@ -263,6 +269,23 @@
         </div>
         <div class="chips reveal" id="case-filters" role="group" aria-label="사례 분류"></div>
         <div class="case-grid" id="case-grid"></div>
+
+        <a class="guide-card reveal" href="guides/restaurant-cafe-review-profit.html">
+          <div class="guide-copy">
+            <span class="chip chip-static">업종별 가이드 · 음식점·카페</span>
+            <h3>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면</h3>
+            <p>
+              배달 매출 비중 57%인 카페를 예로, 채널별 수수료·할인·원가를 빼는 순서와
+              별점 3~4점 리뷰를 다음 달 행동으로 바꾸는 방법을 정리했습니다.
+            </p>
+            <span class="guide-more">가이드 읽기 <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="guide-side">
+            <div class="guide-stat"><span>배달 매출 비중</span><strong>57%</strong><small>남는 돈 비중은 46%</small></div>
+            <div class="guide-stat"><span>최근 90일 3~4점 리뷰</span><strong>61건</strong><small>개선 지점이 모인 구간</small></div>
+            <div class="guide-stat"><span>직접 해보는 점검</span><strong>4주</strong><small>주당 30~120분</small></div>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -317,19 +340,173 @@
               <span class="service-kind">분석 대행</span>
             </div>
             <h3>매출·리뷰 분석 대행 &amp; 대시보드</h3>
-            <p class="service-price"><strong class="quote">상담 후 견적</strong></p>
-            <p class="service-desc">정리된 자료를 바탕으로 분석과 보고, 필요하면 대시보드까지 제작합니다.</p>
+            <p class="service-price"><strong class="quote">50만~100만 원대</strong> <span>/ 자료 범위 확인 후 견적</span></p>
+            <p class="service-desc">정리된 자료를 바탕으로 분석과 보고, 필요하면 대시보드까지 제작합니다. 작업 기간은 보통 2~4주입니다.</p>
             <ul class="service-list">
-              <li>매출 성과 분석</li>
+              <li>채널별 원가·수수료 정산 요약표</li>
               <li>네이버 플레이스·배달앱·스마트스토어 텍스트 리뷰 분석</li>
               <li>루커 스튜디오 맞춤 대시보드 제작</li>
-              <li>분석 결과 보고 및 해석 정리</li>
+              <li>결과 해석 미팅과 다음 달 측정 지표 정리</li>
             </ul>
-            <a class="btn btn-outline btn-full" href="mailto:pokoh@naver.com?subject=%5B%EB%B6%84%EC%84%9D%20%EB%8C%80%ED%96%89%20%EB%AC%B8%EC%9D%98%5D">이메일로 문의하기</a>
+            <a class="btn btn-primary btn-full" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 견적 문의</a>
           </article>
         </div>
 
         <p class="service-note">진행 일정과 준비할 자료는 상담에서 안내드립니다. 분석 대행은 자료 범위와 기간을 확인한 뒤 견적을 드립니다.</p>
+
+        <!-- 세 상품 비교 -->
+        <div class="compare-block reveal" id="packages">
+          <div class="compare-head">
+            <p class="eyebrow">가격·산출물 비교</p>
+            <h3>세 가지 중, 지금 단계에 맞는 것을 고르세요</h3>
+            <p>2만 원 상담은 입구입니다. 직접 정리할 시간이 없거나 매달 같은 기준으로 보고 싶다면 세팅과 대행이 맞습니다. 아래 표는 받는 것과 작업 기간을 같은 기준으로 비교한 것입니다.</p>
+          </div>
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <caption class="sr-only">1시간 진단 상담, 3회 맞춤형 세팅, 분석 대행·대시보드의 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="compare-corner"><span class="sr-only">구분</span></th>
+                  <th scope="col"><span class="compare-name">1시간 진단 상담</span><span class="compare-price">20,000원</span></th>
+                  <th scope="col" class="is-featured"><span class="compare-name">맞춤형 실적 관리 세팅</span><span class="compare-price">150,000원 · 3회</span></th>
+                  <th scope="col"><span class="compare-name">분석 대행 · 대시보드</span><span class="compare-price">50만~100만 원대</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">이런 분께</th>
+                  <td>어디서부터 손봐야 할지 모르겠고, 먼저 방향을 잡고 싶은 분</td>
+                  <td class="is-featured">매달 같은 형식으로 매출·리뷰를 직접 관리하고 싶은 분</td>
+                  <td>자료는 있는데 정리할 시간이 없고, 숫자로 결론을 받고 싶은 분</td>
+                </tr>
+                <tr>
+                  <th scope="row">목적</th>
+                  <td>현재 상태 점검과 다음 1개월 우선순위 정하기</td>
+                  <td class="is-featured">우리 가게에 맞는 기록·확인 방식을 직접 세팅하기</td>
+                  <td>매출·리뷰 분석 결과와 반복해서 보는 대시보드 만들기</td>
+                </tr>
+                <tr>
+                  <th scope="row">받는 것</th>
+                  <td>업종별 점검 포인트, 분석 가능 범위, AI 활용 방향, 1개월 실행 순서</td>
+                  <td class="is-featured">3회 온라인 세션, 정리 템플릿, 추가로 확보할 데이터 목록, 회차별 결과 공유</td>
+                  <td>원가·수수료 정산 요약표, 리뷰 불만 TOP 3 리포트, 주간 매출·객단가 대시보드, 해석 미팅 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row">작업 기간</th>
+                  <td>1시간 (일정 협의)</td>
+                  <td class="is-featured">3회 · 보통 2~3주</td>
+                  <td>보통 2~4주 (자료 범위에 따라)</td>
+                </tr>
+                <tr>
+                  <th scope="row">진행 방식</th>
+                  <td>온라인 비대면 1회</td>
+                  <td class="is-featured">저녁 온라인 3회, 회차별 결과 공유와 의견 청취</td>
+                  <td>자료 전달 → 중간 공유 → 최종 리포트·대시보드 → 해석 미팅</td>
+                </tr>
+                <tr>
+                  <th scope="row">필요한 자료</th>
+                  <td>없어도 됩니다. 현재 상황만 알려주세요</td>
+                  <td class="is-featured">포스기·배달앱 정산 내역, 엑셀 매출표, 리뷰 화면</td>
+                  <td>정산서 3개월치 이상, 리뷰 화면, 가능하면 메뉴별 원가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 세 상품을 나란히 볼 수 있습니다.</p>
+          <p class="compare-note">분석 대행은 채널 수와 자료 기간에 따라 견적이 달라집니다. 자료 범위를 확인한 뒤 견적과 일정을 안내드립니다.</p>
+        </div>
+
+        <!-- 산출물 미리보기 -->
+        <div class="deliver-block reveal">
+          <div class="deliver-head">
+            <p class="eyebrow">분석 대행 산출물</p>
+            <h3>50만~100만 원대 대행에서 실제로 받는 것</h3>
+            <p>보고서 한 장으로 끝내지 않습니다. 다음 달에도 같은 기준으로 비교할 수 있도록 표와 화면을 남깁니다. 아래는 실제 산출물의 구성 예시입니다.</p>
+          </div>
+          <div class="deliver-grid">
+            <article class="deliver-card">
+              <div class="mock" aria-hidden="true">
+                <p class="mock-caption">채널별 정산 요약 · 단위 만 원</p>
+                <table class="mini-table">
+                  <thead><tr><th>채널</th><th>판매액</th><th>수수료·할인</th><th>남는 금액</th></tr></thead>
+                  <tbody>
+                    <tr><td>매장</td><td>820</td><td>18</td><td>542</td></tr>
+                    <tr><td>배달앱</td><td>1,390</td><td>387</td><td>573</td></tr>
+                    <tr><td>포장</td><td>210</td><td>6</td><td>136</td></tr>
+                    <tr><td>합계</td><td>2,420</td><td>411</td><td>1,251</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4>원가·수수료 정산 요약표</h4>
+              <p>채널별 판매액에서 수수료·할인·원가를 빼고 실제 남는 금액과 마진율을 한 표에 정리합니다.</p>
+              <ul class="deliver-list">
+                <li>매장·배달앱·포장 채널 비교</li>
+                <li>메뉴별 마진이 낮은 항목 표시</li>
+                <li>할인 반영 전후 비교</li>
+              </ul>
+              <span class="deliver-meta">엑셀 + PDF · 3~12개월 자료</span>
+            </article>
+
+            <article class="deliver-card">
+              <div class="mock" aria-hidden="true">
+                <p class="mock-caption">최근 90일 3~4점 리뷰 61건 분류</p>
+                <div class="mock-row"><span>대기·응대</span><span class="track"><i style="width:38%"></i></span><b>38%</b></div>
+                <div class="mock-row"><span>양·구성</span><span class="track"><i style="width:27%"></i></span><b>27%</b></div>
+                <div class="mock-row"><span>포장 상태</span><span class="track"><i style="width:21%"></i></span><b>21%</b></div>
+                <div class="mock-row"><span>가격</span><span class="track"><i style="width:14%"></i></span><b>14%</b></div>
+              </div>
+              <h4>리뷰 불만 TOP 3 리포트</h4>
+              <p>별점 3~4점 리뷰를 원인별로 묶고, 원인마다 확인할 숫자와 다음 달 행동을 붙입니다.</p>
+              <ul class="deliver-list">
+                <li>반복 문장과 빈도</li>
+                <li>원인–확인할 숫자–행동 표</li>
+                <li>답글 예시 3건</li>
+              </ul>
+              <span class="deliver-meta">PDF 리포트 · 최근 90일 리뷰</span>
+            </article>
+
+            <article class="deliver-card">
+              <div class="mock" aria-hidden="true">
+                <div class="mock-kpis">
+                  <div class="mock-kpi"><span>주문</span><strong>1,850</strong></div>
+                  <div class="mock-kpi"><span>객단가</span><strong>13,100</strong></div>
+                  <div class="mock-kpi"><span>배달 비중</span><strong>57%</strong></div>
+                </div>
+                <div class="mock-chart">
+                  <i style="height:46%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:100%" class="is-peak"></i><i style="height:88%" class="is-peak"></i><i style="height:58%"></i>
+                </div>
+                <div class="mock-chart-labels"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
+              </div>
+              <h4>주간 매출·객단가 대시보드</h4>
+              <p>루커 스튜디오로 만들어 링크 하나로 열립니다. 주간 단위로 같은 화면을 다시 봅니다.</p>
+              <ul class="deliver-list">
+                <li>주문 수·객단가·채널 비중</li>
+                <li>요일·시간대 매출 분포</li>
+                <li>전월 같은 주와 비교</li>
+              </ul>
+              <span class="deliver-meta">루커 스튜디오 링크 · 갱신 방법 안내</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- 고단가 견적 CTA -->
+        <div class="quote-band reveal">
+          <div>
+            <p class="eyebrow">대행·대시보드 견적</p>
+            <h3>자료 범위만 알려주시면 견적과 일정을 정리해 드립니다</h3>
+            <p>정산표 3개월치와 리뷰 화면이면 충분합니다. 진단 결과나 정산서 한 장을 보내주시면 확인해 드립니다.</p>
+            <ul class="quote-scope">
+              <li>포함: 매출·리뷰 분석, 정산 요약표, 대시보드 제작, 해석 미팅 1회</li>
+              <li>제외: 리뷰 답글 작성 대행, 광고 운영, POS 세팅</li>
+              <li>고객 이름·연락처·카드 정보는 받지 않습니다</li>
+            </ul>
+          </div>
+          <div class="quote-actions">
+            <a class="btn btn-primary btn-lg" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 견적 문의</a>
+            <a class="btn btn-ghost btn-lg" href="mailto:pokoh@naver.com?subject=%5B%EB%B6%84%EC%84%9D%20%EB%8C%80%ED%96%89%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D">이메일로 자료 범위 보내기</a>
+            <p class="quote-note">남겨주시면 확인하는 대로 답변드립니다.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -441,7 +618,9 @@
       </div>
       <div class="footer-links">
         <a href="#diagnosis">무료 진단</a>
+        <a href="#packages">가격·산출물</a>
         <a href="#cases">사례·인사이트</a>
+        <a href="guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
         <a href="#service">상담·분석</a>
         <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
         <a href="mailto:pokoh@naver.com">이메일</a>

@@ -8,9 +8,11 @@
 
 ```
 store-diagnosis/
-├── index.html            # 전체 페이지 (히어로·진단·사례·서비스·FAQ·문의)
+├── index.html            # 전체 페이지 (히어로·진단·사례·서비스·가격 비교·산출물·FAQ·문의)
 ├── styles.css            # 디자인 (모바일·PC 반응형)
 ├── app.js                # 진단 로직, 결과 렌더링, 사례 모달, 복사 버튼
+├── guides/
+│   └── restaurant-cafe-review-profit.html  # 업종별 SEO 가이드 (음식점·카페)
 ├── data/
 │   └── insights.js       # ★ 사례 데이터 (여기만 수정하면 사례 섹션이 갱신됨)
 ├── assets/
@@ -90,7 +92,8 @@ python3 -m http.server 8000
 | 카카오톡 오픈채팅 링크 | `index.html` (헤더 없음, 서비스 카드 2곳, 문의, 푸터) + `app.js` (결과 CTA, 사례 모달) |
 | 이메일 주소 | `index.html` (문의, 서비스 3번, 푸터) + `app.js` (결과 메일 링크) |
 | 뜰랩 카페 링크 | `index.html` (문의, 푸터) |
-| 가격 (20,000원 / 150,000원) | `index.html` 서비스 섹션 + JSON-LD(`offers`) + `app.js` 결과 CTA 문구 |
+| 가격 (20,000원 / 150,000원 / 50만~100만 원대) | `index.html` 서비스 섹션·가격 비교·JSON-LD(`offers`) + `app.js` 결과 CTA 문구 |
+| 업종별 가이드 | `guides/` 새 HTML 추가 후 `index.html` 사례 섹션과 `sitemap.xml`에 링크 등록 |
 | 진단 문항·점수 | `app.js` 상단 `QUESTIONS` (점수 합계 100 유지) |
 | 진단 유형 이름·설명 | `app.js` `TYPES` |
 | 개선 액션 문구 | `app.js` `DATA_ACTIONS` / `REVIEW_ACTIONS` / `SALES_ACTIONS` / `PAIN_ACTIONS` / `INDUSTRY_ACTIONS` |

@@ -599,7 +599,7 @@
             '<a class="btn btn-ghost" href="mailto:pokoh@naver.com?subject=' + mailSubject + "&body=" + mailBody + '">이메일로 문의</a>' +
             '<button type="button" class="btn btn-text" id="restart-quiz">다시 진단하기</button>' +
           "</div>" +
-          '<p class="result-secondary">3회 세팅 패키지(150,000원)와 분석 대행은 <a href="#service">상담·분석 안내</a>에서 확인하실 수 있습니다.</p>' +
+          '<p class="result-secondary">3회 세팅 패키지(150,000원)와 분석 대행(50만~100만 원대)은 <a href="#packages">가격·산출물 비교</a>에서 확인하실 수 있습니다.</p>' +
         "</div>" +
       "</div>";
 
