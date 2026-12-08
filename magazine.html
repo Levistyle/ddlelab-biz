@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>뜰랩 비즈 매거진 | 소상공인 실무 · 취준생 포트폴리오 · 기업 분석 아티클</title>
+  <meta name="description" content="가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 발행일·읽는 시간과 함께 모았습니다.">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/magazine.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩 비즈 매거진 RSS" href="rss.xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="뜰랩 비즈">
+  <meta property="og:title" content="뜰랩 비즈 매거진 | 데이터로 읽는 가게와 일">
+  <meta property="og:description" content="소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서 분석. 현장에서 바로 쓰는 글을 모은 웹 매거진입니다.">
+  <meta property="og:url" content="https://levistyle.github.io/ddlelab-biz/magazine.html">
+  <meta property="og:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="뜰랩 비즈 매거진 | 데이터로 읽는 가게와 일">
+  <meta name="twitter:description" content="소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서 분석 아티클.">
+  <meta name="twitter:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://levistyle.github.io/ddlelab-biz/magazine.html#page",
+        "url": "https://levistyle.github.io/ddlelab-biz/magazine.html",
+        "name": "뜰랩 비즈 매거진",
+        "description": "소상공인 실무, 취준생 포트폴리오, 기업 분석(DART) 아티클을 모은 웹 매거진.",
+        "inLanguage": "ko",
+        "isPartOf": { "@type": "WebSite", "name": "뜰랩 비즈", "url": "https://levistyle.github.io/ddlelab-biz/" },
+        "publisher": { "@type": "Organization", "name": "뜰랩 비즈", "url": "https://levistyle.github.io/ddlelab-biz/" },
+        "hasPart": {
+          "@type": "ItemList",
+          "name": "매거진 아티클",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "url": "https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html",
+              "name": "AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "url": "https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html",
+              "name": "차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "url": "https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html",
+              "name": "배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "뜰랩 비즈", "item": "https://levistyle.github.io/ddlelab-biz/" },
+          { "@type": "ListItem", "position": 2, "name": "매거진", "item": "https://levistyle.github.io/ddlelab-biz/magazine.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="magazine-page">
+  <a class="skip-link" href="#mag-articles">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="뜰랩 비즈 홈">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#14684a"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">뜰랩 비즈</span>
+          <span class="brand-sub">데이터 실무 스튜디오</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#diagnosis">소상공인 진단</a>
+        <a href="portfolio.html">포트폴리오 진단</a>
+        <a href="magazine.html" aria-current="page">매거진</a>
+        <a href="index.html#service">상담·분석</a>
+        <a href="index.html#cases">사례·인사이트</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="index.html#diagnosis">무료 진단 시작</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 매거진 표지 -->
+    <section class="mag-hero">
+      <div class="wrap">
+        <div class="mag-hero-top">
+          <p class="eyebrow">뜰랩 비즈 매거진</p>
+          <p class="mag-issue">VOL. 01 · 2026.12</p>
+        </div>
+        <h1 class="mag-title">데이터로 읽는<br>가게와 일의 구조</h1>
+        <p class="mag-lead">
+          매출표 한 장, 지원 회사의 사업보고서 한 부. 숫자가 이미 있는데 어디서부터 봐야 할지 몰라 멈추는 지점을
+          글로 정리합니다. 소상공인 실무, 취준생·이직자 포트폴리오, 기업 분석 세 갈래로 나눠 올립니다.
+        </p>
+        <ul class="mag-stats">
+          <li>아티클 <b>3편</b></li>
+          <li>새 글 <b>주 2~3편</b></li>
+          <li>광고·협찬 없는 자체 편집</li>
+          <li><a href="rss.xml">RSS로 구독</a></li>
+        </ul>
+
+        <div class="mag-controls">
+          <div class="chips mag-filter" id="mag-filter" role="group" aria-label="카테고리 필터">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">
+              전체 <span class="mag-filter-count">3</span>
+            </button>
+            <button type="button" class="chip" data-filter="smallbiz" aria-pressed="false">
+              소상공인 실무 <span class="mag-filter-count">1</span>
+            </button>
+            <button type="button" class="chip" data-filter="portfolio" aria-pressed="false">
+              취준생 · 포트폴리오 <span class="mag-filter-count">1</span>
+            </button>
+            <button type="button" class="chip" data-filter="dart" aria-pressed="false">
+              기업 분석 · DART <span class="mag-filter-count">1</span>
+            </button>
+          </div>
+          <p class="mag-count" id="mag-count" aria-live="polite">전체 3편</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 피처드 -->
+    <section class="mag-featured-wrap" id="mag-featured" aria-labelledby="mag-featured-title">
+      <div class="wrap">
+        <article class="mag-feature">
+          <div class="mag-feature-body">
+            <p class="mag-feature-label">이번 호 대표 글</p>
+            <h2 id="mag-featured-title">
+              <a href="magazine/dart-financial-analysis.html">AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유</a>
+            </h2>
+            <p class="mag-feature-desc">
+              SQL도 차트도 AI가 대신 만들어 주는 지금, 분석가의 차이는 "이 회사가 어디서 돈을 벌고 어디서 새는지"를
+              먼저 짚는 데서 갈립니다. DART에서 사업보고서와 최신 분기보고서 딱 두 개를 받아 3년 추세를 읽는 순서와,
+              그대로 붙여넣어 쓰는 AI 분석 프롬프트를 정리했습니다.
+            </p>
+            <p class="mag-meta">
+              <span>2026.12.08</span>
+              <span>읽는 시간 약 11분</span>
+              <span>기업 분석 · DART</span>
+            </p>
+            <a class="mag-more" href="magazine/dart-financial-analysis.html">아티클 읽기 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mag-feature-aside">
+            <div>
+              <p class="mag-aside-title">이 글에서 다루는 것</p>
+              <ul class="mag-aside-list">
+                <li>로그만 보는 분석가가 놓치는 것</li>
+                <li>DART에서 받아야 할 PDF 딱 2개</li>
+                <li>3개년 재무제표에서 먼저 볼 세 줄</li>
+                <li>숫자가 엇갈릴 때 확인할 곳</li>
+                <li>그대로 쓰는 AI 분석 프롬프트</li>
+              </ul>
+            </div>
+            <a class="mag-aside-link" href="https://dart.fss.or.kr" target="_blank" rel="noopener">DART 전자공시시스템 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 아티클 목록 -->
+    <section class="mag-list-section" id="mag-articles">
+      <div class="wrap">
+        <div class="mag-list-head">
+          <h2>아티클</h2>
+          <p class="mag-count">카테고리를 눌러 골라 보세요</p>
+        </div>
+
+        <div class="mag-grid" id="mag-grid">
+
+          <article class="mag-card" data-cat="dart">
+            <div class="mag-card-top">
+              <span class="mag-tag" data-cat="dart">기업 분석 · DART</span>
+              <span class="mag-read-time">약 11분</span>
+            </div>
+            <h3><a href="magazine/dart-financial-analysis.html">AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유</a></h3>
+            <p class="mag-card-sum">
+              코드보다 먼저 볼 것은 회사가 돈을 버는 구조입니다. 사업보고서와 최신 분기보고서 2개로 3년 추세를 읽고,
+              AI로 10분 만에 정리하는 순서.
+            </p>
+            <div class="mag-card-foot">
+              <span>2026.12.08</span>
+              <a class="mag-more" href="magazine/dart-financial-analysis.html">읽기 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="mag-card" data-cat="portfolio">
+            <div class="mag-card-top">
+              <span class="mag-tag" data-cat="portfolio">취준생 · 포트폴리오</span>
+              <span class="mag-read-time">약 10분</span>
+            </div>
+            <h3><a href="magazine/portfolio-3-criteria.html">차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준</a></h3>
+            <p class="mag-card-sum">
+              문제 정의·비교 기준·실행 제안. 서류를 훑는 사람이 첫 장에서 결론을 찾게 만드는 세 가지 기준과
+              수정 전후 문장을 표로 비교했습니다.
+            </p>
+            <div class="mag-card-foot">
+              <span>2026.12.08</span>
+              <a class="mag-more" href="magazine/portfolio-3-criteria.html">읽기 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="mag-card" data-cat="smallbiz">
+            <div class="mag-card-top">
+              <span class="mag-tag" data-cat="smallbiz">소상공인 실무</span>
+              <span class="mag-read-time">약 9분</span>
+            </div>
+            <h3><a href="guides/restaurant-cafe-review-profit.html">배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면</a></h3>
+            <p class="mag-card-sum">
+              배달 매출 비중과 남는 돈 비중은 다릅니다. 채널별로 수수료·할인·원가를 빼는 순서와
+              별점 3~4점 리뷰를 다음 달 행동으로 바꾸는 4주 점검표.
+            </p>
+            <div class="mag-card-foot">
+              <span>2026.12.07</span>
+              <a class="mag-more" href="guides/restaurant-cafe-review-profit.html">읽기 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="mag-empty" id="mag-empty" hidden>이 카테고리의 아티클은 준비 중입니다. 다른 카테고리를 눌러 보세요.</p>
+
+        <div class="mag-teaser">
+          <div>
+            <p class="mag-teaser-title">다음 호 예고</p>
+            <p>스마트스토어 정산·광고비에서 남는 돈 계산하기, 미용실 예약·리뷰에서 재방문 읽기.</p>
+          </div>
+          <div class="mag-teaser-links">
+            <a href="index.html#diagnosis">우리 가게 무료 진단</a>
+            <a href="portfolio.html">포트폴리오 자가진단</a>
+            <a href="rss.xml">RSS 구독</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 뉴스레터 구독 -->
+    <section class="mag-subscribe" id="subscribe" aria-labelledby="subscribe-title">
+      <div class="wrap sub-grid">
+        <div class="sub-copy">
+          <p class="eyebrow">뉴스레터</p>
+          <h2 id="subscribe-title">새 글, 메일로<br>받아보세요</h2>
+          <p>
+            새 아티클이 올라오면 제목과 핵심 요약만 짧게 보내드립니다. 읽고 싶은 글만 골라 누르시면 됩니다.
+            광고나 협찬성 발송은 넣지 않습니다.
+          </p>
+          <ul class="sub-points">
+            <li>보내는 때: 새 아티클이 2편 이상 쌓였을 때 (격주 전후)</li>
+            <li>담기는 것: 아티클 제목·한 줄 요약·링크</li>
+            <li>수신 해지: 메일 하단에서 바로 가능</li>
+          </ul>
+        </div>
+
+        <div class="sub-card">
+          <p class="sub-status">뉴스레터 오픈 준비 중</p>
+
+          <!--
+            스티비(Stibee) 등 외부 구독 폼을 이 자리에 넣습니다.
+            아래 자리표시 폼은 실제로 전송되지 않는 디자인 미리보기이며,
+            연동 전에는 fieldset disabled 상태로 그대로 둡니다.
+          -->
+          <fieldset class="sub-form" disabled>
+            <div class="sub-field">
+              <label class="sub-label" for="sub-email">이메일 <em>필수</em></label>
+              <input class="sub-input" id="sub-email" type="email" placeholder="name@example.com" autocomplete="email">
+            </div>
+            <div class="sub-row">
+              <div class="sub-field">
+                <label class="sub-label" for="sub-role">하는 일</label>
+                <select class="sub-input" id="sub-role">
+                  <option>소상공인</option>
+                  <option>직장인</option>
+                  <option>취준생</option>
+                  <option>기타</option>
+                </select>
+              </div>
+              <div class="sub-field">
+                <label class="sub-label" for="sub-org">소속 <em>선택</em></label>
+                <input class="sub-input" id="sub-org" type="text" placeholder="가게·회사·학교">
+              </div>
+            </div>
+            <button type="button" class="sub-submit" disabled>구독 신청 (오픈 준비 중)</button>
+          </fieldset>
+
+          <!-- STIBEE_EMBED_HERE -->
+
+          <p class="sub-note" id="sub-note">
+            <b>지금은 입력해도 전송되지 않습니다.</b> 구독 폼은 스티비 연동을 마친 뒤 이 자리에서 열립니다.
+            그전까지는 아래 방법으로 새 글 알림을 받으실 수 있습니다.
+          </p>
+
+          <div class="sub-now">
+            <p class="sub-now-title">지금 바로 새 글 알림 받기</p>
+            <div class="sub-now-links">
+              <a href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+                카카오톡 1:1 오픈채팅 <span>바로 가기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">
+                뜰랩 카페 (cafe.naver.com/ddlelab) <span>바로 가기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a href="rss.xml">
+                RSS 구독 <span>rss.xml <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#9fe0c0"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#0f2e24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="footer-name">뜰랩 비즈 <span>뜰.Lab Biz</span></p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="magazine.html">매거진</a>
+        <a href="index.html#diagnosis">무료 진단</a>
+        <a href="portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:pokoh@naver.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>아티클의 수치는 이해를 돕기 위한 가상 예시를 포함하며, 성과를 보장하지 않습니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>© 2026 뜰랩 비즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="magazine.js"></script>
+</body>
+</html>

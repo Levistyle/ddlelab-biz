@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>뜰랩 비즈 매거진</title>
+    <link>https://levistyle.github.io/ddlelab-biz/magazine.html</link>
+    <atom:link href="https://levistyle.github.io/ddlelab-biz/rss.xml" rel="self" type="application/rss+xml" />
+    <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
+    <language>ko</language>
+    <copyright>© 2026 뜰랩 비즈</copyright>
+    <lastBuildDate>Tue, 08 Dec 2026 23:30:00 +0900</lastBuildDate>
+    <generator>뜰랩 비즈 정적 편집</generator>
+    <ttl>720</ttl>
+
+    <item>
+      <title>AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유</title>
+      <link>https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html</link>
+      <guid isPermaLink="true">https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html</guid>
+      <pubDate>Tue, 08 Dec 2026 23:10:00 +0900</pubDate>
+      <category>기업 분석 · DART</category>
+      <dc:creator>뜰랩 비즈 편집</dc:creator>
+      <description><![CDATA[AI가 코드와 차트를 대신 만드는 시대에 분석가의 차이는 비즈니스 문해력에서 갈립니다. DART 전자공시시스템에서 가장 최근 사업보고서 1건과 올해 최신 분기보고서 1건, PDF 두 개만 받아 3년 추세를 읽는 순서와 먼저 볼 세 줄(매출액·영업이익·영업활동 현금흐름), 숫자가 엇갈릴 때 확인할 곳, 그대로 붙여넣어 쓰는 AI 분석 프롬프트를 정리했습니다.]]></description>
+    </item>
+
+    <item>
+      <title>차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준</title>
+      <link>https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html</link>
+      <guid isPermaLink="true">https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html</guid>
+      <pubDate>Tue, 08 Dec 2026 22:40:00 +0900</pubDate>
+      <category>취준생 · 포트폴리오</category>
+      <dc:creator>뜰랩 비즈 편집</dc:creator>
+      <description><![CDATA[포트폴리오가 서류에서 읽히지 않는 이유는 차트 완성도가 아니라 문제 정의·비교 기준·실행 제안이 비어 있기 때문입니다. 서류를 훑는 사람이 첫 장에서 결론을 찾게 만드는 세 기준, 수정 전후 문장을 나란히 놓은 비교 표, 제출 전 5문항 점검을 담았습니다.]]></description>
+    </item>
+
+    <item>
+      <title>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면</title>
+      <link>https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html</link>
+      <guid isPermaLink="true">https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html</guid>
+      <pubDate>Mon, 07 Dec 2026 10:05:00 +0900</pubDate>
+      <category>소상공인 실무</category>
+      <dc:creator>뜰랩 비즈 편집</dc:creator>
+      <description><![CDATA[배달 매출 비중과 남는 돈 비중은 다릅니다. 채널별로 수수료·할인·원가를 빼는 순서, 별점 3~4점 리뷰를 다음 달 행동으로 바꾸는 방법, 4주 점검표를 가상의 카페 사례로 정리했습니다.]]></description>
+    </item>
+  </channel>
+</rss>

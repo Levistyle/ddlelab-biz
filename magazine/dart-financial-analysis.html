@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유 | 뜰랩 비즈 매거진</title>
+  <meta name="description" content="AI가 코드와 차트를 대신 만드는 시대에 분석가의 차이는 비즈니스 문해력에서 갈립니다. DART 전자공시시스템에서 사업보고서와 최신 분기보고서 2개만 받아 3년 추세를 읽는 법, 먼저 볼 세 줄, 숫자가 엇갈릴 때 확인할 곳, 그대로 붙여넣는 AI 분석 프롬프트를 정리했습니다.">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩 비즈 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩 비즈">
+  <meta property="og:title" content="AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유">
+  <meta property="og:description" content="사업보고서와 최신 분기보고서 2개로 3년 추세를 읽고, AI로 10분 만에 정리하는 순서와 프롬프트.">
+  <meta property="og:url" content="https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html">
+  <meta property="og:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time" content="2026-12-08">
+  <meta property="article:section" content="기업 분석 · DART">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유">
+  <meta name="twitter:description" content="DART에서 PDF 2개 받아 3년 추세 읽는 법과 그대로 쓰는 AI 분석 프롬프트.">
+  <meta name="twitter:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html#article",
+        "headline": "AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유",
+        "description": "DART 전자공시시스템에서 사업보고서와 최신 분기보고서 2개를 받아 최근 3년 추세를 읽는 순서, 먼저 볼 세 줄, 숫자의 괴리를 해석하는 방법, AI 분석 프롬프트.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "inLanguage": "ko",
+        "articleSection": "기업 분석 · DART",
+        "mainEntityOfPage": "https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html",
+        "author": { "@type": "Organization", "name": "뜰랩 비즈" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "뜰랩 비즈",
+          "url": "https://levistyle.github.io/ddlelab-biz/"
+        },
+        "about": ["DART 전자공시시스템", "사업보고서", "재무제표 분석", "데이터 분석가 역량", "포트폴리오 문제 정의"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "뜰랩 비즈", "item": "https://levistyle.github.io/ddlelab-biz/" },
+          { "@type": "ListItem", "position": 2, "name": "매거진", "item": "https://levistyle.github.io/ddlelab-biz/magazine.html" },
+          { "@type": "ListItem", "position": 3, "name": "AI 시대, 데이터 분석가가 재무제표를 읽는 이유", "item": "https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "재무제표를 처음 보는데 어디부터 봐야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "매출액, 영업이익, 영업활동 현금흐름 세 줄만 3개년으로 나란히 놓고 보세요. 이 세 줄이 같이 오르는지, 한 줄만 오르는지가 회사의 현재 상태를 가장 빨리 알려줍니다. 나머지 계정은 이 세 줄에서 의문이 생겼을 때 확인합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "사업보고서 PDF가 너무 커서 AI에 올리기 어렵습니다.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "공시뷰어 왼쪽 목차에서 'II. 사업의 내용'과 'III. 재무에 관한 사항'만 인쇄 또는 PDF 저장하면 분량이 크게 줄어듭니다. 재무제표 본문과 주석이 이 두 장에 들어 있으므로 사업 구조와 숫자를 함께 보는 데는 충분합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI가 숫자를 잘못 읽을 수 있지 않나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "가능합니다. 그래서 프롬프트에 문서에 없는 내용은 추측하지 말고 '확인 불가'로 표시하라고 넣고, AI가 인용한 수치는 원문 페이지에서 다시 확인합니다. AI는 표를 정리하고 구조를 잡는 데 쓰고, 최종 숫자의 책임은 원문에 두는 방식이 안전합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "연결재무제표와 별도재무제표 중 무엇을 봐야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "계열사나 종속회사가 있는 회사라면 연결재무제표를 먼저 봅니다. 그룹 전체의 실적이 연결에 담기기 때문입니다. 다만 특정 사업부문이나 본체 법인의 수익성을 따로 보고 싶다면 별도재무제표와 부문 주석을 함께 확인합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "이 글의 표에 나온 숫자는 실제 기업 자료인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아닙니다. 읽는 순서를 보여주기 위해 만든 가상의 수치이며, 특정 기업의 실적이나 투자 판단과는 관계가 없습니다. 실제 분석에서는 반드시 DART 원문을 확인하세요."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="뜰랩 비즈 홈">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#14684a"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">뜰랩 비즈</span>
+          <span class="brand-sub">데이터 실무 스튜디오</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html#diagnosis">소상공인 진단</a>
+        <a href="../portfolio.html">포트폴리오 진단</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="../index.html#service">상담·분석</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="../magazine.html#subscribe">새 글 알림 받기</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩 비즈</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>기업 분석 · DART</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">기업 분석 · DART</p>
+            <h1>AI 시대, 데이터 분석가가<br>재무제표와 DART 사업보고서를<br>읽어야 하는 이유</h1>
+            <p class="lead">
+              SQL도, 차트도, 전처리 코드도 AI가 대신 만들어 줍니다. 그때 남는 차이는 "이 회사가 어디서 돈을 벌고
+              어디서 새는지"를 먼저 짚는 능력입니다. 그 답은 로그가 아니라 재무제표와 사업보고서에 있습니다.
+              DART에서 PDF 두 개만 받아 확인하는 순서를 정리했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.08</span>
+              <span>읽는 시간 약 11분</span>
+              <span>뜰랩 비즈 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">코드가 아니라 구조가 남는 차이</a></li>
+              <li><a href="#trap">로그만 보면 놓치는 숫자</a></li>
+              <li><a href="#download">DART에서 받아야 할 PDF 2개</a></li>
+              <li><a href="#threelines">먼저 볼 세 줄과 괴리 읽기</a></li>
+              <li><a href="#prompt">그대로 쓰는 AI 분석 프롬프트</a></li>
+              <li><a href="#portfolio">포트폴리오 문제 정의로 연결하기</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>분석가의 차이는 구현이 아니라 문제 선택에서 납니다.</strong> AI가 코드를 대신 쓸수록, 무엇을 분석할지 정하는 근거가 실력이 됩니다.</li>
+              <li><strong>DART에서 PDF는 두 개면 충분합니다.</strong> 가장 최근 사업보고서 1건(최근 3개년 재무제표 + 사업의 내용)과 올해 최신 분기·반기보고서 1건(전년 동기 비교)입니다.</li>
+              <li><strong>먼저 볼 것은 세 줄입니다.</strong> 매출액 · 영업이익 · 영업활동 현금흐름. 세 줄이 같이 움직이는지, 한 줄만 움직이는지가 지금 국면을 알려줍니다.</li>
+              <li><strong>AI에는 정리와 구조를 맡기고, 숫자는 원문에서 확인합니다.</strong> 문서에 없는 내용은 '확인 불가'로 표시하게 하고, 인용된 수치는 원문 페이지와 대조합니다.</li>
+            </ul>
+            <p class="key-note">표에 나오는 기업과 수치는 읽는 순서를 보여주기 위한 가상 예시입니다. 투자 판단이나 특정 기업의 실적과 관계가 없습니다.</p>
+          </div>
+
+          <h2 id="why">AI가 코드를 짜주는데, 왜 재무제표까지 봐야 하나요?</h2>
+          <p class="answer-lead">AI가 잘하는 것과 분석가가 책임지는 것이 다르기 때문입니다. <strong>구현은 위임할 수 있지만, 무엇을 왜 분석할지 정하는 일은 위임되지 않습니다.</strong></p>
+          <p>요즘 분석 요청은 대부분 이런 모양입니다. "프로모션 후 전환율이 올랐는지 봐 주세요." 여기서 SQL을 짜고 차트를 그리는 일은 몇 분이면 끝납니다. 문제는 그다음입니다. 전환율이 올랐다는 사실이 경영진의 결정에 어떤 의미가 있는지, 이번 분기에 무엇을 먼저 손봐야 하는지까지 답해야 보고서가 쓸모 있어집니다.</p>
+          <p>이 답을 만들려면 회사가 지금 어느 국면에 있는지 알아야 합니다. 신규 고객과 시장을 넓히는 데 돈을 쓰는 시기인지, 이미 벌어들인 매출에서 비용을 줄여 이익을 지키는 시기인지에 따라 같은 지표도 해석이 반대로 바뀝니다. 그 국면은 서비스 로그에 적혀 있지 않습니다. 손익계산서와 현금흐름표, 그리고 사업의 내용에 적혀 있습니다.</p>
+
+          <p class="mag-quote">
+            "전환율 20% 상승"은 답이 아니라 질문입니다.<br>무엇을 위해 쓴 돈이었고, 그 돈이 어디로 남았는지를 함께 봐야 답이 됩니다.
+          </p>
+
+          <h2 id="trap">로그만 보고 있으면 어떤 판단을 놓치나요?</h2>
+          <p class="answer-lead">성과가 좋아 보이는데 이익이 줄어드는 경우를 놓칩니다. <strong>유입과 전환은 늘었는데, 그걸 만든 비용이 더 빠르게 늘어난 상황</strong>입니다.</p>
+          <p>아래는 이런 상황을 설명하기 위해 만든 가상의 숫자입니다. 매출은 3년 동안 61% 늘었는데 영업이익은 오히려 줄었고, 영업이익률은 12.0%에서 5.3%로 내려앉았습니다. 대시보드 첫 화면만 보면 "성장하는 회사", 손익계산서를 보면 "수익성을 잃어가는 회사"가 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>가상 기업의 3개년 흐름 (단위: 억 원, 가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">3년 전</th>
+                  <th scope="col">2년 전</th>
+                  <th scope="col">지난해</th>
+                  <th scope="col">올해 3분기 누적</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">매출액</th>
+                  <td>1,000</td>
+                  <td>1,240</td>
+                  <td>1,610</td>
+                  <td>1,180</td>
+                </tr>
+                <tr>
+                  <th scope="row">영업이익</th>
+                  <td>120</td>
+                  <td>150</td>
+                  <td>118</td>
+                  <td>62</td>
+                </tr>
+                <tr>
+                  <th scope="row">영업이익률</th>
+                  <td>12.0%</td>
+                  <td>12.1%</td>
+                  <td>7.3%</td>
+                  <td>5.3%</td>
+                </tr>
+                <tr>
+                  <th scope="row">영업활동 현금흐름</th>
+                  <td>132</td>
+                  <td>168</td>
+                  <td>96</td>
+                  <td>71</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 표에서 읽을 것은 "매출이 늘었다"가 아닙니다. <strong>매출은 늘었는데 영업이익과 현금흐름이 같이 줄었다</strong>는 점입니다. 이 조합이 나오면 원가나 판관비 어딘가에서 새고 있을 가능성이 큽니다. 광고선전비가 매출보다 빠르게 늘었는지, 할인·쿠폰 부담이 커졌는지, 지급수수료가 튀었는지를 사업보고서의 비용 항목에서 확인하면 됩니다.</p>
+          <p>여기까지 확인하고 나면 분석 요청이 달라집니다. "전환율이 올랐나요?"가 아니라 "이번 프로모션으로 늘어난 매출이 영업이익을 깎지 않았나요? 깎였다면 어느 채널에서 깎였나요?"가 됩니다. 이 질문이 팀장과 경영진이 실제로 결정해야 하는 것과 붙어 있습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">확인된 사실과 추론을 나눠 두기</p>
+            <p>"영업이익률이 12.0%에서 5.3%로 내려갔다"는 재무제표에 적힌 사실입니다. "광고비 때문일 것이다"는 추론입니다. 추론은 반드시 검증할 항목(광고선전비, 판매촉진비, 지급수수료 추이)과 함께 적어야 보고서에서 틀렸을 때 바로 고칠 수 있습니다.</p>
+          </div>
+
+          <h2 id="download">DART에서 어떤 PDF를, 어떻게 받나요?</h2>
+          <p class="answer-lead">금융감독원 전자공시시스템(DART)에서 <strong>가장 최근 사업보고서 1건과 올해 가장 최근 분기·반기보고서 1건</strong>, 딱 두 개만 받으면 됩니다.</p>
+
+          <div class="src-box">
+            <p>금융감독원 전자공시시스템 — 회사가 직접 제출한 공시 원문을 무료로 열람할 수 있습니다.</p>
+            <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">dart.fss.or.kr <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ol class="mag-steps">
+            <li><b>회사명으로 검색합니다.</b> DART 상단 통합검색에 회사명을 입력합니다. 종목코드보다 회사명이 정확하고, 비상장사도 조회됩니다.</li>
+            <li><b>공시유형을 '정기공시'로 좁힙니다.</b> 검색 결과 왼쪽의 공시유형에서 정기공시만 체크하면 사업보고서·반기보고서·분기보고서만 남습니다. 기간을 최근 1~2년으로 줄이면 더 빠릅니다.</li>
+            <li><b>가장 최근 '사업보고서'를 엽니다.</b> 목록에서 가장 위에 있는 사업보고서를 클릭합니다. 사업보고서는 직전 사업연도 전체를 정리한 문서입니다.</li>
+            <li><b>PDF로 저장합니다.</b> 뷰어 상단 오른쪽의 다운로드(또는 인쇄) 버튼에서 PDF로 저장합니다. 화면 구성은 개편에 따라 조금씩 다를 수 있습니다.</li>
+            <li><b>올해 최신 '분기보고서'(또는 반기보고서)도 같은 방법으로 저장합니다.</b> 사업보고서 이후에 나온 가장 최근 보고서 하나를 고르면 됩니다.</li>
+            <li><b>용량이 크면 목차에서 골라 저장합니다.</b> 뷰어 왼쪽 목차에서 'II. 사업의 내용'과 'III. 재무에 관한 사항'만 인쇄해 PDF로 저장하면 분량이 크게 줄어듭니다.</li>
+          </ol>
+
+          <p>두 파일이면 충분한 이유는 각각 담고 있는 범위가 다르기 때문입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>두 파일의 역할</caption>
+              <thead>
+                <tr>
+                  <th scope="col">파일</th>
+                  <th scope="col">들어 있는 것</th>
+                  <th scope="col">이걸로 답하는 질문</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">사업보고서<br>(가장 최근 1건)</th>
+                  <td>당기·전기·전전기 재무제표, 사업의 내용(수익 모델, 제품·서비스별 매출 비중, 고객과 경쟁 환경), 비용 항목과 주석</td>
+                  <td>이 회사는 무엇으로 돈을 버는가. 3년 동안 어디가 커지고 어디가 줄었는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">분기·반기보고서<br>(올해 최신 1건)</th>
+                  <td>올해 누적 실적, 전년 동기와의 비교 수치, 최근 사업 변화</td>
+                  <td>지난해까지의 추세가 올해도 이어지는가. 최근에 무엇이 달라졌는가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>사업보고서 한 건에 이미 3개년 재무제표가 나란히 들어 있으므로, 여기에 올해 최신 분기보고서 하나만 더하면 "3년 추세 + 올해의 변화"가 한 세트로 잡힙니다. 5년치를 모을 필요도, 모든 공시를 다 볼 필요도 없습니다.</p>
+
+          <h2 id="threelines">재무제표에서는 무엇부터 봐야 하나요?</h2>
+          <p class="answer-lead">매출액, 영업이익, 영업활동 현금흐름. <strong>이 세 줄만 3개년으로 나란히 놓고 보세요.</strong> 세 줄이 같이 움직이는지, 한 줄만 움직이는지가 가장 많은 것을 알려줍니다.</p>
+
+          <ul class="article-list">
+            <li><strong>매출액</strong> — 외형. 시장에서 얼마나 팔렸는가.</li>
+            <li><strong>영업이익</strong> — 본업의 수익성. 매출에서 원가와 판관비를 빼고 남은 것. 일회성 이익·손실이 섞이는 순이익보다 본업 판단에 가깝습니다.</li>
+            <li><strong>영업활동 현금흐름</strong> — 본업에서 실제로 들어온 현금. 이익은 회계 처리에 따라 달라지지만 현금은 은행 계좌에서 확인되는 값입니다.</li>
+          </ul>
+
+          <p>이 세 줄의 조합이 어긋날 때, 각각 무엇을 의심하고 어디를 확인해야 하는지 정리하면 다음과 같습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>숫자가 엇갈릴 때 확인할 곳</caption>
+              <thead>
+                <tr>
+                  <th scope="col">보이는 모습</th>
+                  <th scope="col">먼저 의심할 것</th>
+                  <th scope="col">보고서에서 확인할 곳</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">매출 ↑ · 영업이익 ↓</th>
+                  <td>원가율 상승, 판관비(광고선전비·지급수수료·인건비) 증가, 할인 부담 확대</td>
+                  <td>손익계산서의 비용 항목, 'III. 재무에 관한 사항'의 판관비 주석</td>
+                </tr>
+                <tr>
+                  <th scope="row">매출 정체 · 현금흐름 ↑</th>
+                  <td>매출채권 회수, 재고 축소 같은 운전자본 개선</td>
+                  <td>현금흐름표의 매출채권·재고자산 증감</td>
+                </tr>
+                <tr>
+                  <th scope="row">영업이익 ↑ · 현금흐름 ↓</th>
+                  <td>이익은 계상됐지만 현금이 들어오지 않음 (채권 증가, 선급금·재고 증가)</td>
+                  <td>재무상태표의 매출채권·재고자산, 현금흐름표의 조정 항목</td>
+                </tr>
+                <tr>
+                  <th scope="row">매출 ↑ · 재고 ↑↑</th>
+                  <td>판매보다 생산·매입이 빠름. 재고가 쌓이는 중</td>
+                  <td>재고자산 주석과 재고자산회전 관련 서술</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 표를 외울 필요는 없습니다. 중요한 것은 <strong>세 줄이 어긋나는 지점이 곧 확인할 질문</strong>이라는 감각입니다. 어긋난 곳을 찾고, 그 원인을 사업의 내용과 주석에서 확인하는 순서로 읽으면 재무제표가 외계어처럼 느껴지지 않습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">연결과 별도 중 무엇을 볼까</p>
+            <p>계열사가 있는 회사라면 연결재무제표를 먼저 봅니다. 그룹 전체 실적이 담기기 때문입니다. 특정 사업부문이나 본체 법인의 수익성을 따로 보고 싶을 때만 별도재무제표와 부문 주석을 함께 봅니다. 두 숫자가 다르다는 것은 오류가 아니라 범위의 차이입니다.</p>
+          </div>
+
+          <h2 id="prompt">그 PDF들을 AI에 넣으면 무엇을 물어야 하나요?</h2>
+          <p class="answer-lead">"요약해 줘"로는 부족합니다. <strong>비즈니스 구조 · 재무 추세 · 전략 단계 · 분석 질문</strong> 네 갈래로 나눠 물으면, 분석가가 바로 쓸 수 있는 형태로 돌아옵니다.</p>
+          <p>아래 프롬프트를 복사해 방금 받은 사업보고서와 최신 분기보고서 PDF 두 개와 함께 AI에 올리세요. <b>[기업명]</b>만 확인하려는 회사 이름으로 바꾸면 됩니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>기업 분석 프롬프트</h3>
+                <p>사업보고서 + 최신 분기보고서 2개를 함께 올리고 실행합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="dart-prompt">당신은 데이터 분석 조직을 이끄는 리드이자 기업 재무·비즈니스 전략가입니다.
+첨부한 [기업명]의 최근 사업보고서와 최신 분기보고서 PDF를 근거로, 데이터 분석가 관점에서 이 회사를 면밀히 분석해 주세요. 문서에 없는 내용은 추측하지 말고 "확인 불가"로 표시하세요.
+
+1. 비즈니스 구조와 돈 버는 방식 ('사업의 내용' 기반)
+- 주요 매출원, 제품/서비스별 매출 비중 변화, 핵심 고객군
+- 원가·판관비(마케팅비, 인건비, 지급수수료 등) 중 가장 비중이 크거나 최근 급증한 항목
+
+2. 최근 3개년 + 올해 최신 분기 재무 동향
+- 매출액, 영업이익(률), 당기순이익, 영업활동 현금흐름의 3개년 및 전년 동기 대비 추세
+- 외형은 커졌는데 이익이 줄었거나, 매출은 정체인데 현금흐름이 좋아진 지점 등 숫자의 괴리를 짚어 주세요
+
+3. 현재 회사의 전략 단계 판단
+- 이 회사는 지금 [신규 고객·시장 확장기 / 수익성·비용 통제기 / 신사업 전환기] 중 어디에 가까운지, 보고서 내 수치와 경영진 코멘트를 근거로 판단해 주세요
+
+4. 데이터 분석가로서 파고들어야 할 핵심 질문 3가지
+- 위 재무·사업 구조를 바탕으로, 이 회사 데이터 분석가가 지금 가장 우선으로 검증해야 할 비즈니스 문제 정의 3가지와 핵심 지표(KPI)를 제안해 주세요
+
+[출력 형식]
+- 각 항목마다 근거가 된 문서의 장·절 이름을 함께 적어 주세요
+- 숫자는 표로 정리하고, 단위와 기간을 표 위에 명시해 주세요
+- 확인 불가로 표시한 항목은 마지막에 따로 모아 주세요</pre>
+              <div class="prompt-byline">
+                <span>문서에 없는 내용은 '확인 불가'로 표시하게 해 두었습니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="dart-prompt">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 정리한 수치는 원문 페이지와 한 번 대조하세요. 표를 옮기다 숫자가 어긋나는 경우가 있고,
+              그 한 칸이 보고서 전체의 신뢰를 떨어뜨립니다.
+            </p>
+          </div>
+
+          <h2 id="portfolio">이걸 포트폴리오에 어떻게 쓰나요?</h2>
+          <p class="answer-lead">지원 회사의 사업보고서를 읽고 시작한 분석은 <strong>문제 정의부터 다릅니다.</strong> 면접관이 가장 먼저 확인하는 것이 바로 그 지점입니다.</p>
+          <p>공공데이터로 EDA를 반복한 포트폴리오는 분석 기법은 보여주지만 "왜 이 문제를 골랐는가"에는 답하지 못합니다. 반대로 지원 회사의 사업보고서에서 비용 구조를 먼저 확인했다면, 첫 장에 이렇게 쓸 수 있습니다.</p>
+          <ul class="article-list">
+            <li><strong>문제 정의</strong> — "지원 회사의 지난 3년 재무제표에서 매출은 늘었지만 영업이익률이 12.0%에서 7.3%로 내려간 것을 확인했습니다. 판관비 중 광고선전비 증가가 가장 컸습니다. 이 지점을 검증하는 분석을 진행했습니다."</li>
+            <li><strong>비교 기준</strong> — "올해 3분기 누적과 전년 동기 누적을 같은 조건으로 비교했고, 채널별로 나눠 어느 채널에서 비용이 먼저 늘었는지 확인했습니다."</li>
+            <li><strong>실행 제안</strong> — "광고비를 줄이자는 제안이 아니라, 전환당 비용이 기준을 넘는 채널을 주 단위로 확인하는 지표를 만들자고 제안했습니다."</li>
+          </ul>
+          <p>이 세 문장이 있으면 차트의 목적이 달라집니다. 차트는 예쁘게 그리기 위해 있는 것이 아니라, 위 문장을 뒷받침하는 근거로 쓰입니다. 서류를 훑는 사람도 첫 장에서 결론을 찾을 수 있습니다.</p>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 글</p>
+              <h3>차트는 예쁜데 왜 떨어질까?</h3>
+              <p>문제 정의·비교 기준·실행 제안, 세 기준으로 포트폴리오 문장을 고치는 방법입니다.</p>
+            </div>
+            <a class="btn btn-primary" href="portfolio-3-criteria.html">3가지 기준 읽기</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html">
+            <span class="mag-banner-body">
+              <b>내 포트폴리오는 이 세 문장이 있나요?</b>
+              10개 기준 3~5분 자가진단으로 점수와 등급, 가장 약한 3개 항목의 수정 방법과 AI 진단 프롬프트를 무료로 받아보세요.
+            </span>
+            <span class="mag-banner-cta">무료 자가진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>재무제표를 처음 보는데 어디부터 봐야 하나요?</summary>
+              <p>매출액, 영업이익, 영업활동 현금흐름 세 줄만 3개년으로 나란히 놓고 보세요. 이 세 줄이 같이 오르는지, 한 줄만 오르는지가 회사의 현재 상태를 가장 빨리 알려줍니다. 나머지 계정은 이 세 줄에서 의문이 생겼을 때 확인합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>사업보고서 PDF가 너무 커서 AI에 올리기 어렵습니다.</summary>
+              <p>공시뷰어 왼쪽 목차에서 'II. 사업의 내용'과 'III. 재무에 관한 사항'만 인쇄 또는 PDF 저장하면 분량이 크게 줄어듭니다. 재무제표 본문과 주석이 이 두 장에 들어 있으므로 사업 구조와 숫자를 함께 보는 데는 충분합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI가 숫자를 잘못 읽을 수 있지 않나요?</summary>
+              <p>가능합니다. 그래서 프롬프트에 문서에 없는 내용은 추측하지 말고 '확인 불가'로 표시하라고 넣고, AI가 인용한 수치는 원문 페이지에서 다시 확인합니다. AI는 표를 정리하고 구조를 잡는 데 쓰고, 최종 숫자의 책임은 원문에 두는 방식이 안전합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>연결재무제표와 별도재무제표 중 무엇을 봐야 하나요?</summary>
+              <p>계열사나 종속회사가 있는 회사라면 연결재무제표를 먼저 봅니다. 그룹 전체의 실적이 연결에 담기기 때문입니다. 다만 특정 사업부문이나 본체 법인의 수익성을 따로 보고 싶다면 별도재무제표와 부문 주석을 함께 확인합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 글의 표에 나온 숫자는 실제 기업 자료인가요?</summary>
+              <p>아닙니다. 읽는 순서를 보여주기 위해 만든 가상의 수치이며, 특정 기업의 실적이나 투자 판단과는 관계가 없습니다. 실제 분석에서는 반드시 DART 원문을 확인하세요.</p>
+            </details>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글</h2>
+            <a class="next-card" href="portfolio-3-criteria.html">
+              <div>
+                <span class="chip chip-static">취준생 · 포트폴리오</span>
+                <h3>차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 3가지 기준</h3>
+                <p>문제 정의·비교 기준·실행 제안으로 포트폴리오 문장을 고칩니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../guides/restaurant-cafe-review-profit.html">
+              <div>
+                <span class="chip chip-static">소상공인 실무</span>
+                <h3>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면</h3>
+                <p>같은 논리로 가게의 채널별 남는 돈을 계산해 보는 글입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>지원 회사 분석이나<br>포트폴리오 정리가 막막하다면</h2>
+          <p>어디서부터 손대야 할지 모르겠다면, 지금 가진 자료 한 장이면 충분합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:pokoh@naver.com" class="contact-email">pokoh@naver.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#9fe0c0"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#0f2e24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="footer-name">뜰랩 비즈 <span>뜰.Lab Biz</span></p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../magazine.html">매거진</a>
+        <a href="../index.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:pokoh@naver.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 글의 수치는 이해를 돕기 위한 가상 예시이며, 성과를 보장하지 않습니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>© 2026 뜰랩 비즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+</body>
+</html>
