@@ -9,6 +9,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/magazine.html">
   <link rel="alternate" type="application/rss+xml" title="뜰랩 비즈 매거진 RSS" href="rss.xml">
+  <link rel="preconnect" href="https://resource.stibee.com" crossorigin>
+  <!-- 스티비 구독 폼 기본 스타일 (아래 styles.css에서 뜰랩 비즈 톤으로 덮어씁니다) -->
+  <link rel="stylesheet" href="https://resource.stibee.com/subscribe/stb_subscribe_form_style.css">
   <link rel="stylesheet" href="styles.css">
 
   <!-- Open Graph / Twitter -->
@@ -273,41 +276,98 @@
         </div>
 
         <div class="sub-card">
-          <p class="sub-status">뉴스레터 오픈 준비 중</p>
+          <p class="sub-status">무료 구독 · 언제든 해지</p>
 
           <!--
-            스티비(Stibee) 등 외부 구독 폼을 이 자리에 넣습니다.
-            아래 자리표시 폼은 실제로 전송되지 않는 디자인 미리보기이며,
-            연동 전에는 fieldset disabled 상태로 그대로 둡니다.
+            스티비(Stibee) 공식 구독 폼 임베드 — 주소록 '뜰랩 비즈 매거진 구독자'
+            · 스티비 관리자 > 주소록 > 구독 화면 > 코드로 설치하기 에서 발급된 코드
+            · 필드: 이메일(필수), 하는 일, 소속
+            · 전송: stb_subscribe_form.js 가 XHR로 stibee.com 공개 구독 API에 POST
+            · 스타일: styles.css 의 '#stb_subscribe' 오버라이드로 다크 그린 카드에 맞춤
+            · 주소록에 필드를 추가·변경하면 코드로 설치하기에서 코드를 다시 받아 교체하세요.
           -->
-          <fieldset class="sub-form" disabled>
-            <div class="sub-field">
-              <label class="sub-label" for="sub-email">이메일 <em>필수</em></label>
-              <input class="sub-input" id="sub-email" type="email" placeholder="name@example.com" autocomplete="email">
-            </div>
-            <div class="sub-row">
-              <div class="sub-field">
-                <label class="sub-label" for="sub-role">하는 일</label>
-                <select class="sub-input" id="sub-role">
-                  <option>소상공인</option>
-                  <option>직장인</option>
-                  <option>취준생</option>
-                  <option>기타</option>
-                </select>
-              </div>
-              <div class="sub-field">
-                <label class="sub-label" for="sub-org">소속 <em>선택</em></label>
-                <input class="sub-input" id="sub-org" type="text" placeholder="가게·회사·학교">
-              </div>
-            </div>
-            <button type="button" class="sub-submit" disabled>구독 신청 (오픈 준비 중)</button>
-          </fieldset>
+          <div id="stb_subscribe">
+            <form action="https://stibee.com/api/v1.0/lists/3ChN-v6TyGmSTit6ACCKiOuTF9SS_Q==/public/subscribers"
+                  method="POST" target="_blank" accept-charset="utf-8"
+                  class="stb_form" name="stb_subscribe_form" id="stb_subscribe_form" data-lang="" novalidate>
+              <fieldset class="stb_form_set">
+                <label for="stb_email" class="stb_form_set_label">이메일 <span class="stb_asterisk">*</span></label>
+                <input type="text" class="stb_form_set_input" id="stb_email" name="email"
+                       required="required" placeholder="name@example.com"
+                       autocomplete="email" inputmode="email" spellcheck="false">
+                <div class="stb_form_msg_error" id="stb_email_error"></div>
+              </fieldset>
 
-          <!-- STIBEE_EMBED_HERE -->
+              <div class="stb_form_row">
+                <fieldset class="stb_form_set">
+                  <label for="stb_job" class="stb_form_set_label">하는 일 <span class="stb_optional">선택</span></label>
+                  <select class="stb_form_set_select" id="stb_job" name="job">
+                    <option value="">선택</option>
+                    <option>소상공인</option>
+                    <option>직장인</option>
+                    <option>취준생·이직자</option>
+                    <option>기타</option>
+                  </select>
+                  <div class="stb_form_msg_error" id="stb_job_error"></div>
+                </fieldset>
+
+                <fieldset class="stb_form_set">
+                  <label for="stb_org" class="stb_form_set_label">소속 <span class="stb_optional">선택</span></label>
+                  <input type="text" class="stb_form_set_input" id="stb_org" name="org"
+                         placeholder="가게·회사·학교" autocomplete="organization">
+                  <div class="stb_form_msg_error" id="stb_org_error"></div>
+                </fieldset>
+              </div>
+
+              <div class="stb_form_policy">
+                <label>
+                  <input type="checkbox" id="stb_policy" value="stb_policy_true">
+                  <span>[필수]</span>
+                  <button data-modal="stb_form_policy_modal" class="stb_form_modal_open_btn" type="button">개인정보 수집 및 이용</button>에 동의합니다.
+                </label>
+                <div class="stb_form_msg_error" id="stb_policy_error"></div>
+                <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_policy_modal">
+                  <div class="stb_form_modal_body">
+                    <h1 class="stb_form_modal_title">개인정보 수집 및 이용</h1>
+                    <div class="stb_form_modal_text">뉴스레터 발송을 위한 최소한의 개인정보를 수집하고 이용합니다. 수집된 정보는 발송 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 구독을 해지할 경우 즉시 파기됩니다.</div>
+                    <div class="stb_form_modal_btn">
+                      <button class="stb_form_modal_close_btn" data-modal="stb_form_policy_modal" type="button">닫기</button>
+                    </div>
+                  </div>
+                  <div class="stb_form_modal_bg" id="stb_form_modal_bg" data-modal="stb_form_policy_modal"></div>
+                </div>
+              </div>
+
+              <div class="stb_form_policy">
+                <label>
+                  <input type="checkbox" id="stb_ad_agreement" value="stb_ad_agreement_true">
+                  <span>[선택]</span>
+                  <button id="stb_form_ad_modal_open" data-modal="stb_form_ad_agreemnet_modal" class="stb_form_modal_open_btn" type="button">마케팅을 위한 개인정보 이용 및 광고성 정보 수신</button>에 동의합니다.
+                </label>
+                <div class="stb_form_msg_error" id="stb_ad_agreement_error"></div>
+                <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_ad_agreemnet_modal">
+                  <div class="stb_form_modal_body">
+                    <h1 class="stb_form_modal_title">마케팅을 위한 개인정보 이용 및 광고성 정보 수신</h1>
+                    <div class="stb_form_modal_text">마케팅을 위한 개인정보를 수집하고 이용합니다. 수집된 정보는 마케팅 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 광고성 정보 수신을 거부하면 즉시 파기됩니다.</div>
+                    <div class="stb_form_modal_btn">
+                      <button id="stb_form_ad_modal_close" class="stb_form_modal_close_btn" data-modal="stb_form_ad_agreemnet_modal" type="button">닫기</button>
+                    </div>
+                  </div>
+                  <div class="stb_form_ad_modal_bg" data-modal="stb_form_ad_agreemnet_modal"></div>
+                </div>
+              </div>
+
+              <div class="stb_form_result" id="stb_form_result"></div>
+
+              <fieldset class="stb_form_set_submit">
+                <button type="submit" class="stb_form_submit_button" id="stb_form_submit_button">구독 신청</button>
+              </fieldset>
+            </form>
+          </div>
 
           <p class="sub-note" id="sub-note">
-            <b>지금은 입력해도 전송되지 않습니다.</b> 구독 폼은 스티비 연동을 마친 뒤 이 자리에서 열립니다.
-            그전까지는 아래 방법으로 새 글 알림을 받으실 수 있습니다.
+            입력하신 이메일과 선택 항목은 매거진 발송에만 사용하고 다른 목적으로 이용하거나 제3자에게 제공하지 않습니다.
+            받으신 메일 하단의 <b>수신거부</b> 링크로 언제든 구독을 해지할 수 있습니다.
           </p>
 
           <div class="sub-now">
@@ -352,7 +412,7 @@
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>아티클의 수치는 이해를 돕기 위한 가상 예시를 포함하며, 성과를 보장하지 않습니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>아티클의 수치는 이해를 돕기 위한 가상 예시를 포함하며, 성과를 보장하지 않습니다. 뉴스레터 구독 폼에 입력한 이메일·하는 일·소속은 스티비(Stibee)를 통해 발송 목적으로만 저장되며, 그 밖의 방문자 입력값은 수집하거나 저장하지 않습니다.</p>
       <p>© 2026 뜰랩 비즈. All rights reserved.</p>
     </div>
   </footer>
@@ -360,5 +420,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="magazine.js"></script>
+  <script type="text/javascript" src="https://resource.stibee.com/subscribe/stb_subscribe_form.js"></script>
 </body>
 </html>
