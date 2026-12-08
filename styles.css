@@ -2640,6 +2640,7 @@ ol.article-list li { padding-left: 30px; }
   color: #b9c9c0;
 }
 #stb_subscribe .stb_asterisk { color: #9fe0c0; }
+#stb_subscribe .stb_form_set .stb_form_set_label .stb_asterisk { color: #9fe0c0; }
 #stb_subscribe .stb_optional {
   margin-left: 4px;
   font-size: 11.5px;
@@ -2647,6 +2648,8 @@ ol.article-list li { padding-left: 30px; }
   color: #8fa79b;
 }
 #stb_subscribe .stb_form_set_input,
+#stb_subscribe .stb_form_set .stb_form_set_input,
+#stb_subscribe .stb_form_set .stb_form_set_select,
 #stb_subscribe .stb_form_set select {
   display: block;
   width: 100%;
@@ -2659,16 +2662,21 @@ ol.article-list li { padding-left: 30px; }
   -webkit-appearance: none;
   appearance: none;
 }
-#stb_subscribe .stb_form_set_input::placeholder { color: #71897c; }
+#stb_subscribe .stb_form_set_input::placeholder,
+#stb_subscribe .stb_form_set .stb_form_set_input::placeholder { color: #71897c; }
 #stb_subscribe .stb_form_set_input:focus,
+#stb_subscribe .stb_form_set .stb_form_set_input:focus,
+#stb_subscribe .stb_form_set .stb_form_set_select:focus,
 #stb_subscribe .stb_form_set select:focus {
   outline: none;
   border-color: #9fe0c0;
   box-shadow: 0 0 0 3px rgba(159, 224, 192, 0.18);
 }
-#stb_subscribe select.stb_form_set_select {
+#stb_subscribe select.stb_form_set_select,
+#stb_subscribe .stb_form_set select.stb_form_set_select {
   padding-right: 36px;
   color-scheme: dark;
+  background-color: rgba(9, 26, 20, 0.45);
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%239fe0c0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
