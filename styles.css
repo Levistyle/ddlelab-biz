@@ -2148,3 +2148,29 @@ ol.article-list li { padding-left: 30px; }
 .quote-band .pf-mailcopy .copy-btn.is-copied { background: #eaf6ef; color: var(--ink); border-color: transparent; }
 #pf-next[hidden] { display: none !important; }
 .pf-qsub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+/* 메인: 취준생 포트폴리오 진단 안내 배너 */
+.pf-cross-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: -48px;
+  padding: 18px 22px;
+  border: 1px solid var(--accent-soft-2);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.pf-cross-link b { color: var(--accent-strong); margin-right: 4px; }
+.pf-cross-link:hover { background: var(--accent-soft-2); border-color: var(--accent); }
+.pf-cross-more { flex-shrink: 0; font-weight: 700; color: var(--accent-strong); white-space: nowrap; }
+@media (max-width: 680px) {
+  .pf-cross-link { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: -32px; padding: 16px 18px; font-size: 13.5px; }
+}
+.hero .pf-cross-link { margin-top: 44px; }
+@media (max-width: 680px) { .hero .pf-cross-link { margin-top: -8px; } }
+@media (max-width: 680px) { .hero .pf-cross-link { margin-top: 28px; } }
