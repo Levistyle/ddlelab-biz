@@ -224,11 +224,11 @@
   var CAREERS = ["신입", "중고신입", "경력"];
 
   function gradeOf(total) {
-    if (total >= 90) return { name: "90~100점 · 제출 경쟁력이 매우 높은 수준", short: "제출 경쟁력 최상위", desc: "지금 문서는 채용 담당자가 강점을 먼저 발견하는 구조입니다. 남은 일은 예상 면접 질문에 문서 근거로 답하는 연습입니다." };
-    if (total >= 80) return { name: "80~89점 · 강점이 분명하지만 일부 보완이 필요한 수준", short: "강점이 분명한 수준", desc: "핵심은 갖춰져 있습니다. 아래에서 지적한 항목만 손보면 서류 통과 가능성이 크게 올라갑니다." };
-    if (total >= 70) return { name: "70~79점 · 기본 구조는 있으나 차별성이 부족한 수준", short: "기본 구조는 있는 수준", desc: "형식은 갖췄지만 지원 직무와의 연결과 실행 제안이 약합니다. 이 두 곳이 다른 지원자와 갈리는 지점입니다." };
-    if (total >= 60) return { name: "60~69점 · 분석 결과는 있으나 설득력이 부족한 수준", short: "설득력 보완이 필요한 수준", desc: "분석은 했지만 읽는 사람 입장의 설명이 빠져 있습니다. 문제 정의와 해석 문장을 다시 쓰는 것이 가장 빠른 길입니다." };
-    return { name: "59점 이하 · 전면적인 구조 수정이 필요한 수준", short: "구조 수정이 필요한 수준", desc: "지금 상태로 제출하면 분석 결과 모음으로 읽힙니다. 첫 장 구성부터 다시 잡고, 아래 처방 순서대로 손대는 편이 빠릅니다." };
+    if (total >= 90) return { band: "90~100점", label: "제출 경쟁력이 매우 높은 수준", short: "제출 경쟁력 최상위", desc: "지금 문서는 채용 담당자가 강점을 먼저 발견하는 구조입니다. 남은 일은 예상 면접 질문에 문서 근거로 답하는 연습입니다." };
+    if (total >= 80) return { band: "80~89점", label: "강점이 분명하지만 일부 보완이 필요한 수준", short: "강점이 분명한 수준", desc: "핵심은 갖춰져 있습니다. 아래에서 지적한 항목만 손보면 서류 통과 가능성이 크게 올라갑니다." };
+    if (total >= 70) return { band: "70~79점", label: "기본 구조는 있으나 차별성이 부족한 수준", short: "기본 구조는 있는 수준", desc: "형식은 갖췄지만 지원 직무와의 연결과 실행 제안이 약합니다. 이 두 곳이 다른 지원자와 갈리는 지점입니다." };
+    if (total >= 60) return { band: "60~69점", label: "분석 결과는 있으나 설득력이 부족한 수준", short: "설득력 보완이 필요한 수준", desc: "분석은 했지만 읽는 사람 입장의 설명이 빠져 있습니다. 문제 정의와 해석 문장을 다시 쓰는 것이 가장 빠른 길입니다." };
+    return { band: "59점 이하", label: "전면적인 구조 수정이 필요한 수준", short: "구조 수정이 필요한 수준", desc: "지금 상태로 제출하면 분석 결과 모음으로 읽힙니다. 첫 장 구성부터 다시 잡고, 아래 처방 순서대로 손대는 편이 빠릅니다." };
   }
 
   /* ---------------------------------------------------------
@@ -880,12 +880,12 @@
               "</svg>" +
               '<div class="score-value"><strong>' + r.total + "</strong><span>/ 100</span></div>" +
             "</div>" +
-            '<span class="result-badge">' + escapeHtml(r.grade.short) + "</span>" +
+            '<span class="result-badge">' + escapeHtml(r.grade.band) + "</span>" +
           "</div>" +
           '<div class="result-summary">' +
             '<p class="eyebrow">자가진단 결과 · 10개 항목 기준</p>' +
             "<h2>채용 담당자 기준 <em>" + r.total + "점</em>입니다</h2>" +
-            '<p class="pf-grade">평가 등급 · ' + escapeHtml(r.grade.name) + "</p>" +
+            '<p class="pf-grade">평가 등급 · ' + escapeHtml(r.grade.label) + "</p>" +
             '<p class="result-desc">' + escapeHtml(r.grade.desc) + "</p>" +
             '<ul class="result-bars">' + bars + "</ul>" +
           "</div>" +
