@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>배달앱 수수료·할인 빼고 한 건에 얼마 남나 | 무료 마진 계산기 | 뜰랩 비즈</title>
+  <meta name="description" content="메뉴 판매가, 원가, 배달앱 중개수수료, 결제수수료, 점주 부담 배달비, 할인·리뷰이벤트, 부가세를 넣으면 건당 순이익과 실마진율, 목표 월 순이익에 필요한 하루·월 주문 건수를 바로 계산합니다. 입력값은 브라우저에서만 계산됩니다.">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/margin-calculator.html">
+  <link rel="stylesheet" href="styles.css?v=20261209">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="뜰랩 비즈">
+  <meta property="og:title" content="배달앱 수수료·할인 빼고 한 건에 얼마 남는지 계산 | 무료 마진 계산기">
+  <meta property="og:description" content="수수료 부가세, 할인 기준금액까지 반영해 건당 순이익·실마진율·필요 주문 건수를 계산합니다. 결과는 카톡으로 복사해 바로 쓸 수 있습니다.">
+  <meta property="og:url" content="https://levistyle.github.io/ddlelab-biz/margin-calculator.html">
+  <meta property="og:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="배달앱 수수료·할인 빼고 한 건에 얼마 남는지 계산 | 무료 마진 계산기">
+  <meta name="twitter:description" content="건당 순이익·실마진율·목표 월 순이익에 필요한 주문 건수까지. 수수료 부가세와 할인 기준금액을 반영합니다.">
+  <meta name="twitter:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://levistyle.github.io/ddlelab-biz/margin-calculator.html#app",
+        "name": "배달앱·할인 실수령 마진 계산기",
+        "alternateName": "뜰랩 비즈 마진 계산기",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "소상공인 매출·수익성 계산",
+        "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+        "url": "https://levistyle.github.io/ddlelab-biz/margin-calculator.html",
+        "description": "메뉴 판매가에서 재료 원가, 포장·부자재비, 배달앱 중개수수료, 결제수수료, 점주 부담 배달비, 사장님 부담 할인·리뷰이벤트 비용, 부가세를 빼고 건당 순이익과 실마진율을 계산합니다. 목표 월 순이익에 필요한 월·하루 주문 건수와 마진 구간별 처방도 함께 보여줍니다.",
+        "inLanguage": "ko",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW",
+          "availability": "https://schema.org/InStock"
+        },
+        "featureList": [
+          "배달앱·매장·포장 채널 프리셋",
+          "건당 순이익과 실마진율 계산",
+          "비용 구조 분해 (원가·수수료·배달비·할인)",
+          "할인 전후 순이익 비교",
+          "목표 월 순이익에 필요한 월·하루 주문 건수",
+          "마진 구간별 실무 처방과 결과 요약 복사"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "뜰랩 비즈",
+          "url": "https://levistyle.github.io/ddlelab-biz/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "뜰랩 비즈", "item": "https://levistyle.github.io/ddlelab-biz/" },
+          { "@type": "ListItem", "position": 2, "name": "무료 도구", "item": "https://levistyle.github.io/ddlelab-biz/margin-calculator.html" },
+          { "@type": "ListItem", "position": 3, "name": "배달앱·할인 마진 계산기", "item": "https://levistyle.github.io/ddlelab-biz/margin-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://levistyle.github.io/ddlelab-biz/margin-calculator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "배달앱 중개수수료에 부가세가 따로 붙나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "플랫폼 요금제 안내에 적힌 요율은 대부분 부가세 별도 기준입니다. 표에 6.8%로 적혀 있어도 실제로 빠지는 금액은 7.48%가 될 수 있습니다. 계산기의 '수수료 부가세' 항목을 '별도 10% 더해 계산'으로 두면 이 차이가 반영됩니다. 가장 정확한 방법은 정산서의 수수료 합계를 그 주문의 판매가로 나눠 실제 부담률을 직접 확인하는 것입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "같은 6.8%인데 앱마다 정산서 금액이 다른 이유는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "수수료율을 곱하는 기준금액이 앱마다 다르기 때문입니다. 쿠팡이츠는 중개이용료를 할인 전 판매가 기준으로, 결제대행사 수수료는 판매자 부담 할인을 뺀 금액 기준으로 안내합니다. 배달의민족은 2026년 12월부터 사장님이 부담한 할인을 수수료 산정에서 제외하고 있습니다. 계산기의 '중개수수료 기준'을 바꿔 두 경우를 비교해 보세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "할인·리뷰이벤트 비용은 어디에 넣어야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "손님이 실제로 낸 금액이 줄어드는 할인은 '사장님 부담 할인·리뷰이벤트' 칸에 1건당 금액으로 넣으면 됩니다. 최근 정산서의 사장님 부담 할인 합계를 같은 기간 주문 수로 나누면 건당 금액이 나옵니다. 쿠폰을 나눠주는 방식이라면 실제 사용률을 곱해 평균값으로 넣는 편이 정확합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "목표 월 순이익이 300만 원이면 하루에 몇 건을 팔아야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "계산기가 건당 순이익으로 나눠 월 주문 건수와 하루 건수(월 30일 기준)를 보여줍니다. 건당 순이익이 3,000원이면 월 1,000건, 하루 34건이 필요합니다. 이 숫자가 현재 주문량보다 크게 높다면 주문을 늘리기 전에 판매가·원가·고정비 구조를 먼저 바꾸는 편이 빠릅니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="calc-page">
+  <a class="skip-link" href="#calculator">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="뜰랩 비즈 홈">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#14684a"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">뜰랩 비즈</span>
+          <span class="brand-sub">데이터 실무 스튜디오</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#diagnosis">무료 진단</a>
+        <a href="portfolio.html">포트폴리오 진단</a>
+        <a href="margin-calculator.html" aria-current="page">마진 계산기</a>
+        <a href="magazine.html">매거진</a>
+        <a href="index.html#service">상담·분석</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="index.html#diagnosis">무료 진단</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero calc-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="index.html">뜰랩 비즈</a>
+          <span aria-hidden="true">/</span>
+          <span>무료 도구</span>
+          <span aria-hidden="true">/</span>
+          <strong>배달앱·할인 마진 계산기</strong>
+        </nav>
+        <div class="calc-hero-grid">
+          <div>
+            <p class="eyebrow">무료 도구 · 배달앱·할인 실수령 마진 계산기</p>
+            <h1>배달앱 수수료·할인 빼고,<br>한 건에 얼마 남는지</h1>
+            <p class="lead">
+              매출이 늘어도 통장에 남는 돈이 줄어드는 이유는 대개 판매가에서 빠지는 항목이 많아서입니다.
+              판매가·원가·수수료·배달비·할인·부가세를 넣으면 <strong>건당 순이익과 실마진율</strong>,
+              <strong>목표 월 순이익에 필요한 주문 건수</strong>까지 바로 나옵니다.
+            </p>
+            <ul class="hero-facts">
+              <li>입력 즉시 계산</li>
+              <li>수수료 부가세·할인 기준 반영</li>
+              <li>입력값 서버 전송 없음</li>
+            </ul>
+          </div>
+          <aside class="calc-hero-aside" aria-label="이 계산기가 답하는 것">
+            <p class="calc-aside-title">이 계산기로 확인하는 것</p>
+            <ul>
+              <li>배달 1건에서 실제로 남는 돈</li>
+              <li>할인 전과 할인 후의 차이</li>
+              <li>같은 메뉴를 매장에서 팔 때와의 차이</li>
+              <li>목표 월 순이익에 필요한 하루 주문 건수</li>
+              <li>마진율 구간별로 지금 손봐야 할 것</li>
+            </ul>
+            <p class="calc-aside-note">계산 결과는 참고용 추정치입니다. 실제 정산 금액은 플랫폼 정산서와 세무 처리에 따라 달라질 수 있습니다.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calc-section" id="calculator">
+      <div class="wrap">
+        <div class="calc-layout">
+          <div class="calc-col">
+          <form class="calc-card" id="calc-form" autocomplete="off">
+            <div class="calc-card-head">
+              <h2>한 건 기준으로 입력</h2>
+              <p>배달 주문 1건, 또는 대표 메뉴 1개를 기준으로 넣으면 됩니다.</p>
+            </div>
+
+            <div class="calc-presets" role="group" aria-label="채널 프리셋">
+              <button type="button" class="chip" data-preset="custom" aria-pressed="true">직접 입력</button>
+              <button type="button" class="chip" data-preset="baemin" aria-pressed="false">배민배달 예시</button>
+              <button type="button" class="chip" data-preset="coupang" aria-pressed="false">쿠팡이츠 예시</button>
+              <button type="button" class="chip" data-preset="store" aria-pressed="false">매장·포장 예시</button>
+            </div>
+            <p class="calc-preset-note">
+              프리셋은 공개된 요금제 안내를 참고한 <strong>예시값</strong>입니다. 수수료율과 배달비는 매장·요금제·매출 구간·지역에 따라 다르므로,
+              정산서에 찍힌 실제 숫자로 바꿔 주세요.
+            </p>
+
+            <div class="calc-fields">
+              <label class="calc-field" for="calc-price">
+                <span class="calc-label">메뉴 판매가 <em>손님이 낸 금액</em></span>
+                <span class="calc-input">
+                  <input id="calc-price" type="text" inputmode="numeric" autocomplete="off" value="13,000" aria-label="메뉴 판매가 (원)">
+                  <span class="unit">원</span>
+                </span>
+              </label>
+
+              <div class="calc-field">
+                <span class="calc-label" id="cost-label">재료·원재료 원가</span>
+                <div class="calc-toggle" role="group" aria-labelledby="cost-label">
+                  <button type="button" data-costmode="rate" aria-pressed="true">원가율 %</button>
+                  <button type="button" data-costmode="amount" aria-pressed="false">원으로 입력</button>
+                </div>
+                <span class="calc-input" data-costmode-field="rate">
+                  <input id="calc-cost-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="32" aria-label="원가율 퍼센트">
+                  <span class="unit">%</span>
+                </span>
+                <span class="calc-input" data-costmode-field="amount" hidden>
+                  <input id="calc-cost-amount" type="text" inputmode="numeric" autocomplete="off" value="4,160" aria-label="원가 금액">
+                  <span class="unit">원</span>
+                </span>
+              </div>
+
+              <label class="calc-field" for="calc-packaging">
+                <span class="calc-label">포장·부자재비 <em>용기·봉투·수저</em></span>
+                <span class="calc-input">
+                  <input id="calc-packaging" type="text" inputmode="numeric" autocomplete="off" value="600" aria-label="포장·부자재비 (원)">
+                  <span class="unit">원</span>
+                </span>
+              </label>
+
+              <label class="calc-field" for="calc-commission">
+                <span class="calc-label">배달앱 중개수수료율 <em>요금제 표의 요율</em></span>
+                <span class="calc-input">
+                  <input id="calc-commission" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="6.8">
+                  <span class="unit">%</span>
+                </span>
+              </label>
+
+              <label class="calc-field" for="calc-payment">
+                <span class="calc-label">결제수수료율 <em>카드·PG·결제정산</em></span>
+                <span class="calc-input">
+                  <input id="calc-payment" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="1.4">
+                  <span class="unit">%</span>
+                </span>
+              </label>
+
+              <label class="calc-field" for="calc-delivery">
+                <span class="calc-label">점주 부담 배달비 <em>건당 고정</em></span>
+                <span class="calc-input">
+                  <input id="calc-delivery" type="text" inputmode="numeric" autocomplete="off" value="2,900" aria-label="점주 부담 배달비 (원)">
+                  <span class="unit">원</span>
+                </span>
+              </label>
+
+              <label class="calc-field" for="calc-discount">
+                <span class="calc-label">사장님 부담 할인·리뷰이벤트 <em>1건 평균</em></span>
+                <span class="calc-input">
+                  <input id="calc-discount" type="text" inputmode="numeric" autocomplete="off" value="1,000" aria-label="사장님 부담 할인·리뷰이벤트 (원)">
+                  <span class="unit">원</span>
+                </span>
+              </label>
+
+              <label class="calc-field" for="calc-target">
+                <span class="calc-label">목표 월 순이익 <em>필요 주문 건수 계산</em></span>
+                <span class="calc-input">
+                  <input id="calc-target" type="text" inputmode="numeric" autocomplete="off" value="3,000,000" aria-label="목표 월 순이익 (원)">
+                  <span class="unit">원</span>
+                </span>
+              </label>
+            </div>
+
+            <details class="calc-basis" open>
+              <summary>정산 기준 <span>부가세·수수료 계산 방식</span></summary>
+              <div class="calc-basis-grid">
+                <label class="calc-select" for="calc-vat">
+                  <span>메뉴 부가세</span>
+                  <select id="calc-vat">
+                    <option value="exempt">면세 (음식점 메뉴 대부분)</option>
+                    <option value="taxable">과세 10% 포함가</option>
+                  </select>
+                </label>
+                <label class="calc-select" for="calc-fee-vat">
+                  <span>수수료 부가세</span>
+                  <select id="calc-fee-vat">
+                    <option value="included">별도 10% 더해 계산</option>
+                    <option value="excluded">요율 그대로 계산</option>
+                  </select>
+                </label>
+                <label class="calc-select" for="calc-fee-base">
+                  <span>중개수수료 기준</span>
+                  <select id="calc-fee-base">
+                    <option value="pre">할인 전 판매가</option>
+                    <option value="post">할인 후 결제금액</option>
+                  </select>
+                </label>
+              </div>
+              <p class="calc-basis-note">
+                일반음식점·휴게음식점·제과점이 제공하는 음식은 부가세 면세인 경우가 많고, 주류·상품 판매나 온라인몰은 과세입니다.
+                정산서의 공급가액·부가세 칸을 보고 고르세요. 플랫폼 요금제 요율은 대개 부가세 별도 기준입니다.
+              </p>
+            </details>
+
+            <noscript>
+              <p class="calc-noscript">이 계산기는 브라우저에서 바로 계산됩니다. JavaScript를 켜면 결과가 표시됩니다.</p>
+            </noscript>
+          </form>
+
+          <aside class="calc-help" aria-label="정산서에서 숫자 찾는 곳">
+            <h2>정산서에서 숫자 찾는 곳</h2>
+            <ul>
+              <li><b>판매가</b><span>정산서 ‘주문금액’ (할인 전 판매가)</span></li>
+              <li><b>할인</b><span>‘사장님 부담 할인’ 합계 ÷ 같은 기간 주문 수</span></li>
+              <li><b>중개수수료</b><span>‘중개이용료’ ÷ 주문금액 × 100</span></li>
+              <li><b>배달비</b><span>‘점주 부담 배달비’ 합계 ÷ 주문 수</span></li>
+            </ul>
+            <p>정산서에 없는 값은 앱 사장님센터의 요금제 화면에서 확인할 수 있습니다.</p>
+          </aside>
+          </div>
+
+          <div class="calc-output" id="calc-output" aria-live="polite">
+            <!-- margin-calculator.js가 계산 결과를 렌더링합니다 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="basis">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">계산 기준</p>
+          <h2>정산서 금액과 계산기가 다를 때 확인할 것</h2>
+          <p class="section-desc">계산기는 입력한 숫자만 반영합니다. 아래 네 가지를 맞추면 정산서와 거의 같은 금액이 나옵니다.</p>
+        </div>
+        <div class="calc-notes">
+          <article class="calc-note">
+            <span class="calc-note-num">01</span>
+            <h3>요율이 아니라 실제 차감액을 본다</h3>
+            <p>
+              중개이용료는 2025년 상생안 이후 <strong>배달의민족·쿠팡이츠 모두 거래액 구간별 2.0~7.8%</strong>로 안내되고,
+              배달비는 <strong>건당 1,900~3,400원</strong> 구간입니다. 요기요는 4.7~9.7%, 건당 배달비 2,900원 안내가 기준입니다.
+              내 가게가 어느 구간인지는 앱 사장님센터에서 확인해야 합니다.
+            </p>
+          </article>
+          <article class="calc-note">
+            <span class="calc-note-num">02</span>
+            <h3>수수료에는 부가세가 별도로 붙는다</h3>
+            <p>
+              요금제에 6.8%라고 적혀 있어도 부가세 별도이면 실제로는 7.48%가 빠집니다. 결제수수료도 마찬가지입니다.
+              계산기 기본값이 ‘별도 10% 더해 계산’인 이유입니다. 정산서의 수수료 합계를 판매가로 나누면 실제 부담률이 보입니다.
+            </p>
+          </article>
+          <article class="calc-note">
+            <span class="calc-note-num">03</span>
+            <h3>수수료를 곱하는 기준금액이 앱마다 다르다</h3>
+            <p>
+              쿠팡이츠는 중개이용료를 할인 전 판매가 기준으로, 결제대행사 수수료는 사장님 부담 할인을 뺀 금액 기준으로 안내합니다.
+              배달의민족은 2026년 12월부터 사장님이 부담한 할인을 수수료 산정에서 빼고 있습니다. 같은 요율이라도 차감액이 달라지는 이유입니다.
+            </p>
+          </article>
+          <article class="calc-note">
+            <span class="calc-note-num">04</span>
+            <h3>배달비·포장비·할인은 판매가와 무관한 고정비다</h3>
+            <p>
+              1만 원 주문과 3만 원 주문에 배달비 2,900원이 똑같이 붙습니다. 그래서 객단가가 낮을수록 마진율이 급격히 떨어집니다.
+              계산기가 ‘같은 메뉴를 매장에서 팔면’ 금액을 함께 보여주는 이유이기도 합니다.
+            </p>
+          </article>
+        </div>
+        <p class="calc-basis-stamp">
+          2026년 12월 확인 기준이며, 요금제 개편·계약 조건·지역에 따라 달라질 수 있습니다. 계약서와 정산서가 우선입니다.
+          수수료 구조를 더 자세히 다룬 글: <a href="guides/restaurant-cafe-review-profit.html">배달앱 정산표 수익성 점검 가이드</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap wrap-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">자주 묻는 질문</p>
+          <h2>계산 전에 많이 묻는 것</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq reveal">
+            <summary>배달앱 중개수수료에 부가세가 따로 붙나요?</summary>
+            <p>
+              플랫폼 요금제 안내에 적힌 요율은 대부분 부가세 별도 기준입니다. 표에 6.8%로 적혀 있어도 실제로 빠지는 금액은
+              7.48%가 될 수 있습니다. 계산기의 ‘수수료 부가세’를 ‘별도 10% 더해 계산’으로 두면 이 차이가 반영됩니다.
+              가장 정확한 방법은 정산서의 수수료 합계를 그 주문의 판매가로 나눠 실제 부담률을 확인하는 것입니다.
+            </p>
+          </details>
+          <details class="faq reveal">
+            <summary>같은 6.8%인데 앱마다 정산서 금액이 다른 이유는 무엇인가요?</summary>
+            <p>
+              수수료율을 곱하는 기준금액이 앱마다 다르기 때문입니다. 쿠팡이츠는 중개이용료를 할인 전 판매가 기준으로,
+              결제대행사 수수료는 판매자 부담 할인을 뺀 금액 기준으로 안내합니다. 배달의민족은 2026년 12월부터 사장님이 부담한
+              할인을 수수료 산정에서 제외하고 있습니다. 계산기의 ‘중개수수료 기준’을 바꿔 두 경우를 비교해 보세요.
+            </p>
+          </details>
+          <details class="faq reveal">
+            <summary>할인·리뷰이벤트 비용은 어디에 넣어야 하나요?</summary>
+            <p>
+              손님이 실제로 낸 금액이 줄어드는 할인은 ‘사장님 부담 할인·리뷰이벤트’ 칸에 1건당 금액으로 넣으면 됩니다.
+              최근 정산서의 사장님 부담 할인 합계를 같은 기간 주문 수로 나누면 건당 금액이 나옵니다.
+              쿠폰을 나눠주는 방식이라면 실제 사용률을 곱해 평균값으로 넣는 편이 정확합니다.
+            </p>
+          </details>
+          <details class="faq reveal">
+            <summary>목표 월 순이익이 300만 원이면 하루에 몇 건을 팔아야 하나요?</summary>
+            <p>
+              계산기가 건당 순이익으로 나눠 월 주문 건수와 하루 건수(월 30일 기준)를 보여줍니다. 건당 순이익이 3,000원이면
+              월 1,000건, 하루 34건이 필요합니다. 이 숫자가 현재 주문량보다 크게 높다면 주문을 늘리기 전에
+              판매가·원가·고정비 구조를 먼저 바꾸는 편이 빠릅니다.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">문의</p>
+          <h2>계산은 됐고,<br>정산서 전체가 문제라면</h2>
+          <p>
+            메뉴 하나는 계산됐는데 채널이 다섯 개면 같은 작업을 다섯 번 해야 합니다.
+            정산서를 매달 같은 형식으로 자동 집계되게 만들거나, 채널별 마진과 리뷰를 함께 분석해 드립니다.
+          </p>
+        </div>
+        <div class="contact-card reveal">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 상담하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:pokoh@naver.com" class="contact-email">pokoh@naver.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="index.html#diagnosis">
+            <span class="contact-label">1분 가게 운영 자가진단</span>
+            <span class="contact-action">5문항 무료 진단 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#9fe0c0"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#0f2e24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="footer-name">뜰랩 비즈 <span>뜰.Lab Biz</span></p>
+          <p class="footer-desc">소상공인 매출·리뷰 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#diagnosis">무료 진단</a>
+        <a href="margin-calculator.html">마진 계산기</a>
+        <a href="portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="magazine.html">매거진</a>
+        <a href="index.html#packages">가격·산출물</a>
+        <a href="guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:pokoh@naver.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>계산 결과는 입력값에 따른 참고용 추정치이며 매출·성과를 보장하지 않습니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>© 2026 뜰랩 비즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="margin-calculator.js"></script>
+</body>
+</html>

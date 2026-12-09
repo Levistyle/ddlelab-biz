@@ -1,3 +1,6 @@
+# 뜰랩 비즈 — 소상공인 매출·리뷰 데이터 실무 스튜디오
+# AI 크롤러용 사이트 요약: https://levistyle.github.io/ddlelab-biz/llms.txt
+
 User-agent: *
 Allow: /
 
