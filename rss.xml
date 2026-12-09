@@ -4,8 +4,8 @@
      xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>뜰랩 비즈 매거진</title>
-    <link>https://levistyle.github.io/ddlelab-biz/magazine.html</link>
-    <atom:link href="https://levistyle.github.io/ddlelab-biz/rss.xml" rel="self" type="application/rss+xml" />
+    <link>https://ddlelab.com/magazine.html</link>
+    <atom:link href="https://ddlelab.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
@@ -15,8 +15,8 @@
 
     <item>
       <title>AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유</title>
-      <link>https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html</link>
-      <guid isPermaLink="true">https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html</guid>
+      <link>https://ddlelab.com/magazine/dart-financial-analysis.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/dart-financial-analysis.html</guid>
       <pubDate>Tue, 08 Dec 2026 23:10:00 +0900</pubDate>
       <category>기업 분석 · DART</category>
       <dc:creator>뜰랩 비즈 편집</dc:creator>
@@ -25,8 +25,8 @@
 
     <item>
       <title>차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준</title>
-      <link>https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html</link>
-      <guid isPermaLink="true">https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html</guid>
+      <link>https://ddlelab.com/magazine/portfolio-3-criteria.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/portfolio-3-criteria.html</guid>
       <pubDate>Tue, 08 Dec 2026 22:40:00 +0900</pubDate>
       <category>취준생 · 포트폴리오</category>
       <dc:creator>뜰랩 비즈 편집</dc:creator>
@@ -35,8 +35,8 @@
 
     <item>
       <title>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면</title>
-      <link>https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html</link>
-      <guid isPermaLink="true">https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html</guid>
+      <link>https://ddlelab.com/guides/restaurant-cafe-review-profit.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/guides/restaurant-cafe-review-profit.html</guid>
       <pubDate>Mon, 07 Dec 2026 10:05:00 +0900</pubDate>
       <category>소상공인 실무</category>
       <dc:creator>뜰랩 비즈 편집</dc:creator>

@@ -459,7 +459,7 @@
     if (monthly) {
       lines.push("- 목표 월 순이익 " + won(o.target) + "원 → 월 " + won(monthly) + "건 / 하루 " + won(daily) + "건 (월 30일 기준), 필요 월 매출 " + won(monthlyRevenue) + "원");
     }
-    lines.push("- 계산: https://levistyle.github.io/ddlelab-biz/margin-calculator.html");
+    lines.push("- 계산: https://ddlelab.com/margin-calculator.html");
     lines.push("(입력값에 따른 추정치이며 실제 정산 금액과 다를 수 있습니다.)");
     return lines.join("\n");
   }

@@ -862,7 +862,7 @@
       }).join(" / "));
     }
 
-    lines.push("출처: https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html");
+    lines.push("출처: https://ddlelab.com/loyalty-calculator.html");
     lines.push("* 입력값에 따른 참고용 추정치이며 매출·성과를 보장하지 않습니다.");
     return lines.join("\n");
   }
