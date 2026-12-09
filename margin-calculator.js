@@ -437,7 +437,7 @@
           "메뉴별 마진이 낮은 항목을 자동으로 표시합니다. <b>50만~100만 원대 정산·리뷰 분석 대행</b>은 채널별 마진과 리뷰 원인을 함께 정리해 드립니다.</p>" +
           '<div class="calc-cta-row">' +
             '<a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 상담·견적 문의</a>' +
-            '<a class="btn btn-text" href="mailto:pokoh@naver.com?subject=%5B%EB%A7%88%EC%A7%84%20%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EC%A0%95%EC%82%B0%C2%B7%EB%A7%88%EC%A7%84%20%EB%AC%B8%EC%9D%98">이메일로 보내기</a>' +
+            '<a class="btn btn-text" href="mailto:datapd@ddlelab.com?subject=%5B%EB%A7%88%EC%A7%84%20%EA%B3%84%EC%82%B0%EA%B8%B0%5D%20%EC%A0%95%EC%82%B0%C2%B7%EB%A7%88%EC%A7%84%20%EB%AC%B8%EC%9D%98">이메일로 보내기</a>' +
           "</div>" +
         "</div>" +
       "</div>";

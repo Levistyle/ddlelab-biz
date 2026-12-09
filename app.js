@@ -596,7 +596,7 @@
           "<p>20,000원 · 온라인 비대면 1시간. 지금 상태와 보유 자료를 함께 보고 다음 순서를 정리합니다.</p>" +
           '<div class="cta-row">' +
             '<a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 상담 신청</a>' +
-            '<a class="btn btn-ghost" href="mailto:pokoh@naver.com?subject=' + mailSubject + "&body=" + mailBody + '">이메일로 문의</a>' +
+            '<a class="btn btn-ghost" href="mailto:datapd@ddlelab.com?subject=' + mailSubject + "&body=" + mailBody + '">이메일로 문의</a>' +
             '<button type="button" class="btn btn-text" id="restart-quiz">다시 진단하기</button>' +
           "</div>" +
           '<p class="result-secondary">3회 세팅 패키지(150,000원)와 분석 대행(50만~100만 원대)은 <a href="#packages">가격·산출물 비교</a>에서 확인하실 수 있습니다. 배달앱 수수료·할인을 빼고 한 건에 얼마 남는지 계산하려면 <a href="margin-calculator.html">마진 계산기</a>를 먼저 써 보세요.</p>' +
