@@ -3103,12 +3103,13 @@ select.sub-input { color-scheme: dark; }
 
 .calc-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 15px;
   margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
-.calc-field { display: grid; gap: 6px; }
+.calc-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
 .calc-label {
   display: flex;
   flex-wrap: wrap;
@@ -3562,6 +3563,7 @@ select.sub-input { color-scheme: dark; }
 /* 마진 계산기: 좌측 열 구성·정산서 도움말·구간 안내 */
 .calc-col {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-content: start;
   min-width: 0;
@@ -3626,3 +3628,447 @@ select.sub-input { color-scheme: dark; }
   .site-nav a { padding: 8px 6px; font-size: 13.5px; }
   .header-cta { padding: 8px 13px; font-size: 13.5px; }
 }
+
+/* =========================================================
+   무료 도구 — 브랜드 충성도·5A 퍼널 계산기
+   ========================================================= */
+.loy-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 9px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.loy-scale label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.loy-scale select {
+  height: 34px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+.loy-scale select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20, 104, 74, 0.12); }
+
+.loy-stages {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.loy-stage {
+  padding: 13px 14px 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.15s;
+}
+.loy-stage:focus-within { border-color: var(--accent-soft-2); }
+.loy-stage-head { display: flex; align-items: flex-start; gap: 10px; }
+.loy-stage-no {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.loy-stage-title { flex: 1; min-width: 0; }
+.loy-stage-title label { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.loy-stage-title label em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.loy-stage-title p { font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.loy-count-input { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.loy-count-input input {
+  width: 92px;
+  height: 36px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.loy-count-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20, 104, 74, 0.12); }
+.loy-count-input span { font-size: 11.5px; color: var(--muted); }
+
+.loy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin-top: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+.loy-range::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: var(--line-strong); }
+.loy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(16, 28, 23, 0.3);
+}
+.loy-range::-moz-range-track { height: 5px; border-radius: 999px; background: var(--line-strong); }
+.loy-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 3px rgba(16, 28, 23, 0.3);
+}
+.loy-range:focus { outline: none; }
+.loy-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(20, 104, 74, 0.25); }
+.loy-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(20, 104, 74, 0.25); }
+
+.loy-where { margin-top: 5px; }
+.loy-where summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.loy-where summary::-webkit-details-marker { display: none; }
+.loy-where summary::after { content: "▾"; font-size: 10px; color: var(--accent); }
+.loy-where[open] summary::after { content: "▴"; }
+.loy-where ul { display: grid; gap: 4px; margin-top: 7px; }
+.loy-where li {
+  position: relative;
+  padding-left: 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.loy-where li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-soft-2);
+}
+.loy-where a { color: var(--accent-strong); border-bottom: 1px solid rgba(13, 76, 54, 0.28); }
+
+/* 결과: 입력 점검 안내 */
+.loy-flags { display: grid; gap: 8px; }
+.loy-flag {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #6d5312;
+  background: #faf6ea;
+  border: 1px solid #eadfc0;
+  border-radius: 10px;
+}
+.loy-flag b { font-weight: 800; }
+.loy-flag.is-info { color: var(--accent-strong); background: var(--accent-soft); border-color: var(--accent-soft-2); }
+.loy-flag.is-alert { color: #8f3f28; background: #f8e9e3; border-color: #eed3c7; }
+
+/* 결과: 핵심 지표 */
+.loy-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.loy-kpi { display: grid; gap: 2px; padding: 14px 15px; background: var(--surface-2); }
+.loy-kpi span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.loy-kpi strong {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+.loy-kpi small { font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+
+/* 결과: 매출 시뮬레이션 */
+.loy-sim {
+  padding: 16px 17px 15px;
+  background: var(--ink-panel);
+  border-radius: 14px;
+  color: #d7e5dd;
+}
+.loy-sim h3 { font-size: 14.5px; font-weight: 800; color: #fff; letter-spacing: -0.01em; margin-bottom: 4px; }
+.loy-sim > p { font-size: 11.5px; line-height: 1.65; color: #a9bfb3; }
+.loy-sim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.loy-sim-item {
+  display: grid;
+  gap: 2px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.loy-sim-item span { font-size: 10.5px; font-weight: 700; color: #9fb8ab; }
+.loy-sim-item strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.loy-sim-item em { font-style: normal; font-size: 10.5px; line-height: 1.45; color: #bfd4c8; }
+.loy-sim-item.is-up strong { color: #9fe0c0; }
+.loy-sim-note {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  line-height: 1.7;
+  color: #a9bfb3;
+}
+.loy-sim-note b { color: #e7f3ec; font-weight: 800; }
+
+/* 결과: 5A 퍼널 */
+.loy-funnel { display: grid; }
+.loy-step { display: grid; gap: 4px; padding: 8px 0 5px; }
+.loy-step-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.loy-step-name { font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.loy-step-name em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.loy-step-count { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.loy-step-count em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.loy-step-bar { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.loy-step-bar i { display: block; height: 100%; border-radius: 7px; transition: width 0.25s ease; }
+
+.loy-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 1px 0 1px 13px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--line-strong);
+  border-radius: 0 8px 8px 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.loy-link b { font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.loy-link span.loy-link-note { font-size: 10.5px; line-height: 1.5; }
+.loy-link.is-bottleneck { background: #faf1ee; border-left-color: var(--clay); color: #8f3f28; }
+.loy-link.is-bottleneck b { color: #8f3f28; }
+.loy-link.is-amp { background: #eef3f7; border-left-color: #5b7f9a; color: #3c5a70; }
+.loy-link.is-amp b { color: #3c5a70; }
+.loy-link.is-skip { border-left-style: dashed; color: var(--muted); }
+.loy-link.is-skip b { color: var(--muted); font-weight: 700; }
+.loy-tag {
+  display: inline-flex;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.loy-link.is-bottleneck .loy-tag { background: var(--clay); }
+.loy-link.is-amp .loy-tag { background: #3c5a70; }
+.loy-link.is-skip .loy-tag { background: var(--line-strong); color: var(--ink-2); }
+
+/* 결과: 진단·처방 */
+.loy-diag {
+  display: grid;
+  gap: 8px;
+  padding: 16px 17px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+.loy-diag.is-warn { background: #faf3ef; border-left-color: var(--clay); }
+.loy-diag h3 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.loy-diag p { font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+.loy-diag-facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.loy-diag-facts span {
+  padding: 3px 9px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.loy-rx { display: grid; gap: 10px; }
+.loy-rx li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 9px;
+  padding: 12px 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.loy-rx li p { font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.loy-rx li b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 800; color: var(--ink); }
+.loy-rx-num {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* 데이터 추출 가이드 */
+.loy-guide-block {
+  margin-top: 20px;
+  padding: 20px 20px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.loy-guide-block h3 { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+.loy-guide-block > p { margin-top: 3px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.loy-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.loy-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 12.5px; }
+.loy-table th,
+.loy-table td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.loy-table thead th { background: var(--surface-2); font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.loy-table tbody th { width: 70px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+.loy-table tbody tr:last-child th,
+.loy-table tbody tr:last-child td { border-bottom: 0; }
+.loy-table td { line-height: 1.6; color: var(--ink-2); }
+.loy-table td:nth-child(2) { width: 42%; }
+.loy-table .loy-muted { display: block; font-size: 11px; color: var(--muted); }
+.loy-cautions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.loy-caution {
+  padding: 17px 17px 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.loy-caution span {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.loy-caution h4 { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 5px; }
+.loy-caution p { font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.loy-caution b { font-weight: 800; color: var(--ink); }
+
+/* 함께 쓰는 도구 안내 */
+.loy-cross {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft-2);
+  border-radius: 12px;
+}
+.loy-cross p { font-size: 12.5px; line-height: 1.65; color: var(--accent-strong); }
+.loy-cross p b { font-weight: 800; }
+.loy-cross a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+.loy-cross a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .loy-cautions { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .loy-kpis { grid-template-columns: 1fr; }
+  .loy-sim-grid { grid-template-columns: 1fr; }
+  .loy-kpi { grid-template-columns: 1fr auto; align-items: baseline; column-gap: 10px; padding: 11px 14px; }
+  .loy-kpi span { grid-column: 1; }
+  .loy-kpi strong { grid-column: 2; grid-row: 1 / span 2; font-size: 21px; text-align: right; }
+  .loy-kpi small { grid-column: 1; }
+  .loy-step-name em { display: none; }
+  .loy-link { margin-left: 8px; }
+  .loy-table { min-width: 470px; font-size: 12px; }
+  .loy-table th, .loy-table td { padding: 8px 9px; }
+  .loy-table tbody th { width: 46px; }
+  .loy-table td:nth-child(2) { width: 34%; }
+  .loy-guide-block { padding: 17px 15px 15px; }
+}
+
+/* 충성도 계산기: 결과 카드 제목·블록 제목 */
+.loy-archetype {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.loy-block-title {
+  margin-bottom: 11px;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 680px) {
+  .loy-archetype { font-size: 20px; }
+  .loy-block-title { font-size: 14.5px; }
+}
+
+/* 충성도 계산기: 데이터 표 안내 */
+.loy-table-hint {
+  display: none;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+@media (max-width: 680px) {
+  .loy-table-hint { display: block; }
+}
+
+/* 무료 도구 섹션: 계산기 카드가 둘 이상일 때 간격 */
+#tools .guide-card + .guide-card { margin-top: 22px; }

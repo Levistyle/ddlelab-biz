@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>브랜드 충성도·5A 퍼널 계산기 | PAR·BAR로 단골 이탈 구간 찾기 | 뜰랩 비즈</title>
+  <meta name="description" content="인지·호감·질문·행동·옹호 고객 수를 넣으면 PAR(구매행동률)·BAR(브랜드옹호율)과 5A 패턴, 가장 많이 새는 구간을 바로 진단합니다. 평균 객단가로 병목 +5%p 개선 시 늘어나는 구매 건수와 매출까지 계산하고, 스마트스토어·자사몰·쿠팡에서 5A 숫자를 뽑는 위치를 표로 정리했습니다. 입력값은 브라우저에서만 계산됩니다.">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html">
+  <link rel="stylesheet" href="styles.css?v=20261209b">
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="뜰랩 비즈">
+  <meta property="og:title" content="브랜드 충성도·5A 퍼널 계산기 | PAR·BAR로 단골 이탈 구간 찾기">
+  <meta property="og:description" content="5A 단계별 고객 수로 PAR·BAR과 최대 병목 구간을 진단하고, 객단가로 병목 +5%p 개선 시 매출 증가까지 계산합니다. 스마트스토어·자사몰·쿠팡 데이터 추출 가이드 포함.">
+  <meta property="og:url" content="https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html">
+  <meta property="og:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="브랜드 충성도·5A 퍼널 계산기 | PAR·BAR 진단">
+  <meta name="twitter:description" content="인지·호감·질문·행동·옹호 고객 수로 PAR·BAR과 병목 구간을 진단하고, 객단가로 매출 개선 시뮬레이션까지.">
+  <meta name="twitter:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html#app",
+        "name": "브랜드 충성도·5A 퍼널 계산기",
+        "alternateName": "뜰랩 비즈 5A 충성도 계산기",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "소상공인·온라인 판매자 고객 퍼널 진단",
+        "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+        "url": "https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html",
+        "description": "마켓 4.0의 5A 고객 경로(인지·호감·질문·행동·옹호) 고객 수를 넣어 PAR(구매행동률)과 BAR(브랜드옹호율), 5A 아키타입, 단계별 전환율과 최대 병목 구간을 계산합니다. 평균 객단가를 넣으면 병목 구간을 5%p 개선했을 때 늘어나는 구매 건수와 매출을 시뮬레이션하고, 스마트스토어·자사몰·쿠팡에서 단계별 숫자를 확인하는 위치를 안내합니다.",
+        "inLanguage": "ko",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW",
+          "availability": "https://schema.org/InStock"
+        },
+        "featureList": [
+          "5A 단계별 고객 수 입력과 슬라이더·숫자 동기화",
+          "PAR(구매행동률)·BAR(브랜드옹호율)·팬덤 전환율 계산",
+          "5A 아키타입 자동 판별 (나비넥타이·문손잡이·금붕어·나팔·깔때기)",
+          "단계별 전환율과 최대 병목 구간 진단",
+          "평균 객단가 기반 매출 개선 시뮬레이션",
+          "온라인 판매 채널별 5A 데이터 추출 가이드",
+          "진단 결과 복사"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "뜰랩 비즈",
+          "url": "https://levistyle.github.io/ddlelab-biz/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "뜰랩 비즈", "item": "https://levistyle.github.io/ddlelab-biz/" },
+          { "@type": "ListItem", "position": 2, "name": "무료 도구", "item": "https://levistyle.github.io/ddlelab-biz/index.html#tools" },
+          { "@type": "ListItem", "position": 3, "name": "브랜드 충성도·5A 퍼널 계산기", "item": "https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://levistyle.github.io/ddlelab-biz/loyalty-calculator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "5A 고객 수는 어디서 구하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "채널마다 숫자가 쌓이는 위치가 다릅니다. 스마트스토어는 데이터분석의 마케팅 분석(유입 수)과 쇼핑 행동 분석(상세 조회·결제), 쿠팡은 광고센터의 광고 보고서(노출·클릭)와 비즈니스 인사이트의 판매 분석, 자사몰은 GA4의 이벤트(view_item·add_to_cart·purchase)와 관리자 주문 내역에서 가져옵니다. 이 페이지의 '온라인 판매자 5A 데이터 추출 가이드'에 단계별로 정리해 두었습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "PAR·BAR은 몇 %면 좋은 건가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "하나의 기준값으로 말하기 어렵습니다. 인지를 방문자로 잡으면 온라인몰의 PAR은 보통 한 자릿수이고, 오프라인 매장에서 방문객 기준으로 잡으면 훨씬 높습니다. 옹호를 리뷰 작성으로 잡을지 추천 의향으로 잡을지에 따라 BAR도 크게 달라집니다. 그래서 절대 숫자보다 같은 채널·같은 정의로 지난달, 지난 분기와 비교하는 편이 정확합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "질문(Ask) 단계가 0명이어도 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "됩니다. 생필품처럼 고민 없이 사는 상품은 리뷰 검색이나 문의 없이 바로 구매로 이어지고, 플랫폼 안에서 비교가 끝나 내 데이터에 남지 않는 경우도 많습니다. 이 계산기는 질문이 0명이면 그 두 구간을 '건너뜀 또는 미측정'으로 따로 표시하고, 병목 비교에서 빼거나 호감에서 행동으로 직행하는 전환으로 대신 봅니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "옹호 고객이 인지 고객보다 많을 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "같은 기간·같은 모수라면 있을 수 없습니다. 대개 인지는 광고 노출이나 방문자로 잡고 옹호는 기존 고객 설문이나 누적 리뷰로 잡아 기간과 모수가 어긋난 경우입니다. 이때 BAR이 100%를 넘어 단계 비교가 왜곡되므로, 계산기는 경고를 띄우고 옹호 수를 다시 확인하도록 안내합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="calc-page">
+  <a class="skip-link" href="#calculator">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="뜰랩 비즈 홈">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#14684a"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">뜰랩 비즈</span>
+          <span class="brand-sub">데이터 실무 스튜디오</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#diagnosis">무료 진단</a>
+        <a href="portfolio.html">포트폴리오 진단</a>
+        <a href="index.html#tools">무료 도구</a>
+        <a href="magazine.html">매거진</a>
+        <a href="index.html#service">상담·분석</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="index.html#diagnosis">무료 진단</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero calc-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="index.html">뜰랩 비즈</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#tools">무료 도구</a>
+          <span aria-hidden="true">/</span>
+          <strong>브랜드 충성도·5A 퍼널 계산기</strong>
+        </nav>
+        <div class="calc-hero-grid">
+          <div>
+            <p class="eyebrow">무료 도구 · 브랜드 충성도·5A 퍼널 계산기</p>
+            <h1>단골은 몇 명이고,<br>어디서 빠져나가나</h1>
+            <p class="lead">
+              인지·호감·질문·행동·옹호, 다섯 단계의 사람 수를 넣으면 <strong>PAR(구매행동률)</strong>과
+              <strong>BAR(브랜드옹호율)</strong>, 우리 스토어의 5A 패턴, <strong>가장 많이 새는 전환 구간</strong>이 바로 나옵니다.
+              평균 객단가를 넣으면 그 구간을 <strong>5%p 개선했을 때 늘어나는 구매 건수와 매출</strong>까지 계산합니다.
+            </p>
+            <ul class="hero-facts">
+              <li>입력 즉시 진단</li>
+              <li>객단가로 매출 환산</li>
+              <li>입력값 서버 전송 없음</li>
+            </ul>
+          </div>
+          <aside class="calc-hero-aside" aria-label="이 계산기가 답하는 것">
+            <p class="calc-aside-title">이 계산기로 확인하는 것</p>
+            <ul>
+              <li>우리 스토어의 5A 패턴 (나비넥타이·깔때기 등)</li>
+              <li>PAR·BAR과 구매 고객 중 팬덤 비중</li>
+              <li>가장 많이 새는 구간과 이탈 인원</li>
+              <li>그 구간 +5%p 개선 시 구매 건수·매출</li>
+              <li>스마트스토어·자사몰·쿠팡에서 숫자 꺼내는 곳</li>
+            </ul>
+            <p class="calc-aside-note">계산 결과는 입력값에 따른 참고용 추정치입니다. 업종·기간·모수 정의에 따라 해석이 달라질 수 있습니다.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calc-section" id="calculator">
+      <div class="wrap">
+        <div class="calc-layout">
+          <div class="calc-col">
+            <form class="calc-card" id="loy-form" autocomplete="off">
+              <div class="calc-card-head">
+                <h2>1. 5A 단계별 고객 수 입력</h2>
+                <p>다섯 단계 모두 <strong>같은 기간</strong>(최근 한 달 권장) 기준으로 넣으세요. 모르는 단계는 비워 두셔도 됩니다.</p>
+              </div>
+
+              <div class="loy-scale">
+                <label for="loy-scale">슬라이더 최대치</label>
+                <select id="loy-scale" aria-label="슬라이더 최대치">
+                  <option value="1000" selected>1,000명</option>
+                  <option value="10000">10,000명</option>
+                  <option value="100000">100,000명</option>
+                  <option value="1000000">1,000,000명</option>
+                </select>
+              </div>
+
+              <div class="calc-presets" role="group" aria-label="5A 패턴 프리셋">
+                <button type="button" class="chip" data-preset="bowtie" aria-pressed="true">나비넥타이형</button>
+                <button type="button" class="chip" data-preset="doorknob" aria-pressed="false">문손잡이형</button>
+                <button type="button" class="chip" data-preset="goldfish" aria-pressed="false">금붕어형</button>
+                <button type="button" class="chip" data-preset="trumpet" aria-pressed="false">나팔형</button>
+                <button type="button" class="chip" data-preset="funnel" aria-pressed="false">깔때기형</button>
+              </div>
+              <p class="calc-preset-note">
+                프리셋은 마켓 4.0의 대표 5A 패턴을 <strong>인지 1,000명 기준 예시</strong>로 옮긴 값입니다.
+                패턴을 눌러 병목과 처방이 어떻게 바뀌는지 비교한 뒤, 우리 숫자로 바꿔 보세요.
+              </p>
+
+              <div class="loy-stages" id="loy-stages">
+                <!-- loyalty-calculator.js가 5개 단계 입력을 렌더링합니다 -->
+              </div>
+
+              <div class="calc-fields">
+                <label class="calc-field" for="loy-aov">
+                  <span class="calc-label">평균 객단가 <em>매출 시뮬레이션에 사용</em></span>
+                  <span class="calc-input">
+                    <input id="loy-aov" type="text" inputmode="numeric" autocomplete="off" value="30,000" aria-label="평균 객단가 (원)">
+                    <span class="unit">원</span>
+                  </span>
+                </label>
+              </div>
+
+              <details class="calc-basis">
+                <summary>입력 기준 <span>무엇을 어떻게 세는지</span></summary>
+                <div class="calc-basis-note">
+                  <p><strong>인지</strong>는 광고 노출이 아니라 ‘우리 상품을 알게 된 사람’으로 잡으세요. 방문자 수로 대신하면 PAR이 구매전환율과 같아집니다.</p>
+                  <p><strong>옹호</strong>는 리뷰 작성·재구매·추천 의향 중 하나로 고정하세요. 정의를 바꾸면 BAR이 크게 달라집니다.</p>
+                  <p><strong>질문</strong>은 리뷰·Q&A·문의로 더 알아본 사람 수입니다. 저관여 상품이나 플랫폼 안에서 비교가 끝나는 채널은 0명이어도 정상입니다.</p>
+                  <p>모든 단계를 <strong>같은 기간·같은 모수</strong>로 맞추는 것이 가장 중요합니다. 신규와 재구매는 나눠서 한 번씩 돌려 보세요.</p>
+                </div>
+              </details>
+
+              <noscript>
+                <p class="calc-noscript">이 계산기는 브라우저에서 바로 계산됩니다. JavaScript를 켜면 결과가 표시됩니다.</p>
+              </noscript>
+            </form>
+
+            <aside class="calc-help" aria-label="5A 숫자 찾는 곳 요약">
+              <h2>내 채널에서 숫자 찾는 곳</h2>
+              <ul>
+                <li><b>인지</b><span>스마트스토어 통계의 채널별 유입 수 · GA4 세션</span></li>
+                <li><b>호감</b><span>상세 조회수 · 찜(관심상품) 수</span></li>
+                <li><b>질문</b><span>Q&amp;A·1:1 문의 건수 · 장바구니 담기</span></li>
+                <li><b>행동</b><span>결제완료 건수(구매자 수)</span></li>
+                <li><b>옹호</b><span>리뷰 작성 수 · 재구매율 · 알림받기</span></li>
+              </ul>
+              <p>채널별 메뉴 경로는 아래 <a href="#data-guide">5A 데이터 추출 가이드</a>에 표로 정리했습니다.</p>
+            </aside>
+          </div>
+
+          <div class="calc-output" id="loy-output" aria-live="polite">
+            <!-- loyalty-calculator.js가 진단 결과를 렌더링합니다 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="data-guide">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">온라인 판매자용</p>
+          <h2>내 쇼핑몰 숫자는 어디서 꺼내나</h2>
+          <p class="section-desc">
+            5A 단계마다 쓸 수 있는 숫자와, 그 숫자가 쌓이는 메뉴를 판매 채널별로 정리했습니다.
+            딱 맞는 지표가 없으면 억지로 만들지 말고 가장 가까운 대리 지표로 바꿔 쓰세요.
+          </p>
+        </div>
+
+        <article class="loy-guide-block reveal">
+          <h3>1. 스마트스토어</h3>
+          <p>스마트스토어센터의 데이터분석(통계) 메뉴를 기준으로 정리했습니다.</p>
+          <p class="loy-table-hint">표는 옆으로 넘겨서 볼 수 있습니다.</p>
+          <div class="loy-table-wrap">
+            <table class="loy-table">
+              <thead>
+                <tr><th scope="col">5A</th><th scope="col">볼 숫자(대리 지표)</th><th scope="col">보는 곳</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">인지</th><td>유입 수(방문자), 광고 노출수</td><td>데이터분석 &gt; 통계 &gt; 마케팅 분석의 채널별 유입 수<span class="loy-muted">광고 노출수는 네이버 광고 관리의 보고서에서 확인</span></td></tr>
+                <tr><th scope="row">호감</th><td>상품 상세 조회수, 누적 상품찜수</td><td>통계 &gt; 쇼핑 행동 분석 &gt; 상품별(상세 조회수)<span class="loy-muted">상품별 누적 찜수는 스토어 전시관리의 상품 컴포넌트</span></td></tr>
+                <tr><th scope="row">질문</th><td>1:1 문의·상품 Q&amp;A 건수, 구매평 누적</td><td>문의·리뷰 관리, 상품 상세의 Q&amp;A·구매평<span class="loy-muted">리뷰 ‘조회수’는 제공되지 않아 문의·Q&amp;A 건수로 대신합니다</span></td></tr>
+                <tr><th scope="row">행동</th><td>결제 건수, 구매자 수</td><td>통계 &gt; 판매 분석(결제건수·구매자수)<span class="loy-muted">쇼핑 행동 분석의 ‘상세조회 대비 결제율’도 참고</span></td></tr>
+                <tr><th scope="row">옹호</th><td>리뷰 작성 수(포토리뷰 비중), 재구매율, 관심고객</td><td>리뷰 관리, 통계 &gt; 고객현황의 관심고객(알림받기)<span class="loy-muted">재구매는 같은 고객의 2회 이상 결제로 따로 집계</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="loy-guide-block reveal">
+          <h3>2. 자사몰 (카페24·아임웹 + GA4)</h3>
+          <p>관리자 주문·회원 데이터와 GA4 이벤트를 짝지어 쓰면 다섯 단계가 거의 다 채워집니다.</p>
+          <p class="loy-table-hint">표는 옆으로 넘겨서 볼 수 있습니다.</p>
+          <div class="loy-table-wrap">
+            <table class="loy-table">
+              <thead>
+                <tr><th scope="col">5A</th><th scope="col">볼 숫자(대리 지표)</th><th scope="col">보는 곳</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">인지</th><td>세션·사용자 수, 광고 노출수</td><td>GA4 트래픽 획득 보고서<span class="loy-muted">메타·구글 광고 노출수는 각 광고 관리자에서 확인</span></td></tr>
+                <tr><th scope="row">호감</th><td>상품 상세 조회, 찜·관심상품</td><td>GA4 이벤트의 view_item, 관리자 상품 &gt; 관심상품<span class="loy-muted">체류 시간·스크롤 깊이는 보조 지표로만</span></td></tr>
+                <tr><th scope="row">질문</th><td>상품문의·게시판 문의, 채팅 상담, 장바구니 담기</td><td>관리자 게시판·문의, GA4의 add_to_cart<span class="loy-muted">장바구니는 ‘구매 전 고민’의 가장 가까운 신호</span></td></tr>
+                <tr><th scope="row">행동</th><td>주문 완료, 결제완료 건수</td><td>GA4의 purchase, 관리자 주문 조회<span class="loy-muted">취소·환불은 빼고 집계</span></td></tr>
+                <tr><th scope="row">옹호</th><td>리뷰 작성 수, 재구매 고객 수, 뉴스레터·추천인 가입</td><td>리뷰 관리, 회원·재구매 통계, 구독 폼<span class="loy-muted">추천인 코드로 들어온 신규는 옹호의 결과로 따로 표시</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="loy-guide-block reveal">
+          <h3>3. 쿠팡·오픈마켓</h3>
+          <p>판매자센터(WING)와 광고센터에서 노출·클릭·판매를, 상품평 관리에서 옹호를 가져옵니다.</p>
+          <p class="loy-table-hint">표는 옆으로 넘겨서 볼 수 있습니다.</p>
+          <div class="loy-table-wrap">
+            <table class="loy-table">
+              <thead>
+                <tr><th scope="col">5A</th><th scope="col">볼 숫자(대리 지표)</th><th scope="col">보는 곳</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">인지</th><td>노출수, 상품 방문자 수</td><td>광고센터 &gt; 광고 보고서의 노출수<span class="loy-muted">비광고 유입까지 보려면 판매자센터 판매 분석의 방문 지표를 함께</span></td></tr>
+                <tr><th scope="row">호감</th><td>클릭률, 상세 방문자, 찜·장바구니</td><td>광고 보고서의 클릭률(클릭÷노출), 판매자센터 상품 지표<span class="loy-muted">클릭률은 썸네일·가격·리뷰 수의 반응을 보여줍니다</span></td></tr>
+                <tr><th scope="row">질문</th><td>상품 Q&amp;A·문의 건수, 상품평 누적</td><td>판매자센터 문의·상품평 관리<span class="loy-muted">플랫폼 안 비교 검색은 내 데이터에 남지 않습니다</span></td></tr>
+                <tr><th scope="row">행동</th><td>판매(결제) 건수</td><td>판매자센터 판매관리, 비즈니스 인사이트 &gt; 판매 분석(상품별 판매리포트)</td></tr>
+                <tr><th scope="row">옹호</th><td>상품평 작성 수, 재구매율, 스토어 찜</td><td>상품평 관리, 판매 분석의 재구매 지표<span class="loy-muted">상품평은 만족·불만 고객이 함께 쓰므로 편향을 감안</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="loy-cautions">
+          <article class="loy-caution reveal">
+            <span>주의 01</span>
+            <h4>같은 기간·같은 사람 기준으로 맞추기</h4>
+            <p>인지는 지난달 광고 노출, 행동은 이번 달 결제처럼 기간이 어긋나면 PAR이 무의미해집니다. 다섯 단계를 <b>같은 4주(또는 한 달)</b>로 자르고, 가능하면 신규와 재구매를 나눠 한 번씩 돌려 보세요.</p>
+          </article>
+          <article class="loy-caution reveal">
+            <span>주의 02</span>
+            <h4>플랫폼 안에서 끝난 ‘질문’은 내 데이터에 없다</h4>
+            <p>스마트스토어·쿠팡 고객은 비교 검색을 플랫폼 안에서 합니다. 내 상품에 남는 건 문의·Q&amp;A 정도라 <b>질문이 작게 나오는 게 정상</b>입니다. 자사몰·SNS는 외부 검색과 커뮤니티에서 비교가 일어나 질문이 커 보입니다. 두 채널의 질문 단계를 같은 잣대로 비교하지 마세요.</p>
+          </article>
+          <article class="loy-caution reveal">
+            <span>주의 03</span>
+            <h4>옹호는 리뷰 수만으로 재지 않는다</h4>
+            <p>리뷰는 만족한 사람과 불만인 사람이 함께 씁니다. 알림톡·문자로 <b>‘주변에 추천할 의향 1문항(0~10점)’</b>을 보내 9~10점 응답자 수를 옹호로 잡으면 BAR이 훨씬 안정적입니다. 응답률 5~10%를 감안해 발송 수와 함께 기록하세요.</p>
+          </article>
+        </div>
+
+        <p class="calc-basis-stamp">
+          2026년 12월 확인 기준입니다. 판매자센터·광고센터 메뉴 이름과 위치는 개편에 따라 달라질 수 있으니, 실제 화면에서 지표 이름을 확인해 주세요.
+          배달앱 정산 구조는 <a href="margin-calculator.html">배달앱·할인 마진 계산기</a>와 <a href="guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>에서 더 자세히 다룹니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="basis">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">읽는 기준</p>
+          <h2>PAR·BAR 숫자를 해석할 때 확인할 것</h2>
+          <p class="section-desc">같은 58%라도 무엇을 분모로 잡았는지에 따라 의미가 달라집니다. 네 가지만 맞추면 기간 비교가 흔들리지 않습니다.</p>
+        </div>
+        <div class="calc-notes">
+          <article class="calc-note reveal">
+            <span class="calc-note-num">01</span>
+            <h3>PAR은 ‘인지 대비 구매’입니다</h3>
+            <p>인지를 광고 노출로 잡으면 PAR은 아주 작게, 방문자로 잡으면 구매전환율과 비슷해집니다. 숫자를 넣기 전에 <strong>‘인지’를 무엇으로 정의했는지</strong> 먼저 정하고, 기간마다 같은 정의를 쓰세요.</p>
+          </article>
+          <article class="calc-note reveal">
+            <span class="calc-note-num">02</span>
+            <h3>BAR은 ‘인지 대비 옹호’입니다</h3>
+            <p>옹호를 리뷰 작성으로 잡으면 BAR은 한 자릿수에 머물고, 추천 의향(9~10점)으로 잡으면 훨씬 높게 나옵니다. <strong>정의가 다르면 비교가 안 되니</strong> 한 가지로 고정하고, 바꿀 때는 과거 수치를 함께 다시 계산하세요.</p>
+          </article>
+          <article class="calc-note reveal">
+            <span class="calc-note-num">03</span>
+            <h3>100%를 넘는 값은 조사 설계 신호입니다</h3>
+            <p>옹호가 인지보다 많거나 행동이 인지보다 많으면 모수·기간이 어긋난 것입니다. 계산기는 경고를 띄우고 병목 비교는 그대로 두지만, <strong>해석 전에 숫자를 다시 맞추는 게 먼저</strong>입니다.</p>
+          </article>
+          <article class="calc-note reveal">
+            <span class="calc-note-num">04</span>
+            <h3>절대 기준보다 내 과거와 비교하세요</h3>
+            <p>업종·객단가·재구매 주기에 따라 정상 범위가 다릅니다. 같은 스토어의 지난달·지난 분기, 채널별 값을 나란히 놓고 <strong>‘어느 구간이 나빠졌는지’</strong>를 보는 편이 훨씬 정확합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="faq">
+      <div class="wrap wrap-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">자주 묻는 질문</p>
+          <h2>계산 전에 많이 묻는 것</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq reveal">
+            <summary>5A 고객 수는 어디서 구하나요?</summary>
+            <p>채널마다 숫자가 쌓이는 위치가 다릅니다. 스마트스토어는 데이터분석의 마케팅 분석(유입 수)과 쇼핑 행동 분석(상세 조회·결제), 쿠팡은 광고센터의 광고 보고서(노출·클릭)와 비즈니스 인사이트의 판매 분석, 자사몰은 GA4의 이벤트(view_item·add_to_cart·purchase)와 관리자 주문 내역에서 가져옵니다. 이 페이지의 ‘온라인 판매자 5A 데이터 추출 가이드’에 단계별로 정리해 두었습니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>PAR·BAR은 몇 %면 좋은 건가요?</summary>
+            <p>하나의 기준값으로 말하기 어렵습니다. 인지를 방문자로 잡으면 온라인몰의 PAR은 보통 한 자릿수이고, 오프라인 매장에서 방문객 기준으로 잡으면 훨씬 높습니다. 옹호를 리뷰 작성으로 잡을지 추천 의향으로 잡을지에 따라 BAR도 크게 달라집니다. 그래서 절대 숫자보다 같은 채널·같은 정의로 지난달, 지난 분기와 비교하는 편이 정확합니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>질문(Ask) 단계가 0명이어도 되나요?</summary>
+            <p>됩니다. 생필품처럼 고민 없이 사는 상품은 리뷰 검색이나 문의 없이 바로 구매로 이어지고, 플랫폼 안에서 비교가 끝나 내 데이터에 남지 않는 경우도 많습니다. 이 계산기는 질문이 0명이면 그 두 구간을 ‘건너뜀 또는 미측정’으로 따로 표시하고, 병목 비교에서 빼거나 호감에서 행동으로 직행하는 전환으로 대신 봅니다.</p>
+          </details>
+          <details class="faq reveal">
+            <summary>옹호 고객이 인지 고객보다 많을 수 있나요?</summary>
+            <p>같은 기간·같은 모수라면 있을 수 없습니다. 대개 인지는 광고 노출이나 방문자로 잡고 옹호는 기존 고객 설문이나 누적 리뷰로 잡아 기간과 모수가 어긋난 경우입니다. 이때 BAR이 100%를 넘어 단계 비교가 왜곡되므로, 계산기는 경고를 띄우고 옹호 수를 다시 확인하도록 안내합니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">문의</p>
+          <h2>계산은 됐고,<br>어디부터 손댈지가 문제라면</h2>
+          <p>
+            5A 숫자를 뽑는 일부터 막히면 그 지점을 함께 정리합니다.
+            스마트스토어·자사몰·쿠팡의 지표를 한 장으로 모으는 세팅과,
+            퍼널·리뷰를 분석해 다음 달 액션까지 정리하는 대행을 합니다.
+          </p>
+        </div>
+        <div class="contact-card reveal">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 상담하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:pokoh@naver.com" class="contact-email">pokoh@naver.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="index.html#diagnosis">
+            <span class="contact-label">1분 가게 운영 자가진단</span>
+            <span class="contact-action">5문항 무료 진단 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#9fe0c0"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#0f2e24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="footer-name">뜰랩 비즈 <span>뜰.Lab Biz</span></p>
+          <p class="footer-desc">소상공인 매출·리뷰 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#diagnosis">무료 진단</a>
+        <a href="margin-calculator.html">마진 계산기</a>
+        <a href="loyalty-calculator.html">충성도·5A 계산기</a>
+        <a href="portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="magazine.html">매거진</a>
+        <a href="index.html#packages">가격·산출물</a>
+        <a href="guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:pokoh@naver.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>계산 결과는 입력값에 따른 참고용 추정치이며 매출·성과를 보장하지 않습니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>© 2026 뜰랩 비즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="loyalty-calculator.js"></script>
+</body>
+</html>
