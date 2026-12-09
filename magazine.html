@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>뜰랩 비즈 매거진 | 소상공인 실무 · 취준생 포트폴리오 · 기업 분석 아티클</title>
   <meta name="description" content="가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 발행일·읽는 시간과 함께 모았습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://levistyle.github.io/ddlelab-biz/magazine.html">
@@ -23,59 +24,96 @@
   <meta property="og:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="뜰랩 비즈 매거진 | 데이터로 읽는 가게와 일">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="뜰랩 비즈 매거진 | 데이터로 읽는 가게와 일">
   <meta name="twitter:description" content="소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서 분석 아티클.">
   <meta name="twitter:image" content="https://levistyle.github.io/ddlelab-biz/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="뜰랩 비즈 매거진 | 데이터로 읽는 가게와 일">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "@id": "https://levistyle.github.io/ddlelab-biz/magazine.html#page",
-        "url": "https://levistyle.github.io/ddlelab-biz/magazine.html",
-        "name": "뜰랩 비즈 매거진",
-        "description": "소상공인 실무, 취준생 포트폴리오, 기업 분석(DART) 아티클을 모은 웹 매거진.",
-        "inLanguage": "ko",
-        "isPartOf": { "@type": "WebSite", "name": "뜰랩 비즈", "url": "https://levistyle.github.io/ddlelab-biz/" },
-        "publisher": { "@type": "Organization", "name": "뜰랩 비즈", "url": "https://levistyle.github.io/ddlelab-biz/" },
-        "hasPart": {
-          "@type": "ItemList",
-          "name": "매거진 아티클",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "url": "https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html",
-              "name": "AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "url": "https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html",
-              "name": "차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "url": "https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html",
-              "name": "배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면"
-            }
-          ]
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://levistyle.github.io/ddlelab-biz/#organization",
+      "name": "뜰랩 비즈",
+      "alternateName": "뜰.Lab Biz",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://levistyle.github.io/ddlelab-biz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://levistyle.github.io/ddlelab-biz/assets/logo.png",
+        "width": 512,
+        "height": 512
       },
-      {
-        "@type": "BreadcrumbList",
+      "email": "pokoh@naver.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://levistyle.github.io/ddlelab-biz/magazine.html#page",
+      "url": "https://levistyle.github.io/ddlelab-biz/magazine.html",
+      "name": "뜰랩 비즈 매거진",
+      "description": "소상공인 실무, 취준생 포트폴리오, 기업 분석(DART) 아티클을 모은 웹 매거진.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://levistyle.github.io/ddlelab-biz/#website",
+        "@type": "WebSite",
+        "name": "뜰랩 비즈",
+        "url": "https://levistyle.github.io/ddlelab-biz/"
+      },
+      "publisher": {
+        "@id": "https://levistyle.github.io/ddlelab-biz/#organization"
+      },
+      "hasPart": {
+        "@type": "ItemList",
+        "name": "매거진 아티클",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "뜰랩 비즈", "item": "https://levistyle.github.io/ddlelab-biz/" },
-          { "@type": "ListItem", "position": 2, "name": "매거진", "item": "https://levistyle.github.io/ddlelab-biz/magazine.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://levistyle.github.io/ddlelab-biz/magazine/dart-financial-analysis.html",
+            "name": "AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://levistyle.github.io/ddlelab-biz/magazine/portfolio-3-criteria.html",
+            "name": "차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://levistyle.github.io/ddlelab-biz/guides/restaurant-cafe-review-profit.html",
+            "name": "배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면"
+          }
         ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩 비즈",
+          "item": "https://levistyle.github.io/ddlelab-biz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://levistyle.github.io/ddlelab-biz/magazine.html"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body class="magazine-page">
@@ -329,7 +367,7 @@
                 <div class="stb_form_msg_error" id="stb_policy_error"></div>
                 <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_policy_modal">
                   <div class="stb_form_modal_body">
-                    <h1 class="stb_form_modal_title">개인정보 수집 및 이용</h1>
+                    <div class="stb_form_modal_title">개인정보 수집 및 이용</div>
                     <div class="stb_form_modal_text">뉴스레터 발송을 위한 최소한의 개인정보를 수집하고 이용합니다. 수집된 정보는 발송 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 구독을 해지할 경우 즉시 파기됩니다.</div>
                     <div class="stb_form_modal_btn">
                       <button class="stb_form_modal_close_btn" data-modal="stb_form_policy_modal" type="button">닫기</button>
@@ -348,7 +386,7 @@
                 <div class="stb_form_msg_error" id="stb_ad_agreement_error"></div>
                 <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_ad_agreemnet_modal">
                   <div class="stb_form_modal_body">
-                    <h1 class="stb_form_modal_title">마케팅을 위한 개인정보 이용 및 광고성 정보 수신</h1>
+                    <div class="stb_form_modal_title">마케팅을 위한 개인정보 이용 및 광고성 정보 수신</div>
                     <div class="stb_form_modal_text">마케팅을 위한 개인정보를 수집하고 이용합니다. 수집된 정보는 마케팅 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 광고성 정보 수신을 거부하면 즉시 파기됩니다.</div>
                     <div class="stb_form_modal_btn">
                       <button id="stb_form_ad_modal_close" class="stb_form_modal_close_btn" data-modal="stb_form_ad_agreemnet_modal" type="button">닫기</button>
