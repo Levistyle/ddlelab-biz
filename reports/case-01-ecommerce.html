@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 분석 실무 보고서 사례 1호 — 프로모션은 매출을 늘렸지만, 단골은 떠났다 | 무료 PDF·실습 CSV | 뜰랩 비즈</title>
+  <meta name="description" content="6월 프로모션으로 매출은 17.9% 늘었지만 공헌이익은 15.7% 줄고 60일 재구매율은 24.3%에서 14.1%로 떨어진 이커머스 사례. 14쪽 실무 보고서 PDF와 190행 연습용 CSV를 무료로 내려받아 같은 순서로 직접 분석해 보세요.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ddlelab.com/reports/case-01-ecommerce.html">
+  <link rel="stylesheet" href="../styles.css?v=20261211">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩 비즈">
+  <meta property="og:title" content="프로모션은 매출을 늘렸지만, 단골은 떠났다 | 실무 보고서 사례 1호 (PDF·CSV 무료)">
+  <meta property="og:description" content="매출 +17.9%, 공헌이익 -15.7%, 60일 재구매율 14.1%. 같은 3개월을 고객 구성·재구매 시점·공헌이익으로 다시 본 14쪽 보고서와 190행 연습용 데이터.">
+  <meta property="og:url" content="https://ddlelab.com/reports/case-01-ecommerce.html">
+  <meta property="og:image" content="https://ddlelab.com/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="데이터 분석 실무 보고서 사례 1호 — 프로모션은 매출을 늘렸지만, 단골은 떠났다 | 뜰랩 비즈">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="프로모션은 매출을 늘렸지만, 단골은 떠났다 | 실무 보고서 사례 1호">
+  <meta name="twitter:description" content="매출 +17.9%, 공헌이익 -15.7%, 60일 재구매율 14.1%. 14쪽 보고서 PDF와 190행 연습용 CSV 무료.">
+  <meta name="twitter:image" content="https://ddlelab.com/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="데이터 분석 실무 보고서 사례 1호 | 뜰랩 비즈">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩 비즈",
+      "alternateName": "뜰.Lab Biz",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/reports/case-01-ecommerce.html#article",
+      "headline": "데이터 분석 실무 보고서 사례 1호 — 프로모션은 매출을 늘렸지만, 단골은 떠났다",
+      "description": "가상 기업 ㈜어반리빙의 5~7월 매출과 고객 데이터를 고객 구성·60일 재구매율·공헌이익으로 다시 본 14쪽 실무 보고서와 190행 연습용 CSV 안내.",
+      "datePublished": "2026-12-11T09:00:00+09:00",
+      "dateModified": "2026-12-11T09:00:00+09:00",
+      "inLanguage": "ko",
+      "author": {
+        "@type": "Organization",
+        "name": "뜰랩 비즈",
+        "url": "https://ddlelab.com/"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "mainEntityOfPage": "https://ddlelab.com/reports/case-01-ecommerce.html",
+      "keywords": "데이터 분석 보고서, 이커머스 프로모션 분석, 60일 재구매율, 코호트 분석, 공헌이익, 할인 구간 분석, 연습용 CSV, 포트폴리오 사례"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩 비즈",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실무 보고서 사례 1호",
+          "item": "https://ddlelab.com/reports/case-01-ecommerce.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "보고서 PDF와 연습용 CSV는 정말 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 14쪽 보고서 PDF와 190행 연습용 CSV 모두 회원가입 없이 무료로 내려받을 수 있습니다. 인용할 때는 출처(뜰랩 비즈, 데이터 분석 실무 사례 1호)만 밝혀 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실제 기업의 데이터인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 사례 기업 ㈜어반리빙과 모든 수치·고객은 교육과 실무 연습을 위해 설계한 가상 시나리오이며, 실존 기업의 실적이나 실제 고객 데이터가 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연습용 CSV는 엑셀에서 열리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엑셀·구글 스프레드시트에서 바로 열립니다. UTF-8(BOM) 형식이라 한글이 깨지지 않고, 주문번호·주문일·고객유형·상품군·정가·할인액·실결제액·원가·물류비·공헌이익·D+14·D+60 재구매 여부 14개 컬럼으로 되어 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 순서로 보면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3쪽 핵심 요약을 먼저 읽고, 4~8쪽에서 방법(목적·지표·데이터 설계·정제·분석 관점)을 확인한 뒤 9~11쪽 결과를 CSV로 직접 계산해 보세요. 12~13쪽 인사이트와 실행 제안, 14쪽 8단계 질문은 본인 프로젝트에 그대로 적용할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    /* 다운로드 블록 — 이 페이지에서만 쓰는 최소 스타일 */
+    .dl-section { padding: 8px 0 4px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .dl-card {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 26px 24px; background: var(--surface);
+      border: 1px solid var(--accent-soft-2); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .dl-card--main { border-color: var(--accent); background: #f4faf6; }
+    .dl-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
+    .dl-card h2 { margin: 0; font-size: clamp(18px, 2.2vw, 21px); line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); }
+    .dl-card p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+    .dl-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 4px; }
+    .dl-chip {
+      font-size: 12px; font-weight: 700; color: var(--accent-strong);
+      background: #eaf6ef; border: 1px solid var(--accent-soft-2);
+      border-radius: 999px; padding: 4px 10px;
+    }
+    .dl-card .btn { margin-top: auto; }
+    .dl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+    .dl-actions .btn { margin-top: 0; }
+    .dl-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+    @media (max-width: 720px) {
+      .dl-grid { grid-template-columns: minmax(0, 1fr); }
+      .dl-card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="뜰랩 비즈 홈">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#14684a"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">뜰랩 비즈</span>
+          <span class="brand-sub">데이터 실무 스튜디오</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <div class="nav-drop">
+          <a class="nav-drop-toggle" href="../index.html#tools">
+            소상공인 도구 <svg class="nav-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.2 5 7.2 9 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-drop-menu">
+            <a href="../margin-calculator.html"><b>배달앱 손익 계산기 4종</b><span>마진 · 프로모션 · 광고 ROAS · 적정가</span></a>
+            <a href="../loyalty-calculator.html"><b>브랜드 충성도 · 5A 계산기</b><span>단골 수, 새는 구간, 개선 효과</span></a>
+            <a href="../index.html#diagnosis"><b>1분 데이터 자가진단</b><span>5문항으로 우선순위 3가지</span></a>
+            <a href="../guides/restaurant-cafe-review-profit.html"><b>음식점 · 카페 실전 가이드</b><span>정산표와 리뷰로 남는 돈 계산</span></a>
+          </div>
+        </div>
+        <a href="../portfolio.html">취준생 진단</a>
+        <a href="../magazine.html">매거진 · 사례</a>
+        <a href="../index.html#service">상담 · 문의</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm header-cta" href="../index.html#diagnosis">무료 진단</a>
+
+      <details class="nav-mobile">
+        <summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary>
+        <div class="nav-mobile-panel">
+          <p class="nav-mobile-group">소상공인 도구</p>
+          <a href="../margin-calculator.html">배달앱 손익 계산기 4종</a>
+          <a href="../loyalty-calculator.html">브랜드 충성도 · 5A 계산기</a>
+          <a href="../index.html#diagnosis">1분 데이터 자가진단</a>
+          <a href="../guides/restaurant-cafe-review-profit.html">음식점 · 카페 실전 가이드</a>
+          <p class="nav-mobile-group">취준생 · 이직자</p>
+          <a href="../portfolio.html">데이터 포트폴리오 진단</a>
+          <p class="nav-mobile-group">매거진 · 1:1 상담</p>
+          <a href="../magazine.html">웹 매거진</a>
+          <a href="../index.html#cases">사례 · 인사이트</a>
+          <a href="../index.html#service">1:1 상담 · 분석 안내</a>
+          <a href="../index.html#contact" class="nav-mobile-cta">문의하기 (카카오톡 · 이메일)</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩 비즈</a>
+          <span aria-hidden="true">/</span>
+          <span>실무 보고서</span>
+          <span aria-hidden="true">/</span>
+          <strong>사례 1호 · 이커머스 프로모션</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow">데이터 분석 실무 사례 · 1호 (무료 PDF · 실습 CSV)</p>
+            <h1>프로모션은 매출을 늘렸지만,<br>단골은 떠났다</h1>
+            <p class="lead">
+              가상의 이커머스 기업 ㈜어반리빙이 6월 프로모션을 열고 두 달 뒤 마주한 숫자입니다.
+              매출은 17.9% 늘었는데 공헌이익은 15.7% 줄고, 60일 재구매율은 24.3%에서 14.1%로 떨어졌습니다.
+              같은 3개월을 <strong>고객 구성 · 재구매 시점 · 공헌이익</strong> 세 기준으로 다시 본 14쪽 보고서와,
+              직접 계산해 볼 190행 연습용 데이터를 함께 준비했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.11</span>
+              <span>보고서 14쪽</span>
+              <span>연습 데이터 190행</span>
+              <span>무료</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="페이지 목차">
+            <p class="toc-title">이 페이지에서</p>
+            <ol>
+              <li><a href="#download">보고서 PDF · CSV 내려받기</a></li>
+              <li><a href="#summary">이 사례의 결론 3줄</a></li>
+              <li><a href="#inside">보고서 14쪽 구성</a></li>
+              <li><a href="#csv">연습용 CSV 활용법</a></li>
+              <li><a href="#use">어디에 쓰면 좋나요</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 다운로드 -->
+    <section class="section dl-section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">무료 내려받기</p>
+          <h2 id="download-title">보고서와 연습 데이터, 지금 받아 보세요</h2>
+          <p class="section-desc">회원가입 없이 바로 내려받습니다. 보고서를 먼저 읽고 CSV로 같은 숫자를 직접 계산해 보면 이해가 훨씬 오래 갑니다.</p>
+        </div>
+
+        <div class="dl-grid">
+          <div class="dl-card dl-card--main">
+            <span class="dl-kicker">① 실무 보고서</span>
+            <h2>보고서 PDF 내려받기 (14쪽 · 무료)</h2>
+            <p>표지부터 부록 8단계 체크리스트까지. 상황 개요 → 핵심 요약 → 데이터 설계 → 정제 → 분석 3단계 → 실행 제안 순서로 되어 있습니다.</p>
+            <div class="dl-meta">
+              <span class="dl-chip">14쪽</span>
+              <span class="dl-chip">PDF · 0.5MB</span>
+              <span class="dl-chip">가상 사례 ㈜어반리빙</span>
+            </div>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-lg" href="../files/case01-ecommerce-promotion-report.pdf" download="실무보고서_사례1호_이커머스_프로모션_이탈분석.pdf">보고서 PDF 내려받기</a>
+              <a class="btn btn-outline btn-lg" href="../files/case01-ecommerce-promotion-report.pdf" target="_blank" rel="noopener">새 탭에서 바로 보기</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <span class="dl-kicker">② 연습용 데이터</span>
+            <h2>연습용 가상 데이터 CSV 내려받기 (190행)</h2>
+            <p>5~7월 주문 표본 190건, 168명 고객. 공헌이익과 D+14·D+60 재구매 여부 컬럼이 들어 있어 보고서의 결과를 엑셀에서 그대로 재현할 수 있습니다.</p>
+            <div class="dl-meta">
+              <span class="dl-chip">190행 · 14컬럼</span>
+              <span class="dl-chip">CSV · UTF-8</span>
+              <span class="dl-chip">엑셀에서 바로 열림</span>
+            </div>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-lg" href="../files/case01-ecommerce-practice-data.csv" download="실무보고서_사례1호_연습용_가상데이터.csv">연습용 CSV 내려받기</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="dl-note">
+          두 파일 모두 교육·실무 참고용입니다. 사례 기업 ㈜어반리빙과 모든 수치·고객은 가상 시나리오이며, 실존 기업의 실적이나 실제 고객 데이터가 아닙니다.
+          인용할 때는 출처(뜰랩 비즈, 데이터 분석 실무 사례 1호)를 밝혀 주세요.
+        </p>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap">
+        <div class="article-body">
+
+          <div class="key-box" id="summary">
+            <h2>이 사례의 결론 3줄</h2>
+            <ul>
+              <li><strong>매출은 신규가 끌어올리고, 단골은 줄었습니다.</strong> 6월 신규 매출은 3.19억에서 5.64억으로 늘었지만 기존 고객 매출은 5.21억에서 4.26억으로 18.2% 빠졌습니다.</li>
+              <li><strong>고객이 떠나는 시점은 첫 2주에 갈렸습니다.</strong> D+14 재구매율이 11.4%에서 6.8%로 떨어졌고, D+60 최종 격차 10.2%p의 45%가 이 2주 안에 이미 확정됐습니다.</li>
+              <li><strong>25%가 넘는 할인은 매출만 키웠습니다.</strong> 25% 이상 구간이 매출의 19.3%를 차지했지만 공헌이익 비중은 5.4%, 35% 이상 구간의 공헌이익률은 0.0%였습니다.</li>
+            </ul>
+          </div>
+
+          <h2 id="inside">보고서 14쪽 구성</h2>
+          <p>
+            현업에서 받는 분석 보고서와 같은 순서로 만들었습니다. 결론을 먼저 놓고, 왜 그렇게 판단했는지를 뒤에 붙이는 구조입니다.
+            발표 자료나 포트폴리오로 옮길 때 이 목차를 그대로 쓰셔도 됩니다.
+          </p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>데이터 분석 실무 사례 1호 — 쪽별 구성</caption>
+              <thead>
+                <tr>
+                  <th scope="col">쪽</th>
+                  <th scope="col">구성</th>
+                  <th scope="col">이 쪽에서 답하는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>표지</td><td>제목·사례 기업·발행 정보</td></tr>
+                <tr><td>2</td><td>상황 개요</td><td>6월 행사, 7월 정산, 경영진이 내린 과제와 5~7월 요약표</td></tr>
+                <tr><td>3</td><td>핵심 요약</td><td>문제 한 줄, 발견 세 가지, 실행 세 가지</td></tr>
+                <tr><td>4</td><td>배경과 문제제기</td><td>마케팅·운영·재무팀 숫자가 왜 서로 달랐나</td></tr>
+                <tr><td>5</td><td>목적과 성과 지표</td><td>목적 한 문장, 12주 목표가 되는 숫자 6개</td></tr>
+                <tr><td>6</td><td>데이터 설계</td><td>테이블 5개와 파생 지표 5개(실할인율·공헌이익·코호트 등)</td></tr>
+                <tr><td>7</td><td>데이터 정제</td><td>빼야 할 주문 5종, 정제 후 39,505건(81.9%)</td></tr>
+                <tr><td>8</td><td>분석 관점</td><td>코호트·고객군·마진, 세 관점을 겹치는 이유</td></tr>
+                <tr><td>9</td><td>분석 ① 매출·고객 구성</td><td>누가 매출을 만들었나, 상품군별 공헌이익률</td></tr>
+                <tr><td>10</td><td>분석 ② 코호트 이탈</td><td>D+7·14·30·60 재구매율과 골든타임 계산</td></tr>
+                <tr><td>11</td><td>분석 ③ 프로모션 마진</td><td>할인 구간별 매출·공헌이익, 25% 경계선</td></tr>
+                <tr><td>12</td><td>인사이트</td><td>매출이 늘어도 이익이 준 세 가지 이유</td></tr>
+                <tr><td>13</td><td>실행 제안</td><td>우선순위 3개, 4주 검증 지표, 중단 기준</td></tr>
+                <tr><td>14</td><td>부록</td><td>내 프로젝트에 적용하는 8단계 질문 체크리스트</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">처음 읽을 때는 3쪽 → 9~11쪽만 봐도 됩니다</p>
+            <p style="margin:0">
+              결론(3쪽)과 결과(9~11쪽)만 먼저 보고, “왜 이런 숫자가 나왔지” 싶은 쪽에서 4~8쪽 방법론으로 돌아오는 읽기를 권합니다.
+              14쪽 8단계 질문은 보고서를 읽고 끝내지 않으려고 만든 체크리스트입니다.
+            </p>
+          </div>
+
+          <h2 id="csv">연습용 CSV, 이렇게 쓰세요</h2>
+          <p>
+            190건은 5월 1일부터 7월 31일까지의 주문 표본입니다. 보고서의 모든 표를 그대로 복제할 수는 없지만,
+            <strong>고객 구성 비중 · 코호트 재구매율 · 할인 구간별 공헌이익</strong> 세 가지는 직접 계산해 보고서 값과 비교할 수 있습니다.
+          </p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연습용 CSV 컬럼 14개 (190행 · 168명 고객)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">컬럼</th>
+                  <th scope="col">의미</th>
+                  <th scope="col">연습 포인트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>주문번호 · 주문일</td><td>주문 식별자와 결제 시각</td><td>월별·기간별로 묶어 5~7월 흐름 비교</td></tr>
+                <tr><td>고객ID · 고객유형</td><td>신규 89 · 단골 62 · 행사성 39건</td><td>유형별 매출 비중이 57% · 33% · 10%에 가까운지 확인</td></tr>
+                <tr><td>상품군</td><td>리빙 소품 · 패션·의류 · 시즌오프 의류</td><td>상품군별 공헌이익률 차이 보기</td></tr>
+                <tr><td>정가 · 할인액</td><td>할인 전 가격과 할인 금액</td><td>실할인율 = 할인액 ÷ 정가, 구간 나누기</td></tr>
+                <tr><td>배송지원</td><td>회사가 부담한 배송비</td><td>할인과 배송지원이 겹친 주문 찾기</td></tr>
+                <tr><td>실결제액 · 상품원가 · 물류비</td><td>실제 판매액과 비용</td><td>공헌이익을 직접 다시 계산해 검산</td></tr>
+                <tr><td>공헌이익</td><td>실결제액 − 상품원가 − 물류비 − 배송지원</td><td>계산값과 같은지 확인한 뒤 구간별로 합산</td></tr>
+                <tr><td>D+14 · D+60 재구매여부</td><td>신규 고객의 재구매 여부(Y/N/미관측)</td><td>코호트 재구매율 계산, 미관측은 분모에서 제외</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>세 단계로 따라 해 보기</h3>
+          <ol>
+            <li><strong>구성부터 확인합니다.</strong> 고객유형별 실결제액 합계를 구해 비중을 냅니다. 보고서 9쪽은 신규 57.0% · 단골 33.0% · 행사성 10.0%입니다.</li>
+            <li><strong>코호트를 계산합니다.</strong> 신규 고객 주문만 남기고 D+14·D+60 컬럼의 Y 비율을 냅니다. 표본에서는 D+14 7.0% · D+60 14.0%로, 보고서 값(6.8% · 14.1%)과 거의 같습니다.</li>
+            <li><strong>할인 구간을 나눕니다.</strong> 실할인율을 0% · 5~14% · 15~24% · 25~34% · 35% 이상으로 나눠 매출과 공헌이익을 비교합니다. 25%를 넘는 구간에서 이익이 남지 않는 이유가 보입니다.</li>
+          </ol>
+
+          <div class="callout">
+            <p class="callout-title">보고서 수치와 표본 수치가 조금 다른 이유</p>
+            <p style="margin:0">
+              190행은 전체 39,505건에서 뽑은 표본입니다. 재구매 여부도 표본 밖 주문까지 반영한 값이라 소수점에서 차이가 납니다.
+              방향과 크기가 같으면 제대로 계산한 것입니다. 숫자를 외우는 것보다 <strong>같은 기준으로 다시 계산해 보는 과정</strong>이 목적입니다.
+            </p>
+          </div>
+
+          <h2 id="use">어디에 쓰면 좋나요</h2>
+          <ul>
+            <li><strong>포트폴리오</strong> — 문제 정의 → 데이터 설계 → 정제 → 분석 3단계 → 실행 제안 순서가 그대로 남습니다. 지원 직무에 맞춰 한 쪽씩 줄여 쓰면 됩니다.</li>
+            <li><strong>강의·스터디 교재</strong> — 표본 데이터가 작아 수업 중에 전부 따라 계산할 수 있습니다.</li>
+            <li><strong>사내 보고서 템플릿</strong> — 결론을 먼저 쓰고 근거를 뒤에 붙이는 구조, 4주 검증 지표와 중단 기준을 정하는 방식을 그대로 가져갈 수 있습니다.</li>
+            <li><strong>매출이 늘었는데 남는 돈이 줄어든 가게</strong> — 프로모션·할인 구간을 같은 방식으로 다시 보는 틀로 쓸 수 있습니다. 우리 가게 숫자로 먼저 확인하려면 <a href="../margin-calculator.html">배달앱 손익 계산기 4종</a>을 쓰세요.</li>
+          </ul>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>보고서 PDF와 연습용 CSV는 정말 무료인가요?</summary>
+              <p>네. 14쪽 보고서 PDF와 190행 연습용 CSV 모두 회원가입 없이 무료로 내려받을 수 있습니다. 인용할 때는 출처(뜰랩 비즈, 데이터 분석 실무 사례 1호)만 밝혀 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>실제 기업의 데이터인가요?</summary>
+              <p>아닙니다. 사례 기업 ㈜어반리빙과 모든 수치·고객은 교육과 실무 연습을 위해 설계한 가상 시나리오이며, 실존 기업의 실적이나 실제 고객 데이터가 아닙니다.</p>
+            </details>
+            <details class="faq">
+              <summary>연습용 CSV는 엑셀에서 열리나요?</summary>
+              <p>엑셀·구글 스프레드시트에서 바로 열립니다. UTF-8(BOM) 형식이라 한글이 깨지지 않고, 14개 컬럼으로 되어 있습니다. 위 표의 컬럼 설명을 옆에 두고 보시면 편합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 순서로 보면 좋나요?</summary>
+              <p>3쪽 핵심 요약을 먼저 읽고, 4~8쪽에서 방법을 확인한 뒤 9~11쪽 결과를 CSV로 직접 계산해 보세요. 12~13쪽 인사이트와 실행 제안, 14쪽 8단계 질문은 본인 프로젝트에 그대로 적용할 수 있습니다.</p>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 다음 동선 -->
+    <section class="section section-tint" id="next">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">다음에 할 일</p>
+          <h2>보고서를 읽었다면, 내 숫자로 넘어갈 차례입니다</h2>
+          <p class="section-desc">읽고 끝내지 않도록 세 갈래로 이어 두었습니다.</p>
+        </div>
+        <div class="hub-grid">
+          <article class="hub-card">
+            <div class="hub-card-head">
+              <span class="hub-icon" aria-hidden="true">💼</span>
+              <div>
+                <h3>취준생 · 이직자</h3>
+                <p>이 보고서를 포트폴리오로 옮기기 전에 10개 기준으로 점검하세요.</p>
+              </div>
+            </div>
+            <ul class="hub-list">
+              <li>
+                <a href="../portfolio.html">
+                  <b>1분 데이터 포트폴리오 진단</b>
+                  <span>10개 기준, 약한 3개 항목과 수정법</span>
+                </a>
+              </li>
+              <li>
+                <a href="../magazine/portfolio-3-criteria.html">
+                  <b>채용 담당자를 설득하는 3가지 기준</b>
+                  <span>문제 · 과정 · 결과로 읽기</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="hub-card">
+            <div class="hub-card-head">
+              <span class="hub-icon" aria-hidden="true">🏪</span>
+              <div>
+                <h3>사장님 · 실무자</h3>
+                <p>우리 가게 숫자로 같은 질문을 던져 보세요.</p>
+              </div>
+            </div>
+            <ul class="hub-list">
+              <li>
+                <a href="../margin-calculator.html">
+                  <b>배달앱 손익 계산기 4종</b>
+                  <span>마진 · 프로모션 · 광고 ROAS · 적정가</span>
+                </a>
+              </li>
+              <li>
+                <a href="../index.html#diagnosis">
+                  <b>1분 데이터 자가진단</b>
+                  <span>5문항으로 우선순위 3가지</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <article class="hub-card">
+            <div class="hub-card-head">
+              <span class="hub-icon" aria-hidden="true">💬</span>
+              <div>
+                <h3>같이 보고 싶다면</h3>
+                <p>자료를 들고 오시면 어디서 막혔는지부터 정리합니다.</p>
+              </div>
+            </div>
+            <ul class="hub-list">
+              <li>
+                <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">
+                  <b>네이버 카페 뜰랩(뜰.Lab)</b>
+                  <span>사례와 질문을 모아 두는 곳</span>
+                </a>
+              </li>
+              <li>
+                <a href="../index.html#service">
+                  <b>1:1 상담 · 분석 안내</b>
+                  <span>2만 원 상담부터 분석 대행까지</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap wrap-narrow">
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 상담하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../index.html#diagnosis">
+            <span class="contact-label">무료 자가진단</span>
+            <span class="contact-action">5문항 1분 진단 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="9" fill="#9fe0c0"/>
+          <path d="M8.5 20.5V16.5M15 20.5V12M21.5 20.5V8.5" stroke="#0f2e24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="footer-name">뜰랩 비즈 <span>뜰.Lab Biz</span></p>
+          <p class="footer-desc">소상공인 매출·리뷰 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#diagnosis">무료 진단</a>
+        <a href="../index.html#tools">무료 도구</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="../index.html#packages">가격·산출물</a>
+        <a href="../index.html#service">상담·분석</a>
+        <a href="../index.html#cases">사례·인사이트</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>보고서와 연습용 데이터는 교육·실무 참고용 가상 사례이며 실존 기업의 실적이 아닙니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>© 2026 뜰랩 비즈. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="../nav.js" defer></script>
+</body>
+</html>

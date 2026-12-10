@@ -23,6 +23,10 @@
 
 - [음식점·카페: 배달앱 정산표 수익성 점검과 별점 3~4점 리뷰 분석](https://ddlelab.com/guides/restaurant-cafe-review-profit.html): 채널별 수수료·할인·원가를 빼는 순서, 최근 90일 3~4점 리뷰를 개선 행동으로 바꾸는 4주 점검 순서를 가상 수치 예시로 정리했습니다.
 
+## 실무 보고서 · 사례
+
+- [데이터 분석 실무 보고서 사례 1호 — 프로모션은 매출을 늘렸지만, 단골은 떠났다](https://ddlelab.com/reports/case-01-ecommerce.html): 가상 기업 ㈜어반리빙의 5~7월 매출·고객 데이터를 고객 구성·60일 재구매율·공헌이익으로 다시 본 14쪽 실무 보고서 PDF(무료)와 190행 연습용 가상 데이터 CSV(무료)를 함께 제공합니다. 상황 개요 → 핵심 요약 → 데이터 설계 → 정제 → 분석 3단계(구성·코호트·마진) → 실행 제안 → 부록 8단계 체크리스트 순서입니다. 파일 주소: https://ddlelab.com/files/case01-ecommerce-promotion-report.pdf · https://ddlelab.com/files/case01-ecommerce-practice-data.csv (인용 시 출처 표기)
+
 ## 매거진
 
 - [매거진 홈](https://ddlelab.com/magazine.html): 소상공인 실무, 취준생·포트폴리오, 기업 분석 세 갈래의 아티클을 모아 둡니다.

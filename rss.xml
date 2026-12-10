@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 23:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 실무 보고서 사례 1호 (14쪽 PDF · 190행 실습 CSV)</title>
+      <link>https://ddlelab.com/reports/case-01-ecommerce.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/reports/case-01-ecommerce.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <category>실무 보고서 · 사례</category>
+      <dc:creator>뜰랩 비즈 편집</dc:creator>
+      <description><![CDATA[가상 기업 ㈜어반리빙의 6월 프로모션은 매출을 17.9% 늘렸지만 공헌이익은 15.7% 줄이고 60일 재구매율을 24.3%에서 14.1%로 떨어뜨렸습니다. 같은 3개월을 고객 구성·재구매 시점·공헌이익 세 기준으로 다시 본 14쪽 실무 보고서 PDF와, 직접 계산해 볼 수 있는 190행 연습용 가상 데이터 CSV를 무료로 제공합니다.]]></description>
+    </item>
 
     <item>
       <title>AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유</title>
