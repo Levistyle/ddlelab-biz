@@ -25,7 +25,7 @@
 
 ## 실무 보고서 · 사례
 
-- [데이터 분석 실무 보고서 사례 1호 — 프로모션은 매출을 늘렸지만, 단골은 떠났다](https://ddlelab.com/reports/case-01-ecommerce.html): 가상 기업 ㈜어반리빙의 5~7월 매출·고객 데이터를 고객 구성·60일 재구매율·공헌이익으로 다시 본 14쪽 실무 보고서 PDF(무료)와 190행 연습용 가상 데이터 CSV(무료)를 함께 제공합니다. 상황 개요 → 핵심 요약 → 데이터 설계 → 정제 → 분석 3단계(구성·코호트·마진) → 실행 제안 → 부록 8단계 체크리스트 순서입니다. 파일 주소: https://ddlelab.com/files/case01-ecommerce-promotion-report.pdf · https://ddlelab.com/files/case01-ecommerce-practice-data.csv (인용 시 출처 표기)
+- [데이터 분석 실무 보고서 사례 1호 — 프로모션은 매출을 늘렸지만, 단골은 떠났다](https://ddlelab.com/reports/case-01-ecommerce.html): 가상 기업 ㈜어반리빙의 5~7월 매출·고객 데이터를 고객 구성·60일 재구매율·공헌이익으로 다시 본 14쪽 실무 보고서 PDF(무료)와 3,000행 연습용 가상 데이터 CSV(무료)를 함께 제공합니다. 상황 개요 → 핵심 요약 → 데이터 설계 → 정제 → 분석 3단계(구성·코호트·마진) → 실행 제안 → 부록 8단계 체크리스트 순서입니다. 파일 주소: https://ddlelab.com/files/case01-ecommerce-promotion-report.pdf · https://ddlelab.com/files/case01-ecommerce-practice-data.csv (인용 시 출처 표기)
 
 ## 매거진
 
