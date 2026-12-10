@@ -66,6 +66,13 @@
     return "0";
   }
   function ceilTo(n, unit) { return Math.ceil(n / unit) * unit; }
+  function manwon(n) {
+    if (n >= 10000) {
+      var m = Math.round(n / 10000 * 10) / 10;
+      return (m % 1 === 0 ? won(m) : m.toLocaleString("ko-KR")) + "만 원";
+    }
+    return won(n) + "원";
+  }
   function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
 
   function val(id, fallback) {
@@ -779,7 +786,7 @@
 
     var roasRows = [10, 15, 20, 25, 30, 40, 50].map(function (m) {
       var cur = Math.abs(m - o.marginRate) < 0.15;
-      return "<tr" + (cur ? ' class="is-current"' : "") + "><th scope=\"row\">마진율 " + m + "%</th><td>" + won(10000 / m) + "%</td><td>광고비 30만 원이면 매출 " + won(300000 * (100 / m)) + "원</td></tr>";
+      return "<tr" + (cur ? ' class="is-current"' : "") + "><th scope=\"row\">마진율 " + m + "%</th><td>" + won(10000 / m) + "%</td><td>광고비 30만 원이면 매출 " + manwon(300000 * (100 / m)) + "</td></tr>";
     }).join("");
 
     var roasTable = '<table class="calc-table is-compact">' +
@@ -835,7 +842,7 @@
     } else {
       rx.push({
         title: "손익분기 ROAS " + won(breakRoas) + "%를 기준선으로",
-        body: "광고비 10만 원이면 광고 매출이 " + won(100000 * breakRoas / 100) + "원은 되어야 본전입니다. 관리자 화면 ROAS가 이보다 낮은 날은 입찰가를 낮추거나 광고를 끄는 편이 낫습니다."
+        body: "광고비 10만 원이면 광고 매출이 약 " + manwon(100000 * breakRoas / 100) + "은 되어야 본전입니다. 관리자 화면 ROAS가 이보다 낮은 날은 입찰가를 낮추거나 광고를 끄는 편이 낫습니다."
       });
       rx.push({
         title: "클릭당 " + won(clickCap) + "원 아래로 입찰",
@@ -960,7 +967,7 @@
 
     var fixedCost = o.cost + o.pack + o.delivery;
     var sameNetRaw = (1 - feeRate) > 0 ? (hallNet + fixedCost) / (1 - feeRate) : null;
-    var sameNet = sameNetRaw ? Math.ceil(sameNetRaw) : null;
+    var sameNet = sameNetRaw ? Math.round(sameNetRaw) : null;   /* 정확 계산값(원 단위 반올림) */
     var sameNetRound = sameNetRaw ? ceilTo(sameNetRaw, 100) : null;
     var sameMarginRaw = (1 - feeRate - hallMargin / 100) > 0 ? fixedCost / (1 - feeRate - hallMargin / 100) : null;
     var sameMargin = sameMarginRaw ? ceilTo(sameMarginRaw, 100) : null;
@@ -1009,13 +1016,13 @@
     } else {
       rx.push({
         title: "배달 판매가를 " + won(sameNetRound) + "원으로",
-        body: "홀 " + won(o.store) + "원에서 남는 " + won(hallNet) + "원과 같은 금액을 배달에서 남기려면 " + won(sameNet) + "원(정확값 약 " + won(sameNetRaw) + "원)이 필요합니다. 100원 단위로 올린 " + won(sameNetRound) + "원을 기준으로 잡으세요."
+        body: "홀 " + won(o.store) + "원에서 남는 " + won(hallNet) + "원과 같은 금액을 배달에서 남기려면 정확히 " + won(sameNet) + "원이 필요합니다. 100원 단위로 올린 " + won(sameNetRound) + "원을 기준으로 잡으세요. 100원 단위 가격이 부담되면 " + won(sameNet) + "원 그대로 두어도 홀과 같은 이익이 납니다."
       });
       if (currentNet !== null && currentGap !== null) {
         rx.push({
-          title: currentGap < 0 ? "지금 가격은 " + won(sameNetRound - o.current) + "원 부족" : "지금 가격은 충분합니다",
+          title: currentGap < 0 ? "지금 가격은 홀보다 " + won(Math.abs(currentGap)) + "원 덜 남습니다" : "지금 가격은 홀보다 " + won(Math.abs(currentGap)) + "원 더 남습니다",
           body: currentGap < 0
-            ? "현재 " + won(o.current) + "원이면 홀보다 " + won(Math.abs(currentGap)) + "원 적게 남습니다. 한 번에 올리기 어렵다면 배달 전용 메뉴 구성(사이드·음료 포함)으로 객단가를 올리는 편이 저항이 적습니다."
+            ? "현재 " + won(o.current) + "원이면 홀보다 " + won(Math.abs(currentGap)) + "원 적게 남습니다. 권장가 " + won(sameNetRound) + "원까지 " + won(Math.max(0, sameNetRound - o.current)) + "원 남았습니다. 한 번에 올리기 어렵다면 배달 전용 메뉴 구성(사이드·음료 포함)으로 객단가를 올리는 편이 저항이 적습니다."
             : "현재 " + won(o.current) + "원이면 홀보다 " + won(Math.abs(currentGap)) + "원 더 남습니다. 이 가격을 유지하고, 배달에서는 리뷰이벤트 같은 추가 할인을 최소화하세요."
         });
       }
