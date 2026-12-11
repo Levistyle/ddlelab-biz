@@ -10,7 +10,10 @@
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://ddlelab.com/">
-  <link rel="stylesheet" href="styles.css?v=20261211b">
+  <link rel="preconnect" href="https://resource.stibee.com" crossorigin>
+  <!-- 스티비 구독 폼 기본 스타일 (styles.css의 #stb_subscribe 규칙으로 뜰랩 비즈 톤에 맞춤) -->
+  <link rel="stylesheet" href="https://resource.stibee.com/subscribe/stb_subscribe_form_style.css">
+  <link rel="stylesheet" href="styles.css?v=20261211c">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -183,6 +186,7 @@
         </div>
         <a href="portfolio.html">취준생 진단</a>
         <a href="magazine.html">매거진 · 사례</a>
+        <a class="nav-sub" href="#subscribe">뉴스레터 구독</a>
         <a href="#service">상담 · 문의</a>
       </nav>
 
@@ -200,6 +204,7 @@
           <a href="portfolio.html">데이터 포트폴리오 진단</a>
           <p class="nav-mobile-group">매거진 · 1:1 상담</p>
           <a href="magazine.html">웹 매거진</a>
+          <a href="#subscribe">뉴스레터 구독</a>
           <a href="#cases">사례 · 인사이트</a>
           <a href="#service">1:1 상담 · 분석 안내</a>
           <a href="#contact" class="nav-mobile-cta">문의하기 (카카오톡 · 이메일)</a>
@@ -367,6 +372,12 @@
             </div>
             <ul class="hub-list">
               <li>
+                <a href="#subscribe" class="hub-sub">
+                  <b>뉴스레터 구독 <span class="hub-sub-tag">무료</span></b>
+                  <span>새 아티클 제목과 요약을 메일로 받기</span>
+                </a>
+              </li>
+              <li>
                 <a href="magazine.html">
                   <b>웹 매거진</b>
                   <span>실무 아티클과 새 글 알림</span>
@@ -409,6 +420,7 @@
           <a href="#packages">가격 비교</a>
           <a href="#process">진행 방식</a>
           <a href="#faq">자주 묻는 질문</a>
+          <a href="#subscribe">뉴스레터 구독</a>
           <a href="#contact">문의</a>
         </nav>
       </div>
@@ -839,6 +851,121 @@
       </div>
     </section>
 
+    <!-- 뉴스레터 구독 -->
+    <section class="mag-subscribe sub-main" id="subscribe" aria-labelledby="subscribe-title">
+      <div class="wrap sub-grid">
+        <div class="sub-copy">
+          <p class="eyebrow">뉴스레터</p>
+          <h2 id="subscribe-title">새 글, 메일로<br>받아보세요</h2>
+          <p>
+            매거진에 새 아티클이 올라오면 제목과 핵심 요약만 짧게 보내드립니다.
+            읽고 싶은 글만 골라 누르시면 됩니다. 광고나 협찬성 발송은 넣지 않습니다.
+          </p>
+          <ul class="sub-points">
+            <li>보내는 때: 새 아티클이 2편 이상 쌓였을 때 (격주 전후)</li>
+            <li>담기는 것: 아티클 제목·한 줄 요약·링크</li>
+            <li>수신 해지: 메일 하단에서 바로 가능</li>
+          </ul>
+          <p class="sub-note">
+            더 많은 글이 궁금하면 <a href="magazine.html" class="sub-inline-link">웹 매거진 전체 보기</a>로 이동하세요.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <p class="sub-status">무료 구독 · 언제든 해지</p>
+
+          <!--
+            스티비(Stibee) 공식 구독 폼 — 매거진 페이지와 같은 주소록을 씁니다.
+            · 주소록: 뜰랩 비즈 매거진 구독자 / 필드: 이메일(필수), 하는 일, 소속
+            · 스타일: styles.css 의 '#stb_subscribe' 규칙으로 다크 그린 카드에 맞춤
+          -->
+          <div id="stb_subscribe">
+            <form action="https://stibee.com/api/v1.0/lists/3ChN-v6TyGmSTit6ACCKiOuTF9SS_Q==/public/subscribers"
+                  method="POST" target="_blank" accept-charset="utf-8"
+                  class="stb_form" name="stb_subscribe_form" id="stb_subscribe_form" data-lang="" novalidate>
+              <fieldset class="stb_form_set">
+                <label for="stb_email" class="stb_form_set_label">이메일 <span class="stb_asterisk">*</span></label>
+                <input type="text" class="stb_form_set_input" id="stb_email" name="email"
+                       required="required" placeholder="name@example.com"
+                       autocomplete="email" inputmode="email" spellcheck="false">
+                <div class="stb_form_msg_error" id="stb_email_error"></div>
+              </fieldset>
+
+              <div class="stb_form_row">
+                <fieldset class="stb_form_set">
+                  <label for="stb_job" class="stb_form_set_label">하는 일 <span class="stb_optional">선택</span></label>
+                  <select class="stb_form_set_select" id="stb_job" name="job">
+                    <option value="">선택</option>
+                    <option>소상공인</option>
+                    <option>직장인</option>
+                    <option>취준생·이직자</option>
+                    <option>기타</option>
+                  </select>
+                  <div class="stb_form_msg_error" id="stb_job_error"></div>
+                </fieldset>
+
+                <fieldset class="stb_form_set">
+                  <label for="stb_org" class="stb_form_set_label">소속 <span class="stb_optional">선택</span></label>
+                  <input type="text" class="stb_form_set_input" id="stb_org" name="org"
+                         placeholder="가게·회사·학교" autocomplete="organization">
+                  <div class="stb_form_msg_error" id="stb_org_error"></div>
+                </fieldset>
+              </div>
+
+              <div class="stb_form_policy">
+                <label>
+                  <input type="checkbox" id="stb_policy" value="stb_policy_true">
+                  <span>[필수]</span>
+                  <button data-modal="stb_form_policy_modal" class="stb_form_modal_open_btn" type="button">개인정보 수집 및 이용</button>에 동의합니다.
+                </label>
+                <div class="stb_form_msg_error" id="stb_policy_error"></div>
+                <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_policy_modal">
+                  <div class="stb_form_modal_body">
+                    <div class="stb_form_modal_title">개인정보 수집 및 이용</div>
+                    <div class="stb_form_modal_text">뉴스레터 발송을 위한 최소한의 개인정보를 수집하고 이용합니다. 수집된 정보는 발송 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 구독을 해지할 경우 즉시 파기됩니다.</div>
+                    <div class="stb_form_modal_btn">
+                      <button class="stb_form_modal_close_btn" data-modal="stb_form_policy_modal" type="button">닫기</button>
+                    </div>
+                  </div>
+                  <div class="stb_form_modal_bg" id="stb_form_modal_bg" data-modal="stb_form_policy_modal"></div>
+                </div>
+              </div>
+
+              <div class="stb_form_policy">
+                <label>
+                  <input type="checkbox" id="stb_ad_agreement" value="stb_ad_agreement_true">
+                  <span>[선택]</span>
+                  <button id="stb_form_ad_modal_open" data-modal="stb_form_ad_agreemnet_modal" class="stb_form_modal_open_btn" type="button">광고성 정보 수신</button>에 동의합니다.
+                </label>
+                <div class="stb_form_msg_error" id="stb_ad_agreement_error"></div>
+                <div class="stb_form_modal stb_form_policy_text blind" id="stb_form_ad_agreemnet_modal">
+                  <div class="stb_form_modal_body">
+                    <div class="stb_form_modal_title">마케팅을 위한 개인정보 이용 및 광고성 정보 수신</div>
+                    <div class="stb_form_modal_text">마케팅을 위한 개인정보를 수집하고 이용합니다. 수집된 정보는 마케팅 외 다른 목적으로 이용되지 않으며, 서비스가 종료되거나 광고성 정보 수신을 거부하면 즉시 파기됩니다.</div>
+                    <div class="stb_form_modal_btn">
+                      <button id="stb_form_ad_modal_close" class="stb_form_modal_close_btn" data-modal="stb_form_ad_agreemnet_modal" type="button">닫기</button>
+                    </div>
+                  </div>
+                  <div class="stb_form_ad_modal_bg" data-modal="stb_form_ad_agreemnet_modal"></div>
+                </div>
+              </div>
+
+              <div class="stb_form_result" id="stb_form_result"></div>
+
+              <fieldset class="stb_form_set_submit">
+                <button type="submit" class="stb_form_submit_button" id="stb_form_submit_button">구독 신청</button>
+              </fieldset>
+            </form>
+          </div>
+
+          <p class="sub-note" id="sub-note">
+            입력하신 이메일과 선택 항목은 매거진 발송에만 사용하고 다른 목적으로 이용하거나 제3자에게 제공하지 않습니다.
+            받으신 메일 하단의 <b>수신거부</b> 링크로 언제든 구독을 해지할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- 문의 -->
     <section class="section section-contact" id="contact">
       <div class="wrap contact-grid">
@@ -931,6 +1058,7 @@
 
   <script src="data/insights.js"></script>
   <script src="app.js"></script>
+  <script type="text/javascript" src="https://resource.stibee.com/subscribe/stb_subscribe_form.js"></script>
   <script src="nav.js" defer></script>
 </body>
 </html>

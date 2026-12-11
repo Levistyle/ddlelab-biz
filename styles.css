@@ -4492,6 +4492,43 @@ select.sub-input { color-scheme: dark; }
 }
 .hub-list a:hover b { color: var(--accent-strong); }
 
+/* 뉴스레터 구독: 허브 카드 안에서도 눈에 띄게 */
+.hub-list a.hub-sub {
+  margin-bottom: 6px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(20, 104, 74, 0.2);
+}
+.hub-list a.hub-sub::before { background: var(--accent); }
+.hub-list a.hub-sub b { color: var(--accent-strong); }
+.hub-list a.hub-sub:hover { background: var(--accent-soft-2); }
+.hub-list a.hub-sub .hub-sub-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px 2px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  vertical-align: 2px;
+}
+
+/* 상단 메뉴의 구독 항목 */
+.site-nav a.nav-sub { color: var(--accent-strong); font-weight: 650; }
+.site-nav a.nav-sub:hover { background: var(--accent); color: #fff; }
+
+/* 메인 페이지 뉴스레터 섹션: 아래 문의 섹션과 구분 */
+.mag-subscribe.sub-main {
+  padding: 62px 0 66px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sub-inline-link {
+  color: #9fe0c0;
+  border-bottom: 1px solid rgba(159, 224, 192, 0.5);
+}
+.sub-inline-link:hover { color: #d8f3e5; border-bottom-color: #d8f3e5; }
+
 /* 이 페이지 목차 */
 .hub-jump {
   display: flex;
