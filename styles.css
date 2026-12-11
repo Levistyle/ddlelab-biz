@@ -4396,7 +4396,8 @@ select.sub-input { color-scheme: dark; }
   border-bottom: 1px solid var(--line);
 }
 .nav-mobile-panel a:hover { color: var(--accent); }
-.nav-mobile-panel a.nav-mobile-cta {
+.nav-mobile-panel a.nav-mobile-cta,
+.nav-mobile-panel a.nav-mobile-sub {
   color: var(--accent-strong);
   font-weight: 700;
 }
