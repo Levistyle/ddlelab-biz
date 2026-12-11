@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>매출이 빠졌을 때, 광고와 할인부터 켜기 전에 확인하는 3축 진단</title>
+      <link>https://ddlelab.com/magazine/store-sales-drop-diagnosis.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/store-sales-drop-diagnosis.html</guid>
+      <pubDate>Fri, 11 Dec 2026 10:00:00 +0900</pubDate>
+      <category>소상공인 실무</category>
+      <dc:creator>뜰랩 비즈 편집</dc:creator>
+      <description><![CDATA[매출이 줄면 손이 먼저 광고비와 할인 버튼으로 갑니다. 그 전에 동네 상권(소상공인365 점포당 월평균 매출·유동인구·업종 점포 수)과 우리 매장(결제 건수·객단가), 채널별 실마진(홀·포장·배달) 세 축을 같은 기간으로 나란히 놓고 원인을 가르는 판별 기준 수치, 비교 조건 5가지, 바꿀 것 하나만 정하는 2주 테스트 설계, 그대로 붙여넣어 쓰는 AI 3축 진단 프롬프트를 정리했습니다.]]></description>
+    </item>
 
     <item>
       <title>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 실무 보고서 사례 1호 (14쪽 PDF · 3,000행 실습 CSV · 5단계 AI 프롬프트)</title>
