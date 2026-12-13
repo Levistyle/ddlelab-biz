@@ -204,7 +204,13 @@
       });
   });
 
-  contentEl.addEventListener('input', updateCounter);
+  contentEl.addEventListener('input', function () {
+    updateCounter();
+    if (statusEl && statusEl.classList.contains('is-error')) setStatus('');
+  });
+  nickEl.addEventListener('input', function () {
+    if (statusEl && statusEl.classList.contains('is-error')) setStatus('');
+  });
   updateCounter();
   load();
 })();

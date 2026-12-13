@@ -4773,5 +4773,6 @@ select.sub-input { color-scheme: dark; }
   .comments { padding: 24px 18px 18px; border-radius: var(--radius); }
   .comments-form { padding: 16px 14px; }
   .comments-actions { flex-direction: column; align-items: stretch; }
+  .comments-note { flex: 0 0 auto; }
   .comments-actions .btn { width: 100%; }
 }
