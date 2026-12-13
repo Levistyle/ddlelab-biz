@@ -4775,4 +4775,6 @@ select.sub-input { color-scheme: dark; }
   .comments-actions { flex-direction: column; align-items: stretch; }
   .comments-note { flex: 0 0 auto; }
   .comments-actions .btn { width: 100%; }
+  /* iOS에서 입력창 포커스 시 화면이 확대되지 않도록 16px 유지 */
+  .comments input[type="text"], .comments textarea { font-size: 16px; }
 }
