@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://ddlelab.com/reports/case-01-ecommerce.html">
-  <link rel="stylesheet" href="../styles.css?v=20261211c">
+  <link rel="stylesheet" href="../styles.css?v=20261213">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
@@ -783,7 +783,41 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/case-01-ecommerce">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 동네카페 사장" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section" id="contact">
       <div class="wrap wrap-narrow">
         <div class="contact-card">
           <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
@@ -830,7 +864,7 @@
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>보고서와 연습용 데이터는 교육·실무 참고용 가상 사례이며 실존 기업의 실적이 아닙니다. 이 사이트는 방문자의 입력값을 수집하거나 저장하지 않습니다.</p>
+      <p>보고서와 연습용 데이터는 교육·실무 참고용 가상 사례이며 실존 기업의 실적이 아닙니다. 이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
       <p>© 2026 뜰랩 비즈. All rights reserved.</p>
     </div>
   </footer>
@@ -879,6 +913,7 @@
       });
     })();
   </script>
+  <script src="../comments.js" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
   <!-- End Cloudflare Web Analytics -->

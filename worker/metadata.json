@@ -1,0 +1,12 @@
+{
+  "main_module": "comments-worker.js",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "bindings": [
+    {
+      "type": "kv_namespace",
+      "name": "COMMENTS",
+      "namespace_id": "bb5d68fa2fa94f97a0303966a29ee16a"
+    }
+  ]
+}
