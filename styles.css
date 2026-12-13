@@ -4778,3 +4778,39 @@ select.sub-input { color-scheme: dark; }
   /* iOS에서 입력창 포커스 시 화면이 확대되지 않도록 16px 유지 */
   .comments input[type="text"], .comments textarea { font-size: 16px; }
 }
+
+/* ---------- 메인 첫 화면: 포트폴리오 자가진단 우선 배치 ---------- */
+.section-pf {
+  padding-top: 22px;
+  padding-bottom: 84px;
+}
+.section-pf .section-head { margin-bottom: 22px; }
+@media (max-width: 680px) {
+  .section-pf { padding-top: 16px; padding-bottom: 60px; }
+  .section-pf .section-head { margin-bottom: 16px; }
+  /* 휴대폰에서는 첫 화면 아래 진단이 한 번의 스크롤로 닿도록 미리보기 카드를 접습니다 */
+  .hero .hero-visual { display: none; }
+}
+.pf-footlink {
+  max-width: 780px;
+  margin: 22px auto 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--muted);
+  text-align: center;
+}
+.pf-footlink a { color: var(--accent-strong); font-weight: 600; }
+.pf-footlink a:hover { text-decoration: underline; }
+.pf-two-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.section .guide-card + .pf-two-grid { margin-top: 22px; }
+@media (max-width: 880px) {
+  .pf-two-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+/* 첫 화면 진단 카드와 아래 소상공인 진단 카드가 같은 톤을 유지하도록 */
+.section-pf .quiz-card { margin-top: 0; }
+#pf-feedback .service-card { box-shadow: var(--shadow-sm); }

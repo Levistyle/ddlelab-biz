@@ -815,8 +815,10 @@
       }
     });
 
-    // 정적 복사 버튼 (이메일 등)
+    // 정적 복사 버튼 (이메일 등) — portfolio.js가 같이 도는 페이지에서 두 번 묶이지 않게 표시
     Array.prototype.forEach.call(document.querySelectorAll(".copy-btn[data-copy-text]"), function (btn) {
+      if (btn.getAttribute("data-copy-bound")) return;
+      btn.setAttribute("data-copy-bound", "1");
       btn.addEventListener("click", function () { handleCopyButton(btn); });
     });
 

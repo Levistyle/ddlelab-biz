@@ -840,9 +840,18 @@
     };
   }
 
+  /* 결과 화면의 '피드백 상품 보기' 버튼은 이 페이지에 섹션이 있으면 그리로,
+     없으면 포트폴리오 진단 페이지의 피드백 섹션으로 보냅니다. */
+  function feedbackHref() {
+    if (document.getElementById("feedback")) return "#feedback";
+    if (document.getElementById("pf-feedback")) return "#pf-feedback";
+    return "portfolio.html#feedback";
+  }
+
   function renderResult() {
     var r = computeResult();
     var prompts = buildPrompts();
+    var fbHref = feedbackHref();
     var C = 2 * Math.PI * 68;
     var offset = C * (1 - r.total / 100);
     var ringClass = r.total >= 80 ? "is-high" : r.total >= 60 ? "is-mid" : "is-low";
@@ -924,7 +933,7 @@
           "<h3>점수보다 중요한 건, 고친 뒤 얼마나 달라지는지입니다</h3>" +
           "<p>혼자 고치기 어려운 장표는 1회 이메일 진단(50,000원)이나 3회 온라인 점검(150,000원)으로 맡기실 수 있습니다.</p>" +
           '<div class="cta-row">' +
-            '<a class="btn btn-primary" href="#feedback">피드백 상품 보기</a>' +
+            '<a class="btn btn-primary" href="' + fbHref + '">피드백 상품 보기</a>' +
             '<a class="btn btn-ghost" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>' +
           "</div>" +
           '<div class="restart-wrap"><button type="button" class="btn btn-text" id="pf-restart">답변 수정하기</button> ' +
@@ -1039,8 +1048,11 @@
 
   if (el.next) el.next.addEventListener("click", next);
 
-  /* 문의 카드의 이메일 복사 등 페이지 정적 복사 버튼 */
+  /* 문의 카드의 이메일 복사 등 페이지 정적 복사 버튼
+     메인(index.html)처럼 app.js가 같이 도는 페이지에서는 두 번 묶이지 않도록 표시를 남깁니다. */
   Array.prototype.forEach.call(document.querySelectorAll(".copy-btn[data-copy-text]"), function (btn) {
+    if (btn.getAttribute("data-copy-bound")) return;
+    btn.setAttribute("data-copy-bound", "1");
     btn.addEventListener("click", function () { bindCopy(btn); });
   });
 
