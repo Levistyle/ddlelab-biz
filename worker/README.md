@@ -48,7 +48,7 @@ curl -s -X POST \
 
 ## 운영 메모
 
-- 무료 한도: Workers 10만 요청/일, KV 1,000 쓰기/일 → 댓글 1건당 쓰기 2회(댓글 + 레이트리밋)로 하루 400건 이상 여유. 유료 옵션은 켜지 않습니다.
+- 무료 한도: Workers 10만 요청/일, KV 1,000 쓰기/일 → 댓글 1건당 쓰기 3회(댓글 1 + 레이트리밋 2)로 하루 300건 이상 여유. 유료 옵션은 켜지 않습니다.
 - KV 목록은 최종 일관성이라 등록 직후 GET 목록에 늦게 나타날 수 있습니다. 그래서 위젯은 POST 응답의 댓글을 즉시 목록 맨 위에 붙입니다.
 - 댓글 삭제(스팸 정리): KV 키를 직접 지웁니다.
   `curl -X DELETE ".../storage/kv/namespaces/bb5d68fa2fa94f97a0303966a29ee16a/values/<key>" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"`
