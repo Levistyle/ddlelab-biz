@@ -23,8 +23,19 @@ store-diagnosis/
 └── robots.txt
 ```
 
-외부 라이브러리, CDN, 폰트 다운로드, 분석 도구가 **없습니다**. 인터넷이 느리거나
-오프라인에서도 레이아웃과 진단 기능이 그대로 동작합니다.
+외부 라이브러리, CDN, 폰트 다운로드는 **없습니다**. 인터넷이 느리거나
+오프라인에서도 레이아웃과 진단 기능이 그대로 동작합니다. 외부 연동은 두 가지뿐입니다 —
+방문자 통계(Cloudflare Web Analytics, 쿠키리스)와 콘텐츠 댓글 API(Cloudflare Worker + KV).
+
+## 콘텐츠 댓글
+
+매거진·가이드·사례 보고서 하단에서 방문자가 **로그인 없이 닉네임(최대 20자)과 내용(최대 500자)** 만으로
+댓글을 남깁니다. 이메일·전화번호 등 개인정보는 받지 않습니다.
+
+- 프런트: `comments.js` + `styles.css`의 `.section-comments` 블록
+- 서버: `worker/comments-worker.js` → `https://ddlelab-comments.pokoh.workers.dev` (Cloudflare 무료 플랜, KV `COMMENTS`)
+- 페이지 추가 시: `<div class="comments" data-comments data-page="<슬러그>">` 블록과 `comments.js` 스크립트를 함께 넣습니다.
+- 배포·운영 방법은 `worker/README.md` 참고.
 
 ## 로컬에서 확인
 
