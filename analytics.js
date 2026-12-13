@@ -26,7 +26,8 @@
     try { return new URL(href, location.href).pathname; } catch (e) { return ""; }
   }
 
-  var FILE_EXT = /\.(pdf|csv|txt|xlsx|zip)$/i;
+  /* GA4 향상된 측정의 자동 '파일 다운로드'는 꺼 두었다(중복 집계 방지). 그래서 이 목록이 다운로드 추적의 기준이다. */
+  var FILE_EXT = /\.(pdf|csv|txt|xlsx|xls|docx|doc|pptx|ppt|hwpx|hwp|zip|7z)$/i;
   /* 복사 컨트롤: 매거진·진단(.copy-btn), 사례 보고서(.prompt-copy), 계산기([data-copy]·#loy-copy) */
   var COPY_SEL = ".copy-btn, .prompt-copy, [data-copy], #loy-copy";
   /* 계산기 결과 요약 복사 키 — AI 프롬프트가 아니라 계산 결과 복사로 구분 */
