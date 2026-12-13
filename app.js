@@ -625,6 +625,13 @@
     el.quiz.hidden = true;
     el.result.hidden = false;
 
+    // GA4: 자가진단 완료 이벤트 (analytics.js가 cta_click·file_download 등과 함께 수집)
+    try {
+      document.dispatchEvent(new CustomEvent("ddlelab:diagnosis_complete", {
+        detail: { diagnosis_type: "소상공인 5문항 무료 진단", result_type: r.type.name, score: r.total }
+      }));
+    } catch (err) {}
+
     // 점수 링 애니메이션
     requestAnimationFrame(function () {
       var ring = el.result.querySelector(".ring-fg");

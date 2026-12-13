@@ -935,6 +935,14 @@
     /* 결과 표시 */
     el.quiz.hidden = true;
     el.result.hidden = false;
+
+    /* GA4: 자가진단 완료 이벤트 */
+    try {
+      document.dispatchEvent(new CustomEvent("ddlelab:diagnosis_complete", {
+        detail: { diagnosis_type: "포트폴리오 10개 기준 자가진단", result_type: r.grade.band, score: r.total }
+      }));
+    } catch (err) {}
+
     refreshScanUI();
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
