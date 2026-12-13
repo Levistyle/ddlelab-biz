@@ -27,6 +27,10 @@
   }
 
   var FILE_EXT = /\.(pdf|csv|txt|xlsx|zip)$/i;
+  /* 복사 컨트롤: 매거진·진단(.copy-btn), 사례 보고서(.prompt-copy), 계산기([data-copy]·#loy-copy) */
+  var COPY_SEL = ".copy-btn, .prompt-copy, [data-copy], #loy-copy";
+  /* 계산기 결과 요약 복사 키 — AI 프롬프트가 아니라 계산 결과 복사로 구분 */
+  var CALC_KEYS = { margin: 1, promo: 1, ad: 1, dprice: 1 };
 
   document.addEventListener("click", function (e) {
     var el = closest(e.target, "a, button");
@@ -35,18 +39,21 @@
     var href = (el.getAttribute && el.getAttribute("href")) || "";
 
     /* 1) AI 프롬프트·진단 결과 복사 버튼 */
-    if (el.tagName === "BUTTON" && el.classList.contains("copy-btn")) {
-      var target = el.getAttribute("data-copy-target");
-      var copyValue = el.getAttribute("data-copy-text") || "";
-      if (target || copyValue.indexOf("@") === -1) {
+    var copyEl = closest(e.target, COPY_SEL);
+    if (copyEl && copyEl.tagName === "BUTTON") {
+      var target = copyEl.getAttribute("data-copy-target") || copyEl.getAttribute("data-copy") || "";
+      var copyValue = copyEl.getAttribute("data-copy-text") || "";
+      if (!target && copyValue.indexOf("@") !== -1) {
+        /* 이메일 주소 복사는 문의 채널 접점으로 집계 */
+        track("cta_click", { cta_type: "email_copy", page_path: location.pathname, link_text: label(copyEl) });
+      } else {
+        var isResult = !!CALC_KEYS[target] || copyEl.id === "loy-copy";
         track("copy_prompt", {
           page_path: location.pathname,
-          prompt_id: target || el.getAttribute("data-copy-label") || "unknown",
-          button_text: label(el)
+          copy_type: isResult ? "result" : "prompt",
+          prompt_id: target || copyEl.id || copyEl.getAttribute("data-copy-label") || "unknown",
+          button_text: label(copyEl)
         });
-      } else {
-        /* 이메일 주소 복사는 문의 채널 접점으로 집계 */
-        track("cta_click", { cta_type: "email_copy", page_path: location.pathname, link_text: label(el) });
       }
       return;
     }
