@@ -353,24 +353,25 @@
     return (b.page ? "p." + b.page + " · " : "") + short(b.title || "구간 " + (b.index + 1), 28);
   }
 
-  function sentenceIssues(f, block) {
+  function sentenceIssues(f, block, ctx) {
+    ctx = ctx || {};
     var out = [];
     var q = f.raw;
     var detail = blockHead(block);
 
-    if (f.num && f.pct && !f.base && !f.period) {
+    if (!ctx.baselineOk && f.num && f.pct && !f.base && !f.period) {
       out.push(mkIssue("nobase", block, q,
         "비율(%)만 있고 무엇과 비교한 값인지, 어느 기간인지가 없습니다. 읽는 사람은 이 숫자가 높은지 낮은지 판단할 수 없고, 면접에서는 “그게 높은 편인가요?”라는 첫 질문에서 막힙니다. (" + detail + ")",
         "같은 문장 끝에 비교 대상(전월·동월·업종 평균·상위 20%)과 분석 기간을 붙이세요. 그 기준을 고른 이유도 한 줄 붙이면 면접에서 방어가 됩니다.",
         stripEnd(q) + ". 동일 업종 평균 [00%] 대비 [±00%p]이고, 기간은 [20XX.XX~20XX.XX], 제외 기준은 [반품·테스트 주문]입니다."));
-    } else if (f.num && !f.base && !f.cause) {
+    } else if (!ctx.baselineOk && f.num && !f.base && !f.cause) {
       out.push(mkIssue("nobase", block, q,
         "숫자만 있고 비교 기준이 없습니다. 기준이 없는 수치는 채용 담당자에게 “그래서 큰 건가?”로 읽힙니다. (" + detail + ")",
         "전월·전년 동월·업종 평균·상위 20% 중 하나를 골라 같은 문장에 붙이고, 기간과 제외 조건을 각주로 남기세요.",
         stripEnd(q) + ". 비교 기준은 [전월 대비/업종 평균], 기간은 [20XX.XX~20XX.XX]이며 [반품·테스트 주문]은 제외했습니다."));
     }
 
-    if (f.num && !f.cause && !f.infer && !has(/(목표|제안|실행|계획)/, f.lower)) {
+    if (!ctx.causeOk && f.num && !f.cause && !f.infer && !has(/(목표|제안|실행|계획)/, f.lower)) {
       out.push(mkIssue("nocause", block, q,
         "수치를 제시했지만 그 숫자가 무엇을 의미하는지, 왜 그렇게 나왔는지가 없습니다. 결과를 나열한 문서로 읽히는 가장 흔한 지점입니다. (" + detail + ")",
         "결과마다 ‘사실 → 의미 → 원인 가설 → 확인할 데이터’ 네 줄로 다시 쓰세요. 확인되지 않은 원인은 가설로 남깁니다.",
@@ -378,7 +379,8 @@
     }
 
     var concreteAction = f.num && (has(RE.timing, f.lower) || has(RE.kpi, f.lower));
-    if (has(RE.action, f.lower) && !concreteAction && !(has(RE.timing, f.lower) && has(RE.kpi, f.lower))) {
+    var priorityLine = /(우선순위|순위|단계|계획|일정)/.test(f.lower) || f.len < 22;
+    if (!priorityLine && has(RE.action, f.lower) && !concreteAction && !(has(RE.timing, f.lower) && has(RE.kpi, f.lower))) {
       out.push(mkIssue("vagueaction", block, q,
         "실행 제안이 있지만 대상·시점·확인 지표가 없어 어느 회사에나 붙일 수 있는 문장입니다. 채용 담당자는 ‘내일 출근하면 뭘 할지’가 보이는 제안을 찾습니다. (" + detail + ")",
         "모든 제안을 ‘누구를 대상으로 / 언제 / 무엇을 / 어떤 지표로 확인’ 네 칸으로 다시 쓰세요. 네 칸이 다 차지 않으면 제안이 아니라 소망입니다.",
@@ -463,6 +465,10 @@
     var blockIssues = [];
     var all = [];
 
+    var ctx = {
+      baselineOk: count(RE.base, t, 99) >= 4,
+      causeOk: count(RE.cause, t, 99) >= 3 && has(RE.infer, t)
+    };
     doc.blocks.forEach(function (b) {
       var list = [];
       var ti = titleIssue(b);
@@ -480,7 +486,7 @@
           cause: has(RE.cause, s),
           infer: has(RE.infer, s)
         };
-        sentenceIssues(f, b).forEach(function (i) {
+        sentenceIssues(f, b, ctx).forEach(function (i) {
           perRule[i.rule] = (perRule[i.rule] || 0) + 1;
           if (perRule[i.rule] > 2) return;
           list.push(i);
