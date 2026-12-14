@@ -618,7 +618,7 @@
             '<a class="btn btn-ghost" href="mailto:datapd@ddlelab.com?subject=' + mailSubject + "&body=" + mailBody + '">이메일로 문의</a>' +
             '<button type="button" class="btn btn-text" id="restart-quiz">다시 진단하기</button>' +
           "</div>" +
-          '<p class="result-secondary">3회 세팅 패키지(150,000원)와 분석 대행(50만~100만 원대)은 <a href="#packages">가격·산출물 비교</a>에서 확인하실 수 있습니다. 배달앱 수수료·할인을 빼고 한 건에 얼마 남는지 계산하려면 <a href="margin-calculator.html#calculator">마진 계산기(4종)</a>를 먼저 써 보세요. 매출이 왜 빠졌는지 원인부터 가르고 싶다면 <a href="magazine/store-sales-drop-diagnosis.html">매출 하락 3축 진단</a>이 순서를 잡아 줍니다.</p>' +
+          '<p class="result-secondary">3회 세팅 패키지(150,000원)와 분석 대행(50만~100만 원대)은 <a href="/consulting.html#packages">가격·산출물 비교</a>에서 확인하실 수 있습니다. 배달앱 수수료·할인을 빼고 한 건에 얼마 남는지 계산하려면 <a href="margin-calculator.html#calculator">마진 계산기(4종)</a>를 먼저 써 보세요. 매출이 왜 빠졌는지 원인부터 가르고 싶다면 <a href="magazine/store-sales-drop-diagnosis.html">매출 하락 3축 진단</a>이 순서를 잡아 줍니다.</p>' +
         "</div>" +
       "</div>";
 
