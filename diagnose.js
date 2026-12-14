@@ -34,7 +34,7 @@
   var RE = {
     num: /(\d[\d,.]*\s*(?:%|％|퍼센트|%p|p\b|pt|건|명|개|원|만\s*원|억|천\s*원|배|위|점|일|주|개월|년|시간|회|분기))|(\d[\d,]{2,})/,
     pct: /(\d[\d,.]*\s*(?:%|％|퍼센트|%p))/,
-    base: /(대비|비교|평균|중위|전월|전년|동월|동기|전주|전일|기준|상위|하위|업계|업종|타사|경쟁사|벤치마크|목표치|예상치|직전|지난해|작년|평년|3년|5년)/,
+    base: /(대비|비교|중위|평균|전월|전년|동월|동기|전주|전일|상위\s*\d|하위\s*\d|업계\s*평균|업종\s*평균|경쟁사|벤치마크|목표치|예상치|직전|지난해|작년|평년|격차)/,
     period: /(20\d\d|\d{1,2}\s*월|\d+\s*(?:개월|주|일|시간|분기|년|개년)|최근\s*\d+|지난\s*\d+|당월|이번\s*달)/,
     metricDef: /(정의|계산식|산식|분자|분모|집계\s*기준|측정\s*기준|계산\s*방법|÷)/,
     rate: /(율|률|비율|점유)/,
@@ -44,9 +44,9 @@
     action: /(실행|적용|도입|전환|발송|캠페인|프로모션|개선안|제안|액션|우선순위|실험|테스트|운영안|리뉴얼|기획|배포|운영|개편|전개)/,
     target: /(고객|회원|사용자|구매자|방문자|타깃|대상|세그먼트|층|집단|상권|점포|매장|구독자|팔로워)/,
     timing: /(이번\s*(?:달|주|분기)|다음\s*(?:달|주|분기)|즉시|당월|내일|익일|\d+\s*(?:일|주|개월)\s*(?:내|뒤|후|안))|(상반기|하반기)/,
-    kpi: /(재구매율|전환율|유지율|리텐션|객단가|구매\s*빈도|ROAS|ROI|CAC|LTV|매출|공헌이익|영업이익|클릭률|CTR|CVR|이탈률|조회수|노출|목표\s*수치|측정|성과\s*지표|KPI)/i,
+    kpi: /(재구매율|재방문율|재구매\s*간격|전환율|유지율|리텐션|객단가|구매\s*빈도|ROAS|ROI|CAC|LTV|공헌이익|영업이익|클릭률|CTR|CVR|이탈률|조회수|목표\s*수치|성과\s*지표|KPI)/i,
     limit: /(한계|보완|다음\s*단계|추가\s*분석|향후|가정|전제|통제하지|아쉬운\s*점|제약|한계점)/,
-    contrib: /(내가|제가|본인이|직접|담당|수행|결정|설계|정의했|정의한|제안했|확정|작성했|구축했|만들었|판단했|선택했)/,
+    contrib: /(내가|제가|본인이|직접\s*(?:정의|설계|작성|구축|분석|계산|추출|만들|정리|판단)|담당|수행|결정했|결정한|설계했|정의했|정의한|제안했|확정|작성했|구축했|만들었|판단했|선택했|맡아|주도)/,
     tool: /(sql|python|파이썬|엑셀|excel|tableau|태블로|power\s*bi|pandas|numpy|scikit|sklearn|spss|sas|looker|ga4|구글\s*애널리틱스|빅쿼리|bigquery|kaggle|캐글|r\s*studio)/i,
     toolPurpose: /(로\s*(?:추출|집계|전처리|분석|시각화|계산|구축|확인)|을\s*(?:써|사용|활용)|에서\s*(?:추출|집계|불러|내려)|쿼리|모델링|학습|파이프라인)/,
     vague: /(다양한|여러\s*가지|많은|상당한|좋은|긍정적|부정적|효과적|효율적|강화|활성화|노력|최선|중요하|필요하|것으로\s*보인다|라고\s*할\s*수\s*있|의미가\s*있|큰\s*도움이|성장할\s*수|유의미)/,
@@ -163,10 +163,9 @@
     var pending = null;
     blocks.forEach(function (b) {
       var headingLike = b.sentences.length === 1 && b.text.length <= 42 && !/[.!?。%\d]/.test(b.text) &&
-        !/(다|음|함|됨|였|했|니다|었다|된다|한다)$/.test(b.text);
+        !/(다|음|함|됨|였|했|니다|었다|된다|한다)$/.test(b.text) && !RE.titleVerb.test(b.text);
       if (headingLike) {
-        if (pending && out.length) { out[out.length - 1].title = pending.text; }
-        pending = b;
+        pending = b; /* 연속된 제목 줄은 마지막 것을 다음 구간 제목으로 씁니다 */
         return;
       }
       if (pending) { b.title = pending.text; pending = null; }
@@ -204,43 +203,59 @@
     return { band: "59점 이하", label: "전면적인 구조 수정이 필요한 수준", short: "구조 수정" };
   }
 
-  function scoreDoc(doc) {
+  /* 지적(issue)에 따라 항목 점수를 깎아, 점수와 리포트가 어긋나지 않게 합니다. */
+  var PENALTY = {
+    nobase: 1.0, nocause: 0.8, vagueaction: 1.5, vague: 0.6, feeling: 0.6,
+    toolonly: 1.2, causal: 1.0, chartonly: 0.5, longsent: 0.4, titleonly: 1.0,
+    noproblem: 2.5, nometricdef: 2.0, noaction: 2.0, nocontrib: 2.0,
+    nolimit: 1.5, nosummary: 1.5, jobsignal: 1.5
+  };
+
+  function scoreDoc(doc, issues) {
     var b = doc.blocks;
     var t = doc.text.toLowerCase();
     var st = doc.stats;
     var info = doc.info || {};
-    var questions = doc.sentences.filter(function (s) { return has(RE.question, s.s); }).length;
+    var q = doc.sentences.filter(function (s) { return has(RE.question, s.s); }).length;
 
     var roleHit = 0;
     var roleWords = String(info.roleLabel || "").split(/[\s·,\/]+/).filter(function (w) { return w.length > 1; });
     roleWords.forEach(function (w) { if (t.indexOf(w.toLowerCase()) > -1) roleHit = 1; });
     var industryHit = info.industry && t.indexOf(String(info.industry).toLowerCase()) > -1 ? 1 : 0;
 
-    var fit = Math.min(4, count(RE.jobMatch, t, 4)) + roleHit + industryHit + count(RE.why, t, 2);
-    var problem = Math.min(4, count(RE.problem, t, 4)) + Math.min(3, questions) + (has(/(의사결정|판단)/, t) ? 1 : 0);
-    var metric = Math.min(3, count(RE.metricDef, t, 3)) * 1.5 + Math.min(4, count(RE.base, t, 4)) + Math.min(3, count(RE.period, t, 3)) + Math.min(2, count(RE.why, t, 2));
-    var logic = Math.min(3, count(RE.seq, t, 3)) + Math.min(3, count(/가설|검증/g, t, 3)) + Math.min(2, count(RE.prep, t, 2)) + Math.min(3, count(RE.cause, t, 3));
-    var insight = Math.min(4, count(RE.cause, t, 4)) + (has(RE.infer, t) ? 1 : 0) + Math.min(3, count(/(의미|시사점|해석|판단)/g, t, 3)) + Math.min(2, Math.round(st.numRatio * 4));
-    var action = Math.min(3, count(RE.action, t, 3)) + Math.min(2, count(RE.target, t, 2)) + Math.min(2, count(RE.timing, t, 2)) + Math.min(2, count(RE.kpi, t, 2)) + (has(/우선순위|1순위|먼저\s*실행/, t) ? 1 : 0);
-    var message = Math.min(2, count(RE.summary, t, 2)) + (b.length >= 2 && b.length <= 30 ? 1 : 0) + countTitleConclusions(b) + (titleCount(b) >= 2 ? 1 : 0);
-    var contrib = Math.min(3, count(RE.contrib, t, 3)) + toolWithPurpose(doc) + (has(RE.team, t) && has(/(역할|담당|맡)/, t) ? 1 : 0);
-    var readable = readableRaw(doc);
-    var interview = Math.min(2, count(RE.limit, t, 2)) + Math.min(2, count(RE.why, t, 2)) + Math.min(2, questions) + (has(/(예상\s*질문|면접)/, t) ? 1 : 0);
+    var raw = {};
+    raw[1] = Math.min(2, count(RE.jobMatch, t, 2)) * 1.0 + roleHit * 1.5 + industryHit * 1.5 + Math.min(2, count(RE.why, t, 2)) * 0.75;
+    raw[2] = Math.min(2, count(RE.problem, t, 2)) * 1.0 + Math.min(3, q) * 1.0 + (has(/(의사결정|판단)/, t) ? 1 : 0);
+    raw[3] = Math.min(2, count(RE.metricDef, t, 2)) * 2.0 + Math.min(3, count(RE.base, t, 3)) * 0.75 + Math.min(2, count(RE.period, t, 2)) * 0.5 + Math.min(1, count(RE.why, t, 1)) * 1.0;
+    raw[4] = Math.min(2, count(RE.seq, t, 2)) * 0.75 + Math.min(2, count(/가설|검증/g, t, 2)) * 1.0 + Math.min(2, count(RE.prep, t, 2)) * 0.75 + Math.min(2, count(RE.cause, t, 2)) * 0.75;
+    raw[5] = Math.min(3, count(RE.cause, t, 3)) * 0.75 + (has(RE.infer, t) ? 0.75 : 0) + Math.min(2, count(/(의미|시사점|해석|판단|근거)/g, t, 2)) * 0.75 + Math.min(2, Math.round(st.numRatio * 4)) * 0.75;
+    raw[6] = Math.min(2, count(RE.action, t, 2)) * 0.75 + Math.min(2, count(RE.target, t, 2)) * 0.5 + Math.min(2, count(RE.timing, t, 2)) * 1.0 + Math.min(2, count(RE.kpi, t, 2)) * 1.0 + (has(/(우선순위|1순위|먼저\s*실행)/, t) ? 1 : 0);
+    raw[7] = Math.min(2, count(RE.summary, t, 2)) * 0.75 + (b.length >= 2 && b.length <= 30 ? 0.5 : 0) + countTitleConclusions(b) * 0.75 + (titleCount(b) >= 2 ? 0.5 : 0) + (b[0] && (has(RE.num, b[0].text) || has(RE.summary, b[0].text)) ? 0.5 : 0);
+    raw[8] = Math.min(2, count(RE.contrib, t, 2)) * 1.5 + toolWithPurpose(doc) * 1.0 + (has(RE.team, t) && has(/(역할|담당|맡)/, t) ? 0.5 : 0);
+    raw[9] = readableRaw(doc);
+    raw[10] = (has(RE.limit, t) ? 2 : 0) + Math.min(1, count(RE.why, t, 1)) * 1.0 + Math.min(2, q) * 0.5 + (has(/(예상\s*질문|면접)/, t) ? 0.5 : 0);
 
-    function p(raw, target) { return clamp(Math.round(1 + 9 * Math.min(1, raw / target)), 1, 10); }
+    var TARGET = { 1: 4, 2: 4.5, 3: 6, 4: 5, 5: 5, 6: 5, 7: 3.5, 8: 3.5, 9: 8, 10: 3.5 };
 
-    return [
-      { no: 1, name: CRITERIA[0].name, short: CRITERIA[0].short, p: p(fit, 5), raw: fit },
-      { no: 2, name: CRITERIA[1].name, short: CRITERIA[1].short, p: p(problem, 6), raw: problem },
-      { no: 3, name: CRITERIA[2].name, short: CRITERIA[2].short, p: p(metric, 7), raw: metric },
-      { no: 4, name: CRITERIA[3].name, short: CRITERIA[3].short, p: p(logic, 7), raw: logic },
-      { no: 5, name: CRITERIA[4].name, short: CRITERIA[4].short, p: p(insight, 8), raw: insight },
-      { no: 6, name: CRITERIA[5].name, short: CRITERIA[5].short, p: p(action, 8), raw: action },
-      { no: 7, name: CRITERIA[6].name, short: CRITERIA[6].short, p: p(message, 5), raw: message },
-      { no: 8, name: CRITERIA[7].name, short: CRITERIA[7].short, p: p(contrib, 5), raw: contrib },
-      { no: 9, name: CRITERIA[8].name, short: CRITERIA[8].short, p: p(readable, 6), raw: readable },
-      { no: 10, name: CRITERIA[9].name, short: CRITERIA[9].short, p: p(interview, 6), raw: interview }
-    ];
+    var pen = {};
+    (issues || []).forEach(function (i) {
+      var k = i.crit;
+      pen[k] = pen[k] || {};
+      pen[k][i.rule] = (pen[k][i.rule] || 0) + 1;
+    });
+
+    return CRITERIA.map(function (c) {
+      var r = clamp(raw[c.no] / TARGET[c.no], 0, 1);
+      var p = clamp(Math.round(2 + 7 * r), 1, 10);
+      var total = 0;
+      var rules = pen[c.no] || {};
+      Object.keys(rules).forEach(function (rule) {
+        total += Math.min(2, rules[rule]) * (PENALTY[rule] || 0.6);
+      });
+      total = Math.min(total, 3.5);
+      p = clamp(p - Math.round(total), 1, 10);
+      return { no: c.no, name: c.name, short: c.short, p: p, raw: Math.round(raw[c.no] * 100) / 100, penalty: Math.round(total * 100) / 100 };
+    });
   }
 
   function titleCount(blocks) {
@@ -431,6 +446,18 @@
       "‘" + title + "’ → ‘" + title.replace(RE.titleNoun, "").trim() + "에서 [결론 한 문장]을 확인했다’ (예: ‘매출 분석’ → ‘매출은 늘었지만 재구매 고객 매출은 3분기 연속 줄었다’)");
   }
 
+  /* 제목 줄이 아니라 실제 문장(설명문)을 인용 대상으로 고릅니다. */
+  function firstRealSentence(doc) {
+    for (var i = 0; i < doc.sentences.length; i++) {
+      var s = doc.sentences[i].s;
+      if (s.length >= 24 && /[.!?。]$/.test(s)) return s;
+    }
+    for (var j = 0; j < doc.sentences.length; j++) {
+      if (doc.sentences[j].s.length >= 16) return doc.sentences[j].s;
+    }
+    return doc.sentences[0] ? doc.sentences[0].s : "";
+  }
+
   function collectIssues(doc) {
     var t = doc.text.toLowerCase();
     var blockIssues = [];
@@ -466,7 +493,7 @@
 
     var docIssues = [];
     var questions = doc.sentences.filter(function (s) { return has(RE.question, s.s); });
-    var first = doc.sentences[0] ? doc.sentences[0].s : "";
+    var first = firstRealSentence(doc);
     var last = doc.sentences.length ? doc.sentences[doc.sentences.length - 1].s : "";
 
     if (!has(RE.problem, t) && questions.length < 1) {
@@ -710,14 +737,14 @@
       url: opts.url || "",
       hasText: raw.replace(/\s/g, "").length >= 100
     };
-    doc.scored = scoreDoc(doc);
-    doc.total = doc.scored.reduce(function (a, c) { return a + c.p; }, 0);
-    doc.grade = gradeOf(doc.total);
     var res = collectIssues(doc);
     doc.docIssues = res.docIssues;
     doc.blockIssues = res.blockIssues;
     doc.allIssues = res.allIssues;
     doc.rewrites = res.rewrites;
+    doc.scored = scoreDoc(doc, res.docIssues.concat(res.allIssues || []));
+    doc.total = doc.scored.reduce(function (a, c) { return a + c.p; }, 0);
+    doc.grade = gradeOf(doc.total);
     doc.questions = buildQuestions(doc);
     doc.link = doc.url ? checkUrl(doc.url) : null;
     return doc;
@@ -1117,7 +1144,7 @@
     var docCards = doc.docIssues.map(function (i) {
       return '<article class="pd-card">' +
         '<div class="pd-card-head"><span class="pd-badge">기준 ' + i.crit + " · " + esc(CRITERIA[i.crit - 1].short) + "</span><span class=\"pd-card-title\">" + esc(i.label) + "</span></div>" +
-        (i.quote ? '<p class="pd-quote"><b>문서에서</b>“' + esc(i.quote) + "”" + (i.rule === "nolimit" || i.rule === "noaction" || i.rule === "nosummary" || i.rule === "noproblem" || i.rule === "nocontrib" || i.rule === "jobsignal" ? '<em class="pd-quote-note">이 문장 뒤로 해당 내용이 이어지지 않습니다</em>' : "") + "</p>" : "") +
+        (i.quote ? '<p class="pd-quote"><b>문서에서</b>“' + esc(i.quote) + "”" + (i.rule === "nolimit" || i.rule === "noaction" || i.rule === "nosummary" || i.rule === "noproblem" || i.rule === "nocontrib" || i.rule === "jobsignal" ? '<em class="pd-quote-note">이 문서에서 해당 내용을 찾지 못했습니다</em>' : "") + "</p>" : "") +
         '<p class="pd-why"><b>왜 약한가</b>' + esc(i.why) + "</p>" +
         '<p class="pd-fix"><b>어떻게 고치나</b>' + esc(i.fix) + "</p>" +
         "</article>";
