@@ -553,6 +553,9 @@
         "이커머스 그로스 직무에서 매주 채널별 신규 고객 획득 비용을 비교하는 일을 한다면, 이 분석은 [채널별 CAC]를 같은 기준으로 비교하는 판단 구조를 보여줍니다."));
     }
 
+    docIssues.forEach(function (i) {
+      if (/^(noproblem|nocontrib|nolimit|nosummary|noaction|jobsignal)$/.test(i.rule)) i.quote = "";
+    });
     docIssues.sort(function (a, b) { return b.weight - a.weight; });
     docIssues = docIssues.slice(0, 5);
 
@@ -1172,7 +1175,7 @@
     var docCards = doc.docIssues.map(function (i) {
       return '<article class="pd-card">' +
         '<div class="pd-card-head"><span class="pd-badge">기준 ' + i.crit + " · " + esc(CRITERIA[i.crit - 1].short) + "</span><span class=\"pd-card-title\">" + esc(i.label) + "</span></div>" +
-        (i.quote ? '<p class="pd-quote"><b>문서에서</b>“' + esc(i.quote) + "”" + (i.rule === "nolimit" || i.rule === "noaction" || i.rule === "nosummary" || i.rule === "noproblem" || i.rule === "nocontrib" || i.rule === "jobsignal" ? '<em class="pd-quote-note">이 문서에서 해당 내용을 찾지 못했습니다</em>' : "") + "</p>" : "") +
+        (i.quote ? '<p class="pd-quote"><b>문서에서</b>“' + esc(i.quote) + "”</p>" : '<p class="pd-quote is-absence"><b>문서에서</b><em>이 내용을 담은 문장이 없습니다</em></p>') +
         '<p class="pd-why"><b>왜 약한가</b>' + esc(i.why) + "</p>" +
         '<p class="pd-fix"><b>어떻게 고치나</b>' + esc(i.fix) + "</p>" +
         "</article>";
@@ -1255,7 +1258,7 @@
       "</div>" +
 
       '<div class="pd-meta">' +
-        '<span>본문 ' + st.chars.toLocaleString() + "자</span>" +
+        '<span>본문 ' + doc.text.replace(/\s/g, "").length.toLocaleString() + "자</span>" +
         '<span>' + (doc.pages > 1 ? doc.pages + "페이지" : "1개 문서") + " · " + st.blocks + "구간</span>" +
         '<span>문장 ' + st.sentences + "개 · 수치 문장 " + Math.round(st.numRatio * 100) + "%</span>" +
         '<span>진단 기준: ' + esc(infoLine) + "</span>" +

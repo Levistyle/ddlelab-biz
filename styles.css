@@ -5280,3 +5280,4 @@ select.sub-input { color-scheme: dark; }
   .pd-ba p { padding: 12px 14px; }
   .pd-result-head, .pd-result-card .result-head { grid-template-columns: 1fr; gap: 20px; }
 }
+.pd-quote.is-absence em { font-style: normal; color: var(--clay); font-weight: 600; }
