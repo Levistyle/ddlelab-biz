@@ -949,9 +949,12 @@
           pdfStatusEl.textContent = "20MB가 넘는 파일은 읽기 어렵습니다. 필요한 부분만 잘라 올려 주세요.";
           return;
         }
-        pdf = { text: "", pages: 0, name: f.name, status: "loading" };
+        pdf = { text: "", pages: 0, name: f.name, status: "loading", pagesGuess: 0 };
         pdfStatusEl.textContent = "PDF를 브라우저에서 읽는 중입니다…";
-        extractPdf(f).then(function (res) {
+        readAsBuffer(f).then(function (buf) {
+          pdf.pagesGuess = rawPageCount(buf);
+          return extractPdf(buf);
+        }).then(function (res) {
           pdf.text = res.text;
           pdf.pages = res.pages;
           pdf.status = "done";
@@ -961,10 +964,18 @@
             pdfStatusEl.textContent = "“" + f.name + "” · " + res.pages + "장 · 글자를 거의 읽지 못했습니다. 이미지로 저장된 PDF라면 본문을 복사해 붙여넣어 주세요.";
           }
         }).catch(function (e) {
-          pdf.status = "error";
-          pdfStatusEl.textContent = e && e.message === "password"
-            ? "암호가 걸린 PDF는 읽을 수 없습니다. 암호를 풀어 다시 올려 주세요."
-            : "PDF를 읽지 못했습니다. 본문을 복사해 붙여넣으면 같은 진단이 가능합니다.";
+          if (e && e.message === "password") {
+            pdf.status = "error";
+            pdfStatusEl.textContent = "암호가 걸린 PDF는 읽을 수 없습니다. 암호를 풀어 다시 올려 주세요.";
+            return;
+          }
+          if (pdf.pagesGuess > 0) {
+            pdf.status = "fallback";
+            pdfStatusEl.textContent = "“" + f.name + "” · " + pdf.pagesGuess + "장(추정)까지만 확인했습니다. 이 브라우저에서 PDF 분석 도구를 불러오지 못했습니다. 본문을 복사해 붙여넣으면 같은 진단이 가능합니다.";
+          } else {
+            pdf.status = "error";
+            pdfStatusEl.textContent = "PDF를 읽지 못했습니다. 본문을 복사해 붙여넣으면 같은 진단이 가능합니다.";
+          }
         });
       });
     }
@@ -1000,6 +1011,10 @@
       }
       if (pdf.status === "loading") {
         showError("PDF를 아직 읽는 중입니다. 조금만 기다렸다 다시 눌러 주세요.");
+        return;
+      }
+      if (pdf.status === "fallback" && !body) {
+        showError("이 브라우저에서는 PDF 본문을 읽지 못했습니다. PDF를 연 뒤 본문을 전체 선택해 복사해서 붙여넣어 주세요. 같은 진단이 나옵니다.");
         return;
       }
 
@@ -1078,6 +1093,7 @@
      PDF 텍스트 추출 (pdf.js · 실패 시 안내)
      --------------------------------------------------------- */
   var PDF_CDNS = [
+    { js: "vendor/pdfjs/pdf.min.js", worker: "vendor/pdfjs/pdf.worker.min.js" },
     { js: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", worker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" },
     { js: "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js", worker: "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js" },
     { js: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js", worker: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js" }
@@ -1119,32 +1135,55 @@
     return pdfLoading;
   }
 
-  function extractPdf(file) {
+  function readAsBuffer(file) {
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onerror = function () { reject(new Error("read")); };
-      reader.onload = function () {
-        var data = new Uint8Array(reader.result);
-        loadPdfLib().then(function (pdfjs) {
-          return pdfjs.getDocument({ data: data, isEvalSupported: false }).promise;
-        }).then(function (doc) {
-          var n = Math.min(doc.numPages, 80);
-          var jobs = [];
-          for (var i = 1; i <= n; i++) {
-            jobs.push(doc.getPage(i).then(function (page) { return page.getTextContent(); }).then(function (tc) {
-              return tc.items.map(function (it) { return it.str || ""; }).join(" ");
-            }));
-          }
-          return Promise.all(jobs).then(function (texts) {
-            resolve({ text: texts.join("\f"), pages: doc.numPages });
-          });
-        }).catch(function (err) {
-          if (err && err.name === "PasswordException") reject(new Error("password"));
-          else reject(err || new Error("parse"));
-        });
-      };
+      reader.onload = function () { resolve(reader.result); };
       reader.readAsArrayBuffer(file);
     });
+  }
+
+  /* PDF 안의 /Type /Page 개수만 세는 대체 확인 (pdf.js 실패 시) */
+  function rawPageCount(buf) {
+    try {
+      var bytes = new Uint8Array(buf);
+      var chunk = 1024 * 1024;
+      var latin = "";
+      for (var o = 0; o < bytes.length && o < chunk * 24; o += chunk) {
+        latin += String.fromCharCode.apply(null, bytes.subarray(o, Math.min(o + chunk, bytes.length)));
+      }
+      var m = latin.match(/\/Type\s*\/Page[^s]/g);
+      return m ? m.length : 0;
+    } catch (e) { return 0; }
+  }
+
+  function extractPdf(buf) {
+    var work = new Promise(function (resolve, reject) {
+      var data = new Uint8Array(buf);
+      loadPdfLib().then(function (pdfjs) {
+        return pdfjs.getDocument({ data: data, isEvalSupported: false }).promise;
+      }).then(function (doc) {
+        var n = Math.min(doc.numPages, 80);
+        var jobs = [];
+        for (var i = 1; i <= n; i++) {
+          jobs.push(doc.getPage(i).then(function (page) { return page.getTextContent(); }).then(function (tc) {
+            return tc.items.map(function (it) { return it.str || ""; }).join(" ");
+          }));
+        }
+        return Promise.all(jobs).then(function (texts) {
+          resolve({ text: texts.join("\f"), pages: doc.numPages });
+        });
+      }).catch(function (err) {
+        if (err && err.name === "PasswordException") reject(new Error("password"));
+        else reject(err || new Error("parse"));
+      });
+    });
+    /* 브라우저가 pdf.js를 못 불러오면 영원히 기다리지 않도록 상한을 둡니다 */
+    var timer = new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error("timeout")); }, 30000);
+    });
+    return Promise.race([work, timer]);
   }
 
   /* =========================================================
