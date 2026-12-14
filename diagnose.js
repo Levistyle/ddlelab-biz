@@ -380,7 +380,7 @@
 
     var concreteAction = f.num && (has(RE.timing, f.lower) || has(RE.kpi, f.lower));
     var priorityLine = /(우선순위|순위|단계|계획|일정)/.test(f.lower) || f.len < 22;
-    if (!priorityLine && has(RE.action, f.lower) && !concreteAction && !(has(RE.timing, f.lower) && has(RE.kpi, f.lower))) {
+    if (!priorityLine && !has(RE.contrib, f.lower) && has(RE.action, f.lower) && !concreteAction && !(has(RE.timing, f.lower) && has(RE.kpi, f.lower))) {
       out.push(mkIssue("vagueaction", block, q,
         "실행 제안이 있지만 대상·시점·확인 지표가 없어 어느 회사에나 붙일 수 있는 문장입니다. 채용 담당자는 ‘내일 출근하면 뭘 할지’가 보이는 제안을 찾습니다. (" + detail + ")",
         "모든 제안을 ‘누구를 대상으로 / 언제 / 무엇을 / 어떤 지표로 확인’ 네 칸으로 다시 쓰세요. 네 칸이 다 차지 않으면 제안이 아니라 소망입니다.",
