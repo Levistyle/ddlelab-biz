@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>뜰랩(ddlelab) 매거진 | 소상공인 실무 · 취준생 포트폴리오 · 기업 분석 아티클</title>
-  <meta name="description" content="가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 발행일·읽는 시간과 함께 모았습니다.">
+  <title>뜰랩(ddlelab) 매거진 | 소상공인 실무 · 취준생 포트폴리오 · 기업 분석 · AI 활용 아티클</title>
+  <meta name="description" content="가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석, AI 활용 가이드 아티클을 발행일·읽는 시간과 함께 모았습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
@@ -59,7 +59,7 @@
       "@id": "https://ddlelab.com/magazine.html#page",
       "url": "https://ddlelab.com/magazine.html",
       "name": "뜰랩(ddlelab) 매거진",
-      "description": "소상공인 실무, 취준생 포트폴리오, 기업 분석(DART) 아티클을 모은 웹 매거진.",
+      "description": "소상공인 실무, 취준생 포트폴리오, 기업 분석(DART), AI 활용 아티클을 모은 웹 매거진.",
       "inLanguage": "ko",
       "isPartOf": {
         "@id": "https://ddlelab.com/#website",
@@ -91,6 +91,18 @@
             "position": 3,
             "url": "https://ddlelab.com/guides/restaurant-cafe-review-profit.html",
             "name": "배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://ddlelab.com/magazine/store-sales-drop-diagnosis.html",
+            "name": "매출이 빠졌을 때, 광고와 할인부터 켜기 전에 확인하는 3축 진단"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://ddlelab.com/magazine/pickle-ai-guide.html",
+            "name": "피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라"
           }
         ]
       }
@@ -146,7 +158,7 @@
           글로 정리합니다. 소상공인 실무, 취준생·이직자 포트폴리오, 기업 분석 세 갈래로 나눠 올립니다.
         </p>
         <ul class="mag-stats">
-          <li>아티클 <b>5편</b></li>
+          <li>아티클 <b>6편</b></li>
           <li>새 글 <b>주 2~3편</b></li>
           <li>광고·협찬 없는 자체 편집</li>
           <li><a href="rss.xml">RSS로 구독</a></li>
@@ -155,7 +167,7 @@
         <div class="mag-controls">
           <div class="chips mag-filter" id="mag-filter" role="group" aria-label="카테고리 필터">
             <button type="button" class="chip" data-filter="all" aria-pressed="true">
-              전체 <span class="mag-filter-count">5</span>
+              전체 <span class="mag-filter-count">6</span>
             </button>
             <button type="button" class="chip" data-filter="smallbiz" aria-pressed="false">
               소상공인 실무 <span class="mag-filter-count">2</span>
@@ -169,8 +181,11 @@
             <button type="button" class="chip" data-filter="report" aria-pressed="false">
               실무 보고서 · 사례 <span class="mag-filter-count">1</span>
             </button>
+            <button type="button" class="chip" data-filter="ai" aria-pressed="false">
+              AI 활용 · 가이드 <span class="mag-filter-count">1</span>
+            </button>
           </div>
-          <p class="mag-count" id="mag-count" aria-live="polite">전체 5편</p>
+          <p class="mag-count" id="mag-count" aria-live="polite">전체 6편</p>
         </div>
       </div>
     </section>
@@ -222,6 +237,22 @@
         </div>
 
         <div class="mag-grid" id="mag-grid">
+
+          <article class="mag-card" data-cat="ai">
+            <div class="mag-card-top">
+              <span class="mag-tag" data-cat="ai">AI 활용 · 가이드</span>
+              <span class="mag-read-time">약 15분</span>
+            </div>
+            <h3><a href="magazine/pickle-ai-guide.html">피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라</a></h3>
+            <p class="mag-card-sum">
+              대답하는 AI와 일을 끝내는 AI는 마지막 30분이 다릅니다. 안전선 3법칙과 만능 지시 공식,
+              업무 8영역·일상 7영역, 그대로 복사하는 프롬프트 3선과 A5 76쪽 무료 PDF를 함께 담았습니다.
+            </p>
+            <div class="mag-card-foot">
+              <span>2026.12.14 · 무료 PDF 76쪽</span>
+              <a class="mag-more" href="magazine/pickle-ai-guide.html">읽기 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
 
           <article class="mag-card" data-cat="smallbiz">
             <div class="mag-card-top">

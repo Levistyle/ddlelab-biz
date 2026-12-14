@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라 | 뜰랩(ddlelab) 매거진</title>
+  <meta name="description" content="답을 받고 다시 정리하던 시간을 줄이는 방법. 피클에 일을 끝까지 맡기는 안전선 3법칙과 지시 공식, 업무 8가지·일상 7가지 영역, 그대로 복사하는 프롬프트 3선, A5 76쪽 무료 PDF를 한 편에 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/pickle-ai-guide.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261214d">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라">
+  <meta property="og:description" content="챗봇은 답을 주고, 피클은 일을 끝냅니다. 안전선 3법칙과 만능 지시 공식, 업무 8영역·일상 7영역, 복사해서 쓰는 프롬프트 3선과 무료 PDF 76쪽.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/pickle-ai-guide.html">
+  <meta property="og:image" content="https://ddlelab.com/assets/pickle-guide-cover.png">
+  <meta property="og:image:width" content="788">
+  <meta property="og:image:height" content="1116">
+  <meta property="og:image:alt" content="피클 AI 사용법 15가지 무료 가이드 표지">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-14">
+  <meta property="article:section" content="AI 활용 · 무료 가이드">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라">
+  <meta name="twitter:description" content="안전선 3법칙 · 만능 지시 공식 · 업무 8영역 · 일상 7영역 · 복사해서 쓰는 프롬프트 3선.">
+  <meta name="twitter:image" content="https://ddlelab.com/assets/pickle-guide-cover.png">
+  <meta name="twitter:image:alt" content="피클 AI 사용법 15가지 무료 가이드 표지">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/pickle-ai-guide.html#article",
+      "headline": "피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라",
+      "alternativeHeadline": "피클 AI 사용법 15가지: 안전선 3법칙과 만능 지시 공식, 업무 8영역·일상 7영역",
+      "description": "대답하는 AI와 일을 끝내는 AI 에이전트의 차이, 결제·대외 발송·회사 기밀을 지키는 안전선 3법칙, [대상/사이트]+[원하는 결과 형식]+[절대 멈출 조건] 지시 공식, 업무 8가지와 일상 7가지 영역, 그대로 복사하는 프롬프트 3선, A5 76쪽 무료 PDF 안내.",
+      "datePublished": "2026-12-14T22:40:00+09:00",
+      "dateModified": "2026-12-14T22:40:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "AI 활용 · 무료 가이드",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/pickle-ai-guide.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "AI 에이전트 활용",
+        "업무 자동화",
+        "프롬프트 작성법",
+        "개인정보 마스킹",
+        "생활 자동화"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/pickle-guide-cover.png",
+        "width": 788,
+        "height": 1116
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "피클 AI 활용 가이드",
+          "item": "https://ddlelab.com/magazine/pickle-ai-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "피클을 처음 켰는데 무엇부터 시켜야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계정 연결부터 하지 않아도 됩니다. 파일을 첨부하거나 글을 붙여넣는 일만으로 요약·표 변환·초안 작성은 대부분 끝납니다. 첫날은 안전선 세 줄(결제는 내가 마지막에, 대외 발송은 초안만, 회사 기밀은 마스킹)을 정해 두고, 매주 반복하는 잡무 하나를 골라 맡겨 보세요. 연결은 무엇을 연결하면 내 시간이 줄어드는지 보인 뒤에 해도 늦지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "피클은 무료로 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 글과 PDF 자료는 무료입니다. 피클 앱은 무료로 시작할 수 있지만 하루 사용량 한도가 있고, 한도에 닿으면 그날 예약한 작업은 그 회차를 건너뜁니다. 앱 안의 사용량 카드에서 오늘 쓴 비율과 초기화까지 남은 시간을 확인할 수 있으니, 숫자가 걸린 내용은 앱에 표시되는 값을 기준으로 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "회사 자료를 그대로 올려도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원본을 그대로 올리는 것은 권하지 않습니다. 고객 이름·연락처·계약 금액이 들어 있는 표는 값은 지우고 열 이름과 형식만 남겨 주세요. 회사 메일·그룹웨어·ERP 계정은 연결하지 않고, 급여·계약서·단가표 같은 원본도 올리지 않는 편이 안전합니다. 실제 판단 기준은 회사의 보안 규정이며, 이 글의 기준은 그보다 보수적으로 잡은 것입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 틀린 내용을 말하면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "숫자·날짜·출처를 먼저 의심하세요. 지시할 때 '원문에 없으면 확인 필요로 표시하고 추측하지 말 것', '모든 수치 옆에 출처와 확인일을 적을 것'을 넣어 두면 검수가 5분 안에 끝납니다. 특히 마감일과 금액은 원문에서 한 번 더 확인해야 하고, 확인되지 않은 항목은 빈칸으로 남기는 편이 그럴듯한 추정보다 안전합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+  <link rel="stylesheet" href="/brand.css?v=1">
+
+  <style>
+    .guide-hero-card {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      margin-top: 26px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .guide-hero-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 7px;
+      box-shadow: var(--shadow-md);
+    }
+    .guide-hero-card p {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .guide-hero-card b {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .guide-toc {
+      display: grid;
+      gap: 8px;
+      margin: 18px 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+    .guide-toc li {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .guide-toc li:last-child { border-bottom: none; }
+    .guide-toc b {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 620px) {
+      .guide-hero-card { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px; }
+      .guide-hero-card b { font-size: 15px; }
+      .guide-hero-card .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/index.html#dl-services">교육 · 솔루션</a><a href="/portfolio.html">포트폴리오 진단</a><a href="/magazine.html" aria-current="page">매거진 · 사례</a><div class="nav-drop"><a class="nav-drop-toggle" href="/index.html#tools">소상공인 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/margin-calculator.html">배달앱 손익 계산기 4종</a><a href="/loyalty-calculator.html">브랜드 충성도 · 5A 계산기</a><a href="/index.html#diagnosis">가게 1분 데이터 자가진단</a><a href="/guides/restaurant-cafe-review-profit.html">음식점 · 카페 실전 가이드</a></div></div><a href="/index.html#subscribe">뉴스레터 구독</a><a href="/index.html#contact">상담 · 문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/portfolio.html">무료 진단</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/index.html#dl-services">교육 · 솔루션</a><a href="/portfolio.html">포트폴리오 진단</a><a href="/magazine.html" aria-current="page">매거진 · 사례</a><a href="/index.html#tools">소상공인 도구</a><div class="dl-mobile-tools"><a href="/margin-calculator.html">배달앱 손익 계산기 4종</a><a href="/loyalty-calculator.html">브랜드 충성도 · 5A 계산기</a><a href="/index.html#diagnosis">가게 1분 데이터 자가진단</a><a href="/guides/restaurant-cafe-review-profit.html">음식점 · 카페 실전 가이드</a></div><a href="/index.html#subscribe">뉴스레터 구독</a><a href="/index.html#contact">상담 · 문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>AI 활용 · 무료 가이드</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">AI 활용 · 무료 가이드</p>
+            <h1>피클(Pickle)로<br>뭐 할 수 있는데?<br>질문하지 말고 외주를 줘라</h1>
+            <p class="lead">
+              피클(Pickle)은 답을 주는 챗봇이 아니라, 파일을 만들고 정해 둔 시간에 반복하고 연결한 서비스에서
+              일을 끝내는 AI 비서입니다. 이 글은 피클을 설치했는데 무엇부터 시킬지 모르겠는 분, 문서와 자료
+              정리에 매주 몇 시간을 쓰는 직장인, 혼자 매장과 콘텐츠를 굴리는 1인 사업자를 위해 썼습니다.
+              안전선 3법칙과 지시 공식, 업무 8가지·일상 7가지 영역, 그대로 복사하는 프롬프트 3선을 한 편에 담았습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.14</span>
+              <span>읽는 시간 약 15분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">왜 챗GPT가 아니라 '피클'인가</a></li>
+              <li><a href="#safety">안전선 3법칙과 만능 지시 공식</a></li>
+              <li><a href="#work">업무 활용 8가지 영역</a></li>
+              <li><a href="#daily">일상 활용 7가지 영역</a></li>
+              <li><a href="#prompts">복사해서 쓰는 프롬프트 3선</a></li>
+              <li><a href="#download">무료 PDF 76쪽 내려받기</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+
+        <div class="guide-hero-card">
+          <img src="../assets/pickle-guide-cover.png" width="788" height="1116" loading="eager" alt="피클 AI 사용법 15가지 무료 가이드 표지 — 업무 8장, 일상 7장, 프롬프트 25선">
+          <div>
+            <p>A5 76쪽 · 무료 PDF · 2026년 12월 초판</p>
+            <b>《피클로 뭐 할 수 있는데? — 피클 AI 사용법 15가지》</b>
+            <a class="btn btn-primary btn-sm" href="../files/pickle-practical-guide-76p.pdf" download="피클-AI-사용법-15가지-뜰랩-76p.pdf">무료 PDF 내려받기 (76쪽)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>차이는 마지막 30분에 있습니다.</strong> 챗봇은 답을 주고, 내가 복사해서 붙이고 표로 다시 만듭니다. 피클은 파일을 만들어 보관함에 남기고, 정해 둔 시간에 반복하고, 연결한 서비스에서 실제로 처리합니다.</li>
+              <li><strong>안전선 세 줄을 먼저 긋습니다.</strong> 결제는 내가 마지막에, 대외 발송·전화는 초안과 승인을 거쳐, 회사 기밀과 민감 계정은 애초에 넘기지 않습니다.</li>
+              <li><strong>지시는 세 칸으로 끝납니다.</strong> <code>[대상/사이트]</code> + <code>[원하는 결과 형식]</code> + <code>[절대 멈출 조건]</code>. 이 세 칸이 없으면 결과가 매번 달라집니다.</li>
+              <li><strong>업무 8영역, 일상 7영역이면 충분합니다.</strong> 문서·데이터·음성·메일·조사·콘텐츠·매장·전화, 그리고 브리핑·장보기·예약·민원·고정비·건강·가족. 이 15가지가 실제로 시간이 사라지는 자리입니다.</li>
+            </ul>
+            <p class="key-note">이 글은 2026년 12월의 앱 화면을 기준으로 정리했습니다. 서비스가 업데이트되면 메뉴 이름과 사용량 같은 세부 값이 달라질 수 있으니, 숫자가 걸린 내용은 앱에 표시되는 값을 따르세요.</p>
+          </div>
+
+          <h2 id="why">왜 챗GPT가 아니라 '피클'인가</h2>
+          <p class="answer-lead">대답하는 AI와 일을 끝내는 AI 에이전트는 <strong>마지막 30분을 누가 쓰느냐</strong>에서 갈립니다. 챗봇은 답을 주고, 그 답을 파일로 만들고 표에 붙이고 다시 정리하는 일은 내 몫으로 남습니다.</p>
+
+          <p>챗봇을 켜 놓고 하루를 보내면 이상하게 시간이 남지 않습니다. 요약을 받았는데 사내 보고 양식으로 다시 옮겨야 하고, 표를 받았는데 엑셀에 붙여 열 너비를 다시 맞춰야 하고, 좋은 문장을 받았는데 메일에 붙여 보내는 건 또 내 손이 필요합니다. 대화는 빨랐지만, 대화가 끝난 뒤의 일이 그대로 남아 있기 때문입니다.</p>
+          <p>피클이 다른 지점은 그 뒤입니다. 결과를 파일로 만들어 보관함에 남기고, 같은 요청을 정해 둔 시간에 반복하고, 연결해 둔 메일·일정·노션에서 실제 상태까지 바꿉니다. 문서를 계속 받는 대신 매일 보는 화면(미니앱)을 하나 만들어 달라고 할 수도 있습니다. 비유하면 검색창이 아니라 <em>일을 받아 가는 창구</em>에 가깝습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>같은 요청, 남는 일이 다르다</caption>
+              <thead>
+                <tr>
+                  <th scope="col">하는 일</th>
+                  <th scope="col">대답하는 AI에서</th>
+                  <th scope="col">일을 끝내는 AI에서</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">60장 PDF 요약</th>
+                  <td>답변으로 요약을 받고, 내가 문서로 옮겨 저장</td>
+                  <td>보고용 1장 파일을 만들어 보관함에 저장, 다음 날 다시 꺼내 씀</td>
+                </tr>
+                <tr>
+                  <th scope="row">지원사업 공고 확인</th>
+                  <td>이번 주에 알려 준 목록을 내가 다시 검색</td>
+                  <td>매주 월요일 9시에 지난주와 달라진 것만 표로 보고</td>
+                </tr>
+                <tr>
+                  <th scope="row">매출 정리</th>
+                  <td>정리 방법을 설명받고 내가 엑셀에 적용</td>
+                  <td>정제 절차와 집계표를 받아 내 파일에 적용, 반복 계산은 화면으로</td>
+                </tr>
+                <tr>
+                  <th scope="row">매장 확인 전화</th>
+                  <td>“직접 전화해 보세요”로 끝남</td>
+                  <td>영업시간·주차를 확인하고 통화 기록을 세 줄로 남김</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>다만 만능이 아니라는 점을 먼저 말해 두겠습니다. AI는 여전히 숫자와 날짜, 출처에서 틀립니다. 없던 공고를 그럴듯하게 만들고, 표의 합계를 한 줄 어긋나게 계산합니다. 그래서 이 글의 절반은 <strong>무엇을 맡기고 무엇을 내가 붙잡을지</strong>의 선을 긋는 데 할애했습니다. 그 선이 서면 피클은 편해지고, 서지 않으면 사고가 납니다.</p>
+
+          <p class="mag-quote">
+            챗봇을 잘 쓰는 사람은 질문을 잘하고,<br>일을 끝내는 사람은 지시를 잘합니다.
+          </p>
+
+          <h2 id="safety">안전선 3법칙과 만능 지시 공식</h2>
+          <p class="answer-lead">사고는 기능을 몰라서가 아니라 <strong>선을 긋지 않아서</strong> 납니다. 아래 세 문장을 기본값으로 두면, 그 뒤의 모든 지시가 오히려 편해집니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>안전선 3법칙 — 설정이 아니라 운영 규칙입니다</caption>
+              <thead>
+                <tr>
+                  <th scope="col">안전선</th>
+                  <th scope="col">왜 그어야 하나</th>
+                  <th scope="col">어떻게 지키나</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">① 결제는 내가 마지막에</th>
+                  <td>돈이 나가면 되돌리기 어렵고, 배송비·수수료가 붙으면 총액이 처음 본 금액과 달라집니다</td>
+                  <td>“장바구니까지 하고 결제 버튼은 누르지 마. 상품 금액·배송비·할인·최종 결제 예정 금액을 표로 보여 줘.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">② 대외 발송·전화는 사전 확인</th>
+                  <td>메일·문자·게시물·전화는 상대에게 남고, 내 이름으로 읽힙니다</td>
+                  <td>“초안만. 발송은 내가 한다.” 전화는 신원 고지 문구와 대본을 먼저 보고 승인한 뒤에 겁니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">③ 회사 기밀·민감 계정 분리</th>
+                  <td>사내 원본과 고객 개인정보, 은행·증권 계정은 한 번 새면 끝입니다</td>
+                  <td>사내 표는 열 이름과 형식만, 값은 마스킹. 회사 메일·그룹웨어·ERP는 연결하지 않습니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>두 번째 법칙은 특히 습관이 될 때까지 매번 붙이는 편이 좋습니다. “발송은 하지 말고 초안만”이라는 한 줄이 귀찮아서 빼는 순간, 새벽에 잘못 나간 메일을 수습하는 데 하루가 사라집니다.</p>
+
+          <h3>만능 지시 공식 — 세 칸만 채웁니다</h3>
+          <div class="src-box">
+            <p><b>[대상/사이트]</b> + <b>[원하는 결과 형식]</b> + <b>[절대 멈출 조건]</b></p>
+            <p>대상이 없으면 엉뚱한 것을 찾고, 형식이 없으면 읽기 힘든 산문이 오고, 멈출 조건이 없으면 끝까지 가 버립니다.</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>같은 요청, 다른 결과 — 무엇이 다른가</caption>
+              <thead>
+                <tr>
+                  <th scope="col">이렇게 시키면</th>
+                  <th scope="col">이렇게 돌아온다</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="is-before">“소상공인 지원사업 찾아 줘”</td>
+                  <td>일반적인 조언과 “~를 찾아보세요”라는 안내. 내가 다시 검색해야 합니다.</td>
+                </tr>
+                <tr>
+                  <td class="is-after">“소상공인365와 지자체 공고에서 이번 달 신청 가능한 지원사업을 찾아서 공고명·주관기관·마감일·지원 내용·자격·제출서류·원문 링크·확인일 열로 표를 만들어 줘. 마감 지난 것과 자격이 애매한 것은 따로 모아 이유와 함께. <b>신청은 하지 마.</b>”</td>
+                  <td>바로 훑을 수 있는 표, 걸러진 목록, 아무것도 신청하지 않은 상태.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>세 칸을 채우는 요령은 단순합니다. <b>대상</b>은 “어디서, 무엇을”까지 적고(사이트 이름, 파일 이름, 기간, 예산), <b>형식</b>은 “몇 개, 어떤 표, 몇 문장, 어떤 파일”로 적고, <b>멈출 조건</b>은 마지막에 한 줄로 붙입니다. “결제하지 마”, “발송하지 마”, “없는 정보는 추정하지 말고 확인 필요로”, “모르면 나에게 한 번만 물어봐”.</p>
+
+          <p>여기에 네 가지를 더하면 거의 틀리지 않습니다. 기준을 숫자로 적고(“최근 2주”, “예산 30만 원 이내”, “A4 1장”), 근거를 붙이게 하고(“출처 URL과 확인 날짜를 각 줄에”), 모르는 것의 처리법을 정하고(“확인되지 않으면 확인 필요라고 쓰고 추측하지 마”), 가정을 표시하게 합니다(“가정한 부분은 따로 표시해 줘”).</p>
+
+          <div class="callout">
+            <p class="callout-title">사내 원본 0줄 원칙</p>
+            <p>고객 이름과 연락처가 든 표를 그대로 올리면 그 순간 통제를 잃습니다. 대신 열 이름과 형식만 보여 주세요. “주문일(YYYY-MM-DD), 채널(문자), 금액(숫자, 원), 상태(문자)”처럼 서식을 적어 주면, 실제 값 없이도 정제 절차와 수식을 설계할 수 있습니다. 이름은 김○○, 연락처는 010-12**-**34, 주소는 시·구까지만.</p>
+          </div>
+
+          <h2 id="work">업무 활용 8가지 영역 한눈에 보기</h2>
+          <p class="answer-lead">직장인과 1인 사업자가 매주 반복하는 잡무는 결국 여덟 가지입니다. <strong>어디까지 맡기고 어디서 손을 대는지</strong>만 정해 두면, 같은 일을 두 번 설명하지 않게 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>업무 8영역 — 맡기는 일과 내가 붙잡는 것</caption>
+              <thead>
+                <tr>
+                  <th scope="col">영역</th>
+                  <th scope="col">맡기는 일</th>
+                  <th scope="col">내가 붙잡는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1. 문서·보고서·PPT</th>
+                  <td>긴 PDF 요약, 임원 보고 1장, 강의안·제안서 초안, 목차 잡기</td>
+                  <td>결론이 근거보다 세게 말해졌는지, 표 합계와 날짜</td>
+                </tr>
+                <tr>
+                  <th scope="row">2. 엑셀·CSV 정제</th>
+                  <td>문제 목록과 정제 절차, 집계표 설계, 수식을 초보자에게 설명하듯</td>
+                  <td>원본 값은 넘기지 않기, 이상한 행의 원인 확인</td>
+                </tr>
+                <tr>
+                  <th scope="row">3. 음성·타임코드</th>
+                  <td>대본을 분량에 맞게 다듬고 MP3로, 문단별 누적 타임코드</td>
+                  <td>길이, 숫자·고유명사 읽기, 파일명 정리</td>
+                </tr>
+                <tr>
+                  <th scope="row">4. 메일·캘린더·노션</th>
+                  <td>회의 전 브리핑, 마감 역산 일정, 보드 상태 갱신, 답장 초안</td>
+                  <td>발송, 외부 인원 초대, 권한 변경</td>
+                </tr>
+                <tr>
+                  <th scope="row">5. 시장 조사·공고 모니터링</th>
+                  <td>조건에 맞는 표, 마감 임박 알림, 주 1회 변화만 보고</td>
+                  <td>원문 링크와 마감일 재확인, 금액이 걸린 신청</td>
+                </tr>
+                <tr>
+                  <th scope="row">6. 콘텐츠·이미지·영상</th>
+                  <td>채널별 초안, 썸네일·삽화, 숏폼 대본과 자막 문구</td>
+                  <td>발행, 출처와 과장 표현, 내 정보 노출</td>
+                </tr>
+                <tr>
+                  <th scope="row">7. 매장 운영·미니앱</th>
+                  <td>리뷰 불만 3유형, 메뉴별 마진 화면, 고정비 달력, 리뷰 답글 초안</td>
+                  <td>실제 원가·가격 값, 하지 않은 개선을 약속하지 않기</td>
+                </tr>
+                <tr>
+                  <th scope="row">8. 업무용 전화 대행</th>
+                  <td>영업시간·주차·재고·예약 가능 시간처럼 앱에 없는 확인</td>
+                  <td>신원 고지, 대본 승인, 예약·결제에서 멈추기</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h3>영역별로 실제로 갈리는 지점</h3>
+          <ul class="article-list">
+            <li><strong>긴 PDF는 한 번에 넣지 않습니다.</strong> 60장짜리를 통째로 넣으면 앞부분만 반영되거나 중간이 빠집니다. 목차를 보고 20~30장 단위로 나눠 같은 형식으로 요약을 받고, 마지막에 “위 요약을 하나로 합치고 서로 충돌하는 숫자를 표시해 줘”라고 한 번 더 맡깁니다. 요약에는 원문 페이지 번호를 꼭 붙이게 하세요. “이 숫자 어디서 나왔냐”는 질문에 바로 답할 수 있습니다.</li>
+            <li><strong>PPT는 표와 배경에서 무너집니다.</strong> 표가 이미지로 붙으면 수정이 안 되고, 표지와 마지막 장 배경색이 빠져 흰 바탕으로 나오는 일이 흔합니다. “표는 항상 편집 가능한 기본 표, 표지·마지막 장에도 배경색, 슬라이드 마스터로 나중에 색과 폰트를 한 번에 바꿀 수 있게” — 이 세 줄을 한 번 정해 두고 계속 씁니다.</li>
+            <li><strong>데이터는 “대신 계산해 줘”보다 “고치는 절차를 줘”가 오래 남습니다.</strong> 다음 달에 같은 표가 와도 내가 직접 할 수 있게 되고, 원본이 밖으로 나가지도 않습니다. 집계표를 받았다면 합계 검산은 엑셀에 맡기고, 갑자기 0이 된 열·전월 대비 두 배로 튄 값·전체 합과 행 합의 불일치만 눈으로 확인하세요.</li>
+            <li><strong>음성은 분량을 글자 수로 계산합니다.</strong> 한국어 낭독은 보통 분당 300자 안팎이라 10분이면 3,000자입니다. 대본을 그대로 넣고 “10분으로 읽어 줘”라고 하면 늘리거나 줄이는 과정에서 문장이 망가집니다. 먼저 대본을 분량에 맞게 고치고, 그다음 소리로 만드세요. 숫자와 영문 약어는 읽는 대로 풀어 쓰게 해야 다시 만드는 일이 줄어듭니다.</li>
+            <li><strong>조사는 표로 끝내고, 확인일을 남깁니다.</strong> 보고서 형태로 받으면 읽고 나서 다시 정리해야 합니다. 열은 내가 정하고(공고명·주관기관·마감일·자격·제출서류·원문 링크·확인일), 두 번째 주기부터는 “지난주와 달라진 것만” 받습니다. 공고는 수시로 바뀌므로 확인일이 없으면 일주일 뒤 그 표를 믿을 수 없습니다.</li>
+            <li><strong>콘텐츠는 채널마다 형식을 나눕니다.</strong> 같은 제목을 블로그·스레드·브런치·카페에 복사하면 어디서도 잘 읽히지 않습니다. 한 번에 네 벌을 받되 제목과 첫 문장을 서로 다르게 만들게 하고, “없는 통계는 만들지 말고 예시라고 표시”를 꼭 넣으세요. 발행은 끝까지 내 손에 두는 편이 좋습니다.</li>
+            <li><strong>같은 계산을 세 번 했다면 미니앱입니다.</strong> 문서를 계속 받는 대신 “이 계산을 매일 쓰는 화면으로 만들어 줘”라고 하면 입력칸과 결과, 경고 기준선을 가진 작은 화면이 생깁니다. 지표를 열 개 넣으면 아무도 안 보니, “오늘 발주할 게 있나”처럼 결정 하나만 남기세요.</li>
+            <li><strong>전화는 준비가 절반입니다.</strong> 받는 사람이 AI 비서가 건 전화임을 알 수 있게 시작하고, 질문은 세 개 이내로, 예약·결제·개인정보 요구가 나오면 “담당자에게 전달하겠습니다”로 멈추게 합니다. 통화 뒤에는 확인한 것·다른 것·다음 행동 세 줄로 남겨 두세요. 같은 곳에 반복해서 거는 일은 피하는 편이 예의입니다.</li>
+          </ul>
+
+          <h2 id="daily">일상 활용 7가지 영역 한눈에 보기</h2>
+          <p class="answer-lead">업무 자동화는 결국 <strong>삶의 잡무를 줄이기 위한 것</strong>입니다. 아침에 눈뜨는 순간부터 가족을 챙기는 일까지, 하루에 흩어져 있는 반복이 일곱 가지입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>일상 7영역 — 맡기는 일과 내가 정하는 것</caption>
+              <thead>
+                <tr>
+                  <th scope="col">영역</th>
+                  <th scope="col">맡기는 일</th>
+                  <th scope="col">내가 정하는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1. 아침 브리핑</th>
+                  <td>날씨·미세먼지·일정·오늘 꼭 할 일을 6줄로, 이동이 있으면 출발 시각까지</td>
+                  <td>일정 추가·변경 여부</td>
+                </tr>
+                <tr>
+                  <th scope="row">2. 장보기·단가 비교</th>
+                  <td>후보 표, 100g당 단가, 품절 대체안, 장바구니 채우기</td>
+                  <td>최종 선택과 결제 버튼</td>
+                </tr>
+                <tr>
+                  <th scope="row">3. 여행·예약·약속</th>
+                  <td>숙소·식당 후보 비교표, 이동 시간 넣은 일정표, 중간 지점 후보</td>
+                  <td>예약 확정과 결제</td>
+                </tr>
+                <tr>
+                  <th scope="row">4. 공공기관·지원금</th>
+                  <td>자격 체크리스트, 서류 목록과 발급 기간, 상담 전 질문 3개</td>
+                  <td>본인 인증과 제출</td>
+                </tr>
+                <tr>
+                  <th scope="row">5. 구독·고정비</th>
+                  <td>정기 결제 목록, 연간 환산액, 겹치는 서비스, 해지 후보</td>
+                  <td>해지 실행과 확인</td>
+                </tr>
+                <tr>
+                  <th scope="row">6. 건강·독서</th>
+                  <td>챕터별 요약과 음성 파일, 진료 전 질문 정리, 주간 회고</td>
+                  <td>진단·약 복용 판단</td>
+                </tr>
+                <tr>
+                  <th scope="row">7. 가족·지인 챙기기</th>
+                  <td>기념일 역산 일정, 선물 후보 비교, 안부에 쓸 한 줄</td>
+                  <td>마음을 전하는 문장과 전화</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h3>일상에서 실제로 줄어드는 시간</h3>
+          <ul class="article-list">
+            <li><strong>브리핑은 짧아야 읽힙니다.</strong> 날씨 1줄, 미세먼지 1줄, 일정 3줄, 오늘 꼭 할 일 1개. 여기에 “인사말과 격려 문구는 넣지 마”를 꼭 붙이세요. 매일 같은 인사가 붙으면 브리핑이 아니라 알림이 되어 읽지 않게 됩니다. “10시 미팅”만 알려 주면 늦으니, 이동 시간을 붙여 “9시 20분 출발”까지 계산하게 합니다.</li>
+            <li><strong>가격은 표시가가 아니라 배송비 포함 총액으로 봅니다.</strong> 같은 상품도 용량이 다르면 비교가 무의미하므로 100g(100ml)당 단가를 함께 받으세요. 별점 4.8에 후기 12개보다 4.3에 후기 2,000개가 안전한 경우가 많습니다. 이 세 가지만 걸러도 “싸게 샀는데 더 비쌌다”는 후회의 대부분이 사라집니다.</li>
+            <li><strong>여행은 후보를 좁히는 일이 절반입니다.</strong> 숙소라면 역까지 도보 분, 1박 요금(세금·수수료 포함), 조식, 취소 규정을 열로 정해 두면 조사가 빨라지고 결정도 빨라집니다. 일정은 관광지 목록보다 이동 시간이 중요하니, 하루 세 곳에 이동 30분을 넘기지 않게 짜고 첫차·막차를 함께 확인합니다.</li>
+            <li><strong>지원금은 자격 체크리스트로 바꿔 읽습니다.</strong> 요건·원문 표현·내 조건과 대조·충족 여부를 표로 만들면, 해당되지 않는 공고를 접는 판단이 빨라집니다. 충족 여부가 애매한 항목은 ‘확인 필요’로 남겨 담당 기관에 물어볼 질문으로 바꾸세요. 제출 버튼은 본인이 누르는 것이 원칙입니다.</li>
+            <li><strong>고정비는 연간 환산으로 판단합니다.</strong> 월 9,900원이 1년 118,800원으로 보이면 결정이 빨라집니다. 해지는 내가 하되, 마지막 결제 영수증과 해지 완료 화면, 확인 메일은 남겨 두세요. 정기 결제는 “해지했는데 또 결제됐다”가 흔하니 다음 결제일에 한 번 더 확인합니다.</li>
+            <li><strong>읽는 일은 소리로 바꿔 이동 시간에 붙입니다.</strong> 책은 챕터별로 나눠 요약과 음성 파일을 받고, 파일명을 미리 정해 두면(<code>책제목_01.mp3</code>) 나중에 합치기도 쉽습니다. 건강은 코치가 아니라 기록자로 쓰세요. 증상·약·검사 결과 해석은 의료진의 몫이고, “병원에 물어볼 질문 5개를 정리해 줘”가 가장 유용합니다.</li>
+            <li><strong>관계는 기억에서 갈립니다.</strong> 당일 알림은 늦으니 4주 전 날짜 확인, 2주 전 후보 비교, 1주 전 주문, 3일 전 도착 확인으로 걸어 둡니다. 선물 후보에는 ‘도착 보장 주문 마감일’을 역산해 붙이게 하세요. 생일을 기억하는 것보다 늦지 않는 것이 관계에서 더 중요합니다.</li>
+          </ul>
+
+          <h2 id="prompts">바로 복사해 쓰는 맛보기 프롬프트 3선</h2>
+          <p class="answer-lead">아래 세 문장은 <strong>형식과 멈춤 조건</strong>이 이미 들어 있는 완성형입니다. 대괄호 안만 내 상황으로 바꿔 붙여넣으면 됩니다.</p>
+          <p>셋을 고른 이유가 있습니다. 하나는 업무에서 가장 자주 쓰는 요약, 하나는 매일 아침 반복되는 브리핑, 하나는 안전선을 몸에 익히는 장보기입니다. 세 번째를 먼저 써 보면 “결제 직전 멈춤”이 왜 필요한지 바로 알게 됩니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>1. 긴 PDF → 보고용 1장</h3>
+                <p>읽는 사람과 분량, 근거 표시까지 한 번에 지정합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-pdf">첨부한 PDF를 읽고 임원 보고용 1장 요약을 만들어 줘.
+구성: ① 결론 3줄 ② 근거 수치 5개(표) ③ 리스크 2개 ④ 다음 액션 3개(담당·기한 포함).
+
+조건:
+- 표는 편집 가능한 기본 표로 만들고, 이미지로 넣지 마.
+- 모든 수치 옆에 원문 페이지 번호를 적어 줘.
+- 원문에 없는 내용은 추정하지 말고 '원문 없음'으로 표시해 줘.
+- 문서가 길면 목차를 기준으로 나눠 읽고, 마지막에 하나로 합쳐 줘. 앞부분만 반영하고 끝내지 마.
+- 마지막에 '확인 필요' 항목을 따로 모아 줘.</pre>
+              <div class="prompt-byline">
+                <span>페이지 번호와 '원문 없음' 규칙을 넣어 두었습니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-pdf">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              표의 합계와 날짜만 내 눈으로 한 번 더 확인하세요. 요약이 원문보다 세게 단정하는 경우도 흔합니다.
+            </p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>2. 매일 아침 브리핑 6줄</h3>
+                <p>예약해 두면 정해진 시간에 채팅으로 쌓입니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-brief">매일 아침 [7시]에 오늘 브리핑을 6줄 이내로 보내 줘.
+① 날씨 — 최고/최저, 강수 확률, 우산 필요 여부
+② 미세먼지 — 등급과 마스크 필요 여부
+③ 일정 — 시간순으로, 이동이 필요한 일정은 출발 시각까지
+④ 오늘 꼭 끝낼 일 1개
+⑤ 어제 못 한 일이 있으면 한 줄
+⑥ 예약이나 결제가 필요한 일이 있으면 알려 줘
+
+조건:
+- 인사말과 격려 문구는 넣지 마.
+- 확인되지 않은 내용은 '확인 필요'로 표시해 줘.
+- 외출 일정이 있으면 날씨에 따라 이동 시간을 늘려서 계산해 줘.</pre>
+              <div class="prompt-byline">
+                <span>인사말을 빼야 브리핑이 알림이 되지 않습니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-brief">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              계절이 바뀌면 넣을 항목도 바뀝니다. 여름엔 우산, 겨울엔 빙판과 한파, 봄엔 미세먼지. 한 달에 한 번 문구를 손보세요.
+            </p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>3. 장보기 목록 → 장바구니 (결제 직전 멈춤)</h3>
+                <p>안전선 1법칙을 그대로 문장에 넣은 형태입니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-cart">아래 장보기 목록으로 [온라인 마트] 장바구니를 채워 줘.
+목록: [우유 1L, 계란 30구, 김치 1kg, 세제 2L, 냉동만두 2봉]
+
+조건:
+- 같은 상품이 여러 개면 용량당 단가(100g·100ml 기준)가 낮은 것으로 골라 줘.
+- 표 열: 상품명 / 수량 / 금액 / 배송비 포함 총액 / 도착 예정.
+- 품절이면 대체 후보를 1개씩 붙여 줘.
+- 장바구니까지만 하고 결제 버튼은 누르지 마.
+- 총액과, 예상보다 비싼 항목이 있으면 그 이유를 알려 줘.</pre>
+              <div class="prompt-byline">
+                <span>총액을 먼저 보면 3초에 판단할 수 있습니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-cart">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              결제는 사람이 누르는 구조를 유지하세요. “싸지면 알아서 사 줘”는 잘못 샀을 때 되돌리는 데 더 오래 걸립니다.
+            </p>
+          </div>
+
+          <p>잘 된 요청은 꼭 남기세요. 방금 쓴 문장을 파일로 저장해 보관함에 두거나, 내 메모 앱에 상황–프롬프트–결과 요약 세 줄로 적어 두면 됩니다. 세 번째 방법이 가장 오래갑니다. 도구는 바뀌어도 내 문장은 남기 때문입니다.</p>
+
+          <h2 id="download">76쪽 PDF로 한 번에 보기</h2>
+          <p class="answer-lead">이 글은 요약입니다. <strong>화면 지도와 초기 세팅, 영역별 프롬프트 25개</strong>까지 담은 A5 76쪽 PDF를 무료로 내려받아 휴대폰에 두고 보세요.</p>
+
+          <ol class="guide-toc">
+            <li><b>1부</b>첫 세팅과 안전선 3법칙 — 화면 지도, 계정 연결의 세 갈래, 사용량과 초기화 티켓, 안전선 3법칙, 실패를 줄이는 지시 공식 (4쪽~)</li>
+            <li><b>2부</b>업무 활용 8장 — 문서·보고서·PPT와 대용량 PDF, 엑셀·CSV 정제와 마스킹, 대본에서 음성 파일과 타임코드, 메일·캘린더·노션, 시장 조사와 공고 모니터링, 콘텐츠·이미지·영상, 매장 운영과 미니앱, 전화 대행의 경계 (24쪽~)</li>
+            <li><b>3부</b>일상 활용 7장 — 아침 브리핑, 장보기와 가격 비교, 여행·예약·약속, 공공기관·지원금, 구독·고정비, 건강·자기계발, 가족·지인 챙기기 (44쪽~)</li>
+            <li><b>4부</b>현실 제약 — 사이트가 막힐 때의 대처, AI가 자주 틀리는 지점과 5분 검수, 컴퓨터와 휴대폰의 역할 나누기 (57쪽~)</li>
+            <li><b>5부</b>부록 — 업무 프롬프트 15선 + 일상 프롬프트 10선, 내 프롬프트로 만드는 세 가지 (64쪽~)</li>
+          </ol>
+
+          <a class="mag-banner" href="../files/pickle-practical-guide-76p.pdf" download="피클-AI-사용법-15가지-뜰랩-76p.pdf">
+            <span class="mag-banner-body">
+              <b>《피클로 뭐 할 수 있는데? — 피클 AI 사용법 15가지》 A5 76쪽</b>
+              표지 포함 76쪽, 휴대폰으로 봐도 글씨가 작지 않게 조판했습니다. 개인 학습과 사내 공유는 자유롭게 하셔도 되고, 파일을 그대로 재판매하거나 재배포하는 것만 삼가 주세요.
+            </span>
+            <span class="mag-banner-cta">무료 PDF 내려받기 <span aria-hidden="true">↓</span></span>
+          </a>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">같이 보면 좋은 글</p>
+              <h3>매출이 빠졌을 때, 광고를 켜기 전에 확인하는 3축 진단</h3>
+              <p>조사와 모니터링을 맡겼다면, 그 숫자를 읽는 순서가 필요합니다.</p>
+            </div>
+            <a class="btn btn-primary" href="store-sales-drop-diagnosis.html">아티클 읽기</a>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>피클을 처음 켰는데 무엇부터 시켜야 하나요?</summary>
+              <p>계정 연결부터 하지 않아도 됩니다. 파일을 첨부하거나 글을 붙여넣는 일만으로 요약·표 변환·초안 작성은 대부분 끝납니다. 첫날은 안전선 세 줄(결제는 내가 마지막에, 대외 발송은 초안만, 회사 기밀은 마스킹)을 정해 두고, 매주 반복하는 잡무 하나를 골라 맡겨 보세요. 연결은 무엇을 연결하면 내 시간이 줄어드는지 보인 뒤에 해도 늦지 않습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>피클은 무료로 쓸 수 있나요?</summary>
+              <p>이 글과 PDF 자료는 무료입니다. 피클 앱은 무료로 시작할 수 있지만 하루 사용량 한도가 있고, 한도에 닿으면 그날 예약한 작업은 그 회차를 건너뜁니다. 앱 안의 사용량 카드에서 오늘 쓴 비율과 초기화까지 남은 시간을 확인할 수 있으니, 숫자가 걸린 내용은 앱에 표시되는 값을 기준으로 보세요.</p>
+            </details>
+            <details class="faq">
+              <summary>회사 자료를 그대로 올려도 되나요?</summary>
+              <p>원본을 그대로 올리는 것은 권하지 않습니다. 고객 이름·연락처·계약 금액이 들어 있는 표는 값은 지우고 열 이름과 형식만 남겨 주세요. 회사 메일·그룹웨어·ERP 계정은 연결하지 않고, 급여·계약서·단가표 같은 원본도 올리지 않는 편이 안전합니다. 실제 판단 기준은 회사의 보안 규정이며, 이 글의 기준은 그보다 보수적으로 잡은 것입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI가 틀린 내용을 말하면 어떻게 하나요?</summary>
+              <p>숫자·날짜·출처를 먼저 의심하세요. 지시할 때 '원문에 없으면 확인 필요로 표시하고 추측하지 말 것', '모든 수치 옆에 출처와 확인일을 적을 것'을 넣어 두면 검수가 5분 안에 끝납니다. 특히 마감일과 금액은 원문에서 한 번 더 확인해야 하고, 확인되지 않은 항목은 빈칸으로 남기는 편이 그럴듯한 추정보다 안전합니다.</p>
+            </details>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="../margin-calculator.html">
+              <div>
+                <span class="chip chip-static">무료 도구 · 손익 계산기 4종</span>
+                <h3>배달앱 손익 계산기 — 마진 · 프로모션 · 광고 ROAS · 배달 적정가</h3>
+                <p>매일 같은 계산을 반복한다면, 문서 대신 화면이 낫습니다. 미니앱처럼 쓰는 계산기입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="store-sales-drop-diagnosis.html">
+              <div>
+                <span class="chip chip-static">소상공인 실무</span>
+                <h3>매출이 빠졌을 때, 광고와 할인부터 켜기 전에 확인하는 3축 진단</h3>
+                <p>상권·객수·객단가·채널 마진을 같은 기간으로 대조하는 판별 기준과 2주 테스트.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/pickle-ai-guide">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 동네카페 사장" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>AI에 어디까지 맡길지<br>같이 정하고 싶다면</h2>
+          <p>업무 자동화 범위와 안전선을 함께 정리합니다. 가진 자료 한 장으로 시작할 수 있습니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="../index.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 글의 수치는 이해를 돕기 위한 가상 예시이며, 성과를 보장하지 않습니다. 외부 서비스의 지표와 메뉴 구성은 2026년 12월 확인 기준입니다. 이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261213" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

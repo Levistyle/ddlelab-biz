@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 10:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 14 Dec 2026 22:40:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라 (무료 PDF 76쪽)</title>
+      <link>https://ddlelab.com/magazine/pickle-ai-guide.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/pickle-ai-guide.html</guid>
+      <pubDate>Sun, 14 Dec 2026 22:40:00 +0900</pubDate>
+      <category>AI 활용 · 가이드</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[챗봇에게 답을 받고 다시 정리하던 시간을 줄이는 방법. 대답하는 AI와 일을 끝내는 AI 에이전트의 차이, 결제·대외 발송·회사 기밀을 지키는 안전선 3법칙, [대상/사이트]+[원하는 결과 형식]+[절대 멈출 조건] 지시 공식, 업무 8가지·일상 7가지 영역의 맡기는 일과 내가 붙잡는 것, 그대로 복사하는 프롬프트 3선, A5 76쪽 무료 PDF(업무 8장·일상 7장·프롬프트 25선)를 정리했습니다.]]></description>
+    </item>
 
     <item>
       <title>매출이 빠졌을 때, 광고와 할인부터 켜기 전에 확인하는 3축 진단</title>
