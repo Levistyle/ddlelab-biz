@@ -208,6 +208,20 @@
 <style>
 .dl-wrap{max-width:1160px;margin:auto;padding:0 28px}.dl-hero,.dl-services,.dl-insight{scroll-margin-top:100px;line-height:1.65}.dl-hero{background:#142822;color:#fff;padding:86px 0}.dl-split{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:60px}.dl-label{font-size:12px;font-weight:700;letter-spacing:.12em;color:#50775e;margin:0 0 14px}.dl-hero .dl-label{color:#a8cbb5}.dl-hero h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.055em;line-height:1.22;color:#fff;margin:0 0 24px;word-break:keep-all}.dl-hero p:not(.dl-label){font-size:18px;color:#d2e3da}.dl-actions,.dl-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}.dl-actions a{padding:12px 20px;border:1px solid #a8cbb5;border-radius:6px;color:#fff;text-decoration:none;font-weight:700}.dl-actions a:first-child{background:#d3ebbb;color:#142822}.dl-chart{border:1px solid #567266;border-radius:14px;padding:28px;background:#1c362b}.dl-chart svg{height:auto;margin:20px 0;display:block}.dl-chart small{color:#b8d0c2}.dl-steps{display:flex;justify-content:space-between;color:#d3ebbb}.dl-services{background:#f5f4ef;padding:70px 0;color:#142822}.dl-services h2,.dl-insight h2{font-size:clamp(25px,3vw,37px);line-height:1.3;letter-spacing:-.04em;margin:0 0 28px;word-break:keep-all}.dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.dl-grid article{background:#fff;border:1px solid #dce2d9;padding:28px;border-radius:10px;display:flex;flex-direction:column;align-items:flex-start}.dl-grid h3{font-size:23px;margin:0 0 8px}.dl-grid a,.dl-insight a{color:#195a40;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.dl-insight{padding:58px 0;background:#fff;color:#142822;border-bottom:1px solid #dce2d9}.dl-hero a:focus-visible,.dl-services a:focus-visible,.dl-insight a:focus-visible{outline:3px solid #b08028;outline-offset:4px}@media(max-width:760px){.dl-wrap{padding:0 20px}.dl-hero{padding:55px 0}.dl-split,.dl-grid{grid-template-columns:1fr;gap:24px}.dl-services,.dl-insight{padding:44px 0}}
 </style>
+<style id="dl-small-screen">
+@media(max-width:360px){
+.dl-split,.dl-grid{grid-template-columns:minmax(0,1fr)}
+.dl-split>*,.dl-grid>*,.dl-chart,.dl-actions a{min-width:0;max-width:100%}
+.dl-chart{padding:16px}
+.dl-hero h1{font-size:32px;overflow-wrap:anywhere}
+.dl-grid article{padding:20px;overflow-wrap:anywhere}
+#top .pd-go{min-width:0;width:100%}
+#top .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#top .pf-row,#top .sub-row,#top .pd-row3,#top .footer-cols{grid-template-columns:minmax(0,1fr)}
+#top input,#top textarea,#top select{min-width:0;max-width:100%}
+#top .wrap>*{min-width:0;max-width:100%}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#top">본문으로 바로가기</a>
