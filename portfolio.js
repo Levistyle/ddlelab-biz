@@ -637,7 +637,7 @@
       '<p class="pf-scan-line"><b>글자 밀도</b> ' + escapeHtml(d.note) + (s.imagePages ? " 글자가 거의 없는 장표 " + s.imagePages + "장." : "") + "</p>" +
       '<ul class="pf-chips">' + chips + "</ul>" +
       warn +
-      '<p class="pf-scan-note">이 스캔은 문서에 그 단어가 있는지만 확인합니다. 내용의 질이나 문장의 설득력은 판단하지 않으니, 정확한 진단은 아래 AI 프롬프트나 유료 피드백으로 확인하세요.</p>' +
+      '<p class="pf-scan-note">이 스캔은 문서에 그 단어가 있는지만 확인합니다. 내용의 질이나 문장의 설득력은 판단하지 않으니, 정확한 진단은 위의 붙여넣기 즉시 진단이나 아래 AI 프롬프트로 확인하세요.</p>' +
       '<div class="pf-upload-slot"></div></div>';
     mountUpload(area.querySelector(".pf-upload-slot"));
   }
@@ -931,10 +931,10 @@
 
         '<div class="result-cta">' +
           "<h3>점수보다 중요한 건, 고친 뒤 얼마나 달라지는지입니다</h3>" +
-          "<p>혼자 고치기 어려운 장표는 1회 이메일 진단(50,000원)이나 3회 온라인 점검(150,000원)으로 맡기실 수 있습니다.</p>" +
+          "<p>이 진단은 전부 무료입니다. 본문을 붙여넣는 즉시 진단을 쓰면 어느 페이지의 어느 문장이 왜 약한지, 고친 문장 예시와 면접 압박 질문까지 바로 받을 수 있습니다.</p>" +
           '<div class="cta-row">' +
-            '<a class="btn btn-primary" href="' + fbHref + '">피드백 상품 보기</a>' +
-            '<a class="btn btn-ghost" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>' +
+            '<a class="btn btn-primary" href="#pf-start">붙여넣기로 더 정확히 진단</a>' +
+            '<a class="btn btn-ghost" href="#pf-comments">써 본 소감 댓글로 남기기</a>' +
           "</div>" +
           '<div class="restart-wrap"><button type="button" class="btn btn-text" id="pf-restart">답변 수정하기</button> ' +
           '<button type="button" class="btn btn-text" id="pf-reset">처음부터 다시 진단</button></div>' +
