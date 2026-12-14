@@ -964,6 +964,7 @@
             pdfStatusEl.textContent = "“" + f.name + "” · " + res.pages + "장 · 글자를 거의 읽지 못했습니다. 이미지로 저장된 PDF라면 본문을 복사해 붙여넣어 주세요.";
           }
         }).catch(function (e) {
+          try { window.PD_LAST_PDF_ERR = (e && e.name ? e.name + ":" : "") + (e && e.message) + " | lib=" + (typeof window.pdfjsLib) + " | guess=" + pdf.pagesGuess; } catch (e2) {}
           if (e && e.message === "password") {
             pdf.status = "error";
             pdfStatusEl.textContent = "암호가 걸린 PDF는 읽을 수 없습니다. 암호를 풀어 다시 올려 주세요.";
