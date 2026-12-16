@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ddlelab.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://ddlelab.com/magazine.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -73,6 +73,30 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://ddlelab.com/reports/case-02-local-store.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ddlelab.com/files/case-02-local-store-report.pdf</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ddlelab.com/files/case-02-local-store-sample.csv</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ddlelab.com/files/case-02-local-store-prompts.txt</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ddlelab.com/files/case01-ecommerce-promotion-report.pdf</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
@@ -91,9 +115,9 @@
     <priority>0.6</priority>
   </url>
   <url><loc>https://ddlelab.com/about.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ddlelab.com/education.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ddlelab.com/solutions.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ddlelab.com/store-diagnosis.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ddlelab.com/education.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ddlelab.com/solutions.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ddlelab.com/store-diagnosis.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://ddlelab.com/consulting.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://ddlelab.com/contact.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
 </urlset>

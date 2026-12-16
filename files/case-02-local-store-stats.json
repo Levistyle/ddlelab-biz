@@ -1,0 +1,291 @@
+{
+  "rows": 943,
+  "customers": 690,
+  "cols": 22,
+  "total": {
+    "paid": 17657900,
+    "price": 19094900,
+    "discount": 1437000,
+    "discount_rate": 7.5,
+    "contrib": 6921910,
+    "contrib_rate": 39.2,
+    "orders": 943
+  },
+  "months": {
+    "9": {
+      "orders": 241,
+      "paid": 4708400,
+      "discount": 163400,
+      "discount_rate": 3.4,
+      "contrib": 2179970,
+      "contrib_rate": 46.3,
+      "delivery_share": 52.1,
+      "reviews": 46,
+      "avg_rating": 4.57,
+      "review_rate": 19.1,
+      "low_reviews": 14
+    },
+    "10": {
+      "orders": 350,
+      "paid": 6565900,
+      "discount": 526300,
+      "discount_rate": 7.4,
+      "contrib": 2642810,
+      "contrib_rate": 40.3,
+      "delivery_share": 58.3,
+      "reviews": 92,
+      "avg_rating": 4.64,
+      "review_rate": 26.3,
+      "low_reviews": 25
+    },
+    "11": {
+      "orders": 352,
+      "paid": 6383600,
+      "discount": 747300,
+      "discount_rate": 10.5,
+      "contrib": 2099130,
+      "contrib_rate": 32.9,
+      "delivery_share": 68.3,
+      "reviews": 122,
+      "avg_rating": 4.8,
+      "review_rate": 34.7,
+      "low_reviews": 17
+    }
+  },
+  "channels": {
+    "매장": {
+      "orders": 293,
+      "paid": 5259200,
+      "share": 29.8,
+      "contrib": 3400200,
+      "contrib_share": 49.1,
+      "contrib_rate": 64.7,
+      "discount_rate": 0.9,
+      "per_order": 11605,
+      "avg_paid": 17949
+    },
+    "포장": {
+      "orders": 93,
+      "paid": 1758400,
+      "share": 10.0,
+      "contrib": 1009910,
+      "contrib_share": 14.6,
+      "contrib_rate": 57.4,
+      "discount_rate": 2.6,
+      "per_order": 10859,
+      "avg_paid": 18908
+    },
+    "배민": {
+      "orders": 285,
+      "paid": 5530900,
+      "share": 31.3,
+      "contrib": 1394420,
+      "contrib_share": 20.1,
+      "contrib_rate": 25.2,
+      "discount_rate": 11.2,
+      "per_order": 4893,
+      "avg_paid": 19407
+    },
+    "쿠팡이츠": {
+      "orders": 177,
+      "paid": 3312000,
+      "share": 18.8,
+      "contrib": 706920,
+      "contrib_share": 10.2,
+      "contrib_rate": 21.3,
+      "discount_rate": 13.2,
+      "per_order": 3994,
+      "avg_paid": 18712
+    },
+    "요기요": {
+      "orders": 95,
+      "paid": 1797400,
+      "share": 10.2,
+      "contrib": 410460,
+      "contrib_share": 5.9,
+      "contrib_rate": 22.8,
+      "discount_rate": 7.3,
+      "per_order": 4321,
+      "avg_paid": 18920
+    }
+  },
+  "delivery_total": {
+    "paid": 10640300,
+    "share": 60.3,
+    "contrib": 2511800,
+    "contrib_share": 36.3,
+    "contrib_rate": 23.6
+  },
+  "low_reviews": {
+    "total": 56,
+    "types": [
+      {
+        "type": "양이 적다",
+        "n": 19,
+        "pct": 33.9,
+        "top_channel": "배민",
+        "night_share": 73.7
+      },
+      {
+        "type": "배달 지연",
+        "n": 14,
+        "pct": 25.0,
+        "top_channel": "배민",
+        "night_share": 64.3
+      },
+      {
+        "type": "포장 눅눅·식은 음식",
+        "n": 11,
+        "pct": 19.6,
+        "top_channel": "배민",
+        "night_share": 90.9
+      },
+      {
+        "type": "가격 대비 아쉬움",
+        "n": 10,
+        "pct": 17.9,
+        "top_channel": "요기요",
+        "night_share": 60.0
+      },
+      {
+        "type": "대기·응대가 느림",
+        "n": 2,
+        "pct": 3.6,
+        "top_channel": "매장",
+        "night_share": 100.0
+      }
+    ]
+  },
+  "reviews_total": 260,
+  "rating_all": 4.7,
+  "review_rate_all": 27.6,
+  "cohort": {
+    "매장": {
+      "customers": 185,
+      "d21_obs": 152,
+      "d21": 36.8,
+      "d60_obs": 76,
+      "d60": 60.5
+    },
+    "포장": {
+      "customers": 70,
+      "d21_obs": 55,
+      "d21": 20.0,
+      "d60_obs": 25,
+      "d60": 36.0
+    },
+    "배달 3사": {
+      "customers": 435,
+      "d21_obs": 312,
+      "d21": 17.0,
+      "d60_obs": 105,
+      "d60": 35.2
+    },
+    "배민": {
+      "customers": 220,
+      "d60_obs": 58,
+      "d60": 37.9
+    },
+    "쿠팡이츠": {
+      "customers": 140,
+      "d60_obs": 29,
+      "d60": 34.5
+    },
+    "요기요": {
+      "customers": 75,
+      "d60_obs": 18,
+      "d60": 27.8
+    }
+  },
+  "second_order_gap": {
+    "customers_with_2plus": 212,
+    "median": 18,
+    "within21": 136,
+    "within21_third": 25,
+    "within21_rate": 18.4,
+    "over21": 76,
+    "over21_third": 13,
+    "over21_rate": 17.1
+  },
+  "discount_cohort": {
+    "0%": {
+      "n": 73,
+      "obs": 32,
+      "d60": 50.0
+    },
+    "1~9%": {
+      "n": 345,
+      "obs": 150,
+      "d60": 42.0
+    },
+    "10% 이상": {
+      "n": 220,
+      "obs": 3,
+      "d60": 0.0
+    }
+  },
+  "review_after": {
+    "3~4점": {
+      "obs": 38,
+      "rate": 18.4
+    },
+    "5점": {
+      "obs": 99,
+      "rate": 25.3
+    }
+  },
+  "slot_orders": {
+    "점심": 267,
+    "오후": 85,
+    "저녁": 394,
+    "야간": 197
+  },
+  "low_by_slot": {
+    "점심": 11,
+    "오후": 4,
+    "저녁": 23,
+    "야간": 18
+  },
+  "low_by_channel": {
+    "매장": 6,
+    "포장": 3,
+    "배민": 26,
+    "쿠팡이츠": 12,
+    "요기요": 9
+  },
+  "delivery_slot": {
+    "점심": 119,
+    "오후": 41,
+    "저녁": 237,
+    "야간": 160
+  },
+  "cross_tab": {
+    "매장": {
+      "obs": 76,
+      "n21_count": 46,
+      "n21_later": 16,
+      "n21_later_rate": 34.8,
+      "y21_count": 30,
+      "y21_later": 30,
+      "y21_later_rate": 100.0
+    },
+    "배달": {
+      "obs": 105,
+      "n21_count": 86,
+      "n21_later": 18,
+      "n21_later_rate": 20.9,
+      "y21_count": 19,
+      "y21_later": 19,
+      "y21_later_rate": 100.0
+    }
+  },
+  "orders_per_customer": {
+    "all": 1.37,
+    "매장첫주문": 1.64,
+    "배달첫주문": 1.26
+  },
+  "new_vs_repeat": {
+    "신규": 690,
+    "재방문": 253
+  }
+}

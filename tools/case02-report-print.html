@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>데이터 분석 실무 사례 2호 — 별점은 올랐는데 단골은 늘지 않았다</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #1b2a24; background: #fff;
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 9.9pt; line-height: 1.62; word-break: keep-all;
+  }
+  h1, h2, h3, h4 { color: #0f2e24; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #1f6b4f; }
+  h3 { font-size: 11.6pt; margin: 16px 0 6px; }
+  h4 { font-size: 10.4pt; margin: 12px 0 4px; color: #1f6b4f; }
+  p { margin: 0 0 8px; }
+  small { font-size: 8.6pt; color: #5d6f66; }
+  .page { page-break-after: always; }
+  section { page-break-inside: auto; }
+  h2 { page-break-after: avoid; }
+  h3, h4 { page-break-after: avoid; }
+  table { page-break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  .key, .note, .warn, .kpi { page-break-inside: avoid; }
+  .foot { page-break-before: avoid; }
+  .eyebrow { font-size: 8.6pt; font-weight: 700; letter-spacing: .12em; color: #1f6b4f; text-transform: uppercase; margin-bottom: 6px; }
+  .cover { padding-top: 40mm; }
+  .cover h1 { font-size: 26pt; line-height: 1.28; }
+  .cover .lead { font-size: 11.4pt; color: #33463c; margin-top: 14px; }
+  .cover .meta { margin-top: 26px; font-size: 9.2pt; color: #5d6f66; }
+  .kpi { display: flex; gap: 8px; margin-top: 26px; }
+  .kpi div { flex: 1; border: 1px solid #cfe2d7; border-radius: 8px; padding: 10px 12px; background: #f6fbf8; }
+  .kpi span { display: block; font-size: 8.4pt; color: #5d6f66; }
+  .kpi b { display: block; font-size: 13.5pt; color: #0f2e24; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9pt; }
+  caption { caption-side: top; text-align: left; font-size: 8.6pt; color: #5d6f66; padding-bottom: 4px; }
+  th, td { border-bottom: 1px solid #e3ece7; padding: 5px 7px; text-align: left; vertical-align: top; }
+  thead th { background: #f2f8f4; font-size: 8.6pt; color: #4a5f55; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td, tr.total th { background: #eaf5ee; font-weight: 700; }
+  .key { border: 1px solid #cfe2d7; background: #f6fbf8; border-radius: 8px; padding: 12px 14px; margin: 10px 0 14px; }
+  .key ol { margin: 0; padding-left: 18px; }
+  .key li { margin-bottom: 6px; }
+  .note { border-left: 3px solid #1f6b4f; background: #f1f8f3; padding: 9px 12px; border-radius: 6px; font-size: 9.2pt; margin: 10px 0 12px; }
+  .warn { border-left: 3px solid #c98b2e; background: #fdf7ea; padding: 9px 12px; border-radius: 6px; font-size: 9.2pt; margin: 10px 0 12px; }
+  .two { display: flex; gap: 14px; }
+  .two > div { flex: 1; }
+  .foot { margin-top: 10px; font-size: 8.2pt; color: #7a8b82; border-top: 1px solid #e3ece7; padding-top: 6px; }
+  ul, ol { margin: 0 0 8px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<section class="page cover">
+  <p class="eyebrow">뜰랩(ddlelab) · 데이터 분석 실무 사례 2호</p>
+  <h1>별점은 올랐는데,<br>단골은 늘지 않았다</h1>
+  <p class="lead">
+    동네 식당 온기국수(가상)의 3개월 주문 943건·리뷰 260건을<br>
+    채널 실마진 · 리뷰 유형 · 첫 주문 코호트로 다시 읽은 실무 보고서
+  </p>
+  <div class="kpi">
+    <div><span>매출 (9월 → 11월)</span><b>+35.6%</b></div>
+    <div><span>공헌이익 (9월 → 11월)</span><b>-3.7%</b></div>
+    <div><span>별점 (9월 → 11월)</span><b>4.57 → 4.80</b></div>
+  </div>
+  <div class="kpi">
+    <div><span>배달 3사 매출 비중</span><b>60.3%</b></div>
+    <div><span>배달 3사 이익 비중</span><b>36.3%</b></div>
+    <div><span>D+60 재주문율</span><b>매장 60.5% / 배달 35.2%</b></div>
+  </div>
+  <p class="meta">
+    2026년 12월 16일 · 뜰랩(ddlelab)<br>
+    데이터 기준: 2026-09-01 ~ 2026-11-29, 주문 943건, 고객 690명<br>
+    연습용 데이터·AI 프롬프트: ddlelab.com/reports/case-02-local-store.html
+  </p>
+  <p class="foot">이 보고서의 매장·수치·고객은 교육과 실무 연습을 위해 설계한 가상 시나리오이며, 실존 매장의 실적이나 실제 고객 데이터가 아닙니다.</p>
+</section>
+
+<!-- 1. 요약 -->
+<section>
+  <h2>1. 핵심 요약</h2>
+  <div class="key">
+    <ol>
+      <li><b>매출은 배달이 끌어올렸고, 남는 돈은 줄었습니다.</b> 9월 470만 8천 원 → 11월 638만 4천 원(+35.6%)이지만 공헌이익은 217만 9천 원 → 209만 9천 원으로 3.7% 줄었습니다. 배달 3사가 매출의 60.3%, 공헌이익의 36.3%입니다.</li>
+      <li><b>별점 4.80은 리뷰 이벤트가 만든 숫자였습니다.</b> 리뷰 46건 → 122건(2.65배), 별점 4.57 → 4.80. 그런데 3~4점 리뷰는 14 → 25 → 17건으로 줄지 않았고, 56건 중 41건(73.2%)이 저녁·야간 주문이었습니다.</li>
+      <li><b>단골이 되는지는 첫 주문 채널이 갈랐습니다.</b> 매장 첫 방문 고객의 D+60 재주문율 60.5%, 배달 첫 주문 고객은 35.2%. 21일 안에 다시 오지 않은 배달 고객 86명 중 60일 안에 돌아온 사람은 18명(20.9%)뿐이었습니다.</li>
+    </ol>
+  </div>
+
+  <table>
+    <caption>표 1. 3개월 요약</caption>
+    <thead>
+      <tr><th>구분</th><th class="num">9월</th><th class="num">10월</th><th class="num">11월</th><th class="num">합계</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>주문 건수</td><td class="num">241</td><td class="num">350</td><td class="num">352</td><td class="num">943</td></tr>
+      <tr><td>실결제액(원)</td><td class="num">4,708,400</td><td class="num">6,565,900</td><td class="num">6,383,600</td><td class="num">17,657,900</td></tr>
+      <tr><td>실할인율</td><td class="num">3.4%</td><td class="num">7.4%</td><td class="num">10.5%</td><td class="num">7.5%</td></tr>
+      <tr><td>공헌이익(원)</td><td class="num">2,179,970</td><td class="num">2,642,810</td><td class="num">2,099,130</td><td class="num">6,921,910</td></tr>
+      <tr><td>공헌이익률</td><td class="num">46.3%</td><td class="num">40.3%</td><td class="num">32.9%</td><td class="num">39.2%</td></tr>
+      <tr><td>배달 3사 매출 비중</td><td class="num">52.1%</td><td class="num">58.3%</td><td class="num">68.3%</td><td class="num">60.3%</td></tr>
+      <tr><td>리뷰 건수</td><td class="num">46</td><td class="num">92</td><td class="num">122</td><td class="num">260</td></tr>
+      <tr><td>별점 평균</td><td class="num">4.57</td><td class="num">4.64</td><td class="num">4.80</td><td class="num">4.70</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <b>10월과 11월을 따로 봐야 합니다.</b> 9월 대비 11월만 보면 “매출이 늘었는데 이익이 조금 줄었다”로 끝납니다. 10월 대비 11월은 할인율을 7.4% → 10.5%로 올렸는데 매출 -2.8%, 공헌이익 -20.6%였습니다. 할인을 더 얹어도 매출이 따라오지 않는 구간에 들어선 것입니다.
+  </div>
+  <p class="foot">사례 매장: 주거지 골목의 국수·분식집 ｜ 홀 12석 ｜ 배달 3사(배민·쿠팡이츠·요기요) + 포장 ｜ 하루 평균 약 10건</p>
+</section>
+
+<!-- 2. 방법 -->
+<section>
+  <h2>2. 분석 프로세스와 데이터 설계</h2>
+  <h3>2-1. 프로세스 5단계</h3>
+  <table>
+    <thead><tr><th style="width:12%">단계</th><th style="width:40%">하는 일</th><th>이 사례에서 답한 것</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>질문을 하나로 좁힌다</td><td>“배달이 늘면 남는 돈도 늘었나” → 매출이 아니라 공헌이익으로 확인</td></tr>
+      <tr><td>2</td><td>데이터를 설계한다</td><td>주문 1건마다 채널·할인·수수료·배달비·리뷰·첫 주문 여부를 붙임</td></tr>
+      <tr><td>3</td><td>정제한다</td><td>취소·중복·직원 주문을 빼고, 리뷰 없는 주문은 분석별로 분모에서 제외</td></tr>
+      <tr><td>4</td><td>세 관점으로 나눠 본다</td><td>채널 실마진 → 리뷰 유형 → 첫 주문 코호트</td></tr>
+      <tr><td>5</td><td>처방과 검증을 붙인다</td><td>바꿀 것 하나, 2주 지표, 중단 기준</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2-2. 데이터 설계 — 주문 1건에 붙인 22개 컬럼</h3>
+  <table>
+    <thead><tr><th style="width:16%">묶음</th><th style="width:42%">컬럼</th><th>연습 포인트</th></tr></thead>
+    <tbody>
+      <tr><td>주문 식별</td><td>주문번호 · 주문일 · 주문시각 · 시간대</td><td>월별·시간대별로 묶어 피크 확인</td></tr>
+      <tr><td>채널</td><td>채널</td><td>매장 · 포장 · 배민 · 쿠팡이츠 · 요기요</td></tr>
+      <tr><td>고객</td><td>고객ID · 고객구분</td><td>‘신규’ 690건이 각 고객의 첫 주문</td></tr>
+      <tr><td>매출</td><td>정가 · 할인액 · 리뷰이벤트원가 · 실결제액</td><td>실할인율 = 할인액 ÷ 정가</td></tr>
+      <tr><td>비용</td><td>재료원가 · 포장부자재비 · 중개수수료 · 결제수수료 · 점주배달비 · 공헌이익</td><td>공헌이익을 직접 다시 계산해 검산</td></tr>
+      <tr><td>리뷰</td><td>별점 · 리뷰불만유형</td><td>미작성은 리뷰 없음, 5점은 불만 유형 없음</td></tr>
+      <tr><td>재방문</td><td>첫주문채널 · D+21재주문여부 · D+60재주문여부</td><td>미관측은 분모에서 제외</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2-3. 정제 규칙 — 1,004건에서 61건을 뺐습니다</h3>
+  <table>
+    <thead><tr><th style="width:34%">빼는 주문</th><th class="num" style="width:14%">건수</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>취소·환불</td><td class="num">24</td><td>매출이 잡히지 않아 채널 비교를 흐립니다.</td></tr>
+      <tr><td>중복 결제</td><td class="num">9</td><td>같은 주문이 POS와 정산서에 두 번 들어온 경우입니다.</td></tr>
+      <tr><td>직원·테스트 주문</td><td class="num">15</td><td>금액은 잡히지만 고객이 아니므로 재방문 계산에서 빼야 합니다.</td></tr>
+      <tr><td>정산 취소(배달앱)</td><td class="num">13</td><td>배달 완료 후 취소된 건으로 수수료만 남습니다.</td></tr>
+      <tr class="total"><td>합계</td><td class="num">61</td><td>1,004 − 61 = 943건</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>리뷰 없는 주문은 빼지 않고 표시만 했습니다.</b> 별점 ‘미작성’은 리뷰 분석의 분모에서만 빠지고 매출·마진 분석에는 남습니다. 리뷰를 남긴 고객만 남기고 데이터를 자르면 매출이 실제보다 작아지고 공헌이익률이 왜곡됩니다.
+  </div>
+  <p class="foot">배달앱 수수료·배달비는 계산 구조를 보여 주기 위한 가상의 정산 요율입니다. 실제 판단은 계약서와 정산서 요율로 다시 계산해야 합니다.</p>
+</section>
+
+<!-- 3. 채널 실마진 -->
+<section>
+  <h2>3. 분석 ① 채널별 실마진 — 매출 60%, 이익 36%</h2>
+  <table>
+    <caption>표 2. 채널별 실마진 (2026년 9~11월 943건)</caption>
+    <thead>
+      <tr><th>채널</th><th class="num">주문</th><th class="num">실결제액</th><th class="num">매출 비중</th><th class="num">공헌이익</th><th class="num">이익 비중</th><th class="num">실마진율</th><th class="num">건당 순이익</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>매장</td><td class="num">293</td><td class="num">5,259,200</td><td class="num">29.8%</td><td class="num">3,400,200</td><td class="num">49.1%</td><td class="num">64.7%</td><td class="num">11,605</td></tr>
+      <tr><td>포장</td><td class="num">93</td><td class="num">1,758,400</td><td class="num">10.0%</td><td class="num">1,009,910</td><td class="num">14.6%</td><td class="num">57.4%</td><td class="num">10,859</td></tr>
+      <tr><td>배민</td><td class="num">285</td><td class="num">5,530,900</td><td class="num">31.3%</td><td class="num">1,394,420</td><td class="num">20.1%</td><td class="num">25.2%</td><td class="num">4,893</td></tr>
+      <tr><td>쿠팡이츠</td><td class="num">177</td><td class="num">3,312,000</td><td class="num">18.8%</td><td class="num">706,920</td><td class="num">10.2%</td><td class="num">21.3%</td><td class="num">3,994</td></tr>
+      <tr><td>요기요</td><td class="num">95</td><td class="num">1,797,400</td><td class="num">10.2%</td><td class="num">410,460</td><td class="num">5.9%</td><td class="num">22.8%</td><td class="num">4,321</td></tr>
+      <tr class="total"><td>배달 3사</td><td class="num">557</td><td class="num">10,640,300</td><td class="num">60.3%</td><td class="num">2,511,800</td><td class="num">36.3%</td><td class="num">23.6%</td><td class="num">4,509</td></tr>
+      <tr><td>전체</td><td class="num">943</td><td class="num">17,657,900</td><td class="num">100%</td><td class="num">6,921,910</td><td class="num">100%</td><td class="num">39.2%</td><td class="num">7,340</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>매출 비중과 이익 비중의 간격이 가장 큰 곳은 배달 3사 — <b>24.0%p</b>.</li>
+    <li>매장 1건 11,605원 vs 배달 1건 4,509원. 배달 1건은 매장의 38.9%, <b>배달 2.6건이 매장 1건만큼</b> 남깁니다.</li>
+    <li>평균 할인율은 매장 0.9%, 포장 2.6%, 배민 11.2%, 쿠팡이츠 13.2%, 요기요 7.3%. 배달 건당 순이익 4,509원에서 할인율 5%p는 건당 900원 남짓이 그대로 사라지는 일입니다.</li>
+  </ul>
+  <h4>처방의 출발점</h4>
+  <p>배달을 줄이는 것이 답이 아닙니다. 배달 주문은 전체의 59%이고 저녁·야간 매출의 대부분을 차지합니다. 답은 <b>배달 1건이 남기는 돈을 올리는 것</b> — 객단가를 올리는 세트 구성과 할인 상한 고정입니다.</p>
+  <p class="foot">우리 가게 숫자로 확인: 뜰랩(ddlelab) 배달앱 손익 계산기 4종 (ddlelab.com/margin-calculator.html)</p>
+</section>
+
+<!-- 4. 리뷰 -->
+<section>
+  <h2>4. 분석 ② 별점이 오른 이유 — 좋아져서가 아닙니다</h2>
+  <p>10월 15일부터 배달 주문에 리뷰 이벤트(리뷰 작성 시 만두 2개, 원가 900원)를 붙였습니다. 그 뒤 별점과 리뷰 수가 함께 올랐습니다. 여기서 멈추면 “입소문이 좋아졌다”고 결론 내기 쉽습니다.</p>
+  <table>
+    <caption>표 3. 월별 리뷰</caption>
+    <thead><tr><th>구분</th><th class="num">9월</th><th class="num">10월</th><th class="num">11월</th></tr></thead>
+    <tbody>
+      <tr><td>주문 건수</td><td class="num">241</td><td class="num">350</td><td class="num">352</td></tr>
+      <tr><td>리뷰 건수</td><td class="num">46</td><td class="num">92</td><td class="num">122</td></tr>
+      <tr><td>리뷰 작성률</td><td class="num">19.1%</td><td class="num">26.3%</td><td class="num">34.7%</td></tr>
+      <tr><td>별점 평균</td><td class="num">4.57</td><td class="num">4.64</td><td class="num">4.80</td></tr>
+      <tr><td>3~4점 리뷰</td><td class="num">14</td><td class="num">25</td><td class="num">17</td></tr>
+      <tr><td>3~4점 비중</td><td class="num">30.4%</td><td class="num">27.2%</td><td class="num">13.9%</td></tr>
+    </tbody>
+  </table>
+  <p>3~4점 리뷰의 절대 건수는 줄지 않았습니다. 별점이 오른 것은 불만이 사라져서가 아니라 <b>5점 리뷰가 훨씬 많이 쌓여서</b>입니다. 3~4점 비중이 30.4% → 13.9%로 떨어진 것은 분모가 커진 결과입니다.</p>
+
+  <table>
+    <caption>표 4. 3~4점 리뷰 56건의 불만 유형 (전체 리뷰 260건의 21.5%)</caption>
+    <thead><tr><th>불만 유형</th><th class="num">건수</th><th class="num">비중</th><th>많이 나온 채널</th><th class="num">저녁·야간</th></tr></thead>
+    <tbody>
+      <tr><td>양이 적다</td><td class="num">19</td><td class="num">33.9%</td><td>배민</td><td class="num">73.7%</td></tr>
+      <tr><td>배달 지연</td><td class="num">14</td><td class="num">25.0%</td><td>배민</td><td class="num">64.3%</td></tr>
+      <tr><td>포장 눅눅·식은 음식</td><td class="num">11</td><td class="num">19.6%</td><td>배민</td><td class="num">90.9%</td></tr>
+      <tr><td>가격 대비 아쉬움</td><td class="num">10</td><td class="num">17.9%</td><td>요기요</td><td class="num">60.0%</td></tr>
+      <tr><td>대기·응대가 느림</td><td class="num">2</td><td class="num">3.6%</td><td>매장</td><td class="num">100%</td></tr>
+      <tr class="total"><td>합계</td><td class="num">56</td><td class="num">100%</td><td>배달 47건(83.9%)</td><td class="num">41건(73.2%)</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>시간대 탓이 아니라 채널의 문제입니다.</b> 배달 주문의 71.3%가 저녁·야간이라 3~4점 리뷰가 그 시간대에 몰려 보입니다. 같은 시간대 안에서 비율을 보면 저녁·야간 배달 397건 중 35건(8.8%), 점심·오후 배달 160건 중 12건(7.5%)으로 거의 같습니다. 반면 채널로 나누면 배달 8.4%(557건 중 47건) vs 매장 2.0%(293건 중 6건)입니다.
+  </div>
+  <p class="foot">별점으로 알 수 없는 것: 리뷰를 남기지 않은 72.4%의 만족도, 그리고 맛·서비스가 실제로 좋아졌는지.</p>
+</section>
+
+<!-- 5. 재방문 -->
+<section>
+  <h2>5. 분석 ③ 단골을 가른 것 — 첫 주문 채널과 21일</h2>
+  <table>
+    <caption>표 5. 첫 주문 채널별 재주문율 (신규 고객 690명)</caption>
+    <thead><tr><th>첫 주문 채널</th><th class="num">고객</th><th class="num">D+21 관측</th><th class="num">D+21 재주문</th><th class="num">D+60 관측</th><th class="num">D+60 재주문</th></tr></thead>
+    <tbody>
+      <tr><td>매장</td><td class="num">185</td><td class="num">152</td><td class="num">36.8%</td><td class="num">76</td><td class="num">60.5%</td></tr>
+      <tr><td>포장</td><td class="num">70</td><td class="num">55</td><td class="num">20.0%</td><td class="num">25</td><td class="num">36.0%</td></tr>
+      <tr><td>배달 3사</td><td class="num">435</td><td class="num">312</td><td class="num">17.0%</td><td class="num">105</td><td class="num">35.2%</td></tr>
+      <tr><td>· 배민</td><td class="num">220</td><td class="num">—</td><td class="num">—</td><td class="num">58</td><td class="num">37.9%</td></tr>
+      <tr><td>· 쿠팡이츠</td><td class="num">140</td><td class="num">—</td><td class="num">—</td><td class="num">29</td><td class="num">34.5%</td></tr>
+      <tr><td>· 요기요</td><td class="num">75</td><td class="num">—</td><td class="num">—</td><td class="num">18</td><td class="num">27.8%</td></tr>
+    </tbody>
+  </table>
+  <p>매장 첫 주문과 배달 첫 주문의 D+60 재주문율 차이는 <b>25.3%p</b>, D+21은 <b>19.8%p</b>(36.8% vs 17.0%)입니다. 고객당 주문 수는 매장 첫 주문 1.64건, 배달 첫 주문 1.26건입니다.</p>
+
+  <div class="two">
+    <div>
+      <table>
+        <caption>표 6. 21일 미재주문 → 60일 재주문</caption>
+        <thead><tr><th>첫 채널</th><th class="num">D+21 없음</th><th class="num">D+60 재주문</th></tr></thead>
+        <tbody>
+          <tr><td>배달 3사</td><td class="num">86</td><td class="num">18 (20.9%)</td></tr>
+          <tr><td>매장</td><td class="num">46</td><td class="num">16 (34.8%)</td></tr>
+        </tbody>
+      </table>
+      <p>배달 고객은 첫 3주를 넘기면 5명 중 4명이 그대로 사라집니다. 재방문을 만들려면 <b>첫 주문 직후 3주</b>가 승부처입니다.</p>
+    </div>
+    <div>
+      <table>
+        <caption>표 7. 리뷰 후 30일 내 재주문</caption>
+        <thead><tr><th>리뷰 별점</th><th class="num">관측</th><th class="num">30일 내 재주문</th></tr></thead>
+        <tbody>
+          <tr><td>3~4점</td><td class="num">38</td><td class="num">7 (18.4%)</td></tr>
+          <tr><td>5점</td><td class="num">99</td><td class="num">25 (25.3%)</td></tr>
+        </tbody>
+      </table>
+      <p>차이는 6.9%p. 표본이 38건이라 단정하기는 이릅니다. 그래서 <b>답글 + 14일 쿠폰</b>을 2주 테스트로 확인합니다.</p>
+    </div>
+  </div>
+  <div class="note"><b>“배달 고객은 원래 단골이 안 된다”는 말은 이 데이터로 할 수 없습니다.</b> 첫 주문 채널은 고객이 스스로 고른 것이 아니라 그날의 상황(배달 앱 할인, 시간, 날씨)이 섞인 결과입니다. 관측 기간이 3개월이라 D+60을 볼 수 없는 고객도 많습니다.</div>
+  <p class="foot">관측 건수를 함께 적는 이유: 미관측을 분모에 넣으면 배달 D+60 재주문율이 8.5%로, 매장은 14.6%로 낮아져 실제보다 차이가 커 보입니다.</p>
+</section>
+
+<!-- 6. 처방 -->
+<section>
+  <h2>6. Before → After 실무 처방</h2>
+  <table>
+    <thead><tr><th style="width:16%">지금 하는 일</th><th style="width:30%">왜 효과가 없었나</th><th style="width:28%">바꿀 일</th><th>2주 뒤 확인</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>리뷰 이벤트로 별점 올리기</td>
+        <td>별점 4.57 → 4.80, 리뷰 2.65배. 그런데 배달 첫 주문 고객의 60일 재주문율은 35.2%에 머물렀습니다.</td>
+        <td>3~4점 리뷰 전부에 유형별 답글 + 첫 주문 14일차 재주문 쿠폰(원가 900원)</td>
+        <td>답글률 100%, 쿠폰 사용률, D+21 재주문율 17.0% → 22%</td>
+      </tr>
+      <tr>
+        <td>배달 매출 비중 늘리기</td>
+        <td>배달 매출 60.3%인데 공헌이익 36.3%. 배달 1건 4,509원은 매장 1건(11,605원)의 38.9%입니다.</td>
+        <td>배달 전용 세트(국수+사이드+음료)로 객단가 3,000원 올리고, 배달 할인 상한 15% 고정</td>
+        <td>배달 건당 순이익 5,500원, 배달 실마진율 23.6% → 26%</td>
+      </tr>
+      <tr>
+        <td>3~4점 리뷰에 일괄 사과 답글</td>
+        <td>56건 중 41건(73.2%)이 저녁·야간, 33.9%가 ‘양이 적다’. 한 문장으로 답하면 다음에 뭘 바꿀지가 남지 않습니다.</td>
+        <td>유형별로 나눠 담당을 정합니다. 양 → 사이드 추가 옵션, 지연 → 저녁 피크 주문 한도, 눅눅 → 통기 용기·조리 순서</td>
+        <td>유형별 3~4점 건수, 저녁 피크 평균 출고 시간, 재주문율</td>
+      </tr>
+      <tr>
+        <td>매출만 보고 할인 키우기</td>
+        <td>11월 할인율 10.5%로 올렸는데 매출 -2.8%, 공헌이익 -20.6%였습니다.</td>
+        <td>채널별 손익분기 할인율을 먼저 계산하고, 그 위로는 프로모션을 열지 않습니다</td>
+        <td>채널별 실마진율, 할인 후 건당 순이익, 프로모션 중단 기준</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2주 테스트 설계</h3>
+  <table>
+    <tbody>
+      <tr><th style="width:20%">가설</th><td>배달로 처음 온 고객에게 14일차 재주문 쿠폰을 보내면 D+21 재주문율이 오른다</td></tr>
+      <tr><th>대상</th><td>배달 3사 첫 주문 고객, 주 25~30명 (2주간 약 55명)</td></tr>
+      <tr><th>바꿀 것</th><td>하나 — 14일차 쿠폰(사이드 무료, 원가 900원). 나머지 운영은 그대로</td></tr>
+      <tr><th>기준선</th><td>D+21 재주문율 17.0%, 배달 건당 순이익 4,509원</td></tr>
+      <tr><th>성공 기준</th><td>D+21 재주문율 22% 이상(＋5%p), 쿠폰 사용 고객의 건당 순이익 4,000원 이상</td></tr>
+      <tr><th>중단 기준</th><td>재주문율이 3%p도 오르지 않거나, 쿠폰 사용 주문의 건당 순이익이 3,500원 아래로 떨어지면 중단</td></tr>
+      <tr><th>측정</th><td>같은 기간 쿠폰을 받지 않은 고객(전월 동일 주차)과 비교. 표본이 작으므로 3%p 차이는 판단하지 않습니다</td></tr>
+    </tbody>
+  </table>
+  <p class="foot">네 가지를 한꺼번에 바꾸면 무엇이 효과가 있었는지 알 수 없습니다. 가장 비용이 작은 것부터 2주 동안 하나만 돌립니다.</p>
+</section>
+
+<!-- 7. 연습 -->
+<section>
+  <h2>7. 연습용 데이터와 AI 프롬프트</h2>
+  <h3>7-1. 파일</h3>
+  <ul>
+    <li><b>연습용 CSV</b> — ddlelab.com/files/case-02-local-store-sample.csv (943행 · 22컬럼, UTF-8)</li>
+    <li><b>AI 프롬프트</b> — ddlelab.com/files/case-02-local-store-prompts.txt (0~5단계, 단계별 기준값 포함)</li>
+    <li><b>웹 보고서</b> — ddlelab.com/reports/case-02-local-store.html (Before→After 표, 댓글 창 포함)</li>
+  </ul>
+  <h3>7-2. 세 단계로 따라 하기</h3>
+  <ol>
+    <li><b>채널 표부터.</b> 채널별 실결제액·공헌이익 합계로 비중을 냅니다. 배달 3사 60.3% / 36.3%가 나오면 같은 출발점입니다.</li>
+    <li><b>첫 주문 코호트.</b> 고객구분 ‘신규’만 남기고 첫주문채널별 D+60 Y 비율(미관측 제외). 60.5% vs 35.2%.</li>
+    <li><b>리뷰 유형.</b> 별점 ‘미작성’ 제외, 3~4점만 남겨 리뷰불만유형 피벗. 56건, 1위 ‘양이 적다’ 33.9%.</li>
+  </ol>
+  <table>
+    <caption>표 8. 검산용 기준값</caption>
+    <thead><tr><th>확인 항목</th><th class="num">값</th></tr></thead>
+    <tbody>
+      <tr><td>주문 · 고객</td><td class="num">943건 · 690명</td></tr>
+      <tr><td>실결제액 / 공헌이익</td><td class="num">17,657,900원 / 6,921,910원</td></tr>
+      <tr><td>전체 실마진율</td><td class="num">39.2%</td></tr>
+      <tr><td>배달 3사 매출 비중 / 이익 비중</td><td class="num">60.3% / 36.3%</td></tr>
+      <tr><td>매장 첫 주문 D+60</td><td class="num">60.5% (관측 76명)</td></tr>
+      <tr><td>배달 첫 주문 D+60</td><td class="num">35.2% (관측 105명)</td></tr>
+      <tr><td>3~4점 리뷰</td><td class="num">56건 (리뷰 260건의 21.5%)</td></tr>
+      <tr><td>저녁·야간 3~4점 리뷰</td><td class="num">41건 (73.2%)</td></tr>
+      <tr><td>리뷰 후 30일 재주문 (3~4점 / 5점)</td><td class="num">18.4% / 25.3%</td></tr>
+    </tbody>
+  </table>
+  <h3>7-3. AI에 붙여넣는 순서</h3>
+  <ol>
+    <li>CSV를 올리고 “행 수와 컬럼 22개를 그대로 알려 줘”로 읽힘을 확인합니다.</li>
+    <li>1단계 월별 손익 → 2단계 채널 실마진 → 3단계 리뷰 유형 → 4단계 첫 주문 코호트 → 5단계 액션 플랜. 같은 대화에서 이어서 진행합니다.</li>
+    <li>숫자가 기준값과 다르면 “방금 계산을 첨부한 CSV로 다시 해 줘. 컬럼 이름은 파일에 있는 그대로 쓰고, 결과 표와 해석만 보여 줘.”를 붙입니다.</li>
+  </ol>
+  <p class="foot">이 매장은 하루 10건 남짓 주문하는 작은 가게라 금액 자체는 크지 않습니다. 그래서 모든 판단을 비율(실마진율·재주문율·비중)로 합니다. 매출 규모가 10배인 매장에 같은 구조를 적용해도 결론이 유지되는지 확인하는 것이 이 연습의 목적입니다.</p>
+</section>
+
+<!-- 8. 한계와 출처 -->
+<section>
+  <h2>8. 이 보고서의 한계와 출처</h2>
+  <h3>한계</h3>
+  <ul>
+    <li>사례 매장과 모든 수치·고객은 교육·실무 연습을 위해 설계한 가상 시나리오입니다. 실존 매장의 실적이 아닙니다.</li>
+    <li>관측 기간이 3개월이라 D+60을 볼 수 없는 고객이 많습니다. 재주문율은 관측된 고객만의 비율입니다.</li>
+    <li>첫 주문 채널은 고객이 스스로 고른 것에 날씨·시간·할인 같은 상황이 섞인 결과입니다. 채널과 재방문의 관계를 인과로 단정할 수 없습니다.</li>
+    <li>배달앱 중개수수료·결제수수료·점주 부담 배달비는 계산 구조를 보여 주기 위한 가상의 요율입니다. 실제 판단은 계약서와 정산서 요율로 다시 계산해야 합니다.</li>
+    <li>리뷰 260건 중 3~4점은 56건입니다. 유형별 비중은 참고 수준이고, 유형 간 우열을 가르는 데 쓰기에는 표본이 작습니다.</li>
+  </ul>
+  <h3>출처·이용</h3>
+  <ul>
+    <li>뜰랩(ddlelab) 데이터 분석 실무 사례 2호 — https://ddlelab.com/reports/case-02-local-store.html</li>
+    <li>연습용 데이터·프롬프트는 개인 학습과 수업 자료로 자유롭게 쓸 수 있습니다. 인용할 때는 출처(뜰랩(ddlelab), 데이터 분석 실무 사례 2호)를 밝혀 주세요.</li>
+    <li>문의: 카카오톡 오픈채팅 https://open.kakao.com/o/shuRn7Zi · datapd@ddlelab.com</li>
+  </ul>
+  <p class="foot">© 2026 뜰랩(ddlelab). 이 문서는 무료 배포용 요약 보고서입니다.</p>
+</section>
+
+</body>
+</html>
