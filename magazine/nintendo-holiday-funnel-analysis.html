@@ -10,7 +10,7 @@
   <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
   <link rel="canonical" href="https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html">
   <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
-  <link rel="stylesheet" href="../styles.css?v=20261214a">
+  <link rel="stylesheet" href="../styles.css?v=20261217a">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
@@ -18,19 +18,20 @@
   <meta property="og:title" content="롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?">
   <meta property="og:description" content="광고는 '2만 원대부터', 화면은 '8만 3,000원'. 둘 다 사실인데 클릭은 늘고 구매는 남지 않는 이유를 기획전 20종의 가격 분포와 퍼널 지표로 풀었습니다.">
   <meta property="og:url" content="https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html">
-  <meta property="og:image" content="https://ddlelab.com/assets/og-cover.png">
+  <meta property="og:image" content="https://ddlelab.com/images/nintendo-holiday-og.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="닌텐도 연말특가 광고와 기획전 가격의 간격 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:image:alt" content="광고 2만 원대 vs 실제 6~8만 원대 — 닌텐도 연말특가 퍼널 분석 | 뜰랩(ddlelab) 매거진">
   <meta property="og:locale" content="ko_KR">
   <meta property="article:published_time" content="2026-12-16">
-  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-17">
   <meta property="article:section" content="데이터 분석 · 마케팅">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?">
   <meta name="twitter:description" content="기획전 게임 20종 중 2만 원대는 2종, 본편은 1종. 광고-랜딩 간격이 퍼널을 비트는 구조.">
-  <meta name="twitter:image" content="https://ddlelab.com/assets/og-cover.png">
-  <meta name="twitter:image:alt" content="닌텐도 연말특가 광고와 기획전 가격의 간격 | 뜰랩(ddlelab) 매거진">
+  <meta name="twitter:image" content="https://ddlelab.com/images/nintendo-holiday-og.png">
+  <meta name="twitter:image:alt" content="광고 2만 원대 vs 실제 6~8만 원대 — 닌텐도 연말특가 퍼널 분석 | 뜰랩(ddlelab) 매거진">
 
   <script type="application/ld+json">
 {
@@ -60,7 +61,7 @@
       "headline": "롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원? — 광고와 랜딩 사이에서 퍼널이 어긋나는 자리",
       "description": "닌텐도 연말특가 광고의 '2만 원대부터'와 기획전 실제 가격을 나란히 놓고, 기획전 게임 20종의 가격 분포, 앞단 지표(클릭률·설치 단가)와 끝단 지표(구매 전환·ROAS·잔존)의 간격, 기대 불일치가 전환율로 나타나는 자리, 캠페인 점검 5단계와 AI 퍼널 진단 프롬프트를 정리했습니다.",
       "datePublished": "2026-12-16T22:40:00+09:00",
-      "dateModified": "2026-12-16T22:40:00+09:00",
+      "dateModified": "2026-12-17T02:20:00+09:00",
       "inLanguage": "ko",
       "articleSection": "데이터 분석 · 마케팅",
       "mainEntityOfPage": "https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html",
@@ -91,7 +92,7 @@
       ],
       "image": {
         "@type": "ImageObject",
-        "url": "https://ddlelab.com/assets/og-cover.png",
+        "url": "https://ddlelab.com/images/nintendo-holiday-og.png",
         "width": 1200,
         "height": 630
       }
@@ -229,6 +230,13 @@
     <section class="section article-section" id="article">
       <div class="wrap article-wrap article-wrap--mag">
         <div class="article-body article-body--mag">
+
+          <figure class="mag-fig">
+            <img src="../images/nintendo-holiday-og.png" width="1200" height="630" decoding="async" alt="광고 문구는 '2만 원대부터'인데 기획전 실제 가격은 6~8만 원대. 기획전 게임 20종 중 2만 원대는 2종, 6~8만 원대는 10종이며, 광고 이미지에 크게 걸린 젤다의 전설 시간의 오카리나는 83,000원입니다. 그 사이에서 클릭률·앱 설치 같은 앞단 지표는 오르고 전환율·리텐션 같은 끝단 지표는 남지 않는 흐름을 세 단계로 그린 그림.">
+            <figcaption>
+              <b>이 글의 문제의식을 한 장으로 요약한 그림</b>입니다. 왼쪽은 광고가 한 말과 기획전이 보여 준 가격, 오른쪽은 그 간격이 퍼널의 어느 지점에서 손실로 바뀌는지를 나타냅니다. 가격은 2026년 12월 16일 기획전 화면 기준입니다.
+            </figcaption>
+          </figure>
 
           <div class="key-box" id="summary">
             <h2>핵심 요약</h2>
