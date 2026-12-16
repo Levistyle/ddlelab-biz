@@ -1631,6 +1631,24 @@ ol.article-list li { padding-left: 30px; }
 .callout-title { margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--gold); }
 .callout p { margin: 0; font-size: 14px; line-height: 1.75; color: #5c4b23; }
 
+/* 확인 시점·범위 안내 상자 (매거진 글 상단·하단) */
+.article-notice {
+  margin: 0 0 30px;
+  padding: 18px 20px 18px 18px;
+  background: #f7f9f8;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.article-notice-title { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; color: var(--accent-strong); }
+.article-notice p { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+.article-notice p + p { margin-top: 9px; }
+.article-notice--ref { margin: 34px 0 10px; background: #fbfcfb; border-left-color: var(--line-strong); }
+@media (max-width: 640px) {
+  .article-notice { padding: 16px 16px 16px 15px; }
+  .article-notice p { font-size: 13px; }
+}
+
 .article-cta {
   display: flex;
   align-items: center;
