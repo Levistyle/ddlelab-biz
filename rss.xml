@@ -9,12 +9,12 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 16:30:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
 
     <item>
-      <title>별점은 올랐는데 단골은 늘지 않았다 — 동네 식당 리뷰·재방문 분석 (실무 보고서 사례 2호 · 943행 연습 CSV · 5단계 AI 프롬프트)</title>
+      <title>별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호</title>
       <link>https://ddlelab.com/reports/case-02-local-store.html</link>
       <guid isPermaLink="true">https://ddlelab.com/reports/case-02-local-store.html</guid>
       <pubDate>Wed, 16 Dec 2026 10:30:00 +0900</pubDate>
@@ -34,7 +34,7 @@
     </item>
 
     <item>
-      <title>매출이 빠졌을 때, 광고와 할인부터 켜기 전에 확인하는 3축 진단</title>
+      <title>매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단</title>
       <link>https://ddlelab.com/magazine/store-sales-drop-diagnosis.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/store-sales-drop-diagnosis.html</guid>
       <pubDate>Fri, 11 Dec 2026 10:00:00 +0900</pubDate>
@@ -44,7 +44,7 @@
     </item>
 
     <item>
-      <title>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 실무 보고서 사례 1호 (14쪽 PDF · 3,000행 실습 CSV · 5단계 AI 프롬프트)</title>
+      <title>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</title>
       <link>https://ddlelab.com/reports/case-01-ecommerce.html</link>
       <guid isPermaLink="true">https://ddlelab.com/reports/case-01-ecommerce.html</guid>
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
@@ -54,7 +54,7 @@
     </item>
 
     <item>
-      <title>AI 시대, 데이터 분석가가 재무제표와 DART 사업보고서를 읽어야 하는 이유</title>
+      <title>지원 회사 재무제표, DART 사업보고서 2개로 3년 추세 읽기</title>
       <link>https://ddlelab.com/magazine/dart-financial-analysis.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/dart-financial-analysis.html</guid>
       <pubDate>Tue, 08 Dec 2026 23:10:00 +0900</pubDate>
@@ -64,7 +64,7 @@
     </item>
 
     <item>
-      <title>차트는 예쁜데 왜 떨어질까? 채용 담당자를 설득하는 포트폴리오의 3가지 기준</title>
+      <title>차트는 예쁜데 서류에서 떨어지는 데이터 분석 포트폴리오 — 문제 정의·비교 기준·실행 제안 3가지</title>
       <link>https://ddlelab.com/magazine/portfolio-3-criteria.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/portfolio-3-criteria.html</guid>
       <pubDate>Tue, 08 Dec 2026 22:40:00 +0900</pubDate>
@@ -74,7 +74,7 @@
     </item>
 
     <item>
-      <title>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면</title>
+      <title>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면 — 채널별 실마진과 별점 3~4점 리뷰 분석</title>
       <link>https://ddlelab.com/guides/restaurant-cafe-review-profit.html</link>
       <guid isPermaLink="true">https://ddlelab.com/guides/restaurant-cafe-review-profit.html</guid>
       <pubDate>Mon, 07 Dec 2026 10:05:00 +0900</pubDate>
