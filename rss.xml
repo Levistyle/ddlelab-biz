@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Thu, 17 Dec 2026 04:20:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>데이터 분석 순서와 보고서 작성 순서는 원래 다르다 — 민토 피라미드·SCQA로 다시 짜는 보고서</title>
+      <link>https://ddlelab.com/magazine/analysis-vs-report-order.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/analysis-vs-report-order.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0900</pubDate>
+      <category>취준생 · 포트폴리오</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[분석은 아래에서 위로(Bottom-up), 보고는 위에서 아래로(Top-down). 분석할 때는 머릿속에 논리가 완벽했는데 막상 PPT로 옮기면 앞뒤가 안 맞는 보고서가 될 때가 있습니다. 탐정처럼 단서를 찾아가던 '작업의 순서'와 결론부터 논리적으로 설득해야 하는 '보고의 순서'가 다르다는 점을, 맥킨지 출신 바바라 민토의 '민토 피라미드'와 'SCQA'로 정리했습니다. 분석 일지형 목차와 결론을 먼저 둔 목차 비교표, 민토 피라미드 3단 구조(도입부와 핵심 결론·핵심 근거 및 제안·뒷받침 데이터와 MECE), SCQA 4단계(상황·문제·질문·답변)와 쇼핑몰 매출 분석 예시, 보고서에서 빼도 되는 분석을 가르는 기준, 데이터 분석 포트폴리오의 문제·질문 중심 목차, PPT 슬라이드 제목만 읽어 흐름을 점검하는 법과 제목 바꾸기 전후, 보고 목적별 설명 순서, 분석 메모를 결론 먼저 보고서로 바꾸는 복붙용 프롬프트와 FAQ 6개를 담았습니다. 쇼핑몰 매출 사례와 수치는 가상 예시입니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 관점으로 보는] 대한항공•아시아나항공 이슈</title>
