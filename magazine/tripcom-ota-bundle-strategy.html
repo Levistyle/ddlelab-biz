@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>트립닷컴 '항공+호텔 한 번에', 왜 이 조합에 사활을 걸까 — OTA 마진·CAC 구조와 브랜드 포지셔닝 | 뜰랩(ddlelab) 매거진</title>
+  <meta name="description" content="트립닷컴 광고는 항공권 특가를 잡아 준 다음 '앗, 호텔은 어떻게 하세요?'라고 묻습니다. 여행객 70%가 항공권을 먼저 예약하고 한 달 뒤 숙소를 찾는 구조, 호텔 마진이 항공권의 3.5배인 이유, 국내 MAU·결제액 수치, '따로 예약 45% vs 통합 28%' 조사가 보여주는 간극, 통합상품 최저가 경쟁의 위험과 브랜드 포지셔닝의 빈자리를 데이터로 풀었습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261214a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="항공권은 잡았다, 호텔은 어떻게? — 트립닷컴이 '한 번에'를 외치는 이유">
+  <meta property="og:description" content="여행객 70%는 항공권부터 예약하고 한 달 뒤 숙소를 찾습니다. 마진은 호텔에서 납니다. 국내 숫자와 소비자 조사로 '통합 예약'의 구조와 한계를 읽었습니다.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html">
+  <meta property="og:image" content="https://ddlelab.com/images/tripcom-jeju-campaign-ad.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="트립닷컴 공식 캠페인 영상 화면 — 항공권을 잡은 뒤 호텔을 묻는 장면">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:section" content="데이터 분석 · 마케팅">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="항공권은 잡았다, 호텔은 어떻게? — 트립닷컴이 '한 번에'를 외치는 이유">
+  <meta name="twitter:description" content="항공권은 입구, 호텔은 수익. 70%가 항공권부터 예약하는 구조와 '따로 예약 45%' 조사 사이에 있는 것.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/tripcom-jeju-campaign-ad.webp">
+  <meta name="twitter:image:alt" content="트립닷컴 공식 캠페인 영상 화면">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html#article",
+      "headline": "항공권은 잡았다, 호텔은 어떻게? — 트립닷컴이 '한 번에'를 외치는 이유",
+      "description": "트립닷컴의 '항공+호텔' 캠페인을 출발점으로, 항공권 선예약 행태(70%)와 호텔 마진 구조(3.5배)·CAC 격차(2~3배), 국내 MAU·카드 결제액 추정치, 소비자 조사(따로 예약 45% vs 통합 28%·최저가 확신 시 97.7%), 통합상품 최저가 경쟁의 위험과 브랜드 포지셔닝의 빈자리를 정리했습니다.",
+      "datePublished": "2026-12-17T02:30:00+09:00",
+      "dateModified": "2026-12-17T02:30:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "데이터 분석 · 마케팅",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "OTA 항공+호텔 결합 판매",
+        "호텔 마진과 고객 획득 비용",
+        "트립닷컴 국내 시장 지표",
+        "여행 예약 채널 소비자 조사",
+        "브랜드 포지셔닝"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/tripcom-jeju-campaign-ad.webp",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "항공권은 잡았다, 호텔은 어떻게?",
+          "item": "https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "트립닷컴이 지금 국내 여행앱 1위인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시점에 따라 다릅니다. 모바일인덱스 기준으로 2026년 6월 477만 명으로 놀과 여기어때를 처음 넘어선 뒤 7월 554만 명, 8월 591만 명까지 올라 1위였습니다. 그러다 9월에 놀이 560만 명으로 1위를 되찾았고 트립닷컴은 419만 명으로 내려왔습니다. 10월에도 놀이 599만 명으로 앞섰습니다. 대신 카드 결제액에서는 트립닷컴이 10월 2,381억 원으로 상위 10개사 가운데 홀로 크게 늘었습니다. 이용자 수 1위와 결제액 1위가 같은 말이 아니라는 점이 이 글의 출발점입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "항공권이 미끼 상품이라는 말은 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "미끼라기보다 입구라고 보는 편이 정확합니다. 항공권은 가격이 투명하고 비교가 쉬워 검색이 먼저 몰리는 상품이지만, 남는 마진은 호텔보다 훨씬 얇습니다. eDreams ODIGEO는 2019년 투자설명회에서 호텔의 평균 마진이 항공권의 3.5배, 호텔 신규 고객 획득 비용이 건당 2~3배라고 밝혔습니다. 항공권을 손해 보고 파는 것이 아니라, 이익이 얇은 상품으로 사람을 모으고 이익이 두꺼운 상품으로 남기는 구조입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한국 소비자는 실제로 한 번에 예약하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아직은 따로 예약하는 쪽이 많습니다. 2026년 9월 이슈 잇슈 조사(1,000명)에서 항공권과 숙박을 각각 예약한다는 응답이 45%, 플랫폼에서 함께 예약한다는 응답이 28%였습니다. 20대 58%, 30대 67%, 여성 63%, 서울 66%로 따로 예약 쪽이 더 강했습니다. 다만 2022년 여기어때·오픈서베이 조사에서는 최저가가 확실하면 한 곳에서 예약하겠다는 응답이 97.7%였습니다. 지금의 '따로 예약'은 취향이라기보다 가격을 검증하는 절차에 가깝습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결합 할인은 왜 위험한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "따라 하기 가장 쉬운 무기이기 때문입니다. 숙소와 항공을 함께 갖춘 플랫폼은 놀, 아고다, 여기어때 등 여럿이고, 결합 할인은 상품 개발 없이 예산만 있으면 내놓을 수 있습니다. 한 곳이 '최대 25% 할인'을 걸면 다음 달 다른 곳이 더 큰 숫자를 걸고, 같은 통합 상품이 더 싼 가격으로만 비교됩니다. 그러면 결합은 습관이 아니라 프로모션이 되고, 프로모션이 끝나는 달에 고객도 함께 끝납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "브랜드 포지셔닝이 없다는 걸 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "확인은 세 가지 질문으로 합니다. 첫째, 우리 서비스를 떠올릴 때 고객이 쓰는 단어가 가격 말고 무엇인지. 둘째, 가격을 10% 올렸을 때 남는 고객이 누구인지. 셋째, 지인에게 추천한다면 어떤 이유로 추천하는지. 세 답이 모두 '싸서'로 모이면 그 서비스는 아직 카테고리를 정의하지 못한 상태입니다. 쿠팡이 로켓배송으로, 배달의민족이 배달로 그 자리를 먼저 잡았다는 점을 참고할 만합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 글의 숫자는 모두 확인된 값인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 성격이 세 가지로 나뉩니다. 광고 장면과 트립닷컴 홈페이지 '항공+호텔' 화면은 2026년 12월 17일 새벽에 직접 확인한 화면입니다. MAU와 카드 결제액은 아이지에이웍스 모바일인덱스의 추정치로, 언론이 보도한 값을 인용했습니다. 소비자 조사는 각 조사기관의 표본과 시점이 다릅니다. 호텔 수수료율 15~20%는 언론 보도를 인용한 업계 통용 범위이고, 회사가 공시하지 않은 값입니다. 본문과 출처 목록에 각각의 기준일과 한계를 적었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이런 분석을 처음 해 보는데 어디서부터 시작하면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지난 한 달 신규 고객을 두 집단으로 나눠 보세요. 첫 구매만 한 고객과 두 가지 이상을 산 고객입니다. 두 집단의 재구매율과 광고비를 나눠 보면 결합이 남는지 아닌지가 첫 화면에서 보입니다. 결합률을 모른 채 광고를 늘리는 것보다 이 표 한 장이 먼저입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+  <style>
+    .mag-fig { margin: 26px 0 6px; }
+    .mag-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: #f4f6f4; }
+    .mag-fig figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+    .mag-fig figcaption b { color: var(--ink-2); font-weight: 600; }
+    .mag-fig figcaption a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+    .mag-sources { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .mag-sources li { position: relative; padding-left: 14px; font-size: 12.8px; line-height: 1.75; color: var(--muted); }
+    .mag-sources li::before { content: "·"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .mag-sources a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>데이터 분석 · 마케팅</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 · 마케팅 · OTA</p>
+            <h1>항공권은 잡았다,<br>호텔은 어떻게?<br>트립닷컴이 '한 번에'를 외치는 이유</h1>
+            <p class="lead">
+              광고는 항공권 특가를 잡아 준 다음, 곧바로 "앗, 호텔은 어떻게 하세요?"라고 묻습니다.
+              두 문장 사이에 OTA 사업의 구조가 통째로 들어 있습니다.
+              여행객은 항공권에서 시작하고, 돈은 호텔에서 남습니다. 그런데 한국 소비자의 절반은 아직 따로 예약합니다.
+              이 간극이 어디서 생기고, 통합이 왜 최저가 경쟁으로 되돌아오는지 숫자로 따라가 봅니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.17</span>
+              <span>읽는 시간 약 14분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#ad">광고에 나온 두 문장과 공식 화면</a></li>
+              <li><a href="#margin">항공권은 입구, 호텔은 수익</a></li>
+              <li><a href="#korea">국내 숫자로 본 트립닷컴의 자리</a></li>
+              <li><a href="#consumer">소비자는 실제로 어떻게 움직나</a></li>
+              <li><a href="#chicken">통합상품 최저가 치킨게임</a></li>
+              <li><a href="#brand">브랜드의 빈자리</a></li>
+              <li><a href="#check">우리 사업에 옮기는 5단계</a></li>
+              <li><a href="#prompt">그대로 쓰는 결합 판매 진단 프롬프트</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+              <li><a href="#sources">자료 출처</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>여행은 항공권에서 시작합니다.</strong> eDreams ODIGEO 조사에서 여행객 70%가 항공권을 먼저 예약했고, 항공권과 숙소 예약 사이에는 평균 한 달이 비어 있었습니다.</li>
+              <li><strong>돈은 호텔에서 남습니다.</strong> 같은 조사에서 호텔의 평균 마진은 항공권의 3.5배, 호텔 신규 고객을 한 명 데려오는 비용은 항공권의 2~3배였습니다. 그래서 '한 번에'는 편의 기능이 아니라 수익 설계입니다.</li>
+              <li><strong>한국은 아직 '따로 예약'이 다수입니다.</strong> 2026년 9월 조사에서 항공권·숙박 각각 예약 45%, 플랫폼 통합 예약 28%였습니다. 그런데 2022년 조사에서는 최저가가 확실하면 한 곳에서 예약하겠다는 응답이 97.7%였습니다.</li>
+              <li><strong>간극을 메우는 수단이 할인뿐이면, 통합은 습관이 되지 않습니다.</strong> 결합 할인은 경쟁사가 가장 쉽게 따라 할 수 있는 무기입니다. 가격이 브랜드가 되면, 가격을 올리는 달에 브랜드도 함께 사라집니다.</li>
+            </ul>
+            <p class="key-note">광고 장면과 트립닷컴 '항공+호텔' 화면은 2026년 12월 17일 새벽에 직접 캡처했습니다. MAU·카드 결제액은 아이지에이웍스 모바일인덱스 추정치를 언론 보도로 인용한 값이고, 소비자 조사는 기관마다 표본과 시점이 다릅니다. 각 숫자의 기준일과 한계는 본문 표와 <a href="#sources">자료 출처</a>에 적었습니다.</p>
+          </div>
+
+          <h2 id="ad">광고에 나온 두 문장과 공식 화면</h2>
+          <p class="answer-lead">광고의 앞 문장은 항공권을 팝니다. <strong>뒤 문장은 이미 판 사람에게 다음 상품을 팝니다.</strong> 이 두 문장이 30초 안에 들어 있다는 점이 이 캠페인의 핵심입니다.</p>
+
+          <p>넷플릭스에서 트립닷컴 광고를 봤습니다. "항공권·호텔 한 번에 예약"이라는 메시지가 화면에 오래 남았습니다. 앱 광고는 앱 안에서만 보이고 캡처가 어려워, 같은 캠페인이 올라와 있는 트립닷컴 공식 한국 유튜브 채널을 열었습니다. 최근 한 달 사이 올라온 캠페인 영상은 조회수가 800만~1,400만 회대였고, 그중 제주 편(31초)에서 광고의 뼈대를 확인했습니다.</p>
+
+          <figure class="mag-fig">
+            <img src="../images/tripcom-jeju-campaign-ad.webp" width="1280" height="720" loading="lazy" decoding="async" alt="트립닷컴 제주 캠페인 영상의 한 장면. 돌하르방 옆에서 담요를 덮고 누운 가족과 카메라를 바라보는 말, 화면 아래에 '와 잡았다. 아 호텔은 어떻게 하세요?' 자막이 있다.">
+            <figcaption>
+              <b>트립닷컴 공식 유튜브 캠페인 「제주 여행도 요즘은 다 트립이야」 영상 화면 캡처</b> (2026-12-17, 0분 06초 지점).
+              항공권을 잡았다는 대사 다음에 호텔을 묻는 대사가 바로 이어집니다. 영상 주소는 <a href="https://www.youtube.com/watch?v=3d4xQMTiMb4" target="_blank" rel="noopener">youtube.com/watch?v=3d4xQMTiMb4</a>입니다.
+            </figcaption>
+          </figure>
+
+          <p>영상의 흐름은 이렇습니다. 주인공이 트립닷컴의 AI 도우미인 '트립지니'에게 항공권 특가를 잡아 달라고 말합니다. 특가를 잡았다는 대답이 나오고, 곧바로 "아, 호텔은 어떻게 하세요?"라는 질문이 붙습니다. 그리고 화면은 호텔 목록으로 넘어갑니다. 항공권을 판 그 자리에서 숙소를 파는 구성입니다.</p>
+
+          <p>사이트도 같은 순서로 만들어져 있습니다. 트립닷컴 한국 사이트의 검색 탭에는 숙소·항공권 옆에 '항공 + 호텔'이 따로 있고, 그 탭에는 출발지·도착지·가는 편·오는 편·객실 수가 한 화면에 들어 있습니다. 검색 버튼 옆에는 "평균 11% 할인"이라는 문구가, 프로모션 영역에는 "항공+호텔 함께 예약하면 최대 25% 할인!"이라는 배너가 걸려 있었습니다.</p>
+
+          <figure class="mag-fig">
+            <img src="../images/tripcom-flight-hotel-search.webp" width="1600" height="540" loading="lazy" decoding="async" alt="트립닷컴 한국 사이트 첫 화면. 왼쪽 메뉴에서 '항공 + 호텔'이 선택되어 있고, 검색 카드에 출발지 서울, 도착지 오사카, 가는편 12월 18일, 3박, 오는편 12월 21일, 객실 1개·성인 2명이 입력되어 있으며 '항공 + 호텔 검색' 버튼이 있다.">
+            <figcaption>
+              <b>트립닷컴 한국 공식 사이트의 '항공 + 호텔' 검색 화면 캡처</b> (kr.trip.com, 2026-12-17 01:35).
+              항공권과 숙소를 한 번에 검색하는 탭이 별도 상품으로 자리 잡고 있습니다. 화면의 출발지·날짜는 사이트가 기본으로 채워 둔 값입니다.
+            </figcaption>
+          </figure>
+
+          <p>여기서 확인한 것은 세 가지입니다. 첫째, 광고의 메시지는 '항공권'이 아니라 '항공권 다음'을 겨냥합니다. 둘째, 그 메시지를 받아 줄 상품 화면이 실제로 따로 존재합니다. 셋째, 그 상품에는 할인이 붙어 있습니다. 11%, 최대 25%. 이 세 가지가 함께 있어야 광고가 광고로 끝나지 않습니다.</p>
+
+          <h2 id="margin">항공권은 입구, 호텔은 수익</h2>
+          <p class="answer-lead">항공권은 비교가 쉽고 마진이 얇습니다. 호텔은 비교가 어렵고 마진이 두껍습니다. <strong>이 비대칭이 OTA가 결합 판매에 사활을 거는 첫 번째 이유</strong>입니다.</p>
+
+          <p>여행을 예약하는 순서는 오래전부터 정해져 있었습니다. eDreams ODIGEO가 2019년 투자설명회에서 공개한 자료를 보면, 5개국 2,080명 조사에서 여행객 70%가 여행 계획의 첫 구매로 항공권을 골랐습니다. 항공권 예약과 숙소 예약 사이의 간격은 평균 한 달이었습니다. 같은 자료에는 세 줄이 더 있었습니다. 호텔의 평균 마진은 항공권의 3.5배, 호텔 신규 고객 획득 비용은 건당 항공권의 2~3배, 그리고 항공권을 먼저 산 고객이 우리 쪽에서 호텔까지 사면 결합 상품의 마진을 열 배까지 키울 수 있다는 계산입니다.</p>
+
+          <p>왜 이런 차이가 생길까요. 항공권은 좌석이라는 같은 상품을 여러 채널이 같은 가격으로 팔도록 구조가 짜여 있습니다. 가격 비교가 몇 초 만에 끝나고, 소비자는 최저가를 기준으로 판단합니다. 반면 호텔 객실은 같은 방이라도 채널별 가격이 다르고, 조식·취소 규정·전망·층수 같은 조건이 붙습니다. 비교가 어렵다는 것은 가격 결정의 여지가 있다는 뜻이고, 그 여지가 마진이 됩니다. 언론이 보도한 글로벌 OTA의 객실 판매 수수료율은 15~20%대입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>항공권과 호텔 객실은 무엇이 다른가</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">항공권</th>
+                  <th scope="col">호텔 객실</th>
+                  <th scope="col">결합 판매에서의 역할</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">가격 투명성</th>
+                  <td>높음. 같은 좌석을 여러 채널이 비슷한 가격에 판매</td>
+                  <td>낮음. 채널·조건별 가격 차이가 큼</td>
+                  <td>항공권은 검색 유입, 호텔은 이익</td>
+                </tr>
+                <tr>
+                  <th scope="row">마진</th>
+                  <td>얇음</td>
+                  <td>항공권의 약 3.5배 (eDreams ODIGEO)</td>
+                  <td>결합의 목적지</td>
+                </tr>
+                <tr>
+                  <th scope="row">신규 고객 획득 비용</th>
+                  <td>기준</td>
+                  <td>건당 2~3배 (같은 자료)</td>
+                  <td>항공권 고객을 호텔로 넘기는 것이 가장 싼 획득</td>
+                </tr>
+                <tr>
+                  <th scope="row">구매 시점</th>
+                  <td>여행 계획의 첫 구매 (70%)</td>
+                  <td>평균 한 달 뒤</td>
+                  <td>한 달의 빈틈이 곧 매출 기회</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">결합했을 때</th>
+                  <td>취소율이 높고 예약이 늦음</td>
+                  <td>결합 상품은 31일 전 예약 52%, 취소 4%</td>
+                  <td>마진과 안정성을 동시에 얻음</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>마지막 줄이 특히 눈에 띕니다. 같은 자료에서 결합 상품 고객은 52%가 출발 31일 전에 예약했고 취소율은 4%였습니다. 호텔 단독 예약은 31일 전 예약이 19%, 취소율이 35%였습니다. 미리 예약하고 잘 취소하지 않는 고객은 OTA 입장에서 가장 다루기 좋은 고객입니다. 방을 확보해 두고 팔 수 있고, 당일 취소로 생기는 빈방 위험도 줄어듭니다.</p>
+
+          <p>트립닷컴그룹의 2026년 3분기 실적도 같은 방향을 가리킵니다. 전체 순매출 192억 5,300만 위안 가운데 숙박 예약이 85억 3,900만 위안, 교통(항공권 등)이 62억 2,200만 위안이었습니다. 숙박이 교통보다 37% 많습니다. 전년 동기와 비교하면 숙박은 6% 늘고 교통은 1% 줄었습니다. 항공권으로 사람을 모으고 숙박에서 돈을 버는 구조가 회사 전체 매출표에도 그대로 찍혀 있습니다.</p>
+
+          <p class="mag-quote">항공권은 사람을 데려오고,<br>호텔은 사람을 남깁니다.<br>OTA의 광고는 늘 이 두 문장 사이에 있습니다.</p>
+
+          <h2 id="korea">국내 숫자로 본 트립닷컴의 자리</h2>
+          <p class="answer-lead">'1위'라는 말은 시점을 붙여야 정확해집니다. <strong>이용자 수는 여름에 1위, 결제액은 가을에도 1위</strong>였습니다. 이 차이가 이 글에서 가장 중요한 숫자입니다.</p>
+
+          <p>모바일인덱스 집계를 인용한 보도를 시간순으로 놓아 봤습니다. 트립닷컴의 국내 MAU는 2026년 6월 477만 명으로 놀과 여기어때를 처음 넘어섰고, 7월 554만 명, 8월 591만 명까지 올랐습니다. 1년 전인 2025년 8월이 181만 명이었으니 1년 만에 세 배가 넘습니다. 그런데 9월에 놀이 공연 앱과 여행 앱을 하나로 합치면서 560만 명으로 1위를 되찾았고, 트립닷컴은 419만 명으로 내려왔습니다. 10월에는 놀이 599만 명으로 앞섰습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>국내 여행앱 MAU와 추정 카드 결제액 (아이지에이웍스 모바일인덱스 기준, 언론 보도 인용)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시점</th>
+                  <th scope="col">트립닷컴 MAU</th>
+                  <th scope="col">놀 MAU</th>
+                  <th scope="col">트립닷컴 추정 카드 결제액</th>
+                  <th scope="col">비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">2025년 8월</th>
+                  <td>181만 명</td>
+                  <td>433만 명</td>
+                  <td>—</td>
+                  <td>1년 전 기준점</td>
+                </tr>
+                <tr>
+                  <th scope="row">2026년 6월</th>
+                  <td>477만 명</td>
+                  <td>452만 명</td>
+                  <td>—</td>
+                  <td>첫 역전</td>
+                </tr>
+                <tr>
+                  <th scope="row">2026년 7월</th>
+                  <td>554만 명</td>
+                  <td>544만 명</td>
+                  <td>—</td>
+                  <td>격차 10만 명</td>
+                </tr>
+                <tr>
+                  <th scope="row">2026년 8월</th>
+                  <td>591만 명</td>
+                  <td>538만 명</td>
+                  <td>—</td>
+                  <td>격차 53만 명, 정점</td>
+                </tr>
+                <tr>
+                  <th scope="row">2026년 9월</th>
+                  <td>419만 명</td>
+                  <td>560만 명</td>
+                  <td>—</td>
+                  <td>놀 통합 후 1위 탈환</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">2026년 10월</th>
+                  <td>—</td>
+                  <td>599만 명</td>
+                  <td>2,381억 원 (전년 동기 +49.7%)</td>
+                  <td>상위 10개사 전체는 +8.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>결제액은 이야기가 다릅니다. 10월 국내 여행·숙박 업종 카드 결제액 상위 10개사 합계는 9,687억 원으로 전년 동기보다 8.1% 늘었습니다. 그중 트립닷컴이 1,591억 원에서 2,381억 원으로 49.7% 늘었습니다. 나머지 9개사를 합치면 오히려 줄었습니다. 이용자 수가 한 달 만에 29% 빠진 뒤에도, 10월 결제액은 전년 동기보다 절반 가까이 늘었다는 뜻입니다.</p>
+
+          <p>이 조합은 두 가지를 말해 줍니다. 하나는 남은 이용자가 더 오래, 더 많이 쓴다는 것. 다른 하나는 트립닷컴이 국내에서 '검색은 하되 결제는 다른 곳'에서 '검색도 결제도 여기'로 넘어오는 중이라는 것입니다. 8월 정점 뒤 이용자 수가 빠진 것은 마케팅이 만든 호기심이 걷힌 결과로 읽히고, 결제액이 남은 것은 그 호기심이 습관으로 남은 사람이 그만큼 있다는 신호로 읽힙니다. 다만 이 해석은 추정입니다. 실제 전환 구조는 회사가 공개하지 않습니다.</p>
+
+          <p>그 전환을 밀어붙이는 데 얼마를 쓰는지도 숫자로 나옵니다. 트립닷컴그룹의 2026년 3분기 판매·마케팅비는 46억 3,300만 위안(약 6억 9,100만 달러)으로, 전년 동기보다 11% 늘었고 매출의 24%를 차지했습니다. 매출 4원 중 1원을 마케팅에 쓰는 셈입니다. 국내 여행업종 TV 광고 점유율은 2024년 상반기 13%에서 2025년 상반기 37%로 세 배 가까이 올랐습니다. 같은 계열의 숫자로, 항공권 가격 비교 서비스인 스카이스캐너 이용자 가운데 트립닷컴을 쓴 비율은 2025년 6월 27.49%에서 2026년 6월 51.79%로 뛰었습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">숫자를 읽을 때 붙여야 하는 세 가지</p>
+            <p>MAU와 카드 결제액은 모바일인덱스의 추정치입니다. 실제 결제액과 차이가 날 수 있고, 앱과 웹을 어떻게 합산하는지에 따라서도 달라집니다. 소비자 조사는 표본과 시점이 제각각이라 서로 다른 조사의 퍼센트를 한 문장에 섞으면 안 됩니다. 그리고 마케팅비 비중 24%는 그룹 전체 값이지 한국 법인만의 값이 아닙니다. 이 글에서는 셋을 구분해 적었고, 섞어 쓴 곳에는 그 사실을 밝혔습니다.</p>
+          </div>
+
+          <h2 id="consumer">소비자는 실제로 어떻게 움직나</h2>
+          <p class="answer-lead">한국 소비자는 '따로 예약'을 선택합니다. 다만 그 선택의 이유는 취향이 아니라 <strong>가격 검증</strong>입니다. 이유가 가격이라면, 가격이 해결되는 순간 선택도 바뀝니다.</p>
+
+          <p>2026년 9월 이슈 잇슈가 20~60대 1,000명에게 물은 결과는 이렇습니다. 여행 예약 방식으로 '항공권·숙박을 각각 예약' 45%, '여행 플랫폼에서 항공·숙박 함께 예약' 28%, '여행사 패키지 상품' 20%, '항공사·호텔 공식 홈페이지' 7%였습니다. 20대 58%, 30대 67%, 여성 63%, 서울 66%로 젊고 수도권일수록 따로 예약하는 비율이 높았습니다. 반대로 60대는 각각 예약과 함께 예약이 34%로 같았습니다.</p>
+
+          <p>여행 형태를 보면 방향은 더 분명합니다. 컨슈머인사이트가 매주 500명씩 연 2만 6,000명을 조사하는 '주례 여행 행태 및 계획 조사'에서 2025년 해외여행 경험자의 개별여행 비중은 65%로 조사 시작 이후 최고치였습니다. 단체 패키지는 27%, 항공과 숙소를 묶은 에어텔 패키지는 8%로 제자리였습니다. 숙소는 OTA가 71%를 가져갔지만, 항공권은 항공사 공식 홈페이지 43%와 OTA 40%로 갈렸습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>여행 예약 채널을 다룬 조사 다섯 개</caption>
+              <thead>
+                <tr>
+                  <th scope="col">조사</th>
+                  <th scope="col">시점·표본</th>
+                  <th scope="col">핵심 수치</th>
+                  <th scope="col">한계</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">이슈 잇슈</th>
+                  <td>2026.09 · 1,000명</td>
+                  <td>따로 예약 45% · 플랫폼 통합 28% · 패키지 20% · 공식 홈페이지 7%</td>
+                  <td>국내·해외를 함께 물은 선호 조사</td>
+                </tr>
+                <tr>
+                  <th scope="row">컨슈머인사이트</th>
+                  <td>2026.02 발표 · 연 2만 6,000명</td>
+                  <td>개별여행 65% · 단체 패키지 27% · 에어텔 8% · 숙소 OTA 71%</td>
+                  <td>실제 경험 기준. 항공권은 항공사 43% vs OTA 40%</td>
+                </tr>
+                <tr>
+                  <th scope="row">여기어때·오픈서베이</th>
+                  <td>2022.10 · 앱 이용자 1,000명</td>
+                  <td>최저가 보장 시 한 곳에서 예약 97.7% · 복수 앱 비교 76.7% · 평균 3.5개 앱 · 비교에 8일</td>
+                  <td>4년 전 조사. 자사 앱 이용자 대상</td>
+                </tr>
+                <tr>
+                  <th scope="row">아고다</th>
+                  <td>2026.11 · 11개 시장 3,395명</td>
+                  <td>한 플랫폼에서 여행 전체 예약에 열려 있음 61% · 항공+호텔 함께 선호 27% · 여행에 따라 다름 16%</td>
+                  <td>의향 조사. 실제 결제와 다를 수 있음</td>
+                </tr>
+                <tr>
+                  <th scope="row">YouGov</th>
+                  <td>2024.11~12 · 미국 1,500명·영국 1,000명</td>
+                  <td>항공·숙소 따로 예약 미국 67% · 영국 48%</td>
+                  <td>해외 시장. 패키지 비중은 영국이 더 높음</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>그런데 왜 따로 예약할까요. 2022년 여기어때가 오픈서베이를 통해 앱 이용자 1,000명에게 물은 답이 아직 유효해 보입니다. 복수의 온라인 채널을 쓰는 이유로 81.7%가 '예약 사이트의 요금(최저가) 검증'을 골랐습니다. 다양한 상품을 검색하기 위해서라는 답(51.1%)보다 많았습니다. 응답자 76.7%가 항공권과 숙소를 각각 예약했고, 평균 3.5개 플랫폼을 비교했으며, 실제 예약까지 평균 8일이 걸렸습니다. 여행 기간 못지않은 시간을 비교에 쓰는 셈입니다.</p>
+
+          <p>같은 조사에서 방향을 뒤집는 답도 나왔습니다. 최저가가 보장되면 해외 항공과 숙소를 같은 플랫폼에서 예약하겠다는 응답이 97.7%였습니다. 여기서 조심할 것이 있습니다. 이 숫자는 4년 전, 그것도 특정 앱 이용자를 대상으로 한 '의향'입니다. 의향은 실제 행동보다 크게 나옵니다. 아고다가 2026년 11월에 낸 2027 아시아 트래블 펄스도 같은 한계를 안고 있습니다. 11개 시장 3,395명 가운데 61%가 한 플랫폼에서 여행 전체를 예약할 의향이 있다고 답했지만, 이는 선호 조사이지 결제 기록이 아닙니다.</p>
+
+          <p>그래도 세 조사가 겹치는 지점은 분명합니다. 여행자는 <b>가격이 확실하면 통합을 받아들이고, 확실하지 않으면 비교하러 나갑니다.</b> 통합 예약의 장벽은 기능이 아니라 신뢰입니다. 플랫폼이 "여기서 사면 가장 싸다"는 것을 얼마나 확실하게 보여 주느냐의 문제입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">아고다 조사에서 눈에 걸린 한 줄</p>
+            <p>같은 조사에서 한국 응답자는 '자국어 고객 상담'을 현지화의 핵심으로 꼽은 비율이 40%로 조사 시장 가운데 가장 높았습니다. 결제 수단(아시아 전체 33%)보다 높은 값입니다. 한국 시장에서는 가격 다음으로 '내 말로 상담받을 수 있는가'가 예약 결정에 남는다는 뜻이고, 이는 뒤에 나올 방어 자원 이야기와 이어집니다.</p>
+          </div>
+
+          <h2 id="chicken">통합상품 최저가 치킨게임</h2>
+          <p class="answer-lead">트립닷컴이 광고비로 시장을 키우면, 그 시장의 문은 경쟁사에도 열립니다. <strong>결합 할인은 따라 하기 가장 쉬운 무기</strong>이고, 가장 먼저 소진되는 무기입니다.</p>
+
+          <p>트립닷컴이 '항공+호텔'을 밀어 붙이는 동안 경쟁사가 가만히 있을 이유는 없습니다. 놀은 2026년 9월 8일 공연 예매 앱과 여행 앱을 '놀' 하나로 합치며 숙박·항공·공연을 한 앱에 담았습니다. 아고다는 숙소 600만 곳, 항공 13만 개 노선, 액티비티 30만 개를 한 플랫폼에 올려 두고 항공과 숙소를 함께 예약하는 동선을 안내합니다. 여기어때도 항공권과 숙소를 함께 다룹니다. 세 곳 모두 결합 상품을 만들 수 있는 재료를 이미 갖고 있습니다.</p>
+
+          <p>문제는 그다음입니다. 결합 상품의 가격을 낮추는 일은 상품을 새로 개발하는 일이 아닙니다. 예산을 정하고 할인율을 정하면 끝납니다. 실제로 트립닷컴 사이트에는 "항공+호텔 함께 예약하면 최대 25% 할인!" 배너가 걸려 있었습니다. 한 곳이 20%를 걸면 다른 곳이 25%를 걸고, 그다음이 30%를 겁니다. 소비자는 나란히 놓인 숫자 가운데 가장 큰 것을 고릅니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>통합 예약에서 경쟁사가 따라올 수 있는 것과 없는 것</caption>
+              <thead>
+                <tr>
+                  <th scope="col">자원</th>
+                  <th scope="col">내용</th>
+                  <th scope="col">따라 하기</th>
+                  <th scope="col">버티는 힘</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">결합 할인</th>
+                  <td>항공+숙소 동시 예약 시 10~25% 할인 (트립닷컴 화면 기준)</td>
+                  <td>쉬움 (예산만 있으면 가능)</td>
+                  <td>낮음. 할인 끝나면 효과도 끝</td>
+                </tr>
+                <tr>
+                  <th scope="row">상품 구성</th>
+                  <td>숙소·항공·액티비티를 한 화면에 배치</td>
+                  <td>보통 (제휴와 연동 작업 필요)</td>
+                  <td>중간</td>
+                </tr>
+                <tr>
+                  <th scope="row">물량·원가</th>
+                  <td>글로벌 호텔 계약과 항공 좌석 확보</td>
+                  <td>어려움 (규모의 경제)</td>
+                  <td>높음</td>
+                </tr>
+                <tr>
+                  <th scope="row">유입 트래픽</th>
+                  <td>항공권 비교 서비스에서 오는 검색 수요</td>
+                  <td>어려움 (인수·제휴 없이는 불가)</td>
+                  <td>높음</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">결제·상담</th>
+                  <td>원화 결제·간편결제, 자국어 고객 상담</td>
+                  <td>보통 (연동과 인력)</td>
+                  <td>중간~높음. 전환 비용을 만든다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 표를 보면 트립닷컴이 왜 결합 할인을 앞세우면서도 물량과 트래픽에 동시에 투자하는지 이해가 됩니다. 할인은 문을 여는 열쇠이고, 문 안에 들어온 사람을 붙잡아 두는 것은 원가와 편의입니다. 한국 시장에서 확인되는 편의는 구체적입니다. 원화 결제와 국내 카드, 네이버페이 연동, 한국어 고객센터(사이트 하단에 한국 대표번호가 안내되어 있습니다), 그리고 '최저가 보장제'·'호텔 예약 보장제'·'호텔 숙박 보장제' 같은 보장 장치입니다. 앞의 아고다 조사에서 한국 응답자가 자국어 상담을 가장 중시했다는 결과는 이 편의가 헛돈이 아니라는 근거가 됩니다.</p>
+
+          <p>그래도 위험은 남습니다. 통합 상품의 최저가 경쟁이 길어지면 세 가지가 함께 무너집니다. 첫째, 결합 상품의 마진이 얇아져 호텔 마진의 두께를 쓸 데가 없어집니다. 둘째, 할인으로 데려온 고객은 할인이 끝나는 달에 함께 떠납니다. 셋째, 가장 큰 문제인데, 소비자 머릿속에서 이 플랫폼의 이름이 '가격'으로만 남습니다. 가격으로 기억된 브랜드는 가격을 올리는 순간 지워집니다.</p>
+
+          <p class="mag-quote">할인은 습관을 만들지 않습니다.<br>할인은 습관이 될 때까지 버티는 시간을 사 줄 뿐입니다.<br>그 시간에 무엇을 심느냐가 결과를 가릅니다.</p>
+
+          <h2 id="brand">브랜드의 빈자리</h2>
+          <p class="answer-lead">기본 앱이 되려면 기능이 아니라 문장이 필요합니다. <strong>"이 분야의 기준"이라는 한 문장</strong>이 먼저 꽂혀야 그 위에 상품이 올라갑니다.</p>
+
+          <p>쿠팡은 로켓배송으로, 배달의민족은 배달로 그 자리를 먼저 잡았습니다. 두 회사가 나중에 무엇을 붙였는지는 중요하지 않습니다. 소비자가 그 카테고리를 떠올릴 때 가장 먼저 나오는 이름이 되었다는 사실이 중요합니다. 그 자리를 잡으면 앱을 켜는 결정 자체가 사라집니다. 생각하지 않아도 켜지는 앱이 기본 앱이고, 기본 앱은 광고비를 덜 써도 유지됩니다.</p>
+
+          <p>트립닷컴의 현재 캠페인 문장은 "여행도 요즘은 다 트립이야"입니다. 습관을 주장하는 문장입니다. 그런데 그 문장 아래에 놓인 상품 메시지는 '한 번에'와 '최대 25% 할인'입니다. 이 둘은 서로 다른 층입니다. 습관은 반복으로 만들어지고, 할인은 반복을 사 오는 비용입니다. 할인으로 산 반복은 할인이 멈추면 함께 멈춥니다.</p>
+
+          <p>브랜드 포지셔닝이 비어 있다는 신호는 광고가 아니라 고객의 말에서 나옵니다. 우리 서비스를 떠올릴 때 고객이 쓰는 단어가 가격 말고 무엇인지, 가격을 10% 올렸을 때 남는 고객이 누구인지, 지인에게 추천한다면 어떤 이유로 추천하는지. 세 답이 모두 '싸서'로 모이면, 아직 카테고리를 정의하지 못한 상태입니다. 그 상태에서 통합 상품을 아무리 잘 만들어도 결과는 "특가 자주 뿌리는 비슷한 여행 플랫폼 중 하나"로 남습니다.</p>
+
+          <p>이 지점은 규제 환경과도 만납니다. 2026년 10월 공정거래위원회가 국내 OTA의 다크패턴을 조사할 때 국내 이용자 수 1위 사업자였던 트립닷컴은 조사 대상에서 빠졌고, 언론은 형평성 논란을 지적했습니다. 브랜드 신뢰는 광고로 쌓이지 않습니다. 소비자가 "저 회사는 우리 쪽 규칙으로도 평가받는다"고 느끼는지가 훨씬 오래 남습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">여기서 잠깐, 반대편 이야기도</p>
+            <p>브랜드가 약해도 이길 수 있는 시장도 있습니다. 가격 차이가 크고, 구매가 반복되지 않고, 상품이 표준화된 시장입니다. 여행은 셋 다 아닙니다. 한 번의 실패가 다음 여행의 검색어를 바꾸고, 취소·환불 경험이 기억으로 남습니다. 그래서 이 시장에서는 브랜드가 비용이 아니라 방어선이 됩니다.</p>
+          </div>
+
+          <h2 id="check">우리 사업에 옮기는 5단계</h2>
+          <p class="answer-lead">여행 플랫폼이 아니어도 구조는 같습니다. <strong>사람이 들어오는 상품과 돈이 남는 상품을 구분하는 것</strong>에서 시작합니다.</p>
+
+          <ol class="mag-steps">
+            <li><b>입구 상품과 수익 상품을 나눕니다.</b> 우리 가게·서비스에서 고객이 처음 만나는 것(무료 진단, 첫 상담, 대표 메뉴)과 실제로 남는 것(재구매, 정기 결제, 상위 상품)을 적습니다. 둘이 같으면 성장할 때마다 광고비만 늘어납니다.</li>
+            <li><b>결합률(attach rate)을 셉니다.</b> 입구 상품을 산 고객 중 수익 상품까지 산 비율입니다. 항공권을 예약한 고객 중 숙소를 같은 곳에서 예약한 비율이 여기에 해당합니다. 이 숫자가 없으면 광고를 늘릴지 상품을 고칠지 판단할 근거가 없습니다.</li>
+            <li><b>결합 고객과 단독 고객의 CAC를 비교합니다.</b> 신규 고객 한 명을 데려오는 비용을 두 집단으로 나눠 봅니다. 결합 고객의 CAC가 낮다면, 광고 예산은 신규 획득보다 결합 쪽으로 옮기는 편이 낫습니다.</li>
+            <li><b>결합 고객의 취소·재구매를 3개월 단위로 봅니다.</b> eDreams 자료에서 결합 상품 고객의 취소율은 4%, 호텔 단독은 35%였습니다. 결합이 마진만 올리는 것이 아니라 위험을 줄인다는 근거입니다. 우리 사업에서는 예약 취소율, 첫 달 이탈률, 재구매 주기로 바꿔 봅니다.</li>
+            <li><b>할인 없이 유지되는 이유를 한 문장으로 씁니다.</b> "싸서"가 아닌 문장이 나와야 합니다. 나오지 않으면 지금의 성장은 다음 분기 할인 예산에 걸려 있는 상태입니다.</li>
+          </ol>
+
+          <p>작은 가게에 그대로 옮기면 더 단순합니다. 배달앱에서 '1만 원 할인' 쿠폰으로 처음 온 손님이 두 번째 주문을 매장에서 하게 만드는 것이 결합입니다. 첫 주문에만 할인을 걸고 끝내면, 그 손님은 다음에도 할인 쿠폰을 든 다른 가게로 갑니다. 반대로 첫 주문 뒤에 단골 혜택을 붙여 두 번째 주문을 매장에서 만들면, 할인은 한 번 쓰고 끝나지만 관계는 남습니다.</p>
+
+          <p>교육·콘텐츠 사업도 같습니다. 무료 자료로 들어온 사람이 유료 과정까지 오는 비율, 무료 진단을 받은 사람이 상담까지 오는 비율이 결합률입니다. 이 숫자를 모르는 채로 광고를 늘리면, 늘어난 트래픽이 그대로 빠져나가는 것을 비싸게 확인하게 됩니다.</p>
+
+          <h2 id="prompt">그대로 복사해서 쓰는 결합 판매 진단 프롬프트</h2>
+          <p class="answer-lead">"통합 상품을 만들까"를 묻는 대신, <strong>지금 숫자로 결합이 남는 장사인지 판정하게</strong> 만듭니다. 입구 상품과 수익 상품을 나눠 넣고, 결합률과 CAC 비교를 요구하는 것이 핵심입니다.</p>
+          <p>아래 프롬프트를 복사해 새 대화에 붙여넣고, 대괄호 안을 우리 사업 숫자로 바꾸세요. 값이 없는 항목은 비워 두면 됩니다. AI가 그 자리를 '확인 불가'로 남기고, 다음에 기록할 목록으로 정리합니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>입구 상품·수익 상품 결합 판매 진단 프롬프트</h3>
+                <p>상품 구조와 채널별 숫자를 채워 넣고 실행합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="bundle-prompt">너는 온라인 판매 사업의 상품 구조와 결측 지표를 함께 보는 데이터 분석 파트너야.
+아래 자료를 읽고 ① 입구 상품과 수익 상품이 제대로 나뉘어 있는지 ② 결합 판매(크로스셀)가 실제로 남는 장사인지 ③ 다음 3개월에 바꿀 것 하나를 순서대로 정리해 줘.
+숫자를 지어내지 말고, 내가 주지 않은 값은 "확인 불가"로 표시해. 계산식도 함께 적어 줘.
+
+[사업 개요]
+- 업종·상품: [예: 여행 예약 / 교육 과정 / 매장·배달]
+- 입구 상품(첫 구매): [상품명 / 가격 / 이 상품의 대략적 마진율]
+- 수익 상품(결합 대상): [상품명 / 가격 / 마진율]
+- 결합을 권하는 시점과 방식: [예: 예약 완료 화면 / 첫 주문 3일 뒤 문자]
+
+[숫자 (최근 3개월 합계)]
+- 입구 상품 구매 고객 수: [명]
+- 그중 수익 상품까지 구매한 고객 수: [명]
+- 수익 상품만 구매한 고객 수: [명]
+- 신규 고객 획득 비용(전체): [금액] / 결합 고객·단독 고객으로 나눈 값이 있으면 함께: [금액]
+- 결합 고객의 3개월 내 재구매율: [%] / 취소·환불률: [%]
+- 할인·쿠폰에 쓴 비용: [금액]
+
+[요청]
+1. 결합률(attach rate)과 수익 상품 침투율을 계산하고, 계산식을 함께 보여 줘. 표는 엑셀에 붙여넣을 수 있는 형태로.
+2. 결합 고객과 단독 고객의 CAC를 비교해 줘. 나눈 값이 없으면 전체 CAC로 추정할 수 있는 범위와 그 한계를 적어 줘.
+3. 결합 고객 1명이 만드는 3개월 기여이익을 계산해 줘. 취소·환불과 할인 비용을 반영해서.
+4. 할인을 없앴을 때 결합률과 매출이 어디까지 떨어질지 가정 3가지(보수·중간·공격)로 나눠 표로 보여 줘.
+5. 마지막에 "다음 3개월에 바꿀 것 하나"를 한 문장으로 정하고, 그 판단의 근거 숫자를 함께 적어 줘.
+
+(고객 이름·연락처·카드 정보는 넣지 않고, 집계 숫자만 넣을게.)</pre>
+              <div class="prompt-byline">
+                <span>'확인 불가' 규칙과 계산식 요구를 프롬프트 안에 넣어 두었습니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="bundle-prompt">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 계산한 기여이익은 한 번 직접 확인하세요. 환불·취소를 어느 달에 반영하는지,
+              할인 비용을 매출 차감으로 보는지 비용으로 보는지에 따라 결론이 갈립니다.
+            </p>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>트립닷컴이 지금 국내 여행앱 1위인가요?</summary>
+              <p>시점에 따라 다릅니다. 모바일인덱스 기준으로 2026년 6월 477만 명으로 놀과 여기어때를 처음 넘어선 뒤 7월 554만 명, 8월 591만 명까지 올라 1위였습니다. 그러다 9월에 놀이 560만 명으로 1위를 되찾았고 트립닷컴은 419만 명으로 내려왔습니다. 10월에도 놀이 599만 명으로 앞섰습니다. 대신 카드 결제액에서는 트립닷컴이 10월 2,381억 원으로 상위 10개사 가운데 홀로 크게 늘었습니다. 이용자 수 1위와 결제액 1위가 같은 말이 아니라는 점이 이 글의 출발점입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>항공권이 미끼 상품이라는 말은 맞나요?</summary>
+              <p>미끼라기보다 입구라고 보는 편이 정확합니다. 항공권은 가격이 투명하고 비교가 쉬워 검색이 먼저 몰리는 상품이지만, 남는 마진은 호텔보다 훨씬 얇습니다. eDreams ODIGEO는 2019년 투자설명회에서 호텔의 평균 마진이 항공권의 3.5배, 호텔 신규 고객 획득 비용이 건당 2~3배라고 밝혔습니다. 항공권을 손해 보고 파는 것이 아니라, 이익이 얇은 상품으로 사람을 모으고 이익이 두꺼운 상품으로 남기는 구조입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>한국 소비자는 실제로 한 번에 예약하나요?</summary>
+              <p>아직은 따로 예약하는 쪽이 많습니다. 2026년 9월 이슈 잇슈 조사(1,000명)에서 항공권과 숙박을 각각 예약한다는 응답이 45%, 플랫폼에서 함께 예약한다는 응답이 28%였습니다. 20대 58%, 30대 67%, 여성 63%, 서울 66%로 따로 예약 쪽이 더 강했습니다. 다만 2022년 여기어때·오픈서베이 조사에서는 최저가가 확실하면 한 곳에서 예약하겠다는 응답이 97.7%였습니다. 지금의 '따로 예약'은 취향이라기보다 가격을 검증하는 절차에 가깝습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>결합 할인은 왜 위험한가요?</summary>
+              <p>따라 하기 가장 쉬운 무기이기 때문입니다. 숙소와 항공을 함께 갖춘 플랫폼은 놀, 아고다, 여기어때 등 여럿이고, 결합 할인은 상품 개발 없이 예산만 있으면 내놓을 수 있습니다. 한 곳이 '최대 25% 할인'을 걸면 다음 달 다른 곳이 더 큰 숫자를 걸고, 같은 통합 상품이 더 싼 가격으로만 비교됩니다. 그러면 결합은 습관이 아니라 프로모션이 되고, 프로모션이 끝나는 달에 고객도 함께 끝납니다.</p>
+            </details>
+            <details class="faq">
+              <summary>브랜드 포지셔닝이 없다는 걸 어떻게 확인하나요?</summary>
+              <p>확인은 세 가지 질문으로 합니다. 첫째, 우리 서비스를 떠올릴 때 고객이 쓰는 단어가 가격 말고 무엇인지. 둘째, 가격을 10% 올렸을 때 남는 고객이 누구인지. 셋째, 지인에게 추천한다면 어떤 이유로 추천하는지. 세 답이 모두 '싸서'로 모이면 그 서비스는 아직 카테고리를 정의하지 못한 상태입니다. 쿠팡이 로켓배송으로, 배달의민족이 배달로 그 자리를 먼저 잡았다는 점을 참고할 만합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 글의 숫자는 모두 확인된 값인가요?</summary>
+              <p>아닙니다. 성격이 세 가지로 나뉩니다. 광고 장면과 트립닷컴 홈페이지 '항공+호텔' 화면은 2026년 12월 17일 새벽에 직접 확인한 화면입니다. MAU와 카드 결제액은 아이지에이웍스 모바일인덱스의 추정치로, 언론이 보도한 값을 인용했습니다. 소비자 조사는 각 조사기관의 표본과 시점이 다릅니다. 호텔 수수료율 15~20%는 언론 보도를 인용한 업계 통용 범위이고, 회사가 공시하지 않은 값입니다. 본문과 출처 목록에 각각의 기준일과 한계를 적었습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이런 분석을 처음 해 보는데 어디서부터 시작하면 되나요?</summary>
+              <p>지난 한 달 신규 고객을 두 집단으로 나눠 보세요. 첫 구매만 한 고객과 두 가지 이상을 산 고객입니다. 두 집단의 재구매율과 광고비를 나눠 보면 결합이 남는지 아닌지가 첫 화면에서 보입니다. 결합률을 모른 채 광고를 늘리는 것보다 이 표 한 장이 먼저입니다.</p>
+            </details>
+          </div>
+
+          <h2 id="sources">자료 출처</h2>
+          <p>이 글에서 인용한 숫자와 화면의 출처입니다. 추정치와 보도, 회사 공시를 구분해 적었고, 기준일이 지나면 값이 달라질 수 있습니다.</p>
+          <ul class="mag-sources">
+            <li>트립닷컴 공식 유튜브 캠페인 「제주 여행도 요즘은 다 트립이야」 31초 — 2026-12-17 화면 캡처. <a href="https://www.youtube.com/watch?v=3d4xQMTiMb4" target="_blank" rel="noopener">youtube.com/watch?v=3d4xQMTiMb4</a></li>
+            <li>트립닷컴 한국 사이트 '항공 + 호텔' 검색 화면과 프로모션 배너 — 2026-12-17 01:35 화면 캡처. <a href="https://kr.trip.com/" target="_blank" rel="noopener">kr.trip.com</a></li>
+            <li>eDreams ODIGEO, Investor Day(2019-11-19) — 여행객 70% 항공권 선예약·평균 1개월 간격·호텔 마진 3.5배·호텔 CAC 2~3배·결합 상품 예약/취소율. 5개국 2,080명 조사(유럽 시장). <a href="https://www.edreamsodigeo.com/wp-content/uploads/sites/68/2020/10/2019-Investor-Day.pdf" target="_blank" rel="noopener">edreamsodigeo.com</a></li>
+            <li>Trip.com Group, 2026년 3분기 실적 발표(2026-12-01) — 순매출 192억 5,300만 위안, 숙박 85억 3,900만 위안, 교통 62억 2,200만 위안, 판매·마케팅비 46억 3,300만 위안(매출의 24%). <a href="https://ctripcominternationalltd.gcs-web.com/news-releases/news-release-details/tripcom-group-limited-reports-unaudited-third-quarter-2026/" target="_blank" rel="noopener">회사 보도자료</a></li>
+            <li>전자신문(2026-09-06) — 7월 554만·8월 591만 명, 놀 538만·여기어때 427만 명, TV 광고 점유율 13%→37%. <a href="https://www.etnews.com/20260904000199" target="_blank" rel="noopener">etnews.com</a></li>
+            <li>한국경제(2026-08-05) — 6월 478만 명 첫 역전, 스카이스캐너 이용자 중 트립닷컴 사용 비율 27.49%→51.79%. <a href="https://www.hankyung.com/article/2026080569871" target="_blank" rel="noopener">hankyung.com</a></li>
+            <li>뉴스토마토·한국경제(2026-10-13) — 9월 놀 560만 2,848명, 트립닷컴 419만 3,961명. <a href="https://www.newstomato.com/readnews.aspx?no=1316663" target="_blank" rel="noopener">newstomato.com</a> · <a href="https://www.hankyung.com/article/202610138875g" target="_blank" rel="noopener">hankyung.com</a></li>
+            <li>월요신문(2026-12-06) — 10월 추정 카드 결제액 2,381억 원(+49.7%), 글로벌 OTA 객실 판매 수수료율 15~20%. <a href="https://www.wolyo.co.kr/news/articleView.html?idxno=321585" target="_blank" rel="noopener">wolyo.co.kr</a></li>
+            <li>이데일리(2026-11-29) — 상위 10개사 결제액 9,687억 원(+8.1%), 트립닷컴 1,591억→2,381억 원, 10월 놀 599만 명. <a href="https://www1.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01498966645650640" target="_blank" rel="noopener">edaily.co.kr</a></li>
+            <li>이슈 잇슈(2026-09-17) — 2026 대한민국 여행 소비 트렌드 조사, 1,000명. 예약 방식 45/28/20/7%. <a href="https://wwm.agendabook.ai/media/issues/issue-26931" target="_blank" rel="noopener">agendabook.ai</a></li>
+            <li>컨슈머인사이트(2026-02-03) — 주례 여행 행태 및 계획 조사(연 2만 6,000명). 개별여행 65%·단체 패키지 27%·에어텔 8%, 숙소 OTA 71%·항공사 43%·OTA 40%. <a href="https://www.consumerinsight.co.kr/up_files/2604_travel.pdf" target="_blank" rel="noopener">consumerinsight.co.kr</a></li>
+            <li>전자신문(2022-10-14) — 여기어때·오픈서베이 조사(2022년 9월 13~19일, 앱 이용자 1,000명). 최저가 보장 시 한 곳 예약 97.7%, 복수 앱 76.7%, 평균 3.5개 플랫폼·8일, 최저가 검증 81.7%. <a href="https://www.etnews.com/20221014000023" target="_blank" rel="noopener">etnews.com</a></li>
+            <li>Agoda, 2027 Asia Travel Pulse(2026-11-04) — 11개 시장 3,395명, 2026년 9~10월 조사. 한 플랫폼 예약 의향 61%·항공+호텔 선호 27%·상황에 따라 16%, 한국 자국어 상담 40%. <a href="https://www.agoda.com/press/agodas-2027-asia-travel-pulse-reveals-appetite-for-all-in-one-booking/" target="_blank" rel="noopener">agoda.com</a></li>
+            <li>YouGov(2025) — 미국 1,500명·영국 1,000명 조사(2024-11-13~12-03). 항공·숙소 따로 예약 미국 67%·영국 48%. <a href="https://d3nkl3psvxxpe9.cloudfront.net/documents/WP-2025-01-US-Travel-Stressors-Report.pdf" target="_blank" rel="noopener">미국 리포트</a> · <a href="https://d3nkl3psvxxpe9.cloudfront.net/documents/UK_Travel_stressors_report_2025.pdf" target="_blank" rel="noopener">영국 리포트</a></li>
+            <li>데일리안(2026-10-12) — 공정위 OTA 다크패턴 조사에서 트립닷컴 제외, 8월 MAU 591만 명. <a href="https://www.dailian.co.kr/news/view/1700434/" target="_blank" rel="noopener">dailian.co.kr</a></li>
+          </ul>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>우리 서비스의 결합률부터 세어 보기</h3>
+              <p>입구 상품과 수익 상품을 나눠 표 한 장을 만들면, 광고를 늘릴지 상품을 고칠지 판단이 먼저 섭니다.</p>
+            </div>
+            <a class="btn btn-primary" href="/consulting.html">분석 상담 보기</a>
+          </div>
+
+          <a class="mag-banner" href="/education.html">
+            <span class="mag-banner-body">
+              <b>데이터 분석을 처음 시작한다면</b>
+              플랫폼 숫자를 읽는 연습은 광고 지표부터 시작합니다. 비전공자도 실무 문제부터 따라갑니다.
+            </span>
+            <span class="mag-banner-cta">교육·멘토링 보기 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="nintendo-holiday-funnel-analysis.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 · 마케팅</span>
+                <h3>롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?</h3>
+                <p>광고가 만든 기대와 도착 화면의 가격이 어긋날 때, 클릭은 남고 구매는 떠나는 구조를 퍼널 지표로 읽었습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../loyalty-calculator.html">
+              <div>
+                <span class="chip chip-static">무료 도구 · 5A 퍼널</span>
+                <h3>브랜드 충성도·5A 퍼널 계산기 — 인지·호감·질문·행동·옹호로 병목 찾기</h3>
+                <p>카테고리에서 우리 브랜드가 어디에 서 있는지, 단계별 전환율로 확인합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례 1호</span>
+                <h3>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</h3>
+                <p>할인으로 산 매출과 남은 고객을 갈라 본 보고서. 결합 판매를 판단하는 같은 기준을 씁니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/tripcom-ota-bundle-strategy">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 여행 앱 기획자" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 사례를 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>우리 서비스는<br>어디서 새고 있을까요</h2>
+          <p>입구 상품과 수익 상품의 숫자만 있으면 시작합니다. 없는 값은 '확인 불가'로 두고 읽습니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>인용한 MAU·카드 결제액은 아이지에이웍스 모바일인덱스 추정치를 보도에서 인용한 값이고, 소비자 조사는 기관별 표본과 시점이 다릅니다. 광고와 사이트 화면은 2026년 12월 17일 확인 기준이며 이후 달라질 수 있습니다. 이 글은 특정 기업에 대한 투자·법적 판단이 아닙니다. 이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261213" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
