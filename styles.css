@@ -2411,6 +2411,7 @@ ol.article-list li { padding-left: 30px; }
 .mag-tag[data-cat="smallbiz"] { background: #eef2e6; color: #55631f; }
 .mag-tag[data-cat="portfolio"] { background: #eceaf4; color: #453a75; }
 .mag-tag[data-cat="dart"] { background: var(--accent-soft); color: var(--accent-strong); }
+.mag-tag[data-cat="marketing"] { background: #fbf7ec; color: #8a6a2f; }
 .mag-read-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .mag-card h3 {
   font-size: 17px;

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원? — 광고와 랜딩 사이에서 퍼널이 어긋나는 자리 | 뜰랩(ddlelab) 매거진</title>
+  <meta name="description" content="닌텐도 연말특가 광고는 '인기 게임 타이틀 2만 원대부터'라고 적었습니다. 기획전 게임 20종을 세어 보니 2만 원대는 2종, 그중 본편은 1종이었습니다. 소재가 만든 기대와 랜딩이 보여주는 가격의 간격이 클릭률·설치 단가를 밀어 올리고 구매 전환·재방문·브랜드 신뢰를 깎는 구조를 퍼널 지표로 따라갑니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261214a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?">
+  <meta property="og:description" content="광고는 '2만 원대부터', 화면은 '8만 3,000원'. 둘 다 사실인데 클릭은 늘고 구매는 남지 않는 이유를 기획전 20종의 가격 분포와 퍼널 지표로 풀었습니다.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="닌텐도 연말특가 광고와 기획전 가격의 간격 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:section" content="데이터 분석 · 마케팅">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?">
+  <meta name="twitter:description" content="기획전 게임 20종 중 2만 원대는 2종, 본편은 1종. 광고-랜딩 간격이 퍼널을 비트는 구조.">
+  <meta name="twitter:image" content="https://ddlelab.com/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="닌텐도 연말특가 광고와 기획전 가격의 간격 | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html#article",
+      "headline": "롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원? — 광고와 랜딩 사이에서 퍼널이 어긋나는 자리",
+      "description": "닌텐도 연말특가 광고의 '2만 원대부터'와 기획전 실제 가격을 나란히 놓고, 기획전 게임 20종의 가격 분포, 앞단 지표(클릭률·설치 단가)와 끝단 지표(구매 전환·ROAS·잔존)의 간격, 기대 불일치가 전환율로 나타나는 자리, 캠페인 점검 5단계와 AI 퍼널 진단 프롬프트를 정리했습니다.",
+      "datePublished": "2026-12-16T22:40:00+09:00",
+      "dateModified": "2026-12-16T22:40:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "데이터 분석 · 마케팅",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "광고와 랜딩의 가격 불일치",
+        "마케팅 퍼널 분석",
+        "클릭률과 구매 전환율",
+        "앱 설치 캠페인 지표",
+        "기획전 가격 분포"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/og-cover.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?",
+          "item": "https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "광고가 거짓이면 표시광고 문제로 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 글은 법적 판단을 하지 않습니다. 문제로 삼을 문장은 '인기 게임 타이틀 2만 원대부터'인데, 기획전에 2만 원대 상품이 실제로 있어 문장 자체가 사실과 다른 것은 아닙니다. 확인한 것은 문구와 이미지, 그리고 도착 화면의 상품 배치 사이의 간격입니다. 같은 문장도 어떤 상품 옆에 놓이느냐에 따라 다른 약속이 되고, 그 차이가 퍼널 지표로 나타난다는 점을 다뤘습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2만 원대 상품이 정말 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "있습니다. 2026년 12월 16일 확인 기준으로 기획전 게임 20종 가운데 마인크래프트 던전스2가 2만 9,800원(정가 3만 4,800원)으로 유일한 2만 원대 본편이고, 포켓몬레전드 Z-A 메가차원러시가 2만 5,900원인데 이는 본편이 따로 필요한 추가 콘텐츠입니다. 주변기기로는 조이콘2 핸들 2개 세트가 2만 2,800원(배송비 별도), 게임 굿즈는 1만 2,960원부터 2만 원대까지 있습니다. 다만 광고 이미지에 크게 걸린 젤다 시리즈와 포켓몬 포코피아, 마리오 카트 8 디럭스는 모두 5만 원대 이상입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클릭률이 높으면 좋은 캠페인 아닌가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "클릭률은 소재가 시선을 끌었다는 뜻이고, 그 이상은 말해 주지 않습니다. 클릭률이 높은 소재는 대개 기대를 크게 만든 소재입니다. 그 기대를 도착 화면이 이어 주면 구매로 남고, 끊으면 이탈로 남습니다. 그래서 클릭률은 구매 전환·광고수익률·잔존 같은 끝단 지표와 짝을 지어 읽어야 판정이 됩니다. 앞단만 보면 잘 도는 캠페인과 남는 캠페인을 구별하지 못합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 글의 퍼널 숫자는 하이마트의 실제 캠페인 자료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 하이마트의 캠페인 지표는 공개되어 있지 않습니다. 우리가 직접 확인한 것은 광고 화면과 기획전의 상품·가격이고, 노출·클릭·설치·구매·광고비는 구조를 설명하기 위해 만든 가상 예시입니다. 비율과 계산 방식만 가져가고 숫자는 각자 캠페인 값으로 바꿔 읽어 주세요. 가격과 상품 구성도 확인 시점에 따라 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "앱이 없는 작은 가게에도 이 분석이 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "적용됩니다. 앱 설치 단계가 빠질 뿐 구조는 같습니다. 배달앱 쿠폰은 앱 안의 프로모션 화면이, 스마트스토어 기획전은 목록 첫 화면이, 문자 쿠폰은 상품 페이지가 도착 화면 역할을 합니다. 광고나 쿠폰 문구가 약속한 가격과 도착 화면 첫 줄의 상품이 어긋나면 클릭은 늘고 구매는 남지 않는 같은 결과가 나옵니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>데이터 분석 · 마케팅</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 · 마케팅 퍼널</p>
+            <h1>롯데하이마트 닌텐도 홀리데이,<br>젤다의 전설 시간의 오카리나가<br>2만 원?</h1>
+            <p class="lead">
+              스레드에서 본 광고는 젤다의 전설 시간의 오카리나를 크게 걸고 "인기 게임 타이틀 2만 원대부터"라고 적었습니다.
+              눌러서 기획전에 도착하니 그 상품은 8만 3,000원이었습니다. 광고가 틀린 말을 한 것은 아닙니다.
+              문제는 그 사이에서 벌어지는 일입니다. 클릭은 늘고 설치는 늘고 구매는 남지 않는 구조를 숫자로 따라가 봅니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.16</span>
+              <span>읽는 시간 약 12분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#ad-view">광고에서 본 것과 기획전에서 본 것</a></li>
+              <li><a href="#twenty">'2만 원대'의 2만 원대는 어디에 있나</a></li>
+              <li><a href="#funnel">퍼널은 어디서 어긋나는가</a></li>
+              <li><a href="#numbers">기대 불일치를 숫자로 옮기면</a></li>
+              <li><a href="#dashboard">대시보드가 착각을 만드는 자리</a></li>
+              <li><a href="#check">우리 캠페인에 적용하는 5단계</a></li>
+              <li><a href="#prompt">그대로 쓰는 AI 퍼널 진단 프롬프트</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>광고가 한 말은 사실입니다.</strong> 문구는 "2만 원대부터"였고, 기획전에 2만 원대 상품이 없는 것이 아닙니다. 다만 게임 20종 중 2종이었고, 그중 본편은 1종이었습니다.</li>
+              <li><strong>문제는 문장이 아니라 배치입니다.</strong> 8만 3,000원짜리 최신작이 2만 원대라는 문구 옆에 서 있습니다. 광고를 본 사람의 기준 가격과 도착 화면의 첫 가격이 네 배 넘게 벌어집니다.</li>
+              <li><strong>이 간격은 앞단 지표를 밀어 올립니다.</strong> 클릭률과 앱 설치 수는 소재가 만든 기대에서 나오고, 랜딩의 가격은 그다음 화면에서 작동하기 때문입니다.</li>
+              <li><strong>손실은 끝단에서 납니다.</strong> 상세 이탈, 장바구니 포기, 설치 직후 삭제, 그리고 "저기는 광고와 다르게 파는 곳"이라는 기억. 마지막 항목이 가장 비쌉니다.</li>
+            </ul>
+            <p class="key-note">광고 화면과 기획전 상품·가격은 2026년 12월 16일 저녁에 직접 확인한 값입니다. 하이마트의 실제 캠페인 지표는 공개되어 있지 않아, 퍼널에 쓰인 노출·클릭·설치·구매·광고비는 구조를 설명하기 위한 가상 예시입니다. 가격과 상품 구성은 확인 시점에 따라 달라집니다.</p>
+          </div>
+
+          <h2 id="ad-view">광고에서 본 것과 기획전에서 본 것</h2>
+          <p class="answer-lead">광고의 문장과 기획전의 가격표를 나란히 놓으면, 틀린 문장은 하나도 없습니다. <strong>대신 순서와 크기가 어긋나 있습니다.</strong></p>
+
+          <p>스레드에서 닌텐도 광고를 봤습니다. 문구는 세 줄이었습니다. "닌텐도 살 타이밍, 바로 지금!", "닌텐도 연말특가", "인기 게임 타이틀 2만 원대부터". 이미지 한가운데에는 스위치2용 젤다의 전설 시간의 오카리나가 놓여 있었고, 옆에 포켓몬 포코피아와 마리오 카트 8 디럭스가 붙어 있었습니다.</p>
+
+          <p>광고를 누르면 모바일 주소를 거쳐 하이마트 앱으로 넘어갑니다. 앱이 없으면 설치 화면이 먼저 나옵니다. 설치를 마치고 들어간 기획전 이름은 '닌텐도 해피 홀리데이'였습니다.</p>
+
+          <p>거기서 오카리나 가격은 8만 3,000원이었습니다. 카드나 페이로 결제하면 7만 8,850원까지 내려가는 '최대혜택가'가 붙어 있었습니다. 광고 이미지에 걸린 세 상품을 같은 화면에서 찾아 표로 옮겼습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>광고 이미지에 놓인 세 상품의 기획전 가격 (2026-12-16 확인)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col">기획전 표시가</th>
+                  <th scope="col">카드·페이 최대혜택가</th>
+                  <th scope="col">2만 원대인가</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">SWITCH2 젤다의 전설 시간의 오카리나</th>
+                  <td>83,000원 <span style="color:var(--muted)">(출시가 88,000원, 6% 할인)</span></td>
+                  <td>78,850원</td>
+                  <td>아니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">SWITCH2 포켓몬 포코피아 + 익스팬션 패스</th>
+                  <td>111,900원 <span style="color:var(--muted)">(13% 할인)</span></td>
+                  <td>106,300원</td>
+                  <td>아니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">SWITCH 마리오 카트 8 디럭스</th>
+                  <td>56,800원 <span style="color:var(--muted)">(12% 할인)</span></td>
+                  <td>53,960원</td>
+                  <td>아니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>오카리나는 2026년 11월 5일 출시된 신작입니다. 출시가 8만 8,000원에서 6% 내린 가격이고, 최대혜택가까지 받으면 출시가보다 9,150원(10.4%) 쌉니다. 같은 날 오픈마켓 최저가가 7만 7,000원대에 올라와 있었으니, 최대혜택가를 받아도 가장 싼 곳은 아닙니다. 가격은 하루 단위로 바뀌니 이 숫자는 확인 시점의 기록으로 읽어 주세요.</p>
+
+          <p>여기서 광고를 비판할 지점은 사실 많지 않습니다. '2만 원대부터'는 흔한 문구이고, 기획전에 2만 원대 상품이 실제로 있습니다. 문제는 그다음입니다. <strong>광고가 보여준 상품과 문구가 가리키는 상품이 서로 다르고, 그 둘이 같은 화면 안에 나란히 서 있습니다.</strong> 문장은 2만 원대를 말하고, 그림은 8만 원대를 말합니다. 사람은 그림을 먼저 봅니다.</p>
+
+          <p class="mag-quote">광고는 "2만 원대"라고 말하고,<br>화면은 "8만 3,000원"이라고 말합니다.<br>둘 다 사실이라서, 아무도 거짓말을 하지 않았습니다.</p>
+
+          <h2 id="twenty">'2만 원대'의 2만 원대는 어디에 있나</h2>
+          <p class="answer-lead">기획전 게임 20종을 가격순으로 세우면 2만 원대는 두 칸입니다. <strong>그중 본편은 한 칸</strong>이고, 나머지 한 칸은 본편이 없으면 쓸 수 없는 추가 콘텐츠입니다.</p>
+
+          <p>기획전 페이지에서 본체 세트 4종과 주변기기를 빼고 게임 타이틀만 세었습니다. 20종입니다. 정가가 아니라 화면에 표시된 판매가 기준으로 가격대를 나눠 보면 모양이 금방 드러납니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기획전 게임 타이틀 20종의 가격대 분포 (판매가 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">가격대</th>
+                  <th scope="col">종수</th>
+                  <th scope="col">상품</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">2만 원대</th>
+                  <td>2종</td>
+                  <td>포켓몬레전드 Z-A 메가차원러시 25,900원(추가 콘텐츠) · 마인크래프트 던전스2 29,800원</td>
+                </tr>
+                <tr>
+                  <th scope="row">3만 원대</th>
+                  <td>1종</td>
+                  <td>포켓몬 포코피아 익스팬션 패스 34,900원(추가 콘텐츠)</td>
+                </tr>
+                <tr>
+                  <th scope="row">4만 원대</th>
+                  <td>1종</td>
+                  <td>오비탈스 48,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">5만 원대</th>
+                  <td>3종</td>
+                  <td>마리오 카트 8 디럭스 56,800원 · 포켓몬레전드 아르세우스 56,800원 · 포켓몬레전드 Z-A 59,800원</td>
+                </tr>
+                <tr>
+                  <th scope="row">6만 원대</th>
+                  <td>5종</td>
+                  <td>스플래툰 레이더스 63,000원 · 요시와 신기한 도감 67,000원 · 브레스 오브 더 와일드 67,300원 · 티어스 오브 더 킹덤 67,300원 · 포켓몬레전드 Z-A S2 에디션 68,800원</td>
+                </tr>
+                <tr>
+                  <th scope="row">7만 원대</th>
+                  <td>4종</td>
+                  <td>슈퍼 마리오브라더스 원더 S2 에디션 세트 73,800원 · 브레스 오브 더 와일드 S2 에디션 76,300원 · 동키콩 바난자 77,000원 · 젤다무쌍 봉인 전기 79,200원</td>
+                </tr>
+                <tr>
+                  <th scope="row">8만 원대</th>
+                  <td>1종</td>
+                  <td>젤다의 전설 시간의 오카리나 83,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">9만 원대</th>
+                  <td>2종</td>
+                  <td>포켓몬레전드 Z-A S2 에디션 + 메가차원러시 95,700원 · 마리오 카트 월드 98,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">10만 원 이상</th>
+                  <td>1종</td>
+                  <td>포켓몬 포코피아 + 익스팬션 패스 111,900원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>중앙값은 6만 7,300원입니다. 20종 중 2만 원대는 10%이고, 본편 게임 18종만 세면 5.6%입니다. 광고 문구가 틀리지 않은 이유와, 광고를 본 사람이 헛것을 본 것 같은 이유가 같은 표 안에 있습니다.</p>
+
+          <p>2만 원대 두 종을 하나씩 보겠습니다. 마인크래프트 던전스2는 정가 3만 4,800원에서 14% 내린 2만 9,800원입니다. 이 기획전에서 2만 원대로 살 수 있는 유일한 본편 게임입니다. 다른 하나인 포켓몬레전드 Z-A 메가차원러시는 2만 5,900원이지만 본편이 따로 필요합니다. 본편인 포켓몬레전드 Z-A가 5만 9,800원이니, 이 추가 콘텐츠까지 하려면 8만 5,700원을 씁니다.</p>
+
+          <p>주변기기와 굿즈까지 넣으면 2만 원대는 조금 더 나옵니다. 조이콘2 핸들 2개 세트가 2만 2,800원(배송비 별도), 게임 굿즈는 마리오 카트 키링 폭탄병 1만 2,960원부터 스플래툰3 쿠션문어 3만 400원까지 20% 할인으로 깔려 있습니다. 다만 굿즈 상당수에 배송비가 붙습니다.</p>
+
+          <p>정리하면 이렇습니다. '2만 원대부터'가 가리킬 수 있는 것은 본편 게임 1종, 추가 콘텐츠 1종, 주변기기 1종, 굿즈 열 종 남짓입니다. <strong>광고 이미지에 크게 걸린 세 상품은 그 목록에 하나도 없습니다.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">'부터'라는 문구에 대하여</p>
+            <p>"~부터"는 업계에서 오래 쓰인 표현입니다. 가장 싼 상품의 가격을 앞에 세우고, 나머지는 뒤에 두는 방식입니다. 문장만 떼어 보면 사실과 다르지 않아 소비자가 문제를 제기하기도 어렵습니다. 대신 이 문구를 쓴 쪽이 감당해야 할 몫이 따로 있습니다. 클릭한 사람의 기대를 도착 화면에서 이어 줘야 한다는 몫입니다. 이어 주지 못하면 광고비는 클릭을 사는 데 다 쓰이고, 판단은 다음 화면에서 무너집니다.</p>
+          </div>
+
+          <h2 id="funnel">퍼널은 어디서 어긋나는가</h2>
+          <p class="answer-lead">광고가 만드는 것은 클릭이고, 랜딩이 만드는 것은 판단입니다. <strong>두 화면이 다른 이야기를 하면 클릭은 남고 판단은 떠납니다.</strong></p>
+
+          <p>퍼널(깔때기)은 사람이 줄어드는 단계로 그립니다. 노출에서 클릭, 클릭에서 설치, 설치에서 상품 상세, 상세에서 구매. 여기에 기획전 도달과 장바구니를 넣으면 일곱 단계가 됩니다. 문제는 이 단계들이 서로 다른 화면에서, 서로 다른 기대를 안고 일어난다는 점입니다.</p>
+
+          <p>광고를 누르는 사람의 머릿속에는 '2만 원대'가 들어 있습니다. 앱을 설치하는 동안에도 그 기대는 그대로입니다. 설치가 끝나고 기획전 첫 화면에서 8만 3,000원을 보는 순간, 기대와 화면이 처음으로 부딪칩니다. <strong>퍼널 전체에서 가격이 처음 등장하는 자리가 여기입니다.</strong> 그 전까지 가격은 광고 문구 안에만 있었습니다.</p>
+
+          <ol class="mag-steps">
+            <li><b>클릭은 소재가 만듭니다.</b> 문구와 이미지, 그 안에 적힌 가격이 클릭률을 정합니다. 이 단계에 랜딩은 아직 개입하지 않습니다. 소재가 약속을 크게 만들수록 클릭은 늘어납니다.</li>
+            <li><b>설치는 앱이 만듭니다.</b> 설치 화면은 기획전 가격을 보여주지 않습니다. 기대는 검증되지 않은 채로 한 단계를 더 통과합니다. 설치 수는 기대의 크기를 따라갑니다.</li>
+            <li><b>판단은 랜딩이 만듭니다.</b> 첫 화면의 상품과 가격을 보고 "내가 생각한 그 특가인가"를 정합니다. 여기서 처음으로 광고의 약속이 사실인지 확인됩니다.</li>
+            <li><b>이탈은 그 판단의 결과입니다.</b> 뒤로가기, 앱 삭제, 재방문 없음. 판단이 나쁘면 그 뒤의 단계는 일어나지 않습니다.</li>
+          </ol>
+
+          <p>이 순서가 중요한 이유는 앞의 두 단계와 뒤의 두 단계가 서로 다른 지표로 측정되기 때문입니다. 클릭률과 설치 수는 광고 관리 화면에 잘 정리되어 있고, 상세 이탈과 삭제율은 커머스 화면과 앱 통계에 흩어져 있습니다. 한 장의 대시보드에 담기지 않습니다. 담기지 않으면 함께 읽히지 않고, 함께 읽히지 않으면 앞단만 보고 판정하게 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>같은 캠페인을 두 번 읽기 (가상 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">단계</th>
+                  <th scope="col">남는 수</th>
+                  <th scope="col">전 단계 대비</th>
+                  <th scope="col">이 단계에서 보는 지표</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">노출</th>
+                  <td>500,000회</td>
+                  <td>—</td>
+                  <td>도달·빈도</td>
+                </tr>
+                <tr>
+                  <th scope="row">클릭</th>
+                  <td>12,000회</td>
+                  <td>2.4%</td>
+                  <td>클릭률(CTR) 2.4%, 클릭당 비용</td>
+                </tr>
+                <tr>
+                  <th scope="row">앱 설치</th>
+                  <td>4,200건</td>
+                  <td>35%</td>
+                  <td>설치 단가 1,429원</td>
+                </tr>
+                <tr>
+                  <th scope="row">기획전 도달</th>
+                  <td>3,780명</td>
+                  <td>90%</td>
+                  <td>앱 진입 후 이탈</td>
+                </tr>
+                <tr>
+                  <th scope="row">상품 상세</th>
+                  <td>3,100명</td>
+                  <td>82%</td>
+                  <td>상세 진입률·첫 화면 이탈</td>
+                </tr>
+                <tr>
+                  <th scope="row">장바구니</th>
+                  <td>210명</td>
+                  <td>6.8%</td>
+                  <td>장바구니율</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">구매</th>
+                  <td>40건</td>
+                  <td>19%</td>
+                  <td>구매 전환(클릭 대비 0.33%) · ROAS 55% · CAC 15만 원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>표를 앞에서만 읽으면 이렇습니다. 노출 50만 회에 클릭 1만 2,000회, 클릭률 2.4%. 앱 설치 4,200건, 설치 단가 1,429원. 피드 광고에서 이 정도가 나오면 캠페인은 잘 돌고 있다고 보고됩니다.</p>
+
+          <p>뒤에서 읽으면 이렇습니다. 구매 40건, 광고비 600만 원, 매출 332만 원(건당 8만 3,000원 기준). 광고수익률(ROAS)은 55%입니다. 신규 고객 한 명을 데려오는 데 15만 원이 들었고, 그 고객이 산 것은 8만 3,000원짜리 게임 하나입니다.</p>
+
+          <p>같은 캠페인인데 두 문장의 결론이 반대입니다. 어느 쪽도 계산을 틀리지 않았습니다. <strong>보고 있는 구간이 다를 뿐입니다.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">이 표의 숫자에 대하여</p>
+            <p>노출·클릭·설치·구매·광고비는 구조를 설명하기 위해 만든 가상 예시입니다. 하이마트의 실제 캠페인 지표는 공개되어 있지 않고, 이 글에서 직접 확인한 것은 광고 화면과 기획전의 상품·가격입니다. 비율과 계산 방식만 가져가고, 숫자는 각자 캠페인 값으로 바꿔 읽어 주세요.</p>
+          </div>
+
+          <h2 id="numbers">기대 불일치를 숫자로 옮기면</h2>
+          <p class="answer-lead">같은 600만 원으로 40건이 아니라 70건을 파는 방법은, 광고를 더 돌리는 데 있지 않습니다. <strong>퍼널 가운데를 고치는 데 있습니다.</strong></p>
+
+          <p>기대 불일치는 감정이라서 숫자로 옮기기 어려워 보입니다. 그런데 퍼널에서는 아주 단순한 형태로 나타납니다. 한 단계의 전환율이 떨어지는 것으로. 위의 가상 캠페인에서 세 군데를 하나씩만 고쳐 보겠습니다. 광고비는 그대로 600만 원입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>한 단계씩 고쳤을 때 구매와 광고수익률 (가상 예시, 건당 8만 3,000원 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">고치는 곳</th>
+                  <th scope="col">지금</th>
+                  <th scope="col">바꾼 뒤</th>
+                  <th scope="col">구매</th>
+                  <th scope="col">매출</th>
+                  <th scope="col">ROAS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">랜딩 첫 화면<br>(상세 진입률)</th>
+                  <td>82%</td>
+                  <td>90%</td>
+                  <td>44건</td>
+                  <td>365만 원</td>
+                  <td>61%</td>
+                </tr>
+                <tr>
+                  <th scope="row">상품 상세<br>(장바구니율)</th>
+                  <td>6.8%</td>
+                  <td>12%</td>
+                  <td>71건</td>
+                  <td>589만 원</td>
+                  <td>98%</td>
+                </tr>
+                <tr>
+                  <th scope="row">장바구니<br>(구매 전환율)</th>
+                  <td>19%</td>
+                  <td>28%</td>
+                  <td>59건</td>
+                  <td>490만 원</td>
+                  <td>82%</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">지금 그대로</th>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>40건</td>
+                  <td>332만 원</td>
+                  <td>55%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>두 번째 줄이 눈에 띕니다. 장바구니율을 6.8%에서 12%로 올리면 구매가 40건에서 71건으로 늘고, ROAS는 55%에서 98%가 됩니다. 광고비는 한 푼도 늘리지 않았습니다. 그리고 장바구니율은 광고 소재가 아니라 상품 상세 화면이 만드는 숫자입니다.</p>
+
+          <p>이 자리에서 사람이 마지막으로 확인하는 것은 대개 세 가지입니다. 본편이 필요한 추가 콘텐츠였는지, 배송비가 따로 붙는 상품이었는지, 2만 원대라고 생각하고 들어왔는데 8만 원대를 담은 것은 아닌지. <strong>세 가지 모두 '광고를 본 사람'에게만 생기는 확인입니다.</strong> 광고를 보지 않고 들어온 사람은 이 단계에서 멈추지 않습니다.</p>
+
+          <p>그런데 실제로 예산이 늘어나는 곳은 대개 첫 줄입니다. 노출을 두 배로 늘리면 클릭도 설치도 구매도 두 배가 됩니다. 40건이 80건이 되니 성과가 늘어난 것처럼 보입니다. 광고비도 두 배, ROAS는 55% 그대로입니다. <strong>비율을 고치지 않고 양을 늘리면, 같은 실패를 더 크게 사는 셈입니다.</strong></p>
+
+          <p>가격 심리 쪽도 한 줄 붙여 두겠습니다. 사람은 가격을 절대값으로 읽지 않고 기준점과 비교해 읽습니다. 광고에서 '2만 원대'를 본 사람의 기준점은 2만 원대에 내려가 있습니다. 같은 8만 3,000원이라도, 광고를 보지 않은 사람에게는 '신작 정가 근처'이고 광고를 본 사람에게는 '약속보다 네 배 비싼 가격'입니다. 상품은 하나인데 기준점이 둘입니다.</p>
+
+          <p class="mag-quote">광고는 클릭을 만들고,<br>랜딩은 신뢰를 만듭니다.<br>클릭은 광고비로 다시 살 수 있지만,<br>신뢰는 다시 살 수 없습니다.</p>
+
+          <h2 id="dashboard">대시보드가 착각을 만드는 자리</h2>
+          <p class="answer-lead">앞단 지표는 캠페인이 잘 돌고 있는지를 말하고, 끝단 지표는 그 캠페인이 남는 장사인지를 말합니다. <strong>한 화면에 같이 놓이지 않으면, 잘 도는 것과 버는 것이 같은 말이 됩니다.</strong></p>
+
+          <p>마케터와 분석가가 자주 빠지는 함정은 계산 실력이 아닙니다. 지표를 짝지어 놓지 않는 습관입니다. 아래 표는 앞단 지표 옆에 끝단 지표를 붙여 놓은 것입니다. 왼쪽만 보면 판정이 되고, 오른쪽까지 봐야 결정이 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>퍼널 지표를 짝지어 읽는 표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구간</th>
+                  <th scope="col">앞단 지표</th>
+                  <th scope="col">무엇을 말하나</th>
+                  <th scope="col">끝단 지표</th>
+                  <th scope="col">이것까지 봐야 아는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">노출·클릭</th>
+                  <td>CTR·CPC</td>
+                  <td>소재가 시선을 끄는가</td>
+                  <td>상세 진입률</td>
+                  <td>클릭한 사람이 도착 화면에서 기대를 이어 받았는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">설치</th>
+                  <td>설치 수·CPI</td>
+                  <td>앱으로 데려오는 비용</td>
+                  <td>7일 잔존·삭제율</td>
+                  <td>설치한 앱을 계속 쓰는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">상세</th>
+                  <td>상세 조회·이탈률</td>
+                  <td>랜딩이 기대를 이어 주는가</td>
+                  <td>장바구니율</td>
+                  <td>본 가격을 보고 살 만하다고 판단했는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">구매</th>
+                  <td>구매 전환율</td>
+                  <td>결제까지 가는가</td>
+                  <td>ROAS·CAC</td>
+                  <td>그 구매가 광고비보다 큰가</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">그다음</th>
+                  <td>재구매율</td>
+                  <td>다시 오는가</td>
+                  <td>브랜드 검색량·언급</td>
+                  <td>이번 캠페인이 다음 캠페인의 값을 올렸나, 깎았나</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>다음은 소재와 채널로 나누는 일입니다. 같은 캠페인 안에서도 '젤다 이미지 + 2만 원대' 소재로 들어온 사람과 '본체 할인' 소재로 들어온 사람은 원하는 것이 다릅니다. 하나로 합쳐 평균을 내면 두 사람 모두의 이야기가 지워집니다. 소재별로 상세 이탈률을 나란히 놓으면 어느 소재가 기대를 크게 만들고 어느 소재가 약속을 지키는지가 보입니다.</p>
+
+          <p>지표의 정의도 확인해야 합니다. '앱 설치'가 설치 완료인지 첫 실행인지에 따라 숫자가 두 배 가까이 달라지고, '구매'가 결제 완료인지 배송 완료인지, 취소와 반품이 언제 빠지는지에 따라 캠페인 판정이 뒤집힙니다. 같은 이름의 지표를 서로 다른 정의로 보고 있으면 회의에서 결론이 갈립니다.</p>
+
+          <p>마지막으로 숫자로 잡히지 않는 비용이 있습니다. 광고를 보고 들어왔다가 가격을 보고 나간 사람은 "저기는 광고와 다르게 파는 곳"이라는 기억을 하나 갖고 나갑니다. 이 기억은 다음 특가가 진짜일 때도 작동합니다. 브랜드 검색량, 커뮤니티와 리뷰의 언급, 재방문율이 그 흔적입니다. 캠페인 보고서에는 잘 들어가지 않는 항목이고, 가장 오래 남는 항목입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">조직에서 같은 일이 생기는 이유</p>
+            <p>미디어를 보는 사람은 클릭률과 설치 단가로 평가받고, 커머스를 보는 사람은 구매 전환과 매출로 평가받습니다. 한 캠페인에 대해 서로 다른 결론이 나오는 것은 계산 실력 차이가 아니라, 각자 자기 지표가 잘 나오는 구간을 보고 있기 때문입니다. 그래서 캠페인 리뷰에는 두 구간을 한 표에 놓는 자리가 따로 필요합니다.</p>
+          </div>
+
+          <h2 id="check">우리 캠페인에 적용하는 5단계</h2>
+          <p class="answer-lead">우리 캠페인에도 같은 구조가 있습니다. <strong>광고 문구가 약속한 것과, 도착 화면이 보여주는 첫 상품을 나란히 놓는 것</strong>에서 시작합니다.</p>
+
+          <ol class="mag-steps">
+            <li><b>약속과 도착 화면을 스크린샷 두 장으로 놓습니다.</b> 소재의 문구, 이미지 속 상품, 도착 화면 첫 줄의 상품과 가격. 이 네 가지가 한 문장으로 이어지는지 봅니다. 이어지지 않으면 그 캠페인은 첫 화면에서 이미 절반을 잃은 상태입니다.</li>
+            <li><b>퍼널을 다섯 단계로 끊습니다.</b> 노출 → 클릭 → 도착 → 상세 → 구매. 앱이 있으면 설치를 한 칸 넣습니다. 단계마다 남는 사람 수를 적고, 전 단계 대비 비율을 계산합니다. 비율이 유난히 낮은 칸이 다음에 볼 곳입니다.</li>
+            <li><b>소재별·채널별로 나눕니다.</b> 최소 2주, 같은 기간으로 비교합니다. 합쳐서 평균을 내면 어느 소재가 사람을 잘못 데려오는지 보이지 않습니다.</li>
+            <li><b>끝단 지표 세 개를 캠페인 이름에 붙입니다.</b> 클릭 대비 구매 전환, 신규 고객 기준 ROAS, 7일 잔존이나 재구매. 이 세 개가 없으면 캠페인이 끝난 뒤에도 성공인지 알 수 없습니다.</li>
+            <li><b>다음 캠페인의 도착 화면 첫 줄을 약속에 맞춥니다.</b> 2만 원대를 말했다면 첫 줄에 2만 원대 상품을 놓고, 이미지도 그 상품으로 바꿉니다. 비싼 상품은 두 번째 줄로 내려도 팔립니다. 첫 줄에서 지켜야 하는 것은 가격이 아니라 약속입니다.</li>
+          </ol>
+
+          <p>가게 단위로 줄이면 더 단순합니다. 배달앱에서 '1만 원 할인' 쿠폰을 걸어 두고 최소 주문금액이 2만 원이라면, 손님은 2만 원어치를 채워 1만 원을 받습니다. 문구가 '1만 원 할인'이면 맞습니다. '1만 원에 먹기'라고 썼다면 어긋납니다. 스마트스토어 기획전도 같습니다. 첫 화면에 3만 원짜리를 걸어 놓고 '9,900원부터'라고 쓰면 클릭은 늘고 구매는 남지 않습니다.</p>
+
+          <p>이 다섯 단계는 광고를 새로 만들지 않습니다. 이미 돌고 있는 캠페인을 한 번 다시 읽는 일입니다. 다시 읽고 나면 다음에 무엇을 바꿀지가 보통 하나로 좁혀집니다. 그 하나가 광고비를 두 배로 늘리는 것보다 큰 차이를 만드는 경우가 많습니다.</p>
+
+          <h2 id="prompt">그대로 복사해서 쓰는 AI 퍼널 진단 프롬프트</h2>
+          <p class="answer-lead">"광고 왜 안 되지"라고 묻는 대신, <strong>퍼널 숫자를 넣고 어느 칸에서 갈라졌는지 판정하게</strong> 만듭니다. 앞단과 끝단을 따로 요약하게 하고, 두 결론이 같은지 비교하게 하는 것이 핵심입니다.</p>
+          <p>아래 프롬프트를 복사해 새 대화에 붙여넣고, 대괄호 안을 우리 캠페인 숫자로 바꾸세요. 값이 없는 항목은 비워 두면 됩니다. AI가 그 자리를 '확인 불가'로 남기고, 다음에 기록할 목록으로 정리합니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>캠페인 퍼널 앞단·끝단 진단 프롬프트</h3>
+                <p>캠페인 개요와 단계별 숫자를 채워 넣고 실행합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="funnel-prompt">너는 이커머스 캠페인의 퍼널을 앞단과 끝단으로 나눠 판정하는 마케팅 분석 파트너야.
+아래 자료를 읽고 ① 앞단 지표가 좋아 보이는 이유 ② 끝단에서 새는 지점 ③ 다음 캠페인에서 바꿀 것 하나를 순서대로 정리해 줘.
+숫자를 지어내지 말고, 내가 주지 않은 값은 "확인 불가"로 표시해.
+
+[캠페인 개요]
+- 캠페인 이름: [이름]
+- 기간: [시작] ~ [끝]
+- 채널과 소재: [예: 메타 피드 / A소재 젤다 이미지·2만 원대 문구, B소재 본체 할인]
+- 광고비: [금액]
+- 소재가 약속한 문구: [광고에 쓴 문장 그대로]
+- 도착 화면 첫 줄 상품과 가격: [상품명 / 금액]
+
+[퍼널 숫자]
+- 노출: [회] / 클릭: [회] / 앱 설치: [건] / 기획전 도달: [명]
+- 상품 상세: [명] / 장바구니: [건] / 구매: [건]
+- 매출: [금액] / 취소·반품: [건]
+
+[요청]
+1. 단계별 전환율과 전 단계 대비 비중을 표로 만들어 줘. 표는 엑셀에 붙여넣을 수 있는 형태로.
+2. 앞단 지표(클릭률·설치 단가)와 끝단 지표(구매 전환·ROAS·CAC)를 각각 한 줄로 요약하고, 두 줄의 결론이 같은지 다른지 판정해 줘.
+3. 두 결론이 다르면 어느 단계에서 갈라졌는지 지목하고, 그 단계에서 확인할 화면과 질문을 3개 적어 줘.
+4. 광고비를 두 배로 늘렸을 때와, 가장 약한 전환율을 2배로 올렸을 때의 구매 건수·ROAS를 각각 계산해 비교해 줘.
+5. 마지막에 "다음 캠페인에서 바꿀 것 하나"를 한 문장으로 정해 줘.
+
+(고객 이름·연락처·카드 정보는 넣지 않고, 집계 숫자만 넣을게.)</pre>
+              <div class="prompt-byline">
+                <span>앞단·끝단 비교와 '확인 불가' 규칙을 프롬프트 안에 넣어 두었습니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="funnel-prompt">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 계산한 ROAS는 한 번 직접 확인하세요. 취소·반품을 어디서 빼는지, 광고비에 부가세를 넣었는지에 따라
+              같은 캠페인이 흑자도 적자도 됩니다.
+            </p>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>광고가 거짓이면 표시광고 문제로 볼 수 있나요?</summary>
+              <p>이 글은 법적 판단을 하지 않습니다. 문제로 삼을 문장은 '인기 게임 타이틀 2만 원대부터'인데, 기획전에 2만 원대 상품이 실제로 있어 문장 자체가 사실과 다른 것은 아닙니다. 확인한 것은 문구와 이미지, 그리고 도착 화면의 상품 배치 사이의 간격입니다. 같은 문장도 어떤 상품 옆에 놓이느냐에 따라 다른 약속이 되고, 그 차이가 퍼널 지표로 나타난다는 점을 다뤘습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>2만 원대 상품이 정말 있나요?</summary>
+              <p>있습니다. 2026년 12월 16일 확인 기준으로 기획전 게임 20종 가운데 마인크래프트 던전스2가 2만 9,800원(정가 3만 4,800원)으로 유일한 2만 원대 본편이고, 포켓몬레전드 Z-A 메가차원러시가 2만 5,900원인데 이는 본편이 따로 필요한 추가 콘텐츠입니다. 주변기기로는 조이콘2 핸들 2개 세트가 2만 2,800원(배송비 별도), 게임 굿즈는 1만 2,960원부터 2만 원대까지 있습니다. 다만 광고 이미지에 크게 걸린 젤다 시리즈와 포켓몬 포코피아, 마리오 카트 8 디럭스는 모두 5만 원대 이상입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>클릭률이 높으면 좋은 캠페인 아닌가요?</summary>
+              <p>클릭률은 소재가 시선을 끌었다는 뜻이고, 그 이상은 말해 주지 않습니다. 클릭률이 높은 소재는 대개 기대를 크게 만든 소재입니다. 그 기대를 도착 화면이 이어 주면 구매로 남고, 끊으면 이탈로 남습니다. 그래서 클릭률은 구매 전환·광고수익률·잔존 같은 끝단 지표와 짝을 지어 읽어야 판정이 됩니다. 앞단만 보면 잘 도는 캠페인과 남는 캠페인을 구별하지 못합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 글의 퍼널 숫자는 하이마트의 실제 캠페인 자료인가요?</summary>
+              <p>아닙니다. 하이마트의 캠페인 지표는 공개되어 있지 않습니다. 직접 확인한 것은 광고 화면과 기획전의 상품·가격이고, 노출·클릭·설치·구매·광고비는 구조를 설명하기 위해 만든 가상 예시입니다. 비율과 계산 방식만 가져가고 숫자는 각자 캠페인 값으로 바꿔 읽어 주세요. 가격과 상품 구성도 확인 시점에 따라 달라집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>앱이 없는 작은 가게에도 이 분석이 적용되나요?</summary>
+              <p>적용됩니다. 앱 설치 단계가 빠질 뿐 구조는 같습니다. 배달앱 쿠폰은 앱 안의 프로모션 화면이, 스마트스토어 기획전은 목록 첫 화면이, 문자 쿠폰은 상품 페이지가 도착 화면 역할을 합니다. 광고나 쿠폰 문구가 약속한 가격과 도착 화면 첫 줄의 상품이 어긋나면 클릭은 늘고 구매는 남지 않는 같은 결과가 나옵니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이런 분석을 처음 해 보는데 어디서부터 시작하면 되나요?</summary>
+              <p>지난 캠페인 하나를 골라 노출·클릭·구매 세 숫자만 적어 보세요. 그 세 칸만으로도 어디가 가장 약한지 보입니다. 다음 캠페인부터는 설치(또는 도착)와 장바구니를 한 칸씩 추가하면 다섯 단계가 완성됩니다. 숫자를 모으는 일보다, 같은 기간·같은 정의로 모으는 일이 먼저입니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>이런 분석을 내 것으로 만들고 싶다면</h3>
+              <p>퍼널을 끊어 읽는 일은 한 번 해 보면 오래 남습니다. 포트폴리오로 정리해 볼 수도 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="/portfolio.html">포트폴리오 무료 진단</a>
+          </div>
+
+          <a class="mag-banner" href="/education.html">
+            <span class="mag-banner-body">
+              <b>데이터 분석을 처음 시작한다면</b>
+              광고 지표부터 매출표까지, 숫자를 읽는 순서를 함께 연습합니다. 비전공자도 실무 문제부터 시작합니다.
+            </span>
+            <span class="mag-banner-cta">교육·멘토링 보기 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례 1호</span>
+                <h3>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</h3>
+                <p>매출 +17.9% 뒤에 공헌이익 -15.7%. 앞단만 보면 성공인 캠페인을 세 기준으로 다시 읽은 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../magazine/store-sales-drop-diagnosis.html">
+              <div>
+                <span class="chip chip-static">소상공인 실무</span>
+                <h3>매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단</h3>
+                <p>광고비를 켜기 전에 무엇을 확인해야 하는지, 세 축과 판별 기준으로 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html">
+              <div>
+                <span class="chip chip-static">무료 도구 · 포트폴리오 진단</span>
+                <h3>데이터 분석 포트폴리오 즉시 진단 — 붙여넣기·PDF·링크로 바로</h3>
+                <p>이런 퍼널 분석을 포트폴리오로 쓸 때, 문제 정의와 비교 기준이 읽히는지 점검합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/nintendo-holiday-funnel-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 온라인 MD" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 사례를 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>우리 캠페인은<br>어디서 새고 있을까요</h2>
+          <p>광고 관리 화면의 숫자와 매출표만 있으면 시작합니다. 없는 값은 '확인 불가'로 두고 읽습니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>퍼널에 쓰인 노출·클릭·설치·구매·광고비는 구조를 설명하기 위한 가상 예시이며, 성과를 보장하지 않습니다. 광고와 상품·가격은 2026년 12월 16일 확인 기준이고 이후 달라질 수 있습니다. 이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261213" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
