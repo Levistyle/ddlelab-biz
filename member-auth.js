@@ -5,8 +5,9 @@ const $=id=>document.getElementById(id),status=$("member-status");
 const show=t=>{status.textContent=t;};
 if(!ENABLED){show("회원 서비스 준비 중입니다. 아직 개인정보를 입력하거나 제출할 수 없습니다.");return;}
 if(!window.supabase){show("인증 모듈을 불러오지 못했습니다.");return;}
-const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const mode=document.body.dataset.memberMode; let recoveryAuthorized=false;
+const mode=document.body.dataset.memberMode;
+const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:mode!=="invite"}});
+let recoveryAuthorized=false;
 const go=p=>location.replace(p);
 const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
 const good=p=>p.length>=8&&new TextEncoder().encode(p).length<=72&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9\s]/.test(p);
@@ -92,7 +93,42 @@ async function init(){
 if(mode==="feed")return feed();
 show("");
 if(mode==="stats"){const u=await safe();if(!u){go("/login.html");return;}const load=async()=>{$("stats-panel").hidden=true;$("stats-kpi").replaceChildren();$("stats-groups").replaceChildren();$("stats-monthly").replaceChildren();try{const r=await client.rpc("member_statistics");check(r);renderStats(r.data);$("stats-panel").hidden=false;show("관리자 인증 완료");}catch{show("관리자 권한이 없거나 인증이 만료되었습니다.");}};$("stats-refresh").addEventListener("click",load);await load();if(!$("stats-panel").hidden)await editor();return;}
-if(mode==="invite"){const params=new URLSearchParams(location.search),token=params.get("token_hash");history.replaceState(null,"",location.pathname);if(!token){show("유효한 초대 링크를 이용해 주세요.");return;}const r=await client.auth.verifyOtp({token_hash:token,type:"invite"});check(r);if(!r.data.session)throw Error("Invite session required");setEnabled("invite-form",true);show("초대가 확인되었습니다. 비밀번호를 설정해 주세요.");bind("invite-form",async(d,f)=>{check(await client.auth.updateUser({password:pw(d)}));f.reset();go("/mypage.html");});return;}
+if(mode==="invite"){
+ const params=new URLSearchParams(location.search);
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ const hash=params.get("token_hash");
+ const access=fragment.get("access_token"),refresh=fragment.get("refresh_token");
+ history.replaceState(null,"",location.pathname);
+ const legacy=fragment.get("type")==="invite" && access && refresh;
+ if(!hash&&!legacy){show("초대 링크를 다시 열거나 비밀번호 재설정을 이용해 주세요.");return;}
+ show("본인이 요청한 초대인지 확인한 뒤 계속해 주세요.");
+ const approve=$("accept-invite");
+ approve.hidden=false;
+ approve.onclick=async()=>{
+  approve.disabled=true;
+  try{
+   if(await safe()){show("기존 계정에서 로그아웃한 뒤 초대 링크를 다시 열어 주세요.");return;}
+   if(!hash){
+    const verified=await client.auth.getUser(access);
+    check(verified);
+    if(!verified.data.user?.invited_at)throw Error("Not invited");
+   }
+   const r=hash?await client.auth.verifyOtp({token_hash:hash,type:"invite"}):
+    await client.auth.setSession({access_token:access,refresh_token:refresh});
+   check(r);
+   if(!r.data.session||!r.data.user?.email)throw Error("Invalid invite");
+   approve.hidden=true;
+   show(r.data.user.email+" 계정이 본인의 이메일일 때만 비밀번호를 설정해 주세요.");
+   setEnabled("invite-form",true);
+   bind("invite-form",async(d,f)=>{
+    const u=await safe();
+    if(u?.id!==r.data.user.id)throw Error("Session changed");
+    check(await client.auth.updateUser({password:pw(d)}));f.reset();go("/mypage.html");
+   });
+  }catch{show("초대가 만료되었거나 확인되지 않았습니다. 새 초대를 요청해 주세요.");}
+ };
+ return;
+}
 if(mode==="login"){if(await safe()){go("/mypage.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/mypage.html");});}
 if(mode==="register"){ setEnabled("register-form",true);bind("register-form",async(d,f)=>{check(await client.auth.signUp({email:String(d.get("email")),password:pw(d),options:{emailRedirectTo:location.origin+"/login.html"}}));f.reset();show("인증 메일이 발송되면 링크를 열어 로그인해 주세요.");});}
 if(mode==="reset"){setEnabled("request-form",!recoveryAuthorized);bind("request-form",async(d,f)=>{check(await client.auth.resetPasswordForEmail(String(d.get("email")),{redirectTo:location.origin+"/reset-password.html"}));f.reset();show("등록된 계정이라면 재설정 메일을 받을 수 있습니다.");});bind("reset-form",async(d,f)=>{if(!recoveryAuthorized)throw Error("Recovery session required");check(await client.auth.updateUser({password:pw(d)}));check(await client.auth.signOut());f.reset();go("/login.html");});}

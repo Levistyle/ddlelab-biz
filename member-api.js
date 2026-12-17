@@ -46,7 +46,9 @@ Deno.serve(async req=>{
   const db=client("SUPABASE_SERVICE_ROLE_KEY");
   const {op,payload={}}=await req.json();
   if(op==="drain"){
-   if(!env("WORKER_SECRET") || req.headers.get("x-worker")!==env("WORKER_SECRET"))return reply({},403);
+   const ticket=req.headers.get("x-worker");
+   if(!ticket || !/^[0-9a-f-]{36}$/.test(ticket) ||
+      (await rpc(db,"take_ticket",{candidate:ticket}))!==true)return reply({},403);
    await drain(db);
    return reply({});
   }
