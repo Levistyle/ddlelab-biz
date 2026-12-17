@@ -45,7 +45,7 @@ Deno.serve(async req=>{
  try{
   const db=client("SUPABASE_SERVICE_ROLE_KEY");
   const {op,payload={}}=await req.json();
-  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard"].includes(op))return reply({},403);
+  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed"].includes(op))return reply({},403);
   if(op==="drain"){
    const ticket=req.headers.get("x-worker");
    if(!ticket || !/^[0-9a-f-]{36}$/.test(ticket) ||

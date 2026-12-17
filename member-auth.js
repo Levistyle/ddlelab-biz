@@ -33,7 +33,28 @@ function messageFor(error){
  return "요청을 처리하지 못했습니다. 입력 내용과 인증 상태를 확인하고 다시 시도해 주세요.";
 }
 class PasswordInputError extends Error{}
-const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const fs=f.querySelector("fieldset");if(fs.disabled)return;const d=new FormData(f);fs.disabled=true;try{await fn(d,f);}catch(error){show(messageFor(error));}finally{fs.disabled=false;if(id==="profile-form")sync();}});};
+const labelsBusy={"login-form":"로그인 중","reset-form":"비밀번호 저장 중","request-form":"메일 보내는 중","register-form":"가입 신청 중","invite-form":"비밀번호 저장 중","profile-form":"회원정보 저장 중","withdraw-form":"탈퇴 처리 중"};
+function pending(button,message){
+ const prev=button.textContent, disabled=button.disabled;
+ button.disabled=true;
+ button.setAttribute("aria-busy","true");
+ button.textContent=message;
+ return ()=>{button.textContent=prev;button.removeAttribute("aria-busy");button.disabled=disabled;};
+}
+function loading(message){
+ status.setAttribute("data-loading","true");
+ show(message);
+ return ()=>{status.removeAttribute("data-loading");if(status.textContent===message)show("");};
+}
+for(const box of document.querySelectorAll(".password-rules[data-check]")){
+ const input=box.previousElementSibling.querySelector("input");
+ input.addEventListener("input",()=>{
+  const p=input.value;
+  const tests=[Array.from(p).length>=8&&new TextEncoder().encode(p).length<=72,/[A-Z]/.test(p),/[a-z]/.test(p),/[0-9]/.test(p),/[^A-Za-z0-9\s]/.test(p)];
+  Array.from(box.children).forEach((el,i)=>el.classList.toggle("met",tests[i]));
+ });
+}
+const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const fs=f.querySelector("fieldset");if(fs.disabled)return;const d=new FormData(f);const label=labelsBusy[id]||"처리 중";const restore=pending(f.querySelector("button[type=submit]"),label),done=loading(label);fs.disabled=true;try{await fn(d,f);}catch(error){show(messageFor(error));}finally{fs.disabled=false;restore();done();if(id==="profile-form")sync();}});};
 const check=({error})=>{if(error)throw error;};
 const pw=d=>{const p=String(d.get("password"));const hint=passwordHint(p,d.get("confirm"));if(hint)throw new PasswordInputError(hint);return p;};
 const safe=async()=>{const r=await client.auth.getUser();return r.error?null:r.data.user;};
@@ -72,22 +93,23 @@ async function editor(){
    const b=document.createElement("button");
    b.type="button"; b.className="btn";
    b.textContent=(item.published?"발행 · ":"초안 · ")+item.title;
-   b.onclick=()=>run(async()=>{if(canLeave())fill(await call("read",{id:item.id}));});
+   b.onclick=()=>run(b,"불러오는 중",async()=>{if(canLeave())fill(await call("read",{id:item.id}));});
    list.append(b);
   }
  }
  const dirty=()=>f.elements.title.value!==(current.title||"")||f.elements.body.value!==(current.body||"");
  const canLeave=()=>!dirty()||confirm("저장하지 않은 내용을 버리시겠어요?");
- async function run(fn){
+ async function run(button,label,fn){
   if(busy)return;
-  busy=true;$("studio").inert=true;
+  busy=true;$("studio").inert=true;const done=loading(label),restore=pending(button,label);
   try{await fn();}catch{show("처리 결과를 확인하지 못했습니다. 목록을 다시 불러와 확인해 주세요.");}
-  finally{busy=false;$("studio").inert=false;}
+  finally{restore();$("discard").disabled=!current.id;if($("publish"))$("publish").disabled=!current.id;done();busy=false;$("studio").inert=false;}
  }
  $("new-post").onclick=()=>{if(!busy&&canLeave())fill();};
  f.onsubmit=e=>{
   e.preventDefault();
-  run(async()=>{
+  const button=e.submitter||f.querySelector('[value="save"]');
+  run(button,({save:"초안 저장 중",discard:"삭제 중",publish:"발행 중"})[button.value]||"처리 중",async()=>{
    const op=e.submitter?.value||"save";
    if(op==="publish"&&dirty())return show("수정한 내용을 먼저 저장해 주세요.");
    if(op!=="save"&&!confirm(op==="publish"?"저장한 글을 공개하고 수신 동의자에게 발송을 예약할까요? 발행 후에는 수정할 수 없습니다.":"이 초안을 삭제할까요?"))return;
@@ -97,7 +119,7 @@ async function editor(){
    await refresh();
   });
  };
- fill();await refresh();$("studio").hidden=false;
+ fill();const ready=loading("초안 목록을 불러오는 중입니다.");try{await refresh();$("studio").hidden=false;}finally{ready();}
 }
 async function feed(){
  const id=new URLSearchParams(location.search).get("id");
@@ -113,8 +135,7 @@ async function feed(){
 
 async function init(){
 if(mode==="feed")return feed();
-show("");
-if(mode==="stats"){const u=await safe();if(!u){go("/login.html");return;}const load=async()=>{$("stats-panel").hidden=true;$("stats-kpi").textContent="";$("stats-groups").textContent="";$("stats-monthly").textContent="";try{const r=await client.rpc("member_statistics");check(r);renderStats(r.data);$("stats-panel").hidden=false;show("관리자 인증 완료");}catch{show("관리자 권한이 없거나 인증이 만료되었습니다.");}};$("stats-refresh").addEventListener("click",load);await load();if(!$("stats-panel").hidden)await editor();return;}
+if(mode==="stats"){const u=await safe();if(!u){go("/login.html");return;}const load=async()=>{const restore=pending($("stats-refresh"),"새로고침 중"),done=loading("회원 통계를 불러오는 중입니다.");$("stats-kpi").textContent="";$("stats-groups").textContent="";$("stats-monthly").textContent="";try{const r=await client.rpc("member_statistics");check(r);renderStats(r.data);$("stats-panel").hidden=false;show("관리자 인증 완료");}catch{$("stats-panel").hidden=true;show("관리자 권한이 없거나 인증이 만료되었습니다.");}finally{restore();done();}};$("stats-refresh").addEventListener("click",load);await load();if(!$("stats-panel").hidden)await editor();return;}
 if(mode==="invite"){
  const params=new URLSearchParams(location.search);
  const fragment=new URLSearchParams(location.hash.slice(1));
@@ -189,7 +210,7 @@ if(mode==="reset"){
   feedback.setAttribute("role","status");
   feedback.id="password-feedback";
   form.querySelector("button").before(feedback);
-  for(const input of form.querySelectorAll("input"))input.setAttribute("aria-describedby",feedback.id);
+  for(const input of form.querySelectorAll("input"))input.setAttribute("aria-describedby",[input.getAttribute("aria-describedby"),feedback.id].filter(Boolean).join(" "));
   form.addEventListener("input",()=>{
    const hint=passwordHint(form.elements.password.value,form.elements.confirm.value);
    feedback.textContent=hint||"두 비밀번호가 일치하고 입력 조건을 충족했습니다.";
@@ -222,9 +243,9 @@ if(mode==="profile"){const u=await safe();if(!u){go("/login.html");return;}const
   }finally{f.reset();}
  });
 }
-$("logout").disabled=false;$("logout").addEventListener("click",async()=>{try{check(await client.auth.signOut());go("/login.html");}catch{show("로그아웃에 실패했습니다.");}});bind("profile-form",async d=>{const p={};for(const k of ["gender","gender_other","age_group","occupation","occupation_other","job_function","job_function_other","affiliation","affiliation_other","interests_other"])p[k]=String(d.get(k)||"");p.interests=d.getAll("interests");check(await client.rpc("save_member_profile",{p_profile:p,p_age_confirmed:d.has("age"),p_privacy:d.has("privacy"),p_profile_agreed:d.has("profile_agreed"),p_newsletter:d.has("newsletter")}));if(!d.has("profile_agreed"))for(const el of $("optional-profile").querySelectorAll("input,select")){if(el.type==="checkbox")el.checked=false;else el.value="";}sync();show("회원 정보가 저장되었습니다.");});}
+$("logout").disabled=false;$("logout").addEventListener("click",async()=>{const restore=pending($("logout"),"로그아웃 중");try{check(await client.auth.signOut());go("/login.html");}catch{show("로그아웃에 실패했습니다.");}finally{restore();}});bind("profile-form",async d=>{const p={};for(const k of ["gender","gender_other","age_group","occupation","occupation_other","job_function","job_function_other","affiliation","affiliation_other","interests_other"])p[k]=String(d.get(k)||"");p.interests=d.getAll("interests");check(await client.rpc("save_member_profile",{p_profile:p,p_age_confirmed:d.has("age"),p_privacy:d.has("privacy"),p_profile_agreed:d.has("profile_agreed"),p_newsletter:d.has("newsletter")}));if(!d.has("profile_agreed"))for(const el of $("optional-profile").querySelectorAll("input,select")){if(el.type==="checkbox")el.checked=false;else el.value="";}sync();show("회원 정보가 저장되었습니다.");});}
 }
 client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"&&["profile","stats"].includes(mode)){document.body.textContent="";go("/login.html");return;}});
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
-show("회원 인증 준비 중");init().catch(()=>show("회원 정보를 불러오지 못했습니다."));
+const initialized=loading("인증 상태를 확인하고 있습니다.");init().catch(()=>show("회원 정보를 불러오지 못했습니다.")).finally(initialized);
 })();

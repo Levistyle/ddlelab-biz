@@ -32,3 +32,10 @@ member-publishing.sql은 이미 적용됨. member-api.js는 Supabase member-api 
 - 관리자 한 명에게 보낸 Brevo 실메일 도착 확인. 구독자 대상 발행 및 자동 발송은 비활성.
 - 운영 도메인에서 로그인과 재설정 양식, 미인증 대시보드 접근 시 로그인 이동 확인. 관리자 본인이 같은 브라우저에서 비밀번호 설정 후 로그인 확인 필요.
 - 전체 공개 전 main과 이 브랜치의 login.html, reset-password.html, member-admin.html 변경을 조정하고 전체 흐름을 다시 검증할 것. 기존 운영 회원가입 안내와 CMS 유지.
+
+## 운영 업데이트
+- 관리자 비밀번호 변경 및 로그인 확인. 운영에는 admin-access.js와 admin-access.css를 사용. 버튼 처리 중 표시, 중복 클릭 차단, 비밀번호 조건 안내 반영.
+- member-web.sql 적용. 웹 전용 발행과 공개 취소는 publish_web 및 retract_web 사용. 이전 메뉴에서 저장한 초안에 적용 가능. 기존 게시물은 보존. 구독자 발송과 별도 처리.
+- member-api v23은 feed와 관리자 웹 발행·공개 취소를 지원. 공개 목록은 /issues.html, 인사이트 /magazine.html에서 연결. 검증용 발행은 모두 롤백.
+- PR 전체 병합 시 main의 관리자 로그인·통계·발행 UI를 유지하도록 충돌 해결 필수. 아직 가입 및 자동 발송은 활성화하지 않음.
+- 발송 보관 기간 및 본문 저장 설정 확인 전 처리방침은 초안. 참고 https://help.brevo.com/hc/en-us/articles/4415743225746 및 https://help.brevo.com/hc/en-us/articles/360001005510
