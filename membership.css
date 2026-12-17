@@ -2,3 +2,5 @@
 .member-interest{margin:18px 0}.member-interest-title{font-weight:650}.member-interest label{display:flex;align-items:center;gap:8px;margin:9px 0;font-weight:500}.member-interest input[type=checkbox]{flex:none;margin:0}.member-interest label{min-width:0}
 
 .member-fieldset .member-other[hidden]{display:none!important}.member-fieldset .member-other{padding:8px 12px;border-left:3px solid #83b69c}.member-interest .member-other{display:block}
+
+.member-card [hidden]{display:none!important}.member-fieldset button:not(:disabled){opacity:1}.member-card button{margin-top:12px}
