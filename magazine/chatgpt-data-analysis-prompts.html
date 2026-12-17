@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법 | 뜰랩(ddlelab) 매거진</title>
+  <meta name="description" content="'분석해줘'만으로는 원하는 결과가 나오지 않습니다. GPT는 데이터를 직접 이해하는 게 아니라 설명한 만큼 그에 맞는 분석가처럼 행동하기 때문입니다. 집계·시계열·고객 원본·광고·로그·설문·텍스트 데이터별 복붙 프롬프트 7종과, 데이터 종류 × 분석 목적 2축 구조, 실무에서 잘 먹는 프롬프트 공식을 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261214a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법">
+  <meta property="og:description" content="'분석해줘'로는 부족합니다. 집계·시계열·고객 원본·광고·로그·설문·텍스트, 데이터 종류에 따라 프롬프트도 달라져야 합니다. 복붙용 7종과 프롬프트 공식.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html">
+  <meta property="og:image" content="https://ddlelab.com/images/chatgpt-data-analysis-prompts-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="챗GPT 데이터 분석은 프롬프트가 반이다 — 데이터 종류 7가지 × 분석 목적 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:section" content="데이터 분석 · 마케팅">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법">
+  <meta name="twitter:description" content="같은 '매출 하락 원인 분석'도 쇼핑몰 데이터와 GA4 로그, 광고 데이터에서 읽는 법이 다릅니다. 데이터 종류별 복붙 프롬프트 7종과 2축 구조.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/chatgpt-data-analysis-prompts-og.png">
+  <meta name="twitter:image:alt" content="챗GPT 데이터 분석은 프롬프트가 반이다 — 데이터 종류 7가지 × 분석 목적 | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html#article",
+      "headline": "챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법",
+      "description": "GPT는 데이터를 직접 이해하는 게 아니라 사용자가 어떤 데이터인지 설명하는 방식에 따라 그에 맞는 분석가처럼 행동합니다. 그래서 데이터 종류에 따라 프롬프트도 달라져야 합니다. 집계·시계열·고객 원본·광고·로그·설문·텍스트 데이터별 복붙 프롬프트 7종, 데이터 종류 × 분석 목적 2축 구조, 실무에서 제일 잘 먹는 프롬프트 공식.",
+      "datePublished": "2026-12-17T17:00:00+09:00",
+      "dateModified": "2026-12-17T17:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "데이터 분석 · 마케팅",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "챗GPT 데이터 분석 프롬프트",
+        "데이터 종류별 프롬프트",
+        "프롬프트 2축 구조",
+        "집계 데이터와 시계열 데이터",
+        "GA4 로그 분석",
+        "설문·텍스트 데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/chatgpt-data-analysis-prompts-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법",
+          "item": "https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "\"분석해줘\"라고만 하면 왜 결과가 아쉬울까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GPT는 데이터를 직접 \"이해\"하는 게 아니라, 사용자가 어떤 데이터인지 등 어떻게 설명하느냐에 따라 그에 맞는 분석가처럼 행동하기 때문입니다. 그래서 같은 데이터를 넣어도 설명에 따라 요약기계가 되기도 하고 분석 파트너가 되기도 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 프롬프트를 어떤 데이터에나 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 \"매출 하락 원인 분석\"이라도 쇼핑몰 주문 데이터는 구매전환·객단가·재구매·카테고리, GA4 웹로그 데이터는 유입·세션·이벤트·이탈·퍼널, 광고 데이터는 CTR·CPC·CPA·ROAS, 설문 데이터는 만족도·집단 차이·응답 패턴, 텍스트 데이터는 키워드·감성·토픽·맥락 중심으로 읽습니다. 같은 질문도 데이터 종류가 바뀌면 읽는 법이 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프롬프트에서 데이터 종류를 꼭 밝혀야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공식의 앞부분이 데이터 설명입니다. \"아래 데이터는 [데이터 종류]이며, 각 행은 [분석 단위], 주요 컬럼은 [컬럼 설명]이야\"로 시작하면 분석가 역할, 데이터 종류, 분석 단위, 컬럼 설명이 한 번에 전달됩니다. 여기에 분석 목적과 원하는 출력 형식을 붙입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 목적은 어떻게 정하면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 광고 데이터라도 \"성과 요약\"이 목적이면 요약형 프롬프트, \"예산 줄일 곳 찾기\"면 진단형, \"보고서 문장 만들기\"면 문장화형, \"인사이트 뽑기\"면 해석형 프롬프트가 필요합니다. 목적이 정해지면 무엇을 어떤 순서로 물을지도 함께 정해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프롬프트에 꼭 들어가야 하는 항목은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "분석 역할, 데이터 종류, 분석 단위(행이 무엇 1건인지), 주요 컬럼 설명, 분석 목적, 원하는 분석 항목, 출력 형식, 주의사항입니다. 출력 형식은 핵심 요약·상세 해석·인사이트·액션 제안처럼 미리 정해 두면 결과를 그대로 업무에 옮기기 쉬워집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "출력 형식을 정하는 게 왜 중요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가장 좋은 프롬프트는 \"이 데이터는 무엇이고\", \"나는 무엇을 알고 싶은지\", \"어떤 형식으로 받고 싶은지\"를 명확히 하는 것입니다. 출력 형식 없이 묻으면 답이 매번 다른 모양으로 나오고, 보고서에 쓰려면 다시 손봐야 합니다. \"보고서에 바로 쓸 수 있게 작성\"처럼 마지막 조건을 붙여 두는 편이 좋습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>데이터 분석 · 마케팅</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 실무 · 챗GPT 프롬프트</p>
+            <h1>데이터 분석을 위해<br>챗GPT 쓸 때 유용한 프롬프트</h1>
+            <p class="lead">
+              데이터 분석용으로 GPT를 쓸 때 그냥 <strong>"분석해줘", "해석해줘", "인사이트 찾아줘"</strong>라고 말하면
+              의미 있는 결과를 뽑기 어렵습니다. GPT는 데이터를 직접 "이해"하는 게 아니라, 사용자가 어떤 데이터인지 등
+              어떻게 설명하느냐에 따라 그에 맞는 분석가처럼 행동하기 때문입니다.
+              <strong>그래서 데이터 종류에 따라 프롬프트도 달라져야 합니다.</strong>
+            </p>
+            <p class="page-meta">
+              <span>2026.12.17</span>
+              <span>읽는 시간 약 14분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">"분석해줘"만으로는 부족한 이유</a></li>
+              <li><a href="#types">같은 질문도 데이터 종류가 바뀌면</a></li>
+              <li><a href="#seven">데이터 종류별 프롬프트 7종</a></li>
+              <li><a href="#purpose">데이터 종류보다 분석 목적</a></li>
+              <li><a href="#axis">프롬프트의 2축 구조</a></li>
+              <li><a href="#formula">실무에서 제일 잘 먹는 공식</a></li>
+              <li><a href="#closing">좋은 질문 설계가 반이다</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>GPT는 데이터를 "이해"하는 게 아니라, 설명한 만큼 그에 맞는 분석가처럼 행동합니다.</strong> "분석해줘", "해석해줘", "인사이트 찾아줘"만으로는 의미 있는 결과를 뽑기 어렵습니다. 데이터 종류에 따라 프롬프트도 달라져야 합니다.</li>
+              <li><strong>같은 "매출 하락 원인 분석"도 데이터가 바뀌면 읽는 법이 달라집니다.</strong> 쇼핑몰 주문은 구매전환·객단가·재구매·카테고리, GA4 웹로그는 유입·세션·이벤트·이탈·퍼널, 광고는 CTR·CPC·CPA·ROAS 중심으로 봅니다.</li>
+              <li><strong>집계·시계열·고객 원본·광고·로그·설문·텍스트, 7가지 데이터에 맞춘 프롬프트를 그대로 복사해 쓸 수 있게 정리했습니다.</strong> 각 프롬프트에는 목적·원하는 분석·출력 형식이 함께 들어 있습니다.</li>
+              <li><strong>진짜 중요한 건 데이터 종류보다 분석 목적이고, 프롬프트는 사실 2축 구조입니다.</strong> "이 데이터는 무엇이고" + "나는 무엇을 알고 싶은지" + "어떤 형식으로 받고 싶은지"를 명확히 하는 것이 가장 좋은 프롬프트입니다.</li>
+            </ul>
+            <p class="key-note">프롬프트는 원문에 실린 예시를 그대로 옮겼으며, 대괄호 안은 쓰는 사람의 데이터에 맞게 바꿔 넣습니다.</p>
+          </div>
+
+          <h2 id="why">"분석해줘"만으로는 부족한 이유</h2>
+          <p class="answer-lead">데이터 분석용으로 GPT를 쓸 때 그냥 <strong>"분석해줘", "해석해줘", "인사이트 찾아줘"</strong>라고 말하면 의미 있는 결과를 뽑기 어렵습니다.</p>
+          <p>GPT는 데이터를 직접 "이해"하는 게 아니라, 사용자가 어떤 데이터인지 등 어떻게 설명하느냐에 따라 그에 맞는 분석가처럼 행동하기 때문인데, 그래서 데이터 종류에 따라 프롬프트도 달라져야 합니다.</p>
+
+          <p class="mag-quote">
+            같은 데이터를 넣어도,<br>설명한 만큼만 분석가처럼 움직입니다.
+          </p>
+
+          <p>엑셀 파일을 붙여넣고 "원인 분석해줘"라고 묻는 것과, 이 데이터가 무엇이고 행이 무엇 1건인지, 무엇을 알고 싶은지까지 적어 주는 것은 같은 요청이 아닙니다. 뒤쪽 요청에는 GPT가 어떤 역할을 맡아야 하는지가 들어 있기 때문입니다.</p>
+          <p>그래서 이 글은 프롬프트 모음이 아니라, 데이터 종류별로 무엇이 달라지는지부터 정리했습니다. 지금 다루는 데이터에 해당하는 항목부터 보면 됩니다.</p>
+
+          <h2 id="types">같은 질문도 데이터 종류가 바뀌면 "읽는 법"이 달라집니다</h2>
+          <p class="answer-lead">예를 들어 같은 "매출 하락 원인 분석"이라도, 어떤 데이터를 넣느냐에 따라 봐야 할 지표가 완전히 달라집니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>같은 "매출 하락 원인 분석"에서 데이터 종류별로 중심에 두는 지표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">데이터 종류</th>
+                  <th scope="col">중심에 두는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">쇼핑몰 주문 데이터</th>
+                  <td>구매전환, 객단가, 재구매, 카테고리 중심</td>
+                </tr>
+                <tr>
+                  <th scope="row">GA4 웹로그 데이터</th>
+                  <td>유입, 세션, 이벤트, 이탈, 퍼널 중심</td>
+                </tr>
+                <tr>
+                  <th scope="row">광고 데이터</th>
+                  <td>CTR, CPC, CPA, ROAS 중심</td>
+                </tr>
+                <tr>
+                  <th scope="row">설문 데이터</th>
+                  <td>만족도, 집단 차이, 응답 패턴 중심</td>
+                </tr>
+                <tr>
+                  <th scope="row">텍스트 데이터</th>
+                  <td>키워드, 감성, 토픽, 맥락 중심</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p class="mag-quote">즉, 같은 질문도 데이터 종류가 바뀌면<br>"읽는 법"이 달라지는 것.</p>
+
+          <h2 id="seven">데이터 종류별 프롬프트 7종</h2>
+          <p class="answer-lead">아래 7가지는 원문에 정리된 <strong>데이터 종류별 프롬프트</strong>입니다. 복사해서 새 대화에 붙여넣고, 표나 컬럼 설명만 우리 데이터로 바꾸면 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>7가지 데이터 종류와 프롬프트가 맡는 역할</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">데이터 종류</th>
+                  <th scope="col">원문에 적힌 예시</th>
+                  <th scope="col">프롬프트가 맡는 일</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a href="#p1">①</a></th>
+                  <td>숫자형 집계 데이터</td>
+                  <td>매출표, 월별 실적, 채널별 성과표</td>
+                  <td>실적 변화의 핵심 포인트를 찾아 보고서 문장으로</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#p2">②</a></th>
+                  <td>시계열 데이터</td>
+                  <td>날짜·주·월 단위 흐름 데이터</td>
+                  <td>추세·계절성·급변 시점과 그 이유 가설</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#p3">③</a></th>
+                  <td>고객·개인 단위 원본 데이터</td>
+                  <td>행이 사람·주문·회원·거래 1건씩</td>
+                  <td>가능한 분석 정의와 우선순위 높은 과제 추천</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#p4">④</a></th>
+                  <td>광고·마케팅 성과 데이터</td>
+                  <td>캠페인, 소재, 채널, 매체 성과</td>
+                  <td>효율 좋은·나쁜 캠페인 구분과 해석</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#p5">⑤</a></th>
+                  <td>웹·앱 로그 데이터</td>
+                  <td>GA4, 이벤트 로그, 사용자 행동 데이터</td>
+                  <td>행동 흐름과 전환 퍼널의 병목 구간</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#p6">⑥</a></th>
+                  <td>설문조사 데이터</td>
+                  <td>만족도, 인식, 선택형·척도형 응답</td>
+                  <td>응답 패턴과 만족·불만의 핵심 요인</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#p7">⑦</a></th>
+                  <td>텍스트 데이터</td>
+                  <td>리뷰, 댓글, VOC, 기사, 인터뷰, 커뮤니티 글</td>
+                  <td>반복 주제, 감정과 태도, 인식 구조</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h3 id="p1">① 숫자형 집계 데이터 <span style="font-weight:600;color:#68766f">— 매출표, 월별 실적, 채널별 성과표 등</span></h3>
+          <p>가장 흔한 데이터입니다. 이미 집계된 표를 넣고 실적 변화의 핵심 포인트와 보고서에 바로 쓸 문장을 요청합니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>① 숫자형 집계 데이터 프롬프트</h3>
+                <p>전월·전년 비교와 이상치, 발표용 한 줄 요약까지 함께 요청합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-numeric">너는 데이터 분석가야.
+아래 표는 월별/카테고리별 실적 데이터야.
+
+[목적]
+- 실적 변화의 핵심 포인트를 찾고
+- 보고서에 바로 쓸 수 있는 문장으로 정리해줘.
+
+[원하는 분석]
+1. 전월/전년 대비 변화
+2. 가장 크게 증가/감소한 항목
+3. 이상치처럼 보이는 구간
+4. 실무자가 바로 쓸 수 있는 해석
+5. 발표용 한 줄 요약
+
+[출력 형식]
+- 핵심 요약 3줄
+- 상세 분석
+- 인사이트
+- 액션 제안</pre>
+              <div class="prompt-byline">
+                <span>표를 붙여넣고 데이터 기간만 알려 주면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-numeric">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="p2">② 시계열 데이터 <span style="font-weight:600;color:#68766f">— 날짜/주/월 단위 흐름 데이터</span></h3>
+          <p>날짜 기준으로 정렬된 데이터에는 추세와 계절성, 급변 시점을 묻습니다. 숫자 설명이 아니라 무슨 현상이 보이는지를 요구하는 것이 핵심입니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>② 시계열 데이터 프롬프트</h3>
+                <p>추세·전환점·계절성과 함께 왜 그런 흐름이 나왔는지 가설을 받습니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-timeseries">너는 시계열 데이터를 해석하는 분석가야.
+아래 데이터는 날짜 기준으로 정렬된 시계열 데이터야.
+
+[분석 목표]
+- 장기 추세, 계절성, 급변 시점을 파악하고
+- 왜 이런 흐름이 나왔는지 가설까지 제시해줘.
+
+[원하는 분석]
+1. 전체 추세 요약
+2. 상승/하락 전환점 탐지
+3. 반복 패턴(계절성) 여부
+4. 특정 연도/구간별 차이
+5. 향후 흐름에 대한 해석
+
+[주의]
+- 단순 숫자 설명이 아니라
+- '무슨 현상이 보이는지' 중심으로 설명해줘.</pre>
+              <div class="prompt-byline">
+                <span>날짜 열이 정렬되어 있는지 먼저 확인하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-timeseries">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="p3">③ 고객/개인 단위 원본 데이터 <span style="font-weight:600;color:#68766f">— row가 사람/주문/회원/거래 1건씩 있는 데이터</span></h3>
+          <p>원본 데이터는 "무엇을 분석할 수 있는지"부터 물어야 합니다. 어떤 분석이 가능한지 정의하고, 우선순위가 높은 과제와 만들어야 할 파생변수를 받습니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>③ 고객/개인 단위 원본 데이터 프롬프트</h3>
+                <p>핵심 질문 10개와 세분화 아이디어, 파생변수까지 한 번에 받습니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-customer">너는 CRM/고객 분석 전문가야.
+아래 데이터는 고객 1명 또는 주문 1건 단위의 원본 데이터야.
+
+[목적]
+- 이 데이터로 어떤 분석이 가능한지 정의하고
+- 우선순위 높은 분석 과제를 추천해줘.
+
+[원하는 분석]
+1. 이 데이터로 볼 수 있는 핵심 질문 10개
+2. 고객 세분화 아이디어
+3. 이탈/재구매/고객가치 분석 가능성
+4. 꼭 만들어야 할 파생변수
+5. 실무 활용도가 높은 분석 순서
+
+[출력 형식]
+- 분석 가능 항목
+- 추천 분석 과제
+- 우선순위
+- 실무 활용 예시</pre>
+              <div class="prompt-byline">
+                <span>고객 이름·연락처는 지운 뒤 넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-customer">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="p4">④ 광고/마케팅 성과 데이터 <span style="font-weight:600;color:#68766f">— 캠페인, 소재, 채널, 매체 성과</span></h3>
+          <p>광고 데이터는 지표를 명시하는 것이 중요합니다. 어떤 지표를 중점으로 볼지 적어 주고, 효율이 갈리는 캠페인과 예산 재배분 아이디어를 요청합니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>④ 광고/마케팅 성과 데이터 프롬프트</h3>
+                <p>중점 지표 7개를 지정하고 캠페인 효율을 비교합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-ad">너는 퍼포먼스 마케팅 분석가야.
+아래는 광고 성과 데이터야.
+
+[목표]
+- 성과가 좋은/나쁜 캠페인을 구분하고
+- 왜 그런 결과가 나왔는지 해석해줘.
+
+[중점 지표]
+- Impressions
+- Clicks
+- CTR
+- CPC
+- Conversions
+- CPA
+- ROAS
+
+[원하는 분석]
+1. 효율 좋은 캠페인 vs 비효율 캠페인
+2. 클릭은 잘 나오는데 전환이 낮은 구간
+3. 예산 재배분 아이디어
+4. 운영자가 바로 실행할 개선안
+5. 보고서용 한 줄 요약</pre>
+              <div class="prompt-byline">
+                <span>지표 이름은 매체 리포트와 같게 맞춰 주세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-ad">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="p5">⑤ 웹/앱 로그 데이터 <span style="font-weight:600;color:#68766f">— GA4, 이벤트 로그, 사용자 행동 데이터</span></h3>
+          <p>로그 데이터는 이벤트 나열로 끝나기 쉽습니다. 전환 퍼널을 설계하고, 이탈이 많은 단계를 추정하며, 사용자 여정 관점으로 설명하도록 요청합니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>⑤ 웹/앱 로그 데이터 프롬프트</h3>
+                <p>퍼널 설계와 이탈 구간 추정, 봐야 할 세그먼트 제안까지.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-log">너는 GA4/행동로그 분석 전문가야.
+아래 데이터는 웹/앱 사용자 행동 이벤트 로그야.
+
+[목표]
+- 사용자의 행동 흐름을 이해하고
+- 전환 퍼널에서 병목 구간을 찾고 싶어.
+
+[원하는 분석]
+1. 주요 이벤트 흐름 정리
+2. 전환 퍼널 설계
+3. 이탈이 많이 발생하는 단계 추정
+4. 꼭 봐야 할 세그먼트 제안
+5. 실무 보고서 구조로 정리
+
+[주의]
+- 단순 이벤트 나열이 아니라
+- 사용자 여정 관점으로 설명해줘.</pre>
+              <div class="prompt-byline">
+                <span>이벤트 이름과 속성을 함께 알려 주면 정확해집니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-log">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="p6">⑥ 설문조사 데이터 <span style="font-weight:600;color:#68766f">— 만족도, 인식, 선택형/척도형 응답</span></h3>
+          <p>설문은 문항별 경향과 긍정·부정이 두드러진 항목, 집단별 차이 가능성을 봅니다. 보고서에 넣을 해석 문장과 시각화 추천까지 함께 요청할 수 있습니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>⑥ 설문조사 데이터 프롬프트</h3>
+                <p>응답 패턴에서 만족·불만의 핵심 요인을 정리합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-survey">너는 설문조사 분석 전문가야.
+아래는 설문 응답 데이터야.
+
+[목표]
+- 응답 패턴을 해석하고
+- 만족/불만의 핵심 요인을 정리해줘.
+
+[원하는 분석]
+1. 주요 문항별 응답 경향
+2. 긍정/부정 응답이 두드러진 항목
+3. 집단별 차이 가능성
+4. 보고서에 넣을 해석 문장
+5. 시각화 추천</pre>
+              <div class="prompt-byline">
+                <span>척도 기준(1~5점 등)을 함께 적어 주세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-survey">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="p7">⑦ 텍스트 데이터 <span style="font-weight:600;color:#68766f">— 리뷰, 댓글, VOC, 기사, 인터뷰, 커뮤니티 글</span></h3>
+          <p>리뷰·VOC는 사람들이 실제로 어떤 주제를 말하고 어떤 감정과 태도를 보이는지가 핵심입니다. 반복 주제와 함께 언급되는 키워드, 인식 구조를 요약하게 합니다.</p>
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>⑦ 텍스트 데이터 프롬프트</h3>
+                <p>반복 주제, 긍정·부정 포인트, 동시 언급 키워드를 뽑습니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-text">너는 텍스트 분석가야.
+아래 데이터는 사용자 리뷰/댓글/VOC 텍스트 데이터야.
+
+[목표]
+- 사람들이 실제로 어떤 주제를 말하고 있는지
+- 어떤 감정과 태도를 보이는지 파악하고 싶어.
+
+[원하는 분석]
+1. 반복적으로 등장하는 핵심 주제
+2. 긍정/부정/불만 포인트
+3. 자주 함께 언급되는 키워드
+4. 소비자 인식 구조 요약
+5. 보고서용 해석 문장</pre>
+              <div class="prompt-byline">
+                <span>개인을 특정할 수 있는 내용은 빼고 넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">7종을 다 외울 필요는 없습니다</p>
+            <p>지금 다루는 데이터가 어느 유형인지 먼저 고르고, 그 프롬프트의 <strong>[원하는 분석]</strong> 항목만 내 질문으로 바꾸면 됩니다. 유형이 섞여 있으면 가장 중심이 되는 데이터 하나를 기준으로 잡으세요.</p>
+          </div>
+
+          <h2 id="purpose">진짜 중요한 건 "데이터 종류"보다 "분석 목적"이다</h2>
+          <p class="answer-lead">같은 데이터라도 목적이 다르면 프롬프트가 또 달라질 수 있습니다. <strong>예를 들어 광고 데이터도:</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>같은 광고 데이터, 목적에 따라 달라지는 프롬프트 유형</caption>
+              <thead>
+                <tr>
+                  <th scope="col">목적</th>
+                  <th scope="col">프롬프트 유형</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">"성과 요약"이 목적이면</th>
+                  <td>요약형 프롬프트</td>
+                </tr>
+                <tr>
+                  <th scope="row">"예산 줄일 곳 찾기"면</th>
+                  <td>진단형 프롬프트</td>
+                </tr>
+                <tr>
+                  <th scope="row">"보고서 문장 만들기"면</th>
+                  <td>문장화형 프롬프트</td>
+                </tr>
+                <tr>
+                  <th scope="row">"인사이트 뽑기"면</th>
+                  <td>해석형 프롬프트</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>즉 프롬프트는 사실 2축 구조로 생각하면 됩니다. 데이터 종류로 한 번, 분석 목적으로 한 번 나눠 보는 것입니다.</p>
+
+          <h2 id="axis">GPT 데이터분석 프롬프트의 2축 구조</h2>
+          <p class="answer-lead">데이터 종류만 알아도 절반은 맞습니다. 나머지 절반은 <strong>이 데이터로 무엇을 하고 싶은지</strong>입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>프롬프트를 가르는 두 개의 축</caption>
+              <thead>
+                <tr>
+                  <th scope="col">축</th>
+                  <th scope="col">포함되는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1축: 데이터 종류</th>
+                  <td>집계 데이터 · 시계열 데이터 · 고객 원본 데이터 · 광고 데이터 · 로그 데이터 · 설문 데이터 · 텍스트 데이터 등</td>
+                </tr>
+                <tr>
+                  <th scope="row">2축: 분석 목적</th>
+                  <td>요약 · 이상치 탐지 · 원인 분석 · 비교 분석 · 세분화 · 예측 · 보고서 작성 · 발표용 해석 · 시각화 추천</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>즉 가장 좋은 프롬프트는</p>
+          <p class="mag-quote">"이 데이터는 무엇이고" +<br>"나는 무엇을 알고 싶은지" +<br>"어떤 형식으로 받고 싶은지"</p>
+          <p>를 명확히 하는 것입니다.</p>
+
+          <h2 id="formula">실무에서 제일 잘 먹는 프롬프트 공식</h2>
+          <p class="answer-lead">데이터 종류와 목적을 한 번에 담는 <strong>기본형</strong>입니다. 이 틀에 우리 데이터를 채워 넣으면, 위의 7종 프롬프트도 같은 구조라는 것을 알 수 있습니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>실무 프롬프트 기본 공식</h3>
+                <p>대괄호 안을 우리 데이터에 맞게 바꿔 쓰세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-formula">너는 [분석 역할] 전문가야.
+아래 데이터는 [데이터 종류]이며,
+각 행은 [분석 단위],
+주요 컬럼은 [컬럼 설명]이야.
+
+[분석 목적]
+- 내가 알고 싶은 것은 [질문]이다.
+
+[원하는 분석]
+1.
+2.
+3.
+
+[출력 형식]
+- 핵심 요약
+- 상세 해석
+- 인사이트
+- 액션 제안
+
+[주의]
+- 단순 수치 나열 말고 의미 중심으로 설명
+- 보고서에 바로 쓸 수 있게 작성</pre>
+              <div class="prompt-byline">
+                <span>역할·데이터·목적·출력 형식, 네 칸만 채우면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-formula">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 계산한 수치는 한 번 직접 확인하세요. 원본 데이터의 기간·단위·집계 기준이 섞이면
+              그 한 줄이 다음 판단 전체를 바꿉니다.
+            </p>
+          </div>
+
+          <h2 id="closing">GPT 데이터분석은 "좋은 질문 설계"가 반이다</h2>
+          <p class="answer-lead">그리고 좋은 질문은 데이터 종류에 따라 달라집니다. 즉, <strong>"엑셀 넣고 분석해줘"보다 훨씬 중요한 건</strong> 다음 네 가지를 정확히 말해주는 것입니다.</p>
+
+          <ol class="article-list">
+            <li>이 데이터가 뭐고</li>
+            <li>행이 뭘 의미하고</li>
+            <li>내가 뭘 알고 싶고</li>
+            <li>어떤 방식으로 결과를 받고 싶은지</li>
+          </ol>
+
+          <p>를 정확히 말해주는 것입니다. 그렇게 해야 GPT가 요약기계가 아니라 진짜 분석 파트너처럼 움직입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">다음에 프롬프트를 쓸 때 이 세 줄만 확인하세요</p>
+            <p><strong>이 데이터는 무엇인가 → 나는 무엇을 알고 싶은가 → 어떤 형식으로 받고 싶은가.</strong><br>
+            세 줄이 채워지면 "분석해줘"가 분석 요청으로 바뀝니다.</p>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>"분석해줘"라고만 하면 왜 결과가 아쉬울까요?</summary>
+              <p>GPT는 데이터를 직접 "이해"하는 게 아니라, 사용자가 어떤 데이터인지 등 어떻게 설명하느냐에 따라 그에 맞는 분석가처럼 행동하기 때문입니다. 그래서 같은 데이터를 넣어도 설명에 따라 요약기계가 되기도 하고 분석 파트너가 되기도 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>같은 프롬프트를 어떤 데이터에나 써도 되나요?</summary>
+              <p>같은 "매출 하락 원인 분석"이라도 쇼핑몰 주문 데이터는 구매전환·객단가·재구매·카테고리, GA4 웹로그 데이터는 유입·세션·이벤트·이탈·퍼널, 광고 데이터는 CTR·CPC·CPA·ROAS, 설문 데이터는 만족도·집단 차이·응답 패턴, 텍스트 데이터는 키워드·감성·토픽·맥락 중심으로 읽습니다. 같은 질문도 데이터 종류가 바뀌면 읽는 법이 달라집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>프롬프트에서 데이터 종류를 꼭 밝혀야 하나요?</summary>
+              <p>공식의 앞부분이 데이터 설명입니다. "아래 데이터는 [데이터 종류]이며, 각 행은 [분석 단위], 주요 컬럼은 [컬럼 설명]이야"로 시작하면 분석가 역할, 데이터 종류, 분석 단위, 컬럼 설명이 한 번에 전달됩니다. 여기에 분석 목적과 원하는 출력 형식을 붙입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 목적은 어떻게 정하면 되나요?</summary>
+              <p>같은 광고 데이터라도 "성과 요약"이 목적이면 요약형 프롬프트, "예산 줄일 곳 찾기"면 진단형, "보고서 문장 만들기"면 문장화형, "인사이트 뽑기"면 해석형 프롬프트가 필요합니다. 목적이 정해지면 무엇을 어떤 순서로 물을지도 함께 정해집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>프롬프트에 꼭 들어가야 하는 항목은 무엇인가요?</summary>
+              <p>분석 역할, 데이터 종류, 분석 단위(행이 무엇 1건인지), 주요 컬럼 설명, 분석 목적, 원하는 분석 항목, 출력 형식, 주의사항입니다. 출력 형식은 핵심 요약·상세 해석·인사이트·액션 제안처럼 미리 정해 두면 결과를 그대로 업무에 옮기기 쉬워집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>출력 형식을 정하는 게 왜 중요한가요?</summary>
+              <p>가장 좋은 프롬프트는 "이 데이터는 무엇이고", "나는 무엇을 알고 싶은지", "어떤 형식으로 받고 싶은지"를 명확히 하는 것입니다. 출력 형식 없이 묻으면 답이 매번 다른 모양으로 나오고, 보고서에 쓰려면 다시 손봐야 합니다. "보고서에 바로 쓸 수 있게 작성"처럼 마지막 조건을 붙여 두는 편이 좋습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>프롬프트는 갖췄는데, 우리 데이터부터 정리해야 한다면</h3>
+              <p>매출표·주문·리뷰 데이터를 어떤 컬럼으로 맞출지부터 함께 정리합니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>내 분석 결과물은 어디가 약할까요?</b>
+              5문항 1분 무료 진단으로 문제 정의·데이터 설계·해석의 균형을 확인하고, 가장 약한 항목의 개선 방향과 AI 점검 프롬프트를 받아보세요.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="analysis-vs-report-order.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 실무</span>
+                <h3>데이터 분석 순서와 보고서 작성 순서는 원래 다르다 — 민토 피라미드·SCQA</h3>
+                <p>분석은 아래에서 위로, 보고는 위에서 아래로. 프롬프트로 뽑은 결과를 보고서로 옮기는 순서를 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="sales-drop-which-data.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 · 마케팅</span>
+                <h3>매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서</h3>
+                <p>"매출 하락 원인 분석"을 실제로 물을 때, 어떤 숫자부터 넣고 무엇을 확인할지 순서로 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례 1호</span>
+                <h3>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</h3>
+                <p>이 글의 프롬프트를 실제 3,000행 연습 데이터에 적용해 볼 수 있는 보고서와 CSV입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/chatgpt-data-analysis-prompts">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 데이터 분석 입문자" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>AI로 분석을 시작하려는데<br>데이터부터 막막하다면</h2>
+          <p>지금 있는 엑셀 한 장에서 시작합니다. 어떤 컬럼을 만들고 무엇을 물을지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261213" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

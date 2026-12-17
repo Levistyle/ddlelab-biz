@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Thu, 17 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 17:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법</title>
+      <link>https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html</guid>
+      <pubDate>Thu, 17 Dec 2026 17:00:00 +0900</pubDate>
+      <category>데이터 분석 · 마케팅</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[데이터 분석용으로 GPT를 쓸 때 "분석해줘", "해석해줘"만으로는 의미 있는 결과를 뽑기 어렵습니다. GPT는 데이터를 직접 이해하는 게 아니라 사용자가 어떤 데이터인지 설명하는 방식에 따라 그에 맞는 분석가처럼 행동하기 때문입니다. 같은 "매출 하락 원인 분석"도 쇼핑몰 주문 데이터는 구매전환·객단가·재구매·카테고리, GA4 웹로그는 유입·세션·이벤트·이탈·퍼널, 광고는 CTR·CPC·CPA·ROAS 중심으로 읽는 법이 달라진다는 점을 정리했습니다. 집계·시계열·고객 원본·광고·로그·설문·텍스트 데이터별 복붙용 프롬프트 7종(목적·원하는 분석·출력 형식 포함), 데이터 종류 × 분석 목적 2축 구조, 목적별 프롬프트 유형(요약형·진단형·문장화형·해석형), 실무에서 제일 잘 먹는 프롬프트 기본 공식과 FAQ 6개를 담았습니다.]]></description>
+    </item>
 
     <item>
       <title>매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서</title>
