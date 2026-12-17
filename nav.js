@@ -18,3 +18,27 @@
   });
   window.addEventListener("hashchange", close);
 })();
+
+// The label is a navigation hint only. Access is checked by the server.
+(function () {
+  const row = document.querySelector('.site-header .header-inner');
+  if (!row) return;
+  const action = row.querySelector('.header-cta, .nav-mobile');
+  let link = row.querySelector('.ddle-account');
+  if (!link) {
+    link = document.createElement('a');
+    link.className = 'ddle-account';
+    row.insertBefore(link, action);
+  }
+  function update() {
+    let admin = false;
+    try { admin = sessionStorage.getItem('ddle-admin-nav') === 'active'; } catch {}
+    link.textContent = admin ? '관리자' : '로그인';
+    link.href = admin ? '/member-admin.html' : '/login.html';
+    if (link.pathname === location.pathname) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  update();
+  window.addEventListener('pageshow',update);
+  window.addEventListener('ddle-account-change',update);
+})();

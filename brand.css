@@ -10,3 +10,12 @@
 @media(max-width:360px){.dl-common-header .brand-sub{display:none}.dl-common-header .brand-name{font-size:13px}.dl-common-header .dl-brand-logo{width:32px;height:32px}.dl-common-header .header-inner{width:calc(100% - 24px);gap:8px}.dl-common-header .header-cta{font-size:12px;padding:8px 10px}}
 
 .mp-hero{background:#142822;color:white;padding:52px 0}.mp-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.3;margin-bottom:12px}.mp-hero p{color:#dce8e1}.mp-hero .da-label{color:#a9c3b3}.mp-page .da-section{background:#f5f4ef;padding:48px 0}.mp-page .da-section:nth-of-type(odd){background:white}.dl-common-header a[aria-current]{color:#14684a;background:#e7f2ec;font-weight:700}.dl-common-header .site-nav{gap:6px}.dl-common-header .site-nav a{font-size:15px;padding:8px 10px}@media(min-width:1000px) and (max-width:1180px){.dl-common-header .site-nav{display:flex}.dl-common-header .nav-mobile{display:none}.dl-common-header .header-cta{margin-left:0}.dl-common-header .site-nav a{padding:8px 5px;font-size:13px}}@media(max-width:360px){.mp-page .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}.mp-page .pd-go{min-width:0;width:100%}.mp-page input,.mp-page textarea,.mp-page select{min-width:0;max-width:100%}.mp-page .wrap>*{min-width:0;max-width:100%}.mp-page .pf-row,.mp-page .sub-row,.mp-page .pd-row3{grid-template-columns:minmax(0,1fr)}}
+
+.site-header.dl-common-header{position:sticky;top:0;z-index:50}
+.site-header .ddle-account{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 16px;color:#10563e;border:1px solid #8fb0a3;border-radius:999px;font-size:14px;font-weight:650;white-space:nowrap;text-decoration:none;background:#fff}
+.site-header .ddle-account:hover,.site-header .ddle-account[aria-current]{background:#e6f2ec;border-color:#246e53}
+.site-header .ddle-account:focus-visible{outline:3px solid #22684f;outline-offset:3px}
+.dl-common-header .header-inner{column-gap:12px}.dl-common-header .ddle-account+.header-cta{margin-left:0}
+@media(max-width:1180px){.site-header .ddle-account{margin-left:auto}.dl-common-header .ddle-account+.header-cta{margin-left:0}}
+@media(max-width:550px){.dl-common-header .ddle-account+.header-cta{display:none}.site-header .ddle-account{min-height:38px;font-size:13px;padding:0 13px}.dl-common-header .header-inner{gap:8px;width:calc(100% - 28px)}}
+@media(max-width:360px){.site-header .ddle-account{padding:0 10px}.dl-common-header .header-inner{gap:6px;width:calc(100% - 20px)}}
