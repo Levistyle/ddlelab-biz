@@ -41,10 +41,11 @@ async function drain(db){
 }
 Deno.serve(async req=>{
  if(req.method==="OPTIONS")return new Response(null,{headers});
- if(req.method!=="POST" || env("MEMBER_ENABLED")!=="yes")return reply({},403);
+ if(req.method!=="POST")return reply({},403);
  try{
   const db=client("SUPABASE_SERVICE_ROLE_KEY");
   const {op,payload={}}=await req.json();
+  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard"].includes(op))return reply({},403);
   if(op==="drain"){
    const ticket=req.headers.get("x-worker");
    if(!ticket || !/^[0-9a-f-]{36}$/.test(ticket) ||
