@@ -6,8 +6,8 @@ const show=t=>{status.textContent=t;};
 if(!ENABLED){show("회원 서비스 준비 중입니다. 아직 개인정보를 입력하거나 제출할 수 없습니다.");return;}
 if(!window.supabase){show("인증 모듈을 불러오지 못했습니다.");return;}
 const mode=document.body.dataset.memberMode;
-const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:mode!=="invite"}});
-let recoveryAuthorized=false;
+const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:mode==="login",...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:{})}});
+
 const go=p=>location.replace(p);
 const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
 const good=p=>p.length>=8&&new TextEncoder().encode(p).length<=72&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9\s]/.test(p);
@@ -129,9 +129,53 @@ if(mode==="invite"){
  };
  return;
 }
-if(mode==="login"){if(await safe()){go("/mypage.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/mypage.html");});}
+if(mode==="login"){
+ if(sessionStorage.getItem("ddlelab-password-updated")==="1"){
+  sessionStorage.removeItem("ddlelab-password-updated");
+  history.replaceState(null,"",location.pathname);
+  await client.auth.signOut({scope:"local"});
+  show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
+ }
+ if(await safe()){go("/mypage.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/mypage.html");});}
 if(mode==="register"){ setEnabled("register-form",true);bind("register-form",async(d,f)=>{check(await client.auth.signUp({email:String(d.get("email")),password:pw(d),options:{emailRedirectTo:location.origin+"/login.html"}}));f.reset();show("인증 메일이 발송되면 링크를 열어 로그인해 주세요.");});}
-if(mode==="reset"){setEnabled("request-form",!recoveryAuthorized);bind("request-form",async(d,f)=>{check(await client.auth.resetPasswordForEmail(String(d.get("email")),{redirectTo:location.origin+"/reset-password.html"}));f.reset();show("등록된 계정이라면 재설정 메일을 받을 수 있습니다.");});bind("reset-form",async(d,f)=>{if(!recoveryAuthorized)throw Error("Recovery session required");check(await client.auth.updateUser({password:pw(d)}));check(await client.auth.signOut());f.reset();go("/login.html");});}
+if(mode==="reset"){
+ const params=new URLSearchParams(location.search);
+ const code=params.get("code");
+ const failed=params.has("error") || location.hash.includes("error=");
+ history.replaceState(null,"",location.pathname);
+ const retry="링크가 만료됐거나 요청한 브라우저와 다릅니다. 이 브라우저에서 새 메일을 요청해 주세요.";
+ const request=()=>{
+  setEnabled("request-form",true);
+  bind("request-form",async(d,f)=>{
+   check(await client.auth.resetPasswordForEmail(String(d.get("email")).trim(),{redirectTo:location.origin+"/reset-password.html"}));
+   f.reset();
+   show("등록된 계정이라면 재설정 메일이 발송됩니다. 이 브라우저에서 가장 최근 메일의 링크를 열어 주세요.");
+  });
+ };
+ if(!code){request();if(failed)show(retry);return;}
+ try{
+  const r=await client.auth.exchangeCodeForSession(code);
+  check(r);
+  const owner=await safe();
+  if(!owner?.id||!r.data.session||owner.id!==r.data.user?.id)throw Error("Invalid session");
+  $("request-form").hidden=true;
+  $("recovery-panel").hidden=false;
+  setEnabled("reset-form",true);
+  show("새 비밀번호를 입력해 주세요.");
+  bind("reset-form",async(d,f)=>{
+   const current=await safe();
+   if(current?.id!==owner.id)throw Error("Session changed");
+   check(await client.auth.updateUser({password:pw(d)}));
+   f.reset();
+   $("recovery-panel").hidden=true;
+   show("비밀번호가 변경됐습니다. 새 비밀번호로 다시 로그인해 주세요.");
+   const result=await client.auth.signOut();
+   if(result.error){show("비밀번호는 변경됐지만 모든 기기의 로그아웃을 확인하지 못했습니다.");return;}
+   sessionStorage.setItem("ddlelab-password-updated","1");go("/login.html");
+  });
+ }catch{show(retry);request();}
+ return;
+}
 if(mode==="profile"){const u=await safe();if(!u){go("/login.html");return;}const [a,b,c]=await Promise.all(["member_profiles","member_consents","member_roles"].map(t=>client.from(t).select("*").eq("user_id",u.id).maybeSingle()));check(a);check(b);check(c);$("member-email").textContent=u.email||"";$("member-role").textContent=c.data?.role==="admin"?"관리자":"일반 회원";$("member-admin-link").hidden=c.data?.role!=="admin";const f=$("profile-form");for(const [k,v] of Object.entries(a.data||{})){const el=f.elements.namedItem(k);if(k==="interests"){for(const cb of f.querySelectorAll('[name="interests"]'))cb.checked=(v||[]).includes(cb.value);}else if(el&&typeof v==="string")el.value=v;}f.elements.age.checked=!!b.data?.age_14_or_over;f.elements.privacy.checked=!!b.data?.privacy_agreed;f.elements.profile_agreed.checked=!!b.data?.profile_agreed;f.elements.newsletter.checked=!!b.data?.newsletter_agreed;$("profile-panel").hidden=false;setEnabled("profile-form",true);f.addEventListener("change",sync);sync();if(c.data?.role!=="admin"){
  $("withdraw-form").hidden=false;
  setEnabled("withdraw-form",true);
@@ -145,7 +189,7 @@ if(mode==="profile"){const u=await safe();if(!u){go("/login.html");return;}const
 }
 $("logout").disabled=false;$("logout").addEventListener("click",async()=>{try{check(await client.auth.signOut());go("/login.html");}catch{show("로그아웃에 실패했습니다.");}});bind("profile-form",async d=>{const p={};for(const k of ["gender","gender_other","age_group","occupation","occupation_other","job_function","job_function_other","affiliation","affiliation_other","interests_other"])p[k]=String(d.get(k)||"");p.interests=d.getAll("interests");check(await client.rpc("save_member_profile",{p_profile:p,p_age_confirmed:d.has("age"),p_privacy:d.has("privacy"),p_profile_agreed:d.has("profile_agreed"),p_newsletter:d.has("newsletter")}));if(!d.has("profile_agreed"))for(const el of $("optional-profile").querySelectorAll("input,select")){if(el.type==="checkbox")el.checked=false;else el.value="";}sync();show("회원 정보가 저장되었습니다.");});}
 }
-client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"&&["profile","stats"].includes(mode)){document.body.textContent="";go("/login.html");return;}if(mode==="reset"&&event==="PASSWORD_RECOVERY"){recoveryAuthorized=true;$("recovery-panel").hidden=false;setEnabled("reset-form",true);setEnabled("request-form",false);show("새 비밀번호를 입력해 주세요.");}});
+client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"&&["profile","stats"].includes(mode)){document.body.textContent="";go("/login.html");return;}});
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
 show("회원 인증 준비 중");init().catch(()=>show("회원 정보를 불러오지 못했습니다."));
 })();
