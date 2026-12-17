@@ -78,6 +78,10 @@ async function editor(){
  let current={},busy=false;
  function fill(item={}){
   current=item;
+  $("web-action").disabled=!item.id;
+  $("web-action").textContent=item.published?"공개 취소 · 초안으로 전환":"홈페이지에 공개";
+  $("live-issue").hidden=!item.published;
+  $("live-issue").href="/issues.html?id="+encodeURIComponent(item.id||"");
   f.elements.title.value=item.title||"";
   f.elements.body.value=item.body||"";
   f.querySelector("fieldset").disabled=!!item.published;
@@ -98,10 +102,22 @@ async function editor(){
  const canLeave=()=>!dirty()||confirm("저장하지 않은 내용을 버리시겠어요?");
  async function run(button,label,fn){
   if(busy)return;
-  busy=true;$("studio").inert=true;const done=loading(label),restore=pending(button,label);
+  $("editor-result").textContent="";busy=true;$("studio").inert=true;const done=loading(label),restore=pending(button,label);
   try{await fn();}catch{show("처리 결과를 확인하지 못했습니다. 목록을 다시 불러와 확인해 주세요.");}
-  finally{restore();$("discard").disabled=!current.id;if($("publish"))$("publish").disabled=!current.id;done();busy=false;$("studio").inert=false;}
+  finally{restore();$("editor-result").textContent=status.textContent===label?"":status.textContent;$("web-action").disabled=!current.id;$("web-action").textContent=current.published?"공개 취소 · 초안으로 전환":"홈페이지에 공개";$("discard").disabled=!current.id;if($("publish"))$("publish").disabled=!current.id;done();busy=false;$("studio").inert=false;}
  }
+ $("web-action").onclick=()=>{
+  if(busy||!current.id)return;
+  if(dirty()){$("editor-result").textContent="수정한 내용을 먼저 저장해 주세요.";return;}
+  const retract=!!current.published;
+  if(!confirm(retract?"이 글을 홈페이지에서 내리고 초안으로 되돌릴까요?":"저장한 글을 홈페이지에 공개할까요? 이메일은 발송되지 않습니다."))return;
+  run($("web-action"),retract?"공개 취소 중":"발행 중",async()=>{
+   const item=await call(retract?"retract_web":"publish_web",{id:current.id,revision:current.revision});
+   fill(item);
+   show(retract?"초안으로 되돌렸습니다.":"홈페이지에 공개했습니다.");
+   await refresh();
+  });
+ };
  $("new-post").onclick=()=>{if(!busy&&canLeave())fill();};
  f.onsubmit=e=>{
   e.preventDefault();
