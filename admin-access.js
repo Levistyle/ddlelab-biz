@@ -1,0 +1,138 @@
+(()=>{"use strict";
+const PROJECT_URL="https://oovqaagiuezixwkvjdxe.supabase.co",KEY="sb_publishable_pVDklE3wpf-nvpQJ1ysYEQ_u24RxbnU";
+const $=id=>document.getElementById(id),status=$("member-status");
+const show=t=>{status.textContent=t;};
+if(!window.supabase){show("인증 모듈을 불러오지 못했습니다.");return;}
+const mode=document.body.dataset.memberMode;
+const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="reset"?localStorage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:{})}});
+
+const go=p=>location.replace(p);
+const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
+const good=p=>p.length>=8&&new TextEncoder().encode(p).length<=72&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9\s]/.test(p);
+const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const fs=f.querySelector("fieldset");if(fs.disabled)return;const d=new FormData(f);fs.disabled=true;try{await fn(d,f);}catch{show("요청을 처리하지 못했습니다. 입력 내용과 인증 상태를 확인하고 다시 시도해 주세요.");}finally{fs.disabled=false;}});};
+const check=({error})=>{if(error)throw error;};
+const pw=d=>{const p=String(d.get("password"));if(!good(p)||p!==d.get("confirm"))throw Error("password");return p;};
+const safe=async()=>{const r=await client.auth.getUser();return r.error?null:r.data.user;};
+const labels={"gender":{"":"선택하지 않음","male":"남성","female":"여성","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"age_group":{"":"선택하지 않음","14~19세":"14~19세","20대":"20대","30대":"30대","40대":"40대","50대":"50대","60대 이상":"60대 이상","응답하지 않음":"응답하지 않음"},"occupation":{"":"선택하지 않음","student":"대학생·대학원생","jobseeker":"취업준비생","employee":"직장인","smallbiz":"소상공인·자영업자","freelancer":"프리랜서·1인 사업자","education":"교육·연구 종사자","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"job_function":{"":"선택하지 않음","analytics":"데이터 분석·BI","datascience":"데이터 사이언스·AI·머신러닝","engineering":"개발·IT·데이터 엔지니어링","marketing":"마케팅·광고·브랜드","product":"서비스·상품 기획·PM","strategy":"경영전략·사업기획·컨설팅","research":"시장조사·리서치","sales":"영업·사업개발","design":"디자인·UX/UI","content":"콘텐츠·미디어","finance":"재무·회계","hr":"인사·총무·일반사무","education":"교육·연구","operations":"매장 운영·고객 서비스","manufacturing":"생산·품질·물류","none":"해당 직무 없음","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"affiliation":{"":"선택하지 않음","large":"대기업·중견기업","sme":"중소기업","startup":"스타트업·벤처기업","public":"공공기관·정부·지자체","school":"학교·대학교","research":"연구기관","nonprofit":"협회·비영리단체","self":"개인사업체·1인 기업","none":"소속 없음","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"interests":{"ai":"생성형 AI 활용","data":"데이터 분석·시각화","marketing":"브랜드·마케팅","customer":"고객·광고 데이터 분석","smallbiz":"소상공인 매장 운영","career":"취업·포트폴리오","automation":"업무 자동화","reports":"실무 보고서 작성","other":"기타 (직접 입력)"}},fields={"gender":"성별","age_group":"연령대","occupation":"현재 하는 일","job_function":"주요 직무","affiliation":"소속 유형","interests":"관심 분야"};
+const label=(k,v)=>v===null?"미응답":labels[k]?.[v]||"기타";
+const pct=(n,total)=>total? (100*n/total).toFixed(1)+"%":"0%";
+function renderStats(data){
+const total=Number(data.total)||0;const kpi=$("stats-kpi");kpi.textContent="";
+for(const [name,value] of [["전체 회원",total+"명"],["이번 달 신규",data.new_this_month+"명"],["프로필 동의율",pct(data.profile,total)],["메일 수신 동의율",pct(data.newsletter,total)]]){const div=document.createElement("div"),p=document.createElement("p"),b=document.createElement("strong");p.textContent=name;b.textContent=value;div.append(p,b);kpi.append(div);}
+const rows=[["항목","값","회원 수","전체 회원 대비 비율"]];
+const addTable=(parent,title,items,key,denom)=>{const h=document.createElement("h3");h.textContent=title;parent.append(h);if(!items.length){const p=document.createElement("p");p.textContent="데이터 없음";parent.append(p);return;}const table=document.createElement("table"),head=table.createTHead().insertRow();for(const x of ["구분","회원 수","비율"]){const th=document.createElement("th");th.scope="col";th.textContent=x;head.append(th);}const body=table.createTBody();for(const [value,n] of items){const tr=body.insertRow();for(const x of [value,n+"명",pct(n,denom)])tr.insertCell().textContent=x;rows.push([title,value,n,pct(n,denom)]);}parent.append(table);};
+const monthly=$("stats-monthly"),groups=$("stats-groups");monthly.textContent="";groups.textContent="";addTable(monthly,"월별 가입",data.monthly.map(r=>[r.period,r.n]),"monthly",total);
+for(const k of Object.keys(fields)){const items=k==="interests"?data.interests:data.groups.filter(r=>r.field===k);addTable(groups,fields[k],items.map(r=>[label(k,r.val),r.n]),k,total);}
+$("stats-export").onclick=()=>{const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';const blob=new Blob(["\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ddlelab-member-statistics.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+}
+async function call(op,payload={}){
+ const result=await client.functions.invoke("member-api",{body:{op,payload}});
+ check(result);
+ return result.data;
+}
+async function editor(){
+ const f=$("editor"), list=$("drafts");
+ let current={},busy=false;
+ function fill(item={}){
+  current=item;
+  f.elements.title.value=item.title||"";
+  f.elements.body.value=item.body||"";
+  f.querySelector("fieldset").disabled=!!item.published;
+  $("discard").disabled=!item.id;
+ }
+ async function refresh(){
+  const items=await call("list");
+  list.textContent="";
+  for(const item of items){
+   const b=document.createElement("button");
+   b.type="button"; b.className="btn";
+   b.textContent=(item.published?"발행 · ":"초안 · ")+item.title;
+   b.onclick=()=>run(async()=>{if(canLeave())fill(await call("read",{id:item.id}));});
+   list.append(b);
+  }
+ }
+ const dirty=()=>f.elements.title.value!==(current.title||"")||f.elements.body.value!==(current.body||"");
+ const canLeave=()=>!dirty()||confirm("저장하지 않은 내용을 버리시겠어요?");
+ async function run(fn){
+  if(busy)return;
+  busy=true;$("studio").inert=true;
+  try{await fn();}catch{show("처리 결과를 확인하지 못했습니다. 목록을 다시 불러와 확인해 주세요.");}
+  finally{busy=false;$("studio").inert=false;}
+ }
+ $("new-post").onclick=()=>{if(!busy&&canLeave())fill();};
+ f.onsubmit=e=>{
+  e.preventDefault();
+  run(async()=>{
+   const op=e.submitter?.value||"save";
+   if(!["save","discard"].includes(op))return;
+   if(op!=="save"&&!confirm("이 초안을 삭제할까요?"))return;
+   const item=await call(op,{id:current.id,revision:current.revision,title:f.elements.title.value,body:f.elements.body.value});
+   fill(op==="discard"?{}:item);
+   show({save:"초안을 저장했습니다.",discard:"초안을 삭제했습니다."}[op]);
+   await refresh();
+  });
+ };
+ fill();await refresh();$("studio").hidden=false;
+}
+async function init(){
+
+show("");
+if(mode==="stats"){
+ $("logout").onclick=async()=>{
+  $("stats-panel").hidden=true;
+  const r=await client.auth.signOut({scope:"local"});
+  if(r.error){show("로그아웃을 완료하지 못했습니다. 다시 시도해 주세요.");return;}
+  go("/login.html");
+ };
+ const u=await safe();if(!u){go("/login.html");return;}const load=async()=>{$("stats-panel").hidden=true;$("stats-kpi").textContent="";$("stats-groups").textContent="";$("stats-monthly").textContent="";try{const r=await client.rpc("member_statistics");check(r);renderStats(r.data);$("stats-panel").hidden=false;show("관리자 인증 완료");}catch{show("관리자 권한이 없거나 인증이 만료되었습니다.");}};$("stats-refresh").addEventListener("click",load);await load();if(!$("stats-panel").hidden){try{await editor();}catch{show("통계는 불러왔지만 초안 목록을 불러오지 못했습니다. 새로고침해 주세요.");}}return;}
+if(mode==="login"){
+ if(sessionStorage.getItem("ddlelab-password-updated")==="1"){
+  sessionStorage.removeItem("ddlelab-password-updated");
+  history.replaceState(null,"",location.pathname);
+  await client.auth.signOut({scope:"local"});
+  show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
+ }
+ if(await safe()){go("/member-admin.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/member-admin.html");});}
+if(mode==="reset"){
+ const params=new URLSearchParams(location.search);
+ const code=params.get("code");
+ const failed=params.has("error") || location.hash.includes("error=");
+ history.replaceState(null,"",location.pathname);
+ const retry="링크가 만료됐거나 요청한 브라우저와 다릅니다. 이 브라우저에서 새 메일을 요청해 주세요.";
+ const request=()=>{
+  setEnabled("request-form",true);
+  bind("request-form",async(d,f)=>{
+   check(await client.auth.resetPasswordForEmail(String(d.get("email")).trim(),{redirectTo:location.origin+"/reset-password.html"}));
+   f.reset();
+   show("등록된 계정이라면 재설정 메일이 발송됩니다. 이 브라우저에서 가장 최근 메일의 링크를 열어 주세요.");
+  });
+ };
+ if(!code){request();if(failed)show(retry);return;}
+ try{
+  const r=await client.auth.exchangeCodeForSession(code);
+  check(r);
+  const owner=await safe();
+  if(!owner?.id||!r.data.session||owner.id!==r.data.user?.id)throw Error("Invalid session");
+  $("request-form").hidden=true;
+  $("recovery-panel").hidden=false;
+  setEnabled("reset-form",true);
+  show("새 비밀번호를 입력해 주세요.");
+  bind("reset-form",async(d,f)=>{
+   const current=await safe();
+   if(current?.id!==owner.id)throw Error("Session changed");
+   check(await client.auth.updateUser({password:pw(d)}));
+   f.reset();
+   $("recovery-panel").hidden=true;
+   show("비밀번호가 변경됐습니다. 새 비밀번호로 다시 로그인해 주세요.");
+   const result=await client.auth.signOut();
+   if(result.error){show("비밀번호는 변경됐지만 모든 기기의 로그아웃을 확인하지 못했습니다.");return;}
+   sessionStorage.setItem("ddlelab-password-updated","1");go("/login.html");
+  });
+ }catch{show(retry);request();}
+ return;
+}
+}
+client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"&&["profile","stats"].includes(mode)){document.body.textContent="";go("/login.html");return;}});
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+show("회원 인증 준비 중");init().catch(()=>show("회원 정보를 불러오지 못했습니다."));
+})();
