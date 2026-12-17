@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서</title>
+      <link>https://ddlelab.com/magazine/sales-drop-which-data.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/sales-drop-which-data.html</guid>
+      <pubDate>Thu, 17 Dec 2026 11:00:00 +0900</pubDate>
+      <category>데이터 분석 · 마케팅</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[매출이 줄었다는 사실을 확인하는 것과 왜 줄었는지 설명하는 것은 다른 문제입니다. 관련 데이터를 한꺼번에 펼쳐놓기보다, 매출을 주문건수 × 객단가로 나누고 앞선 질문의 답에 따라 다음 데이터를 고르는 순서를 정리했습니다. 매출 -15% 안에서 주문건수 -3%·객단가 -12%가 다르게 움직인 예, 주문이 줄 때 방문 세션·구매전환율과 유입 채널, 방문이 그대로일 때 상품 조회·장바구니·결제 퍼널, 객단가가 줄 때 카테고리·상품 구성, 재고·품절·취소·반품 같은 운영 데이터, 전월·전년 동기·요일 수·프로모션을 맞추는 비교 기준, 여섯 가지 데이터 영역 표와 여섯 가지 질문, 복붙용 질문 쪼개기 프롬프트와 FAQ 6개를 담았습니다. 글의 수치와 사례는 읽는 순서를 보여주기 위한 가상 예시입니다.]]></description>
+    </item>
 
     <item>
       <title>데이터 분석 순서와 보고서 작성 순서는 원래 다르다 — 민토 피라미드·SCQA로 다시 짜는 보고서</title>
