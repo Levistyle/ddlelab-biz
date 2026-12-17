@@ -4,8 +4,10 @@
  * GET  /comments?page=<slug>[&limit=50]
  *   → { ok: true, page, count, comments: [{ id, nickname, content, createdAt }] }  (최신순)
  * POST /comments
- *   body { page, nickname, content, website }
+ *   body { page, nickname, content, client, website }
+ *     · client: 브라우저가 만든 임의 식별자(내 댓글인지 구분용, 화면에는 나가지 않음)
  *   → 201 { ok: true, comment } | 4xx { ok: false, error: "<code>", message }
+ *     · 409 nickname_taken: 같은 글에 이미 쓰인 닉네임(다른 브라우저에서 등록)
  * OPTIONS /comments → CORS preflight
  *
  * 바인딩: COMMENTS (KV namespace)
@@ -25,6 +27,8 @@ const LOCAL_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 const PAGE_RE = /^[a-z0-9][a-z0-9/_-]{0,79}$/;
 const MAX_NICKNAME = 20;
 const MAX_CONTENT = 500;
+const DUPLICATE_MESSAGE = '이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해 주세요.';
+const CLIENT_RE = /^[a-z0-9]{8,64}$/i; // 화면이 만든 브라우저 식별자
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const MIN_GAP_SECONDS = 15; // 같은 IP 연속 등록 간격
@@ -98,21 +102,26 @@ function invertedStamp(ms) {
   return String(9999999999999 - ms).padStart(13, '0');
 }
 
-async function listComments(env, page, limit) {
+async function listRecords(env, page, limit) {
   const listed = await env.COMMENTS.list({ prefix: `c:${page}:`, limit });
   const rows = await Promise.all(
     listed.keys.map(async (key) => {
       const value = await env.COMMENTS.get(key.name, 'json');
       if (!value || typeof value.content !== 'string') return null;
-      return {
-        id: key.name.slice(key.name.lastIndexOf(':') + 1),
-        nickname: value.nickname,
-        content: value.content,
-        createdAt: new Date(value.ts).toISOString(),
-      };
+      return { key: key.name, value };
     }),
   );
   return rows.filter(Boolean);
+}
+
+async function listComments(env, page, limit) {
+  const rows = await listRecords(env, page, limit);
+  return rows.map(({ key, value }) => ({
+    id: key.slice(key.lastIndexOf(':') + 1),
+    nickname: value.nickname,
+    content: value.content,
+    createdAt: new Date(value.ts).toISOString(),
+  }));
 }
 
 async function handleGet(request, env, url) {
@@ -177,6 +186,21 @@ async function handlePost(request, env) {
     return fail('nickname_long', `닉네임은 ${MAX_NICKNAME}자까지 가능합니다.`, 400, request);
   }
 
+  // 같은 글에서 이미 쓰인 닉네임인지 (대소문자·공백 무시). 같은 브라우저가 쓴 댓글이면 통과한다.
+  const client = CLIENT_RE.test(String(payload.client || '').trim())
+    ? String(payload.client).trim().toLowerCase()
+    : '';
+  const nickKey = nickname.toLowerCase();
+  const recent = await listRecords(env, page, MAX_LIMIT);
+  const clash = recent.some((row) => {
+    const other = normalizeText(row.value.nickname, { keepNewlines: false }).toLowerCase();
+    if (other !== nickKey) return false;
+    const otherClient = typeof row.value.client === 'string' ? row.value.client : '';
+    // client가 없는 예전 댓글은 서버가 주인을 알 수 없으니 화면 판정에 맡긴다.
+    return otherClient !== '' && otherClient !== client;
+  });
+  if (clash) return fail('nickname_taken', DUPLICATE_MESSAGE, 409, request);
+
   const content = normalizeText(payload.content, { keepNewlines: true });
   if (!content) return fail('content_required', '댓글 내용을 입력해 주세요.', 400, request);
   if ([...content].length > MAX_CONTENT) {
@@ -190,6 +214,7 @@ async function handlePost(request, env) {
   const id = crypto.randomUUID().replace(/-/g, '').slice(0, 12);
   const key = `c:${page}:${invertedStamp(ts)}:${id}`;
   const record = { nickname, content, ts, page };
+  if (client) record.client = client;
 
   await env.COMMENTS.put(key, JSON.stringify(record));
 

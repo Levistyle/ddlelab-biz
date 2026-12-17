@@ -16,10 +16,11 @@
 | 메서드 | 경로 | 설명 |
 | --- | --- | --- |
 | GET | `/comments?page=<slug>&limit=50` | 해당 페이지 댓글 목록(최신순, 기본 20·최대 50) |
-| POST | `/comments` | `{ page, nickname, content, website }` 저장 → 201 `{ ok, comment }` |
+| POST | `/comments` | `{ page, nickname, content, client, website }` 저장 → 201 `{ ok, comment }`, 같은 글에 다른 브라우저가 쓴 닉네임이면 409 `{ error: "nickname_taken" }` |
 | OPTIONS | `/comments` | CORS preflight |
 
 - `page` 슬러그: 저장소 기준 경로에서 `.html`을 뺀 값 (예: `magazine/store-sales-drop-diagnosis`)
+- 닉네임 중복: 같은 글의 최근 50개 댓글과 `toLowerCase()` 기준으로 비교해 이미 쓰인 닉네임이면 409 `nickname_taken`. `client`(화면이 만든 임의 브라우저 식별자)가 같은 댓글은 본인 것이므로 통과하고, `client`가 없는 예전 댓글은 서버가 주인을 알 수 없어 화면 판정에 맡긴다. 화면(`comments.js`)도 같은 기준으로 입력 중·제출 직전에 안내한다.
 - 저장 키: `c:<page>:<역순 타임스탬프>:<id>` → KV list의 사전순이 곧 최신순
 - 스팸 방지: 허니팟(`website`), 같은 IP 15초 간격·분당 3건, 링크 3개 이상 거부, 본문 4KB 제한, Origin 허용 목록(`ddlelab.com`, `www.ddlelab.com`, `levistyle.github.io`, `localhost`)
 - 화면 출력은 `comments.js`가 `textContent`로만 그립니다(HTML 해석 없음 → 스크립트 삽입 불가)
