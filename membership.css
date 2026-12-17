@@ -6,3 +6,9 @@
 .member-card [hidden]{display:none!important}.member-fieldset button:not(:disabled){opacity:1}.member-card button{margin-top:12px}
 
 .admin-stats{width:min(920px,calc(100% - 36px))}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats-grid>div{background:#f5f7f4;padding:16px;border-radius:8px}.stats-grid strong{font-size:24px}.admin-stats table{border-collapse:collapse;width:100%;font-size:14px}.admin-stats td,.admin-stats th{padding:10px;text-align:left;border-bottom:1px solid #dce8e1}.admin-stats h3{margin-top:24px}
+
+
+.member-card,.member-fieldset{min-width:0;overflow-wrap:anywhere}
+#studio textarea{width:100%;padding:12px;font:inherit;box-sizing:border-box}
+#drafts button{white-space:normal;text-align:left;max-width:100%}
+@media(max-width:540px){.admin-stats table{table-layout:fixed}.admin-stats td,.admin-stats th{padding:5px}.member-card{padding:16px}}

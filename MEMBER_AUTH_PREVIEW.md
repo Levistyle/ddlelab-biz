@@ -1,5 +1,14 @@
-# Member auth preview
-Public activation is disabled in member-auth.js. Existing membership page untouched. Add /register.html and /mypage.html redirect URLs if needed (current email confirmation redirects to /login.html). Configure SMTP, finalize privacy policy, restrict server signup during testing, verify PKCE same-browser email confirmation/recovery, test RPC with real authenticated sessions and two users, review dependency version/integrity and recovery flow before enabling. Profile is stored after verified login, no optional personal data in auth metadata. Admin role is displayed only; no CMS permission granted. Account deletion is not implemented. No workflow added.
+# 회원 기능 개발본
 
-## Invite and recovery hardening
-Invite page accepts token_hash via verifyOtp(type: invite), removes token from URL before verification. Before enabling, update invite template to use SiteURL/invite.html?token_hash={{ .TokenHash }} and reissue invite. Existing invitation link is not compatible. Public registration remains disabled separately; set Auth signup off for private testing. No deployment until privacy notice and SDK review are done. Recovery update requires PASSWORD_RECOVERY event. Test invite, expired link, cross-device confirmation, and session revocation before launch.
+운영 전환 금지. member-auth.js ENABLED=false, member-api MEMBER_ENABLED 미설정, MAIL_ENABLED 미설정 유지.
+member-publishing.sql은 이미 적용됨. member-api.js는 Supabase member-api 소스. JWT 게이트 대신 함수 내 getUser 및 DB 세션·관리자 검사를 사용. feed는 공개 발행본만, drain은 서버 전용 x-worker 검사.
+기존 CMS 및 Stibee 구독자와 새 매거진은 별도이며 기존 글을 변경하지 않음.
+
+## 공개 전 확인
+
+- 비공개 테스트에서 Auth 가입 제한, 리디렉션 허용 목록, 인증과 재설정의 PKCE 동일 브라우저 및 오류 처리, 초대 템플릿 /invite.html?token_hash={{ .TokenHash }} 확인. 이전 초대는 재사용하지 말 것.
+- 인증 완료한 소유자 UUID 확인 후 관리자 지정. 두 계정으로 권한 격리, 관리자 탈퇴 보호, 일반 회원 실제 삭제와 로그아웃 확인.
+- SDK 버전 및 무결성, PC 및 모바일 레이아웃, 개인정보 처리방침 초안과 기존 안내 일치 여부 확인.
+- 서버 비밀 저장소에 BREVO_API_KEY, MAGAZINE_SENDER, WORKER_SECRET 설정 필요. SMTP 비밀번호와 API 키는 별개. 테스트 발송과 발신자 확인 후에만 MAIL_ENABLED=yes 사용.
+- 발행 직후 최대 5건 처리. 나머지는 주기적으로 서버에서 x-worker와 op=drain 호출 필요. 스케줄 미설정. 24시간 100건은 내부 상한이며 SMTP 등과 합산한 무료 잔량 점검 필요. unknown/sending 건은 제공사 기록 확인 전 재전송 금지. sent는 API 접수 의미.
+- 사이트 메뉴 연결 및 공개 가입 전환은 검증 후 별도 수행. 기존 GitHub Actions 변경 없음.
