@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단 | 뜰랩(ddlelab) 매거진</title>
+  <title>가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크) | 데이터 분석 멘토링 · 뜰랩</title>
   <meta name="description" content="매출이 빠졌다고 광고비부터 늘리면 원인을 놓칩니다. 소상공인365 상권 지표, 포스기 객수·객단가, 채널별 실마진 세 축을 같은 기간에 나란히 놓고 외부 요인인지 가게 안의 문제인지 가르는 판별 기준, 비교 조건 5가지, 2주 테스트 설계, 그대로 붙여넣는 AI 진단 프롬프트를 담았습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
   <link rel="canonical" href="https://ddlelab.com/magazine/store-sales-drop-diagnosis.html">
   <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
-  <link rel="stylesheet" href="../styles.css?v=20261214a">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="뜰랩(ddlelab)">
-  <meta property="og:title" content="매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단">
+  <meta property="og:title" content="[데이터 분석 멘토링] 가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크)">
   <meta property="og:description" content="상권은 빠졌는데 우리 가게는 덜 빠졌다면? 반대로 동네는 그대로인데 우리만 빠졌다면? 3축 대조표와 판별 기준 수치로 원인을 가릅니다.">
   <meta property="og:url" content="https://ddlelab.com/magazine/store-sales-drop-diagnosis.html">
   <meta property="og:image" content="https://ddlelab.com/images/store-sales-drop-og.png">
@@ -25,10 +25,10 @@
   <meta property="og:image:alt" content="매출이 빠졌을 때 3축 진단 — 동네 상권 -12%, 우리 매장 -4% | 뜰랩(ddlelab) 매거진">
   <meta property="og:locale" content="ko_KR">
   <meta property="article:published_time" content="2026-12-11">
-  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-17">
   <meta property="article:section" content="소상공인 실무">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크)">
   <meta name="twitter:description" content="광고·할인부터 켜기 전에 상권 지표, 객수·객단가, 채널별 실마진을 대조하는 순서와 판별 기준 수치.">
   <meta name="twitter:image" content="https://ddlelab.com/images/store-sales-drop-og.png">
   <meta name="twitter:image:alt" content="매출이 빠졌을 때 3축 진단 — 동네 상권 -12%, 우리 매장 -4% | 뜰랩(ddlelab) 매거진">
@@ -58,10 +58,10 @@
     {
       "@type": "Article",
       "@id": "https://ddlelab.com/magazine/store-sales-drop-diagnosis.html#article",
-      "headline": "매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단",
+      "headline": "[데이터 분석 멘토링] 가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크)",
       "description": "동네 상권(소상공인365) · 우리 매장(객수·객단가·재방문) · 채널 수익성(4탭 마진 계산기)을 나란히 놓고 매출 하락 원인을 가르는 판별 기준 수치, 비교 조건, 2주 테스트, AI 진단 프롬프트.",
       "datePublished": "2026-12-11T09:00:00+09:00",
-      "dateModified": "2026-12-16T16:20:00+09:00",
+      "dateModified": "2026-12-17T18:01:00+09:00",
       "inLanguage": "ko",
       "articleSection": "소상공인 실무",
       "mainEntityOfPage": "https://ddlelab.com/magazine/store-sales-drop-diagnosis.html",
@@ -118,7 +118,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단",
+          "name": "[데이터 분석 멘토링] 가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크)",
           "item": "https://ddlelab.com/magazine/store-sales-drop-diagnosis.html"
         }
       ]
@@ -201,7 +201,7 @@
         <div class="page-hero-grid">
           <div>
             <p class="mag-kicker">소상공인 실무 · 매출 하락 진단</p>
-            <h1>매출이 빠졌을 때,<br>광고·할인부터 켜기 전에 확인할 것 —<br>상권·객수·객단가·채널 마진 3축 진단</h1>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 가게 매출 빠졌을 때<br>광고부터 켜면 손해 보는 이유<br>(3가지 체크)</h1>
             <p class="lead">
               매출이 줄면 손이 먼저 광고비와 할인 버튼으로 갑니다. 그런데 그 전에 확인하지 않으면,
               동네 전체가 빠진 것을 우리 가게 문제로 착각해 돈을 더 쓰거나, 우리 가게만 빠진 것을
@@ -246,7 +246,7 @@
             <p class="key-note">표에 나오는 매장과 수치는 읽는 순서를 보여주기 위한 가상 예시입니다. 판별 기준으로 제시한 퍼센트 포인트도 실무 기준선이며, 특정 매장의 성과를 보장하지 않습니다.</p>
           </div>
 
-          <h2 id="three-axis">매출이 빠졌다는 한 문장 안에는 서로 다른 세 가지 사건이 들어 있습니다</h2>
+          <h2 id="three-axis">"매출이 빠졌다"는 말 안에 왜 세 가지 사건이 들어 있을까?</h2>
           <p class="answer-lead">같은 "지난달보다 10% 빠졌다"라도 원인은 세 갈래로 갈리고, 갈래마다 할 일은 정반대입니다. <strong>그래서 첫 단계는 대책이 아니라 분류입니다.</strong></p>
           <p>가게를 운영하다 보면 매출 숫자는 한 줄로 보입니다. 그런데 그 한 줄은 최소 세 개의 다른 숫자가 겹쳐서 만들어진 결과입니다. 동네에 사람이 줄었는지, 우리 가게에 오던 사람이 안 오는지, 오는 사람이 쓰는 금액이 줄었는지, 파는 채널이 바뀌면서 남는 돈이 줄었는지. 이 네 가지가 뒤섞인 채로 "광고를 늘릴까, 할인을 할까"를 정하면, 맞는 답을 골라도 엉뚱한 문제를 고치게 됩니다.</p>
           <p>특히 손해가 큰 경우가 두 가지 있습니다. 동네 상권이 함께 빠지는 시기에 광고비를 태우면 같은 손님을 더 비싸게 데려오는 셈이 됩니다. 반대로 우리 가게만 빠지고 있는데 "경기가 안 좋다"며 버티면, 원인은 그대로 남아 다음 달에도 빠집니다. 두 경우 모두 확인 없이 내린 결정에서 나옵니다.</p>
@@ -312,7 +312,7 @@
 
           <p>세 축은 순서가 있습니다. 상권을 먼저 보는 이유는 그 결과에 따라 2축과 3축을 읽는 기준이 달라지기 때문입니다. 상권이 함께 빠졌다면 우리 매장의 하락폭은 상권 대비로 읽어야 하고, 상권이 그대로인데 우리만 빠졌다면 우리 매장 숫자 자체가 원인을 가리킵니다.</p>
 
-          <h2 id="axis1">1축 · 동네 상권은 어땠나 — 무료 지표 세 개면 충분합니다</h2>
+          <h2 id="axis1">1축 · 동네 상권은 어땠을까? 무료 지표 3개로 확인하는 법</h2>
           <p class="answer-lead">상권은 <strong>점포당 월평균 매출, 유동인구, 같은 업종 점포 수</strong> 세 개만 보면 됩니다. 관건은 이 세 숫자를 우리 매장 숫자와 <strong>같은 기간</strong>에 놓는 일입니다.</p>
 
           <div class="src-box">
@@ -377,7 +377,7 @@
             <p>첫째, 상권분석의 매출은 카드 결제 등으로 추정한 값입니다. 현금 매출 비중이 높은 가게는 상권 숫자보다 우리 매장 숫자가 실제에 더 가깝습니다. 둘째, 카드매출이 없는 사업장은 '내 가게 경영진단' 대상에서 빠지므로 상권분석 지표를 기준으로 씁니다. 셋째, 상권 매출은 휴·폐업과 신규 점포가 섞인 평균입니다. 우리 가게가 잘하고 있는데도 숫자가 낮아 보일 수 있습니다.</p>
           </div>
 
-          <h2 id="axis2">2축 · 우리 매장은 객수가 빠졌나, 객단가가 빠졌나</h2>
+          <h2 id="axis2">2축 · 손님이 줄었을까, 손님이 쓰는 돈이 줄었을까?</h2>
           <p class="answer-lead">매출은 <strong>결제 건수 × 객단가</strong>입니다. 두 숫자를 나눠 놓으면 "손님이 줄었는지, 손님이 쓰는 금액이 줄었는지"가 바로 갈립니다.</p>
 
           <p>많은 가게가 매출만 봅니다. 그런데 매출은 두 숫자의 곱이라, 한쪽이 오르고 다른 쪽이 내리면 매출은 조금만 움직입니다. 조금만 움직이는 숫자 뒤에서 손님 수가 크게 빠지고 있는 경우가 흔하고, 이때 매출만 보면 "조금 줄었네"로 끝나 버립니다.</p>
@@ -475,7 +475,7 @@
             <p>할인·쿠폰이 반영된 결제 금액을 쓰면 객단가가 실제보다 낮게 나옵니다. 반대로 정가 기준으로 계산하면 행사 효과가 사라집니다. 어느 쪽을 쓰든 <strong>비교하는 두 기간에 같은 기준을 적용</strong>하는 것이 핵심입니다. 기준을 바꾸면 하락이 아니라 계산 방식이 만든 착시를 보게 됩니다.</p>
           </div>
 
-          <h2 id="axis3">3축 · 매출은 버텼는데 남는 돈이 줄었나</h2>
+          <h2 id="axis3">3축 · 매출은 그대로인데 남는 돈만 줄었을까?</h2>
           <p class="answer-lead">매출과 남는 돈은 다른 숫자입니다. <strong>배달 비중이 늘고 채널 마진이 얇아지면, 매출은 그대로인데 남는 돈만 두 자릿수로 줄어듭니다.</strong></p>
 
           <p>같은 분식집 사례를 채널별로 나눠 보겠습니다. 남는 돈은 판매가에서 원가, 포장비, 중개수수료, 결제수수료, 점주 부담 배달비, 할인을 뺀 값입니다.</p>
@@ -577,7 +577,7 @@
 
           <p><a href="../margin-calculator.html#calculator">배달앱 손익 계산기 4종 열기 →</a> 한 탭에서 넣은 판매가·원가·수수료는 다른 탭으로 그대로 이어지므로, 탭 1에서 확인한 건당 순이익이 탭 2·3의 판단 기준이 됩니다.</p>
 
-          <h2 id="combo">세 축을 겹치면 결론이 하나로 좁혀집니다</h2>
+          <h2 id="combo">세 축을 겹치면 무엇부터 해야 할지 어떻게 좁혀질까?</h2>
           <p class="answer-lead">세 축을 따로 보면 각각 "조금씩 나쁘다"로 끝납니다. <strong>겹쳐 놓으면 "무엇을 먼저 할지" 하나가 남습니다.</strong></p>
 
           <div class="data-table-wrap">
@@ -642,7 +642,7 @@
 
           <p>마지막 줄을 눈여겨보세요. 세 축이 모두 이상이 없는데 매출이 빠졌다고 느낀다면, 대개 비교 기준이 어긋나 있습니다. 31일인 달과 30일인 달, 연휴가 낀 달, 배달앱 정산 주기가 다른 달을 그대로 견주면 없는 하락이 생깁니다.</p>
 
-          <h2 id="compare">숫자를 비교하기 전에 맞춰야 할 5가지 조건</h2>
+          <h2 id="compare">숫자를 비교하기 전에 맞춰야 할 조건은 무엇일까?</h2>
           <p class="answer-lead">진단이 틀리는 가장 흔한 이유는 계산 실수가 아니라 <strong>비교 조건이 어긋난 것</strong>입니다. 다섯 가지만 먼저 맞추면 착시의 절반이 사라집니다.</p>
 
           <ul class="article-list">
@@ -658,7 +658,7 @@
             <p>"결제 건수가 4,180건에서 3,570건으로 줄었다"는 정산 내역에 적힌 사실입니다. "손님이 다른 가게로 갔다"는 추론입니다. 추론은 반드시 검증할 항목(신규 경쟁 점포 수, 배달앱 노출 순위, 리뷰 최근 변화)과 함께 적어야, 틀렸을 때 다음 달에 바로 고칠 수 있습니다. 이 습관 하나가 진단의 신뢰를 바꿉니다.</p>
           </div>
 
-          <h2 id="test">광고를 켜기 전 2주 테스트 — 한 번에 하나만 바꿉니다</h2>
+          <h2 id="test">광고를 켜기 전에 왜 2주 테스트부터 할까?</h2>
           <p class="answer-lead">진단의 목적은 원인을 아는 것이 아니라 <strong>다음 행동 하나를 정하는 것</strong>입니다. 그리고 그 행동은 한 번에 하나여야 효과를 알 수 있습니다.</p>
 
           <p>세 축 중 우세한 원인이 정해졌다면, 그 축에서 2주짜리 작은 테스트를 하나만 설계합니다. 2주는 결론을 내리는 기간이 아니라 방향을 보는 기간입니다. 표본이 작으면 "아직 모른다"로 남기는 편이, 성급한 결론보다 낫습니다.</p>
@@ -867,7 +867,7 @@
             <a class="next-card" href="../reports/case-01-ecommerce.html">
               <div>
                 <span class="chip chip-static">실무 보고서 · 사례 1호</span>
-                <h3>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</h3>
+                <h3>[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
                 <p>매출 +17.9% 뒤에 공헌이익 -15.7%. 같은 3개월을 3개 기준으로 다시 읽은 보고서와 연습 데이터입니다.</p>
               </div>
               <span class="next-arrow" aria-hidden="true">→</span>

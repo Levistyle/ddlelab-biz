@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서 | 뜰랩(ddlelab) 매거진</title>
+  <title>매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지 | 데이터 분석 멘토링 · 뜰랩</title>
   <meta name="description" content="매출이 줄었다는 사실과 왜 줄었는지는 다른 문제입니다. 매출을 주문건수·객단가로 나누고, 주문이 줄면 방문과 구매전환율, 방문이 그대로면 퍼널, 객단가가 줄면 상품 구성을 보는 순서. 재고·취소·반품 같은 운영 데이터와 비교 기준까지, 질문을 쪼개 원인을 좁히는 6단계와 복붙 프롬프트를 정리했습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
   <link rel="canonical" href="https://ddlelab.com/magazine/sales-drop-which-data.html">
   <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
-  <link rel="stylesheet" href="../styles.css?v=20261214a">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="뜰랩(ddlelab)">
-  <meta property="og:title" content="매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서">
+  <meta property="og:title" content="[데이터 분석 멘토링] 매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지">
   <meta property="og:description" content="매출 -15%, 주문 -3%, 객단가 -12%. 어느 숫자가 먼저 움직였는지에 따라 다음에 볼 데이터가 달라집니다. 매출을 쪼개 원인을 좁히는 순서.">
   <meta property="og:url" content="https://ddlelab.com/magazine/sales-drop-which-data.html">
   <meta property="og:image" content="https://ddlelab.com/images/sales-drop-which-data-og.png">
@@ -28,7 +28,7 @@
   <meta property="article:modified_time" content="2026-12-17">
   <meta property="article:section" content="데이터 분석 · 마케팅">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지">
   <meta name="twitter:description" content="매출을 주문건수·객단가로 나누고, 방문·전환율·퍼널·운영 데이터로 좁히는 순서. 같은 -15%도 무엇과 비교했는지에 따라 다르게 읽힙니다.">
   <meta name="twitter:image" content="https://ddlelab.com/images/sales-drop-which-data-og.png">
   <meta name="twitter:image:alt" content="매출이 줄었을 때 어떤 데이터부터 볼까 — 매출 -15%, 주문 -3%, 객단가 -12% | 뜰랩(ddlelab) 매거진">
@@ -58,10 +58,10 @@
     {
       "@type": "Article",
       "@id": "https://ddlelab.com/magazine/sales-drop-which-data.html#article",
-      "headline": "매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서",
+      "headline": "[데이터 분석 멘토링] 매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지",
       "description": "매출을 주문건수·객단가로 분해하고, 주문 감소에서는 방문 세션과 구매전환율, 방문이 그대로일 때는 구매 퍼널, 객단가 감소에서는 상품·카테고리 구성, 그리고 재고·품절·취소·반품 같은 운영 데이터와 비교 기준까지. 질문을 쪼개 원인 후보를 좁히는 순서와 복붙 프롬프트.",
       "datePublished": "2026-12-17T09:00:00+09:00",
-      "dateModified": "2026-12-17T09:00:00+09:00",
+      "dateModified": "2026-12-17T18:01:00+09:00",
       "inLanguage": "ko",
       "articleSection": "데이터 분석 · 마케팅",
       "mainEntityOfPage": "https://ddlelab.com/magazine/sales-drop-which-data.html",
@@ -119,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서",
+          "name": "[데이터 분석 멘토링] 매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지",
           "item": "https://ddlelab.com/magazine/sales-drop-which-data.html"
         }
       ]
@@ -210,7 +210,7 @@
         <div class="page-hero-grid">
           <div>
             <p class="mag-kicker">데이터 분석 실무 · 매출 감소 진단</p>
-            <h1>매출이 줄었을 때<br>어떤 데이터를 봐야 할까</h1>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 매출이 갑자기 줄었을 때,<br>제일 먼저 열어볼 데이터 6가지</h1>
             <p class="lead">
               매출이 줄었다는 사실을 확인하는 것과, 왜 줄었는지 설명하는 것은 조금 다른 문제입니다.
               관련 데이터를 한꺼번에 펼쳐놓는다고 원인이 보이지는 않습니다. 중요한 것은 어떤 데이터를 보느냐보다
@@ -233,7 +233,7 @@
               <li><a href="#ops">운영 데이터가 숨긴 원인</a></li>
               <li><a href="#baseline">비교 기준이 달라지면 해석도</a></li>
               <li><a href="#six">여섯 가지 데이터 영역 한 장 정리</a></li>
-              <li><a href="#questions">질문을 쪼개는 과정</a></li>
+              <li><a href="#questions">질문을 쪼개면 어디까지 좁혀질까</a></li>
               <li><a href="#prompt">그대로 쓰는 질문 쪼개기 프롬프트</a></li>
               <li><a href="#faq">자주 묻는 질문</a></li>
             </ol>
@@ -257,7 +257,7 @@
             <p class="key-note">글에 나오는 수치와 사례는 읽는 순서를 보여주기 위한 가상 예시이며, 특정 사업장의 실적을 보장하지 않습니다.</p>
           </div>
 
-          <h2 id="order">매출이 줄었다는 말은 원인이 아닙니다</h2>
+          <h2 id="order">"매출이 줄었다"만으로는 왜 원인을 알 수 없을까?</h2>
           <p class="answer-lead">"이번 달 매출이 줄었습니다"는 현업에서 자주 듣는 이야기입니다. <strong>그런데 매출이 줄었다는 사실을 확인하는 것과 왜 줄었는지 설명하는 것은 조금 다른 문제입니다.</strong></p>
           <p>매출이 감소했으니 고객 데이터를 봐야 할 것 같고, 광고 성과도 확인해야 할 것 같습니다. 상품별 매출이나 구매전환율도 살펴봐야 할 것 같죠. 물론 모두 필요한 데이터입니다.</p>
           <p>그런데 관련 데이터를 한꺼번에 펼쳐놓는다고 해서 매출이 감소한 이유를 알 수 있는 것은 아닙니다. 중요한 것은 어떤 데이터를 봐야 하는가보다, 데이터를 어떤 순서로 연결해서 봐야 하는가입니다.</p>
@@ -269,7 +269,7 @@
 
           <p>그래서 이 글은 데이터 목록이 아니라 순서로 구성했습니다. 매출이 줄었을 때 던질 첫 질문부터, 그 답에 따라 갈라지는 다음 질문까지 여섯 단계로 따라갑니다. 지금 매출이 줄어서 읽고 있다면, 우리 상황에 해당하는 단계부터 보면 됩니다.</p>
 
-          <h2 id="split">1. 매출이 줄었다면 무엇이 줄었는지부터 봅니다</h2>
+          <h2 id="split">1. 매출이 줄었을 때 가장 먼저 확인해야 할 숫자는?</h2>
           <p class="answer-lead">매출을 구성하는 요소부터 나눠보는 것이 좋습니다. <strong>매출은 다음과 같이 분해할 수 있습니다.</strong></p>
 
           <div class="callout">
@@ -325,7 +325,7 @@
           <p>이 경우에는 고객들이 구매를 하지 않는 문제보다, 한 번 구매할 때 쓰는 금액이 줄어든 이유를 먼저 살펴보는 것이 좋겠습니다. 반대로 객단가는 오히려 증가했는데 주문건수가 크게 줄었다면 분석 방향이 달라집니다. 이때는 주문이 줄어든 이유를 찾아야겠죠.</p>
           <p>매출 감소라는 하나의 숫자를 그대로 바라보는 것이 아니라, 그 숫자를 구성하는 요소로 나누면서 문제의 위치를 좁혀가는 것입니다.</p>
 
-          <h2 id="traffic">2. 주문이 줄었다면 방문과 구매전환율을 봅니다</h2>
+          <h2 id="traffic">2. 주문이 줄었을 때 방문과 구매전환율 중 무엇부터 볼까?</h2>
           <p class="answer-lead">주문건수가 감소했다는 사실을 확인했습니다. <strong>그럼 고객들이 상품을 구매하지 않게 된 것일까요?</strong></p>
           <p>아직 그렇게 판단하기는 어렵습니다. 애초에 쇼핑몰에 방문하는 사람이 줄었을 수도 있으니까요. 그래서 다음으로 확인할 데이터는 방문 세션 수와 구매전환율입니다.</p>
           <p>예를 들어 주문건수가 20% 감소했는데 구매전환율은 비슷하고 방문 세션 수가 크게 줄었다고 해보겠습니다. 그렇다면 쇼핑몰에 들어온 고객의 구매 행동보다 방문 자체가 줄어든 이유를 먼저 확인해야 합니다.</p>
@@ -372,7 +372,7 @@
 
           <p>물론 특정 캠페인의 유입이 줄었다고 해서 그것만으로 매출 감소의 원인이 확정되는 것은 아닙니다. 해당 캠페인이 실제로 얼마나 많은 주문과 매출을 만들어내던 채널이었는지도 함께 봐야 합니다. 다만 처음의 "매출이 줄었다"는 문제보다 훨씬 구체적인 원인 후보를 찾았다는 점에서 의미가 있습니다.</p>
 
-          <h2 id="funnel">3. 방문은 그대로인데 주문만 줄었다면</h2>
+          <h2 id="funnel">3. 방문은 그대로인데 주문만 줄었다면 어디를 볼까?</h2>
           <p class="answer-lead">이번에는 방문자 수에 큰 변화가 없다고 해보겠습니다. <strong>그런데 주문건수는 줄었습니다.</strong> 그럼 방문한 고객들이 상품을 구매하는 과정에서 어떤 변화가 생겼을 가능성이 있습니다.</p>
           <p>온라인 쇼핑몰에서 고객은 보통 다음과 같은 과정을 거칩니다. 이런 과정을 퍼널(Funnel)이라고 부릅니다.</p>
           <p class="mag-quote">상품 조회 → 장바구니 → 주문 시작 → 결제 → 구매 완료</p>
@@ -389,7 +389,7 @@
           <p>여기에서 중요한 것은 구매전환율이 떨어졌다는 결과만 보고 끝내지 않는 것입니다. 어느 단계에서 떨어졌는지 확인하고, 다시 그 단계의 문제를 설명할 수 있는 데이터를 찾아야 합니다.</p>
           <p>또 신규 고객에게만 문제가 발생하는지, 기존 고객에게도 같은 현상이 나타나는지 나눠보면 원인 후보를 더 좁힐 수 있습니다. 분석이라는 게 원래 이런 식입니다. 하나의 질문에 답하면 다음 질문이 생기고, 그 질문에 답하기 위해 또 다른 데이터를 확인하게 됩니다.</p>
 
-          <h2 id="aov">4. 객단가가 줄었다면 무엇을 덜 샀는지 봅니다</h2>
+          <h2 id="aov">4. 객단가가 줄었다면 고객은 무엇을 덜 샀을까?</h2>
           <p class="answer-lead">매출 감소가 항상 고객 감소 때문인 것은 아닙니다. <strong>주문건수는 비슷한데 한 번 구매할 때 쓰는 금액이 줄어들 수도 있습니다.</strong></p>
           <p>이럴 때는 객단가를 다시 나눠볼 필요가 있습니다. 한 번 주문할 때 구매하는 상품 수가 줄었는지, 상대적으로 저렴한 상품을 많이 구매하게 됐는지, 할인이나 쿠폰 때문에 실제 결제금액이 낮아졌는지를 확인하는 것입니다.</p>
           <p>예를 들어 노트북과 주변기기를 판매하는 쇼핑몰을 생각해 보겠습니다. 지난달과 이번 달의 주문건수는 비슷합니다. 그런데 노트북 판매는 줄고 케이블이나 마우스 같은 주변기기 판매가 늘었다면 어떨까요?</p>
@@ -434,7 +434,7 @@
           <p>여기에서 다시 특정 브랜드나 상품으로 내려가 볼 수도 있겠죠. 전체 매출이 10% 감소했더라도 생활용품과 패션은 비슷한 수준을 유지하고 디지털 카테고리만 크게 줄었다면, 분석해야 할 문제는 전체 매출 감소가 아니라 디지털 카테고리의 매출 감소에 더 가까워집니다.</p>
           <p>전체 데이터를 평균으로 보는 것보다 문제가 발생한 영역을 찾아 내려가는 것이 중요합니다.</p>
 
-          <h2 id="ops">5. 고객뿐 아니라 운영 데이터도 함께 봐야 합니다</h2>
+          <h2 id="ops">5. 고객이 사지 않은 걸까, 살 수 없었던 걸까?</h2>
           <p class="answer-lead">그런데 매출이 줄었다고 해서 항상 고객의 행동이나 선호에서 원인을 찾을 필요는 없습니다. <strong>고객이 구매하지 않은 것이 아니라 구매할 수 없었던 상황일 수도 있으니까요.</strong></p>
           <p>예를 들어 인기 상품의 매출이 50% 감소했다고 해보겠습니다. 이 숫자만 보면 해당 상품의 인기가 떨어졌다고 생각할 수 있습니다. 그런데 재고 데이터를 확인했더니 해당 상품이 상당 기간 품절 상태였다면 어떨까요? 이 경우에는 고객의 선호가 달라졌다고 보기 어렵습니다. 구매할 상품이 없었던 것이니까요.</p>
           <p>그래서 재고량, 품절률, 배송기간, 취소율, 반품률 같은 운영 데이터도 매출 분석에서 중요합니다. 특히 주문금액과 실제 매출을 구분해야 하는 경우도 있습니다.</p>
@@ -478,7 +478,7 @@
           <p>단순 계산으로 지난달 순매출은 90억 원, 이번 달 순매출은 80억 원입니다. 주문금액만 보면 성장한 것처럼 보이지만 실제 매출은 크게 감소한 셈입니다. 물론 실무에서는 매출 인식 기준과 취소·반품 처리 시점도 함께 확인해야 합니다.</p>
           <p>이처럼 매출 데이터만으로는 설명할 수 없는 문제가 운영 데이터에 숨어 있을 수 있습니다.</p>
 
-          <h2 id="baseline">6. 비교 기준이 달라지면 해석도 달라집니다</h2>
+          <h2 id="baseline">6. 무엇과 비교하느냐에 따라 해석이 왜 달라질까?</h2>
           <p class="answer-lead">매출을 분석할 때 또 하나 조심해야 할 부분이 있습니다. <strong>바로 무엇과 비교하고 있는가입니다.</strong></p>
           <p>지난달 매출이 100억 원이고 이번 달 매출이 85억 원이라면 전월 대비 15% 감소한 것이 맞습니다. 그런데 지난달에 대규모 할인 행사가 있었다면 이야기가 달라질 수 있습니다.</p>
 
@@ -543,7 +543,7 @@
 
           <p>처음부터 모든 데이터를 펼쳐놓는 것보다 매출이 왜 줄었는지에 대한 질문을 하나씩 나누고, 앞선 결과에 따라 다음 데이터를 선택하는 편이 효율적입니다.</p>
 
-          <h2 id="questions">질문을 쪼개는 과정 — 실제로는 이렇게 좁혀집니다</h2>
+          <h2 id="questions">질문을 쪼개면 실제로 어디까지 좁혀질까?</h2>
           <p class="answer-lead">여섯 영역을 순서대로 따라가면 처음의 막연한 문제가 어디까지 좁혀지는지, 예를 하나로 보겠습니다.</p>
 
           <ol class="mag-steps">
@@ -718,7 +718,7 @@
             <a class="next-card" href="../reports/case-01-ecommerce.html">
               <div>
                 <span class="chip chip-static">실무 보고서 · 사례 1호</span>
-                <h3>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</h3>
+                <h3>[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
                 <p>매출 +17.9% 뒤에 공헌이익 -15.7%. 이 글의 순서를 실제 3개월 자료에 적용한 보고서와 연습 데이터입니다.</p>
               </div>
               <span class="next-arrow" aria-hidden="true">→</span>
@@ -726,7 +726,7 @@
             <a class="next-card" href="../reports/case-02-local-store.html">
               <div>
                 <span class="chip chip-static">실무 보고서 · 사례 2호</span>
-                <h3>별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호</h3>
+                <h3>[데이터 분석가의 시선] 배달 별점은 올랐는데 왜 재주문이 줄었을까?</h3>
                 <p>주문·리뷰·정산 데이터를 같은 기간으로 맞춰 읽는 과정을 보고서 형태로 따라갈 수 있습니다.</p>
               </div>
               <span class="next-arrow" aria-hidden="true">→</span>
@@ -734,7 +734,7 @@
             <a class="next-card" href="store-sales-drop-diagnosis.html">
               <div>
                 <span class="chip chip-static">소상공인 실무</span>
-                <h3>매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단</h3>
+                <h3>[데이터 분석 멘토링] 가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유</h3>
                 <p>오프라인 매장이라면 상권·우리 매장·채널 세 축을 같은 기간에 놓고 원인을 가르는 방법을 보세요.</p>
               </div>
               <span class="next-arrow" aria-hidden="true">→</span>

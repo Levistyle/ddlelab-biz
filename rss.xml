@@ -14,7 +14,7 @@
     <ttl>720</ttl>
 
     <item>
-      <title>챗GPT 데이터 분석 프롬프트 7종 — 데이터 종류와 목적에 맞춰 묻는 법</title>
+      <title>[데이터 분석 멘토링] 챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</title>
       <link>https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/chatgpt-data-analysis-prompts.html</guid>
       <pubDate>Thu, 17 Dec 2026 17:00:00 +0900</pubDate>
@@ -24,7 +24,7 @@
     </item>
 
     <item>
-      <title>매출이 줄었을 때 어떤 데이터를 봐야 할까 — 질문을 쪼개는 6단계 데이터 순서</title>
+      <title>[데이터 분석 멘토링] 매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지</title>
       <link>https://ddlelab.com/magazine/sales-drop-which-data.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/sales-drop-which-data.html</guid>
       <pubDate>Thu, 17 Dec 2026 11:00:00 +0900</pubDate>
@@ -34,7 +34,7 @@
     </item>
 
     <item>
-      <title>데이터 분석 순서와 보고서 작성 순서는 원래 다르다 — 민토 피라미드·SCQA로 다시 짜는 보고서</title>
+      <title>[데이터 분석 멘토링] 분석한 순서대로 보고서 쓰면 안 읽히는 이유 (결론부터 쓰는 법)</title>
       <link>https://ddlelab.com/magazine/analysis-vs-report-order.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/analysis-vs-report-order.html</guid>
       <pubDate>Thu, 17 Dec 2026 08:00:00 +0900</pubDate>
@@ -44,7 +44,7 @@
     </item>
 
     <item>
-      <title>[데이터 관점으로 보는] 대한항공•아시아나항공 이슈</title>
+      <title>[데이터 분석가의 시선] 대한항공 아시아나 마일리지 합병, 왜 1:0.82로 줄었을까?</title>
       <link>https://ddlelab.com/magazine/koreanair-asiana-mileage-strategy.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/koreanair-asiana-mileage-strategy.html</guid>
       <pubDate>Thu, 17 Dec 2026 04:20:00 +0900</pubDate>
@@ -54,7 +54,7 @@
     </item>
 
     <item>
-      <title>트립닷컴이 최근 광고에서 항공권과 숙소 통합 예약을 강조하는 이유 (데이터 분석가의 시선)</title>
+      <title>[데이터 분석가의 시선] 트립닷컴은 왜 항공권·호텔 같이 예약하라고 할까?</title>
       <link>https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/tripcom-ota-bundle-strategy.html</guid>
       <pubDate>Thu, 17 Dec 2026 01:45:00 +0900</pubDate>
@@ -64,7 +64,7 @@
     </item>
 
     <item>
-      <title>롯데하이마트 닌텐도 홀리데이, 젤다의 전설 시간의 오카리나가 2만 원?</title>
+      <title>[데이터 분석가의 시선] 롯데하이마트 닌텐도 특가, 진짜 2만 원대 게임은 몇 개일까?</title>
       <link>https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/nintendo-holiday-funnel-analysis.html</guid>
       <pubDate>Wed, 16 Dec 2026 22:40:00 +0900</pubDate>
@@ -74,7 +74,7 @@
     </item>
 
     <item>
-      <title>별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호</title>
+      <title>[데이터 분석가의 시선] 배달 별점은 올랐는데 왜 재주문이 줄었을까?</title>
       <link>https://ddlelab.com/reports/case-02-local-store.html</link>
       <guid isPermaLink="true">https://ddlelab.com/reports/case-02-local-store.html</guid>
       <pubDate>Wed, 16 Dec 2026 10:30:00 +0900</pubDate>
@@ -84,7 +84,7 @@
     </item>
 
     <item>
-      <title>피클(Pickle)로 뭐 할 수 있는데? — 질문하지 말고 외주를 줘라 (무료 PDF 76쪽)</title>
+      <title>[AI 실전 가이드] 피클(Pickle) AI 비서, 질문 대신 일 통째로 맡기는 15가지 방법 (무료 PDF 76쪽)</title>
       <link>https://ddlelab.com/magazine/pickle-ai-guide.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/pickle-ai-guide.html</guid>
       <pubDate>Sun, 14 Dec 2026 22:40:00 +0900</pubDate>
@@ -94,7 +94,7 @@
     </item>
 
     <item>
-      <title>매출이 빠졌을 때, 광고·할인부터 켜기 전에 확인할 것 — 상권·객수·객단가·채널 마진 3축 진단</title>
+      <title>[데이터 분석 멘토링] 가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크)</title>
       <link>https://ddlelab.com/magazine/store-sales-drop-diagnosis.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/store-sales-drop-diagnosis.html</guid>
       <pubDate>Fri, 11 Dec 2026 10:00:00 +0900</pubDate>
@@ -104,7 +104,7 @@
     </item>
 
     <item>
-      <title>프로모션은 매출을 늘렸지만, 단골은 떠났다 — 이커머스 3개월 분석 사례 1호</title>
+      <title>[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</title>
       <link>https://ddlelab.com/reports/case-01-ecommerce.html</link>
       <guid isPermaLink="true">https://ddlelab.com/reports/case-01-ecommerce.html</guid>
       <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
@@ -114,7 +114,7 @@
     </item>
 
     <item>
-      <title>지원 회사 재무제표, DART 사업보고서 2개로 3년 추세 읽기</title>
+      <title>[데이터 분석 멘토링] 지원 회사 재무제표, DART 사업보고서로 5분 만에 읽는 법</title>
       <link>https://ddlelab.com/magazine/dart-financial-analysis.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/dart-financial-analysis.html</guid>
       <pubDate>Tue, 08 Dec 2026 23:10:00 +0900</pubDate>
@@ -124,7 +124,7 @@
     </item>
 
     <item>
-      <title>차트는 예쁜데 서류에서 떨어지는 데이터 분석 포트폴리오 — 문제 정의·비교 기준·실행 제안 3가지</title>
+      <title>[데이터 분석 멘토링] 차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</title>
       <link>https://ddlelab.com/magazine/portfolio-3-criteria.html</link>
       <guid isPermaLink="true">https://ddlelab.com/magazine/portfolio-3-criteria.html</guid>
       <pubDate>Tue, 08 Dec 2026 22:40:00 +0900</pubDate>

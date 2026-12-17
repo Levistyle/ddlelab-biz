@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호 | 뜰랩(ddlelab)</title>
+  <title>배달 별점은 올랐는데 왜 재주문이 줄었을까? | 데이터 분석가의 시선 · 뜰랩</title>
   <meta name="description" content="가상의 동네 식당 온기국수의 3개월 주문 943건·리뷰 260건. 매출은 35.6% 늘고 공헌이익은 3.7% 줄었습니다. 별점은 4.57에서 4.80으로 올랐지만 배달 첫 주문 고객의 60일 재주문율은 35.2%, 매장 첫 방문은 60.5%였습니다. 같은 데이터를 채널 실마진·리뷰 유형·첫 주문 코호트로 다시 읽은 보고서와 연습용 CSV, 코딩 없는 5단계 AI 분석 프롬프트를 무료로 받으세요.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
   <link rel="canonical" href="https://ddlelab.com/reports/case-02-local-store.html">
-  <link rel="stylesheet" href="../styles.css?v=20261214d">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="뜰랩(ddlelab)">
-  <meta property="og:title" content="별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호">
+  <meta property="og:title" content="[데이터 분석가의 시선] 배달 별점은 올랐는데 왜 재주문이 줄었을까?">
   <meta property="og:description" content="매출 +35.6%, 공헌이익 -3.7%, 별점 4.57 → 4.80. 배달 첫 주문 고객의 60일 재주문율 35.2% vs 매장 60.5%. 채널 실마진·리뷰 유형·첫 주문 코호트로 다시 본 동네 식당 3개월.">
   <meta property="og:url" content="https://ddlelab.com/reports/case-02-local-store.html">
   <meta property="og:image" content="https://ddlelab.com/images/case-02-local-store-og.png">
@@ -24,9 +24,9 @@
   <meta property="og:image:alt" content="동네 식당 사례 2호 — 매출 +35.6%, 공헌이익 -3.7%, 별점 4.57에서 4.80 | 뜰랩(ddlelab)">
   <meta property="og:locale" content="ko_KR">
   <meta property="article:published_time" content="2026-12-16">
-  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-17">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호">
+  <meta name="twitter:title" content="[데이터 분석가의 시선] 배달 별점은 올랐는데 왜 재주문이 줄었을까?">
   <meta name="twitter:description" content="매출 +35.6%, 공헌이익 -3.7%, 별점 4.57 → 4.80. 배달 첫 주문 60일 재주문율 35.2% vs 매장 60.5%. 연습용 CSV와 5단계 AI 프롬프트 무료.">
   <meta name="twitter:image" content="https://ddlelab.com/images/case-02-local-store-og.png">
   <meta name="twitter:image:alt" content="동네 식당 사례 2호 — 매출 +35.6%, 공헌이익 -3.7%, 별점 4.57에서 4.80 | 뜰랩(ddlelab)">
@@ -56,10 +56,10 @@
     {
       "@type": "Article",
       "@id": "https://ddlelab.com/reports/case-02-local-store.html#article",
-      "headline": "별점은 올랐는데, 단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호",
+      "headline": "[데이터 분석가의 시선] 배달 별점은 올랐는데 왜 재주문이 줄었을까?",
       "description": "가상의 동네 식당 온기국수가 2026년 9~11월에 받은 주문 943건과 리뷰 260건을 채널 실마진·리뷰 유형·첫 주문 코호트로 다시 읽은 실무 보고서와 연습용 CSV 안내.",
       "datePublished": "2026-12-16T09:00:00+09:00",
-      "dateModified": "2026-12-16T16:20:00+09:00",
+      "dateModified": "2026-12-17T18:01:00+09:00",
       "inLanguage": "ko",
       "author": {
         "@type": "Organization",
@@ -279,7 +279,7 @@
         <div class="page-hero-grid">
           <div>
             <p class="eyebrow">데이터 분석 실무 사례 · 2호 (연습 CSV · AI 프롬프트 무료)</p>
-            <h1>별점은 올랐는데,<br>단골은 늘지 않았다 — 동네 식당 주문·리뷰 분석 사례 2호</h1>
+            <h1><span class="mag-series">[데이터 분석가의 시선]</span> 배달 별점은 올랐는데<br>왜 재주문이 줄었을까?</h1>
             <p class="lead">
               가상의 동네 식당 온기국수가 3개월 동안 받은 주문 943건과 리뷰 260건입니다.
               매출은 35.6% 늘었는데 공헌이익은 3.7% 줄었고, 별점은 4.57에서 4.80으로 올랐습니다.
@@ -403,7 +403,7 @@
             </ul>
           </div>
 
-          <h2 id="situation">사례 매장과 3개월</h2>
+          <h2 id="situation">어떤 매장을, 왜 3개월치로 봤을까?</h2>
           <p>
             사례 매장은 주거지 골목의 작은 국수·분식집 <strong>온기국수</strong>(가상)입니다. 홀 12석, 배달 3사와 포장을 함께 하고, 하루 평균 10건 남짓 주문이 들어옵니다.
             9월까지는 홀 손님이 중심이었는데, 10월 중순부터 배달앱 할인과 리뷰 이벤트를 시작했습니다. 사장님이 보고 싶었던 것은 하나였습니다.
@@ -444,7 +444,7 @@
             </p>
           </div>
 
-          <h2 id="process">분석 프로세스 5단계</h2>
+          <h2 id="process">매장 데이터는 어떤 순서로 분석할까? 5단계</h2>
           <p>
             현업에서 매장 데이터를 받으면 이 순서로 갑니다. 도구가 엑셀이든 챗GPT든 상관없습니다. 순서가 흔들리면 “별점이 올랐으니 잘 되고 있다”에서 멈추게 됩니다.
           </p>
@@ -469,7 +469,7 @@
             </table>
           </div>
 
-          <h2 id="design">데이터 설계 — 주문 1건에 무엇을 붙였나</h2>
+          <h2 id="design">주문 1건에 무엇을 붙여야 할까?</h2>
           <p>
             매장 데이터는 보통 세 곳에 흩어져 있습니다. POS(홀·포장), 배달앱 정산서, 리뷰 관리 화면입니다. 이 셋을 주문번호 하나로 붙이면 아래 22개 컬럼이 됩니다.
             연습용 CSV가 바로 이 표입니다.
@@ -525,7 +525,7 @@
             </p>
           </div>
 
-          <h2 id="margin">분석 ① 채널별 실마진 — 매출 60%, 이익 36%</h2>
+          <h2 id="margin">분석 ① 채널별 실마진, 매출 60%인데 이익은 왜 36%일까?</h2>
           <p>
             배달앱 정산서의 매출은 착시입니다. 중개수수료·결제수수료·점주 부담 배달비·포장 부자재·리뷰이벤트 원가를 빼고 나면 남는 돈이 완전히 달라집니다.
           </p>
@@ -571,7 +571,7 @@
             </p>
           </div>
 
-          <h2 id="review">분석 ② 별점이 오른 이유 — 좋아져서가 아닙니다</h2>
+          <h2 id="review">분석 ② 별점은 왜 올랐을까? 좋아져서가 아니라면</h2>
           <p>
             10월 15일부터 배달 주문에 리뷰 이벤트(리뷰 작성 시 만두 2개, 원가 900원)를 붙였습니다. 그 뒤로 별점과 리뷰 수가 함께 올랐습니다.
             여기서 멈추면 “입소문이 좋아졌다”고 결론 내기 쉽습니다. 실제로는 무엇이 올랐는지 나눠 봐야 합니다.
@@ -643,7 +643,7 @@
             </p>
           </div>
 
-          <h2 id="revisit">분석 ③ 단골을 가른 것 — 첫 주문 채널과 21일</h2>
+          <h2 id="revisit">분석 ③ 단골을 가른 건 무엇일까? 첫 주문 채널과 21일</h2>
           <p>
             재방문은 “얼마나 만족했나”보다 “어디로 처음 들어왔나”에서 더 크게 갈렸습니다. 고객구분이 ‘신규’인 690건을 첫 주문 채널로 나눠,
             그 뒤 21일·60일 안에 다시 주문했는지 봤습니다.
@@ -775,7 +775,7 @@
             </table>
           </div>
 
-          <h2 id="test">2주 테스트 — 하나만 바꾸고 숫자로 확인하기</h2>
+          <h2 id="test">2주 동안 하나만 바꾸는 이유는?</h2>
           <p>
             네 가지를 한꺼번에 바꾸면 무엇이 효과가 있었는지 알 수 없습니다. 가장 비용이 작은 것부터 2주 동안 하나만 돌립니다.
           </p>
