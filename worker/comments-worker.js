@@ -12,7 +12,8 @@
  *
  * 바인딩: COMMENTS (KV namespace)
  * 저장 키: c:<page>:<역순 타임스탬프>:<랜덤> — KV list의 사전순이 곧 최신순이 된다.
- * 보관: 댓글 1건당 KV write 3회(댓글 1 + IP 레이트리밋 2). 무료 티어(1,000 writes/일)에서 하루 300건 이상 여유.
+ * 닉네임 색인 키: k:<page>:<소문자 닉네임> → 그 닉네임을 처음 쓴 브라우저 client 값(중복 확인용)
+ * 보관: 댓글 1건당 KV write 4회(댓글 1 + 닉네임 색인 1 + IP 레이트리밋 2), 읽기 1회(닉네임 색인). 무료 티어(1,000 writes/일)에서 하루 250건 이상 여유.
  * 출력 원칙: 저장하는 값은 정규화한 순수 텍스트이고, 화면에서는 textContent로만 그린다(HTML 해석 없음 = 스크립트 삽입 불가).
  */
 
@@ -187,19 +188,15 @@ async function handlePost(request, env) {
   }
 
   // 같은 글에서 이미 쓰인 닉네임인지 (대소문자·공백 무시). 같은 브라우저가 쓴 댓글이면 통과한다.
+  // 닉네임별 색인 키(k:<page>:<nick>)로 확인한다 — KV list는 최종 일관성이라 방금 올라온 댓글이 목록에 늦게 보일 수 있기 때문.
   const client = CLIENT_RE.test(String(payload.client || '').trim())
     ? String(payload.client).trim().toLowerCase()
     : '';
-  const nickKey = nickname.toLowerCase();
-  const recent = await listRecords(env, page, MAX_LIMIT);
-  const clash = recent.some((row) => {
-    const other = normalizeText(row.value.nickname, { keepNewlines: false }).toLowerCase();
-    if (other !== nickKey) return false;
-    const otherClient = typeof row.value.client === 'string' ? row.value.client : '';
-    // client가 없는 예전 댓글은 서버가 주인을 알 수 없으니 화면 판정에 맡긴다.
-    return otherClient !== '' && otherClient !== client;
-  });
-  if (clash) return fail('nickname_taken', DUPLICATE_MESSAGE, 409, request);
+  const indexKey = `k:${page}:${nickname.toLowerCase()}`;
+  const owner = await env.COMMENTS.get(indexKey);
+  if (owner !== null && owner !== client) {
+    return fail('nickname_taken', DUPLICATE_MESSAGE, 409, request);
+  }
 
   const content = normalizeText(payload.content, { keepNewlines: true });
   if (!content) return fail('content_required', '댓글 내용을 입력해 주세요.', 400, request);
@@ -218,8 +215,9 @@ async function handlePost(request, env) {
 
   await env.COMMENTS.put(key, JSON.stringify(record));
 
-  // 레이트리밋 기록(짧게 유지 — TTL 최소 60초)
+  // 레이트리밋·닉네임 색인 기록(TTL 없는 색인은 댓글을 지울 때 함께 지운다)
   await Promise.all([
+    env.COMMENTS.put(indexKey, client),
     env.COMMENTS.put(gapKey, String(ts), { expirationTtl: 60 }),
     env.COMMENTS.put(burstKey, String(burst + 1), { expirationTtl: 120 }),
   ]);
