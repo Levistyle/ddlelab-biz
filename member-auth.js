@@ -10,10 +10,32 @@ const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce"
 
 const go=p=>location.replace(p);
 const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
-const good=p=>p.length>=8&&new TextEncoder().encode(p).length<=72&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9\s]/.test(p);
-const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const fs=f.querySelector("fieldset");if(fs.disabled)return;const d=new FormData(f);fs.disabled=true;try{await fn(d,f);}catch{show("요청을 처리하지 못했습니다. 입력 내용과 인증 상태를 확인하고 다시 시도해 주세요.");}finally{fs.disabled=false;if(id==="profile-form")sync();}});};
+function passwordHint(p,confirm){
+ const missing=[];
+ if(Array.from(p).length<8)missing.push("8자 이상");
+ if(!/[A-Z]/.test(p))missing.push("영문 대문자");
+ if(!/[a-z]/.test(p))missing.push("영문 소문자");
+ if(!/[0-9]/.test(p))missing.push("숫자");
+ if(!/[^A-Za-z0-9\s]/.test(p))missing.push("특수문자(!, @ 등)");
+ if(missing.length)return "비밀번호에 필요한 조건은 "+missing.join(", ")+"입니다.";
+ if(new TextEncoder().encode(p).length>72)return "비밀번호가 너무 깁니다. 영문 기준 최대 72자까지 입력할 수 있습니다.";
+ if(p!==confirm)return "두 칸의 비밀번호가 다릅니다. 비밀번호 확인란을 다시 입력해 주세요.";
+ return "";
+}
+function messageFor(error){
+ if(error instanceof PasswordInputError)return error.message;
+ switch(error?.code){
+ case "same_password":return "이전과 다른 비밀번호를 입력해 주세요.";
+ case "weak_password":return "서버의 비밀번호 조건을 충족하지 못했습니다. 더 긴 비밀번호를 사용해 주세요.";
+ case "over_email_send_rate_limit":case "over_request_rate_limit":return "요청이 많습니다. 잠시 후 다시 시도해 주세요.";
+ case "session_expired":case "session_not_found":case "reauthentication_needed":case "bad_jwt":return "인증이 만료됐습니다. 새 메일을 요청해 주세요.";
+ }
+ return "요청을 처리하지 못했습니다. 입력 내용과 인증 상태를 확인하고 다시 시도해 주세요.";
+}
+class PasswordInputError extends Error{}
+const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const fs=f.querySelector("fieldset");if(fs.disabled)return;const d=new FormData(f);fs.disabled=true;try{await fn(d,f);}catch(error){show(messageFor(error));}finally{fs.disabled=false;if(id==="profile-form")sync();}});};
 const check=({error})=>{if(error)throw error;};
-const pw=d=>{const p=String(d.get("password"));if(!good(p)||p!==d.get("confirm"))throw Error("password");return p;};
+const pw=d=>{const p=String(d.get("password"));const hint=passwordHint(p,d.get("confirm"));if(hint)throw new PasswordInputError(hint);return p;};
 const safe=async()=>{const r=await client.auth.getUser();return r.error?null:r.data.user;};
 const sync=()=>{const f=$("profile-form");if(!f)return;const active=f.elements.profile_agreed.checked;const opt=$("optional-profile");opt.hidden=!active;for(const el of opt.querySelectorAll("input,select"))el.disabled=!active;for(const [a,b] of [["gender","gender_other"],["occupation","occupation_other"],["job_function","job_function_other"],["affiliation","affiliation_other"],["interest-other-choice","interests_other"]]){const c=$(a),i=$(b),w=$(b+"-wrap");const on=active&&(c.type==="checkbox"?c.checked:c.value==="other");w.hidden=!on;i.disabled=!on;if(!on)i.value="";}};
 const labels={"gender":{"":"선택하지 않음","male":"남성","female":"여성","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"age_group":{"":"선택하지 않음","14~19세":"14~19세","20대":"20대","30대":"30대","40대":"40대","50대":"50대","60대 이상":"60대 이상","응답하지 않음":"응답하지 않음"},"occupation":{"":"선택하지 않음","student":"대학생·대학원생","jobseeker":"취업준비생","employee":"직장인","smallbiz":"소상공인·자영업자","freelancer":"프리랜서·1인 사업자","education":"교육·연구 종사자","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"job_function":{"":"선택하지 않음","analytics":"데이터 분석·BI","datascience":"데이터 사이언스·AI·머신러닝","engineering":"개발·IT·데이터 엔지니어링","marketing":"마케팅·광고·브랜드","product":"서비스·상품 기획·PM","strategy":"경영전략·사업기획·컨설팅","research":"시장조사·리서치","sales":"영업·사업개발","design":"디자인·UX/UI","content":"콘텐츠·미디어","finance":"재무·회계","hr":"인사·총무·일반사무","education":"교육·연구","operations":"매장 운영·고객 서비스","manufacturing":"생산·품질·물류","none":"해당 직무 없음","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"affiliation":{"":"선택하지 않음","large":"대기업·중견기업","sme":"중소기업","startup":"스타트업·벤처기업","public":"공공기관·정부·지자체","school":"학교·대학교","research":"연구기관","nonprofit":"협회·비영리단체","self":"개인사업체·1인 기업","none":"소속 없음","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"interests":{"ai":"생성형 AI 활용","data":"데이터 분석·시각화","marketing":"브랜드·마케팅","customer":"고객·광고 데이터 분석","smallbiz":"소상공인 매장 운영","career":"취업·포트폴리오","automation":"업무 자동화","reports":"실무 보고서 작성","other":"기타 (직접 입력)"}},fields={"gender":"성별","age_group":"연령대","occupation":"현재 하는 일","job_function":"주요 직무","affiliation":"소속 유형","interests":"관심 분야"};
@@ -162,10 +184,23 @@ if(mode==="reset"){
   $("recovery-panel").hidden=false;
   setEnabled("reset-form",true);
   show("새 비밀번호를 입력해 주세요.");
+  const form=$("reset-form");
+  const feedback=document.createElement("p");
+  feedback.setAttribute("role","status");
+  feedback.id="password-feedback";
+  form.querySelector("button").before(feedback);
+  for(const input of form.querySelectorAll("input"))input.setAttribute("aria-describedby",feedback.id);
+  form.addEventListener("input",()=>{
+   const hint=passwordHint(form.elements.password.value,form.elements.confirm.value);
+   feedback.textContent=hint||"두 비밀번호가 일치하고 입력 조건을 충족했습니다.";
+   show("새 비밀번호를 입력해 주세요.");
+  });
   bind("reset-form",async(d,f)=>{
+   feedback.textContent="";
+   const password=pw(d);
    const current=await safe();
-   if(current?.id!==owner.id)throw Error("Session changed");
-   check(await client.auth.updateUser({password:pw(d)}));
+   if(current?.id!==owner.id)throw new PasswordInputError("인증 상태가 바뀌었습니다. 새 메일을 요청해 주세요.");
+   check(await client.auth.updateUser({password}));
    f.reset();
    $("recovery-panel").hidden=true;
    show("비밀번호가 변경됐습니다. 새 비밀번호로 다시 로그인해 주세요.");
