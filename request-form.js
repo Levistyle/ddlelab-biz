@@ -1,152 +1,121 @@
-/* 뜰랩 — 데이터 분석 의뢰 창(#request) 폼 전송
-   Web3Forms(api.web3forms.com/submit)로 datapd@ddlelab.com에 접수하고, 페이지를 떠나지 않은 채 상태 메시지로 결과를 보여 줍니다.
-   붙는 곳: consulting.html#request, contact.html#request (form[data-analysis-request]) */
+/* Unified contact intake: only the selected inquiry is validated or sent. */
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://api.web3forms.com/submit";
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var PHONE_RE = /^[0-9+\-().\s]{7,20}$/;
+  const form = document.querySelector("form[data-contact-request]");
+  if (!form) return;
 
-  function track(name, params) {
-    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  const type = form.querySelector("#req-type");
+  const fields = form.querySelector("#req-fields");
+  const name = form.querySelector("#req-name");
+  const contact = form.querySelector("#req-contact");
+  const guide = form.querySelector("#req-guide");
+  const status = form.querySelector("[data-req-status]");
+  const submit = form.querySelector('button[type="submit"]');
+  const groups = Array.from(form.querySelectorAll("[data-kind]"));
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phonePattern = /^[0-9+\-().\s]{7,20}$/;
+  let sending = false;
+
+  function setStatus(kind, message) {
+    status.classList.remove("is-ok", "is-err", "is-send", "is-show");
+    if (kind) status.classList.add("is-show", "is-" + kind);
+    status.textContent = message;
   }
 
-  function isEmail(v) { return EMAIL_RE.test(v); }
-
-  function isContact(v) {
-    if (isEmail(v)) return true;
-    var digits = v.replace(/[^0-9]/g, "");
-    return PHONE_RE.test(v) && digits.length >= 8 && digits.length <= 15;
-  }
-
-  var forms = document.querySelectorAll("form[data-analysis-request]");
-  Array.prototype.forEach.call(forms, function (form) {
-    var status = form.querySelector("[data-req-status]");
-    var button = form.querySelector('button[type="submit"]');
-    var subjectInput = form.querySelector('input[name="subject"]');
-    var defaultSubject = subjectInput ? subjectInput.value : "";
-    var fields = {
-      name: form.querySelector('[name="성함"]'),
-      contact: form.querySelector('[name="연락처"]'),
-      category: form.querySelector('[name="의뢰 분야"]'),
-      data: form.querySelector('[name="보유 데이터"]'),
-      detail: form.querySelector('[name="요청 내용"]'),
-      consent: form.querySelector('[name="개인정보 동의"]')
-    };
-
-    function setStatus(kind, message) {
-      if (!status) return;
-      status.classList.remove("is-ok", "is-err", "is-send");
-      status.classList.add("is-show", kind === "ok" ? "is-ok" : kind === "err" ? "is-err" : "is-send");
-      status.textContent = message;
+  function updateFields() {
+    const selected = groups.find(group => group.dataset.kind === type.value);
+    fields.disabled = fields.hidden = !selected;
+    for (const group of groups) {
+      group.disabled = group.hidden = group !== selected;
+      group.querySelectorAll("[aria-invalid]").forEach(field => field.removeAttribute("aria-invalid"));
     }
+    guide.textContent = selected ? selected.querySelector("legend").textContent + " 양식이 열렸습니다." : "유형을 고르면 작성할 항목이 표시됩니다.";
+  }
 
-    Object.keys(fields).forEach(function (key) {
-      var el = fields[key];
-      if (!el) return;
-      el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); });
-      el.addEventListener("change", function () { el.removeAttribute("aria-invalid"); });
-    });
+  const initial = new URLSearchParams(location.search).get("type");
+  if (groups.some(group => group.dataset.kind === initial)) type.value = initial;
+  updateFields();
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!fields.name || !fields.contact || !fields.category || !fields.detail || !fields.consent) return;
-      if (button && button.disabled) return;
+  type.addEventListener("change", () => {
+    type.removeAttribute("aria-invalid");
+    updateFields();
+    setStatus("", "");
+  });
 
-      var name = (fields.name.value || "").trim();
-      var contact = (fields.contact.value || "").trim();
-      var category = fields.category.value || "";
-      var detail = (fields.detail.value || "").trim();
-      var consent = !!fields.consent.checked;
+  form.addEventListener("input", event => event.target.removeAttribute("aria-invalid"));
 
-      var invalid = [];
-      function mark(el, bad) {
-        if (bad) { el.setAttribute("aria-invalid", "true"); invalid.push(el); }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending) return;
+    const selected = groups.find(group => group.dataset.kind === type.value);
+    const invalid = [];
+    const check = (control, condition) => {
+      if (!condition) {
+        control.setAttribute("aria-invalid", "true");
+        invalid.push(control);
       }
-      mark(fields.name, name.length < 1);
-      mark(fields.contact, !isContact(contact));
-      mark(fields.category, !category);
-      mark(fields.detail, detail.length < 1);
-      mark(fields.consent, !consent);
+    };
+    check(type, !!selected);
+    if (selected) {
+      const detail = selected.querySelector("textarea");
+      const value = contact.value.trim();
+      const digits = value.replace(/\D/g, "").length;
+      check(name, Boolean(name.value.trim()));
+      check(contact, emailPattern.test(value) || (phonePattern.test(value) && digits >= 8 && digits <= 15));
+      check(detail, Boolean(detail.value.trim()));
+      check(form.querySelector("#req-consent"), form.querySelector("#req-consent").checked);
+    }
+    if (invalid.length) {
+      setStatus("err", "표시된 필수 항목과 연락처 형식을 확인해 주세요.");
+      invalid[0].focus();
+      return;
+    }
+    const category = selected.querySelector("legend").textContent;
+    const value = contact.value.trim();
+    const isEmail = emailPattern.test(value);
+    const data = Object.fromEntries(new FormData(form));
+    data["문의 유형"] = category;
+    data["성함"] = name.value.trim();
+    data["연락처"] = value;
+    data.subject = "[뜰랩 문의] " + category;
+    if (isEmail) data.replyto = value;
 
-      if (invalid.length) {
-        setStatus("err", "입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 칸을 확인해 주세요.");
-        try { invalid[0].focus(); } catch (err) {}
-        return;
-      }
+    sending = true;
+    type.disabled = fields.disabled = true;
+    submit.textContent = "접수 중…";
+    setStatus("send", "문의를 보내고 있습니다…");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
 
-      /* Web3Forms는 application/json 본문을 받습니다(멀티파트 FormData는 CORS 응답이 오지 않음). 폼 값을 JSON 객체로 모읍니다. */
-      var payload = {};
-      new FormData(form).forEach(function (value, key) { payload[key] = value; });
-      delete payload["성함"];
-      delete payload["연락처"];
-      delete payload["의뢰 분야"];
-      delete payload["보유 데이터"];
-      delete payload["요청 내용"];
-      delete payload["개인정보 동의"];
-      payload["성함 / 담당자명"] = name;
-      payload["회신받을 연락처"] = contact;
-      payload["의뢰 분야"] = category;
-      payload["보유 데이터 형태 및 규모"] = (fields.data ? fields.data.value || "" : "").trim() || "(미입력)";
-      payload["요청 내용 및 참고 링크"] = detail;
-      payload["개인정보 수집·이용 동의"] = "동의함";
-      payload["subject"] = "[뜰랩 데이터 분석 의뢰] " + category + " - " + name;
-      if (isEmail(contact)) payload["replyto"] = contact;
-      else delete payload["replyto"];
-
-      track("analysis_request_submit", {
-        page_path: location.pathname,
-        request_category: category,
-        contact_type: isEmail(contact) ? "email" : "phone"
-      });
-
-      var oldText = button ? button.textContent : "";
-      if (button) { button.disabled = true; button.textContent = "접수 중…"; }
-      setStatus("send", "의뢰를 보내고 있습니다…");
-
-      var timer = null;
-      var slowTimer = setTimeout(function () {
-        if (status && status.classList.contains("is-send")) {
-          status.textContent = "접수 처리에 평소보다 시간이 걸리고 있습니다. 창을 닫지 말고 잠시만 기다려 주세요.";
-        }
-      }, 8000);
-      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 60000);
-
-      fetch(ENDPOINT, {
+    try {
+      const response = await fetch(form.action, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload),
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (body) {
-            return { ok: res.ok, status: res.status, body: body };
-          });
-        })
-        .then(function (r) {
-          var s = r.body && r.body.success;
-          var ok = r.ok && (s === true || String(s).toLowerCase() === "true");
-          if (ok) {
-            form.reset();
-            if (subjectInput) subjectInput.value = defaultSubject;
-            Object.keys(fields).forEach(function (key) {
-              if (fields[key]) fields[key].removeAttribute("aria-invalid");
-            });
-            setStatus("ok", "의뢰가 접수되었습니다. 남겨주신 연락처로 확인 후 회신드립니다.");
-          } else {
-            setStatus("err", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 datapd@ddlelab.com으로 직접 보내주세요.");
-          }
-        })
-        .catch(function () {
-          setStatus("err", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 datapd@ddlelab.com으로 직접 보내주세요.");
-        })
-        .then(function () {
-          if (timer) clearTimeout(timer);
-          clearTimeout(slowTimer);
-          if (button) { button.disabled = false; button.textContent = oldText; }
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== "true")) throw Error("Submission failed");
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "analysis_request_submit", {
+          page_path: location.pathname,
+          request_category: category,
+          contact_type: isEmail ? "email" : "phone"
         });
-    });
+      }
+      const previous = type.value;
+      form.reset();
+      type.value = previous;
+      setStatus("ok", "문의가 접수됐습니다. 남겨주신 연락처로 답변드리겠습니다.");
+    } catch {
+      setStatus("err", "접수하지 못했습니다. 입력하신 내용은 남아 있으니 잠시 후 다시 시도해 주세요.");
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      type.disabled = false;
+      submit.textContent = "문의 보내기";
+      updateFields();
+    }
   });
 })();

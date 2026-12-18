@@ -57,3 +57,9 @@ document.querySelectorAll('header a[href="/magazine.html"], header a[href="magaz
   const script=document.createElement("script");
   script.src="/content-edit.js?v=1";document.head.append(script);
 })();
+
+document.querySelectorAll(".site-header .header-inner").forEach(row=>{
+  const action=row.querySelector('.header-cta[href="/contact.html"]');
+  if(!action)return;
+  row.querySelectorAll('.site-nav a[href="/contact.html"]').forEach(link=>link.remove());
+});

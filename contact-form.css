@@ -1,0 +1,6 @@
+#request{scroll-margin-top:90px}
+#request fieldset[hidden]{display:none}
+#request .req-common,#request .req-kind{border:0;margin:0;padding:0;min-width:0}
+#request .req-kind{margin-top:12px;padding-top:12px;border-top:1px solid #d8e6de}
+#request .req-kind legend{font-weight:750;color:#173f32;padding-right:10px}
+.req-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
