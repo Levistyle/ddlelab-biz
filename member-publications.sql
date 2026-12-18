@@ -55,9 +55,50 @@ begin
   return to_jsonb(item);
 end $$;
 
+create function public.ddlelab_update_publication(actor uuid, sid uuid, entry jsonb) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare item ddlelab_private.page_publications;
+  new_id uuid; new_section text;
+begin
+  if not public.ddlelab_publication_admin(actor,sid) then raise insufficient_privilege; end if;
+  new_id := entry->>'id';
+  new_section := entry->>'section';
+  if new_id is null or new_section is null or new_section not in ('reports','datasets','courses') then
+    raise exception 'invalid publication' using errcode='22023';
+  end if;
+  select * into item from ddlelab_private.page_publications
+    where id=new_id and section=new_section for update;
+  if not found then raise exception 'publication not found' using errcode='P0002'; end if;
+  update ddlelab_private.page_publications set
+    title=entry->>'title',
+    body=entry->>'body',
+    video_id=case when new_section='courses' then entry->>'video_id' else item.video_id end,
+    file_path=case when new_section in ('reports','datasets') and nullif(entry->>'file_path','') is not null
+      then entry->>'file_path' else item.file_path end,
+    filename=case when new_section in ('reports','datasets') and nullif(entry->>'filename','') is not null
+      then entry->>'filename' else item.filename end
+    where id=item.id and section=item.section
+    returning * into item;
+  return to_jsonb(item);
+end $$;
+
+create function public.ddlelab_delete_publication(actor uuid, sid uuid, target uuid, section_name text) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare item ddlelab_private.page_publications;
+begin
+  if not public.ddlelab_publication_admin(actor,sid) then raise insufficient_privilege; end if;
+  delete from ddlelab_private.page_publications
+    where id=target and section=section_name
+    returning * into item;
+  if not found then raise exception 'publication not found' using errcode='P0002'; end if;
+  return to_jsonb(item);
+end $$;
+
 revoke all on function public.ddlelab_publication_admin(uuid,uuid),
-  public.ddlelab_list_publications(text),public.ddlelab_write_publication(uuid,uuid,jsonb)
+  public.ddlelab_list_publications(text),public.ddlelab_write_publication(uuid,uuid,jsonb),
+  public.ddlelab_update_publication(uuid,uuid,jsonb),public.ddlelab_delete_publication(uuid,uuid,uuid,text)
   from public,anon,authenticated;
 grant execute on function public.ddlelab_publication_admin(uuid,uuid),
-  public.ddlelab_list_publications(text),public.ddlelab_write_publication(uuid,uuid,jsonb)
+  public.ddlelab_list_publications(text),public.ddlelab_write_publication(uuid,uuid,jsonb),
+  public.ddlelab_update_publication(uuid,uuid,jsonb),public.ddlelab_delete_publication(uuid,uuid,uuid,text)
   to service_role;

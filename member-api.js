@@ -61,6 +61,27 @@ function youtubeId(value){
   return /^[a-zA-Z0-9_-]{11}$/.test(id||"")?id:null;
  }catch{return null;}
 }
+async function uploadPublicationFile(db,section,payload){
+ const name=typeof payload.filename==="string"?payload.filename.trim():"";
+ const ext=name.toLowerCase().split(".").pop();
+ const allowed=section==="reports"?["pdf"]:["csv","tsv","xlsx","json"];
+ if(!name||name.length>120||/[\\/\x00-\x1f]/.test(name)||!allowed.includes(ext)||
+    typeof payload.file!=="string"||payload.file.length>6990510)
+  return {error:reply({error:"지원하는 형식으로 5MB 이하 파일을 첨부해 주세요."},400)};
+ let bytes;
+ try{bytes=Uint8Array.from(atob(payload.file),c=>c.charCodeAt(0));}catch{return {error:reply({error:"파일을 읽지 못했습니다."},400)};}
+ if(!bytes.length||bytes.length>5242880)return {error:reply({error:"5MB 이하의 비어 있지 않은 파일을 첨부해 주세요."},400)};
+ if(ext==="pdf"&&String.fromCharCode(...bytes.slice(0,5))!=="%PDF-")return {error:reply({error:"PDF 형식이 올바르지 않습니다."},400)};
+ if(ext==="xlsx"&&!(bytes[0]===80&&bytes[1]===75&&bytes[2]===3&&bytes[3]===4))return {error:reply({error:"엑셀 파일 형식이 올바르지 않습니다."},400)};
+ if(["csv","tsv","json"].includes(ext)&&bytes.includes(0))return {error:reply({error:"텍스트로 저장한 데이터 파일을 첨부해 주세요."},400)};
+ if(ext==="json"){
+  try{JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}catch{return {error:reply({error:"유효한 UTF-8 JSON 파일을 첨부해 주세요."},400)};}
+ }
+ const file_path=crypto.randomUUID()+"."+ext;
+ const uploaded=await db.storage.from(PUBLICATION_BUCKET).upload(file_path,bytes,{contentType:fileTypes[ext],upsert:false});
+ if(uploaded.error)return {error:reply({error:"파일을 저장하지 못했습니다."},503)};
+ return {file_path,filename:name};
+}
 async function publishContent(db,user,sid,payload){
  const {section}=payload;
  const title=typeof payload.title==="string"?payload.title.trim():"";
@@ -73,31 +94,68 @@ async function publishContent(db,user,sid,payload){
   if(!entry.video_id)return reply({error:"유튜브 영상 링크를 입력해 주세요."},400);
  }
  if(section==="reports"||section==="datasets"){
-  const name=typeof payload.filename==="string"?payload.filename.trim():"";
-  const ext=name.toLowerCase().split(".").pop();
-  const allowed=section==="reports"?["pdf"]:["csv","tsv","xlsx","json"];
-  if(!name||name.length>120||/[\\/\x00-\x1f]/.test(name)||!allowed.includes(ext)||
-     typeof payload.file!=="string"||payload.file.length>6990510)
-   return reply({error:"지원하는 형식으로 5MB 이하 파일을 첨부해 주세요."},400);
-  let bytes;
-  try{bytes=Uint8Array.from(atob(payload.file),c=>c.charCodeAt(0));}catch{return reply({error:"파일을 읽지 못했습니다."},400);}
-  if(!bytes.length||bytes.length>5242880)return reply({error:"5MB 이하의 비어 있지 않은 파일을 첨부해 주세요."},400);
-  if(ext==="pdf"&&String.fromCharCode(...bytes.slice(0,5))!=="%PDF-")return reply({error:"PDF 형식이 올바르지 않습니다."},400);
-  if(ext==="xlsx"&&!(bytes[0]===80&&bytes[1]===75&&bytes[2]===3&&bytes[3]===4))return reply({error:"엑셀 파일 형식이 올바르지 않습니다."},400);
-  if(["csv","tsv","json"].includes(ext)&&bytes.includes(0))return reply({error:"텍스트로 저장한 데이터 파일을 첨부해 주세요."},400);
-  if(ext==="json"){
-   try{JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}catch{return reply({error:"유효한 UTF-8 JSON 파일을 첨부해 주세요."},400);}
-  }
-  entry.file_path=crypto.randomUUID()+"."+ext;
-  entry.filename=name;
-  const uploaded=await db.storage.from(PUBLICATION_BUCKET).upload(entry.file_path,bytes,{contentType:fileTypes[ext],upsert:false});
-  if(uploaded.error)return reply({error:"파일을 저장하지 못했습니다."},503);
+  const file=await uploadPublicationFile(db,section,payload);
+  if(file.error)return file.error;
+  entry.file_path=file.file_path;
+  entry.filename=file.filename;
  }
  try{return reply(await rpc(db,"write_publication",{actor:user.id,sid,entry}),201);}
  catch(e){
   if(entry.file_path)await db.storage.from(PUBLICATION_BUCKET).remove([entry.file_path]);
   return reply({error:"게시물을 등록하지 못했습니다."},400);
  }
+}
+function publicationTarget(payload){
+ const section=["reports","datasets","courses"].includes(payload.section)?payload.section:null;
+ const id=typeof payload.id==="string"&&/^[0-9a-f-]{36}$/i.test(payload.id)?payload.id.toLowerCase():null;
+ return {section,id};
+}
+async function publicationUpdate(db,user,sid,payload){
+ const {section,id}=publicationTarget(payload);
+ const title=typeof payload.title==="string"?payload.title.trim():"";
+ const body=typeof payload.body==="string"?payload.body.trim():"";
+ if(!section||!id||!title||title.length>160||!body||body.length>20000)
+  return reply({error:"제목과 내용을 확인해 주세요."},400);
+ const entry={id,section,title,body};
+ if(section==="courses"){
+  entry.video_id=youtubeId(payload.youtube);
+  if(!entry.video_id)return reply({error:"유튜브 영상 링크를 입력해 주세요."},400);
+ }
+ if(section==="reports"||section==="datasets"){
+  const hasFile=(payload.file!==undefined&&payload.file!==null&&payload.file!=="")||
+   (payload.filename!==undefined&&payload.filename!==null&&payload.filename!=="");
+  if(hasFile){
+   let previous=null;
+   try{
+    const items=await rpc(db,"list_publications",{section_name:section});
+    previous=Array.isArray(items)?items.find(item=>item&&item.id===id):null;
+   }catch{return reply({error:"게시물을 확인하지 못했습니다."},503);}
+   const file=await uploadPublicationFile(db,section,payload);
+   if(file.error)return file.error;
+   entry.file_path=file.file_path;
+   entry.filename=file.filename;
+   let saved;
+   try{saved=await rpc(db,"update_publication",{actor:user.id,sid,entry});}
+   catch{
+    await db.storage.from(PUBLICATION_BUCKET).remove([file.file_path]);
+    return reply({error:"게시물을 수정하지 못했습니다. 이미 삭제되었거나 찾을 수 없습니다."},400);
+   }
+   if(previous&&previous.file_path&&previous.file_path!==file.file_path)
+    await db.storage.from(PUBLICATION_BUCKET).remove([previous.file_path]);
+   return reply(saved);
+  }
+ }
+ try{return reply(await rpc(db,"update_publication",{actor:user.id,sid,entry}));}
+ catch{return reply({error:"게시물을 수정하지 못했습니다. 이미 삭제되었거나 찾을 수 없습니다."},400);}
+}
+async function publicationDelete(db,user,sid,payload){
+ const {section,id}=publicationTarget(payload);
+ if(!section||!id)return reply({error:"삭제할 게시물을 확인해 주세요."},400);
+ let item;
+ try{item=await rpc(db,"delete_publication",{actor:user.id,sid,target:id,section_name:section});}
+ catch{return reply({error:"게시물을 찾지 못했거나 이미 삭제되었습니다."},404);}
+ if(item&&item.file_path)await db.storage.from(PUBLICATION_BUCKET).remove([item.file_path]);
+ return reply(item);
 }
 
 Deno.serve(async req=>{
@@ -106,7 +164,7 @@ Deno.serve(async req=>{
  try{
   const db=client("SUPABASE_SERVICE_ROLE_KEY");
   const {op,payload={}}=await req.json();
-  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed","page_copy","save_page_copy","withdraw","publication_list","publication_access","publication_write"].includes(op))return reply({},403);
+  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed","page_copy","save_page_copy","withdraw","publication_list","publication_access","publication_write","publication_update","publication_delete"].includes(op))return reply({},403);
   if(op==="drain"){
    const ticket=req.headers.get("x-worker");
    if(!ticket || !/^[0-9a-f-]{36}$/.test(ticket) ||
@@ -141,10 +199,12 @@ Deno.serve(async req=>{
    return reply({removed:true});
   }
   const sid=JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).session_id;
-  if(op==="publication_access"||op==="publication_write"){
+  if(["publication_access","publication_write","publication_update","publication_delete"].includes(op)){
    if(await rpc(db,"publication_admin",{actor:user.id,sid})!==true)return reply({},403);
    if(op==="publication_access")return reply({allowed:true});
-   return publishContent(db,user,sid,payload);
+   if(op==="publication_write")return publishContent(db,user,sid,payload);
+   if(op==="publication_update")return publicationUpdate(db,user,sid,payload);
+   return publicationDelete(db,user,sid,payload);
   }
   if(op==="save_page_copy"){
    const {data,error}=await db.rpc("ddlelab_save_page_copy",{

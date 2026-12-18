@@ -1,6 +1,6 @@
 .publication-hero .wrap{position:relative}
 .publication-write{position:absolute;top:0;right:0;z-index:1}
-.publication-write[hidden],.publication-panel[hidden],.publication-list[hidden]{display:none}
+.publication-write[hidden],.publication-panel[hidden],.publication-list[hidden],.publication-panel small[hidden]{display:none}
 .publication-write.btn.btn-primary,.publication-panel .btn-primary,.da-card a.btn.btn-primary{color:#fff;text-decoration:none}
 .publication-panel{padding:24px 0;background:#eaf2ed}
 .publication-panel form{display:grid;gap:14px;width:min(700px,100%)}
@@ -11,4 +11,12 @@
 .publication-list .da-card p{overflow-wrap:anywhere;white-space:pre-wrap}
 .publication-list .da-grid{margin-top:18px}
 .publication-list .da-grid:empty{display:none}
+.publication-list .da-card .da-actions{margin-top:16px;align-items:center}
+.publication-list .da-card .da-actions .btn{text-decoration:none;white-space:nowrap}
+.publication-list .da-card .publication-edit{color:#14684a;border-color:#a3b9af;background:transparent}
+.publication-list .da-card .publication-edit:hover{border-color:#14684a;background:#e7f2ec}
+.publication-list .da-card .publication-delete{color:#a12b2b;border-color:#dcb0b0;background:transparent}
+.publication-list .da-card .publication-delete:hover{border-color:#a12b2b;background:#fbeeee}
+.publication-list .da-card .publication-delete:disabled{opacity:.6;cursor:default}
 @media(max-width:560px){.publication-write{position:static;margin:0 0 12px}.publication-hero .wrap{display:flex;flex-direction:column;align-items:flex-start}.publication-write{align-self:flex-end}}
+@media(max-width:680px){.publication-list .da-card .da-actions{gap:8px}.publication-list .da-card .da-actions .btn{white-space:normal}}
