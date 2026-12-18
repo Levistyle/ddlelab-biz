@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://formsubmit.co/ajax/datapd@ddlelab.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/0cf5c2aaa634c79c29ad2c50485b5311";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var PHONE_RE = /^[0-9+\-().\s]{7,20}$/;
 
