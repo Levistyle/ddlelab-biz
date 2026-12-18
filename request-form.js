@@ -102,8 +102,13 @@
       setStatus("send", "의뢰를 보내고 있습니다…");
 
       var timer = null;
+      var slowTimer = setTimeout(function () {
+        if (status && status.classList.contains("is-send")) {
+          status.textContent = "접수 처리에 평소보다 시간이 걸리고 있습니다. 창을 닫지 말고 잠시만 기다려 주세요.";
+        }
+      }, 8000);
       var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 20000);
+      if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 60000);
 
       fetch(ENDPOINT, {
         method: "POST",
@@ -135,6 +140,7 @@
         })
         .then(function () {
           if (timer) clearTimeout(timer);
+          clearTimeout(slowTimer);
           if (button) { button.disabled = false; button.textContent = oldText; }
         });
     });
