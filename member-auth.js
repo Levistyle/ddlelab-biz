@@ -200,7 +200,7 @@ if(mode==="login"){
   show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
  }
  if(await safe()){go("/mypage.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/mypage.html");});}
-if(mode==="register"){ setEnabled("register-form",true);bind("register-form",async(d,f)=>{if(!d.has("age")||!d.has("privacy"))throw Error("consent");check(await client.auth.signUp({email:String(d.get("email")).trim(),password:pw(d),options:{emailRedirectTo:location.origin+"/login.html"}}));f.reset();show("인증 메일이 발송되면 가입을 신청한 브라우저에서 링크를 열어 주세요.");});}
+if(mode==="register"){ setEnabled("register-form",true);bind("register-form",async(d,f)=>{if(!d.has("age")||!d.has("privacy")||!d.has("overseas"))throw Error("consent");check(await client.auth.signUp({email:String(d.get("email")).trim(),password:pw(d),options:{emailRedirectTo:location.origin+"/login.html",data:{signup_privacy_version:"2026-12-18",signup_privacy_agreed:true,signup_overseas_agreed:true,signup_age_confirmed:true}}}));f.reset();show("인증 메일이 발송되면 가입을 신청한 브라우저에서 링크를 열어 주세요.");});}
 if(mode==="reset"){
  const params=new URLSearchParams(location.search);
  const code=params.get("code");
