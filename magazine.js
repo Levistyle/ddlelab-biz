@@ -9,13 +9,13 @@
     all: "전체",
     mentoring: "데이터 분석 멘토링",
     perspective: "데이터 분석가의 시선",
-    "ai-guide": "AI 실전 가이드",
-    guide: "실전 가이드"
+    "ai-guide": "AI 실전 가이드"
   };
 
   // 2026-12 이전 카테고리 해시로 들어오는 링크 호환용 매핑
   var LEGACY_HASH = {
-    smallbiz: "guide",
+    smallbiz: "mentoring",
+    guide: "mentoring",
     portfolio: "mentoring",
     dart: "mentoring",
     marketing: "all",
