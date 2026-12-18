@@ -53,7 +53,7 @@ document.querySelectorAll('header a[href="/magazine.html"], header a[href="magaz
   const page=/^\/(magazine|guides|reports)\/[a-z0-9-]+\.html$/.test(path);
   if(!page&&!["/about.html","/magazine.html","/issues.html"].includes(path))return;
   const css=document.createElement("link");
-  css.rel="stylesheet";css.href="/content-edit.css?v=1";document.head.append(css);
+  css.rel="stylesheet";css.href="/content-edit.css?v=2";document.head.append(css);
   const script=document.createElement("script");
   script.src="/content-edit.js?v=1";document.head.append(script);
 })();
