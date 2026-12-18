@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 17:20:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[AI 실전 가이드] 챗GPT 데이터 분석, 왜 뻔한 요약만 돌아올까? 프롬프트 3원칙</title>
+      <link>https://ddlelab.com/magazine/chatgpt-data-analysis-prompt-design.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/chatgpt-data-analysis-prompt-design.html</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +0900</pubDate>
+      <category>AI 실전 가이드</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[챗GPT에게 데이터를 건네며 "유의미한 인사이트를 도출해줘"라고 요청하면 교과서 같은 원론과 뻔한 요약만 돌아옵니다. 문제는 AI의 지능이 아니라 질문을 던지는 프롬프트 구조입니다. 맥락 사전 주입(비즈니스 상황·분석 목적·전문 역할), 프로세스 분할(데이터 구조·결측치 파악 → 검증 가능한 가설 → 가설별 교차 검증), 코드 로직 검증(코드 인터프리터로 파이썬 실행 로그·필터링 조건·그룹화 기준 확인) 세 원칙과 실무 Q&A, 복붙 프롬프트 템플릿, FAQ 7개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석가의 시선] 챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유</title>
