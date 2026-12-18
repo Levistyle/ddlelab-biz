@@ -24,6 +24,8 @@
   Array.prototype.forEach.call(forms, function (form) {
     var status = form.querySelector("[data-req-status]");
     var button = form.querySelector('button[type="submit"]');
+    var subjectInput = form.querySelector('input[name="_subject"]');
+    var defaultSubject = subjectInput ? subjectInput.value : "";
     var fields = {
       name: form.querySelector('[name="성함"]'),
       contact: form.querySelector('[name="연락처"]'),
@@ -55,7 +57,6 @@
       var name = (fields.name.value || "").trim();
       var contact = (fields.contact.value || "").trim();
       var category = fields.category.value || "";
-      var data = (fields.data ? fields.data.value || "" : "").trim();
       var detail = (fields.detail.value || "").trim();
       var consent = !!fields.consent.checked;
 
@@ -75,20 +76,20 @@
         return;
       }
 
-      var subject = "[뜰랩 데이터 분석 의뢰] " + category + " - " + name;
-      var payload = {
-        "성함 / 담당자명": name,
-        "회신받을 연락처": contact,
-        "의뢰 분야": category,
-        "보유 데이터 형태 및 규모": data || "(미입력)",
-        "요청 내용 및 참고 링크": detail,
-        "개인정보 수집·이용 동의": "동의함",
-        "_subject": subject,
-        "_template": "table",
-        "_captcha": "false",
-        "_honey": ""
-      };
-      if (isEmail(contact)) payload._replyto = contact;
+      /* FormData(멀티파트)로 보내면 브라우저가 사전 요청(OPTIONS) 없이 바로 전송합니다. */
+      var fd = new FormData(form);
+      fd.set("성함 / 담당자명", name);
+      fd.set("회신받을 연락처", contact);
+      fd.set("의뢰 분야", category);
+      fd.set("보유 데이터 형태 및 규모", (fields.data ? fields.data.value || "" : "").trim() || "(미입력)");
+      fd.set("요청 내용 및 참고 링크", detail);
+      fd.set("개인정보 수집·이용 동의", "동의함");
+      fd.set("_subject", "[뜰랩 데이터 분석 의뢰] " + category + " - " + name);
+      fd.set("_template", "table");
+      fd.set("_captcha", "false");
+      fd.set("_honey", "");
+      if (isEmail(contact)) fd.set("_replyto", contact);
+      else fd.delete("_replyto");
 
       track("analysis_request_submit", {
         page_path: location.pathname,
@@ -100,10 +101,15 @@
       if (button) { button.disabled = true; button.textContent = "접수 중…"; }
       setStatus("send", "의뢰를 보내고 있습니다…");
 
+      var timer = null;
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 20000);
+
       fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        headers: { "Accept": "application/json" },
+        body: fd,
+        signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (body) {
@@ -115,6 +121,7 @@
           var ok = r.ok && (s === true || String(s).toLowerCase() === "true");
           if (ok) {
             form.reset();
+            if (subjectInput) subjectInput.value = defaultSubject;
             Object.keys(fields).forEach(function (key) {
               if (fields[key]) fields[key].removeAttribute("aria-invalid");
             });
@@ -127,6 +134,7 @@
           setStatus("err", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 datapd@ddlelab.com으로 직접 보내주세요.");
         })
         .then(function () {
+          if (timer) clearTimeout(timer);
           if (button) { button.disabled = false; button.textContent = oldText; }
         });
     });
