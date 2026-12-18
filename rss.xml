@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 17:20:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석가의 시선] 챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유</title>
+      <link>https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html</guid>
+      <pubDate>Fri, 18 Dec 2026 17:20:00 +0900</pubDate>
+      <category>데이터 분석 · 마케팅</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[챗GPT 광고(ChatGPT Ads) 관리자 화면에는 키워드를 입력하는 칸이 없고, 그 자리를 컨텍스트 힌트(Context hints)가 대신합니다. 광고 그룹 1개당 최대 2,000개의 자연어 문장을 What·Who·When 기준으로 쓰지만, 검색량도 대화 원문도 볼 수 없는 블랙박스 구조입니다. 기존 검색광고(키워드)와 컨텍스트 힌트 비교, 덜 유용한 힌트와 좋은 힌트 비교, 기존 통계 텍스트 분석(긍부정·워드클라우드·키워드 관계망)과 원문 기반 의도 세분화 비교, 리뷰·CS 문의·상담 원문을 의도 세그먼트와 힌트 문장으로 바꾸는 3단계 워크플로우, 복붙 프롬프트와 FAQ 7개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</title>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT 광고 컨텍스트 힌트란? 키워드 대신 맥락 분석이 필요한 이유 | 데이터 분석가의 시선 · 뜰랩</title>
+  <meta name="description" content="챗GPT 광고(ChatGPT Ads) 관리자 화면에는 키워드 입력 칸 대신 '컨텍스트 힌트(Context hints)'가 있습니다. 광고 그룹당 최대 2,000개의 자연어 문장을 What·Who·When으로 쓰지만, 검색량도 대화 원문도 볼 수 없는 블랙박스 구조입니다. 워드클라우드·긍부정 분석을 넘어 리뷰·CS 문의·상담 원문에서 고객 의도를 세분화해 힌트 문장과 광고 그룹을 만드는 3단계, 복붙 프롬프트와 FAQ를 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석가의 시선] 챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유">
+  <meta property="og:description" content="키워드 입력 칸이 사라진 챗GPT 광고. 대신 컨텍스트 힌트에 What·Who·When을 문장으로 적습니다. 검색량도 대화 원문도 볼 수 없는 블랙박스를 뚫는 3단계와 복붙 프롬프트.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html">
+  <meta property="og:image" content="https://ddlelab.com/images/chatgpt-ads-context-hints-strategy-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="키워드 대신 컨텍스트 힌트, 원문에서 고객 의도를 읽어야 한다 | 데이터 분석가의 시선 · 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta property="article:section" content="데이터 분석 · 마케팅">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석가의 시선] 챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유">
+  <meta name="twitter:description" content="챗GPT 광고는 키워드가 아니라 컨텍스트 힌트로 노출됩니다. 리뷰·CS·상담 원문에서 고객 의도를 뽑아 힌트 문장을 만드는 3단계.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/chatgpt-ads-context-hints-strategy-og.png">
+  <meta name="twitter:image:alt" content="키워드 대신 컨텍스트 힌트, 원문에서 고객 의도를 읽어야 한다 | 데이터 분석가의 시선 · 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html#article",
+      "headline": "[데이터 분석가의 시선] 챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유",
+      "description": "챗GPT 광고(ChatGPT Ads)에는 키워드 입력 칸 대신 컨텍스트 힌트(Context hints)가 있습니다. 광고 그룹당 최대 2,000개의 자연어 문장을 What·Who·When 기준으로 쓰지만 검색량도 대화 원문도 볼 수 없는 블랙박스 구조입니다. 기존 검색광고(키워드)와 컨텍스트 힌트 비교, 덜 유용한 힌트와 좋은 힌트 비교, 기존 통계 텍스트 분석(긍부정·워드클라우드·키워드 관계망)과 원문 기반 의도 세분화 비교, 리뷰·CS 문의·상담 원문을 의도 세그먼트와 힌트 문장으로 바꾸는 3단계 워크플로우, 복붙 프롬프트와 FAQ를 담았습니다.",
+      "datePublished": "2026-12-18T17:20:00+09:00",
+      "dateModified": "2026-12-18T17:20:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "데이터 분석 · 마케팅",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "ChatGPT Ads",
+        "컨텍스트 힌트",
+        "Context hints",
+        "텍스트 분석",
+        "고객 의도 세분화",
+        "키워드 광고"
+      ],
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Writing context hints for ChatGPT Ads",
+        "url": "https://help.openai.com/en/articles/20001521-writing-context-hints-for-chatgpt-ads",
+        "publisher": {
+          "@type": "Organization",
+          "name": "OpenAI Help Center"
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/chatgpt-ads-context-hints-strategy-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석가의 시선] 챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유",
+          "item": "https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "챗GPT 광고의 컨텍스트 힌트는 키워드 광고와 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가장 큰 차이는 입력하는 것이 단어가 아니라 자연스러운 문장이라는 점입니다. 키워드 광고는 검색창에 칠 단어를 등록하고 검색어가 일치해야 노출되는 반면, 컨텍스트 힌트는 우리 제품이 어떤 사람에게 어떤 상황에서 필요한지 문장으로 적어 두면 시스템이 대화 맥락·힌트·랜딩페이지를 함께 읽고 관련성을 판단합니다. 사용자가 힌트에 적은 단어를 그대로 쓰지 않아도 대화 의도가 맞으면 노출될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "컨텍스트 힌트는 몇 개까지, 어떻게 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "광고 그룹 1개당 최대 2,000개의 자연어 문장이나 구를 넣을 수 있습니다. 단어를 나열하지 말고 제품 특징(What), 누구의 고민을 해결하는지(Who), 언제 유용한지(When)를 기준으로 하나의 아이디어씩 자연스럽게 풀어 적는 것이 좋습니다. 오픈AI 가이드도 모든 힌트가 What·Who·When 세 가지를 다 담을 필요는 없다고 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "힌트 문장마다 입찰가를 따로 걸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 개별 힌트 문장에 각각 입찰가를 거는 구조가 아니라, 힌트들이 묶여 있는 광고 그룹 단위로 입찰 전략과 상한가(max_bid)를 공유합니다. 그래서 상황별로 광고 그룹을 나눠 입찰가를 다르게 가져가는 설계가 중요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서울 거주자에게만 보여주기 같은 지역 제한도 힌트로 걸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "걸 수 없습니다. 컨텍스트 힌트는 관련성을 알려주는 정보일 뿐 타겟팅 규칙이나 게재 지시가 아닙니다. 강제 지역 제한이나 제외 규칙은 힌트로 표현할 수 없고 캠페인 설정에서 따로 제어해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "챗GPT 광고는 검색량이나 대화 원문 데이터를 볼 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 네이버나 구글은 키워드별 월간 검색량과 어떤 검색어로 유입됐는지 데이터를 공개하지만, 챗GPT 대화는 개인의 사적인 대화여서 오픈AI가 검색량이나 대화 원문 리포트를 제공하지 않습니다. 광고주는 어떤 질문이 얼마나 자주 나오는지 모르는 상태에서 힌트를 써야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "워드클라우드·긍부정 분석 같은 기존 텍스트 분석으로는 왜 부족한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기존 방식은 원문을 단어 단위로 쪼개 통계 숫자로 요약하는 데 머무릅니다. 그러면 컨텍스트 힌트에 가장 중요한 \"고객이 정확히 어떤 상황에서 무슨 의도로 우리 제품을 찾았는지\"가 사라집니다. '배송', '빠름', '포장' 단어가 많이 나왔다는 통계만으로는 좋은 힌트 문장을 만들 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원문 데이터가 많지 않은 소상공인은 어디서부터 시작해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쇼핑몰 리뷰, 고객센터(CS) 문의, 영업·카카오톡 상담 기록, 환불·이탈 사유처럼 이미 남아 있는 원문부터 모으면 됩니다. 단어로 쪼개지 말고 문장 그대로 모아, 고객이 처한 상황과 해결하려는 문제(의도)별로 3~5개 덩어리를 만들어 보는 것이 출발점입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-step{font-size:18px;margin:28px 0 6px;letter-spacing:-.01em;color:#143d2b}
+  .mag-source{margin:12px 0 28px;font-size:13.5px;color:#5b6a62;line-height:1.65}
+  .mag-source a{color:#14684a;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .mag-source-list{margin:8px 0 0;padding-left:0;font-size:13.5px;color:#5b6a62;line-height:1.7}
+  .mag-source-list li{position:relative;padding-left:16px}
+  .mag-source-list li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:#14684a}
+  .article-body--mag > ul:not(.mag-source-list){margin:14px 0 26px;display:grid;gap:9px}
+  .article-body--mag > ul:not(.mag-source-list) > li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.8;color:#3b4a42}
+  .article-body--mag > ul:not(.mag-source-list) > li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:#14684a}
+  .callout ul li{position:relative;padding-left:14px;margin:4px 0}
+  .callout ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#8a6a1a}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>데이터 분석 · 마케팅</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 · 마케팅 · AI 광고 시대의 텍스트 분석</p>
+            <h1><span class="mag-series">[데이터 분석가의 시선]</span> 챗GPT 광고 '컨텍스트 힌트',<br>키워드 대신 고객 맥락을 읽어야 하는 이유</h1>
+            <p class="lead">
+              오픈AI가 도입한 챗GPT 광고(ChatGPT Ads)에는 키워드를 입력하는 칸이 없습니다.
+              그 자리를 대신하는 <strong>컨텍스트 힌트(Context hints)</strong>는 제품이 어떤 사람에게, 어떤 상황에서 필요한지를 자연스러운 문장으로 적어 두는 기능입니다.
+              세팅은 쉬워진 것 같지만 검색량도 대화 원문도 볼 수 없는 블랙박스 구조라, 운영은 오히려 더 어려워졌습니다.
+              이 글에서는 컨텍스트 힌트의 규칙부터 기존 키워드·긍부정 텍스트 분석이 부족한 이유,
+              리뷰·CS 문의·상담 원문을 고객 의도별로 나누는 3단계와 복붙 프롬프트까지 정리합니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.18</span>
+              <span>읽는 시간 약 11분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#what">컨텍스트 힌트는 무엇인가요</a></li>
+              <li><a href="#why-hard">세팅은 쉬워졌는데 운영은 왜 어려워졌나요</a></li>
+              <li><a href="#why-not-enough">기존 텍스트 분석으로는 왜 부족할까요</a></li>
+              <li><a href="#intent">원문 기반 의도 세분화 3단계</a></li>
+              <li><a href="#hints-table">덜 유용한 힌트 vs 좋은 힌트</a></li>
+              <li><a href="#own-context">자사 고객의 맥락을 아는 회사</a></li>
+              <li><a href="#prompt">의도 세그먼트·힌트 프롬프트</a></li>
+              <li><a href="#sources">자료 출처</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>챗GPT 광고에는 키워드를 입력하는 칸이 없습니다.</strong> 그 자리를 대신하는 <strong>컨텍스트 힌트(Context hints)</strong>는 우리 제품이나 서비스가 어떤 사람에게, 어떤 상황에서 필요한지를 AI에게 자연스러운 문장으로 알려주는 기능입니다.</li>
+              <li><strong>힌트는 광고 그룹 1개당 최대 2,000개</strong>의 자연어 문장·구로 씁니다. <strong>What(제품 특징)·Who(누구의 고민)·When(언제 유용한지)</strong> 기준으로 하나의 아이디어씩 적고, 입찰가는 개별 문장이 아니라 광고 그룹 단위로 공유합니다.</li>
+              <li><strong>챗GPT 대화는 블랙박스 구조입니다.</strong> 검색량이나 대화 원문 리포트가 없어서, 경쟁사가 "초보자도 쉽게 배우는~", "가성비 좋은~" 식으로 비슷하게 적어 내면 결국 자본력 있는 회사와 입찰가 싸움을 하게 됩니다.</li>
+              <li><strong>답은 요약 통계가 아니라 원문 기반 '의도 세분화'입니다.</strong> 리뷰·CS 문의·상담 원문을 고객이 처한 상황과 의도별로 나누고, 고객 말투를 살린 컨텍스트 힌트 문장으로 바꿔 광고 그룹을 나눠 테스트합니다.</li>
+            </ul>
+            <p class="key-note">원고의 본문 내용·문장·사람 말투는 그대로 살렸고, 비교표·3단계 워크플로우 카드·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다. 컨텍스트 힌트의 작성 기준은 오픈AI 공식 가이드를 참고했습니다.</p>
+          </div>
+
+          <h2 id="what">챗GPT 광고의 '컨텍스트 힌트(Context hints)'는 무엇인가요?</h2>
+          <p class="answer-lead">챗GPT 광고에서는 검색광고처럼 키워드를 고르는 대신, <strong>제품이 필요한 상황을 문장으로 적습니다.</strong> 그 기능이 바로 컨텍스트 힌트입니다.</p>
+
+          <p>마케팅 담당자나 온라인으로 상품을 파는 사업자라면 한 번쯤 네이버나 구글 검색광고를 돌려보셨을 겁니다. 예전에는 사람들이 검색창에 칠 만한 단어를 수백 개씩 뽑아 '키워드'로 등록하고 입찰가를 걸어야 광고가 나갔죠.</p>
+
+          <p>그런데 오픈AI가 도입한 챗GPT 광고(ChatGPT Ads) 관리자 화면에는 아예 키워드를 입력하는 칸이 없습니다. 그 자리를 대신하는 기능이 바로 <strong>컨텍스트 힌트(Context hints)</strong>입니다.</p>
+
+          <p>컨텍스트 힌트는 우리 제품이나 서비스가 어떤 사람에게, 어떤 상황에서 필요한지를 AI에게 자연스러운 문장으로 알려주는 기능이에요. 소비자가 챗GPT와 대화를 나누다가 특정 고민을 털어놓을 때, 시스템이 대화 맥락과 광고주가 적어둔 힌트, 랜딩페이지 내용을 함께 읽어보고 관련성이 높다고 판단하면 광고를 띄워주는 방식입니다.</p>
+
+          <p>오픈AI 공식 가이드에 따르면 컨텍스트 힌트는 다음과 같은 규칙으로 움직입니다.</p>
+
+          <ul>
+            <li><strong>입력 단위와 개수</strong>: 광고 그룹(Ad group) 1개당 최대 2,000개의 자연어 문장이나 구를 넣을 수 있습니다.</li>
+            <li><strong>작성 기준 (What · Who · When)</strong>: 단어만 나열하지 말고 제품 특징(What), 누구의 고민을 해결하는지(Who), 언제 유용한지(When)를 하나의 아이디어씩 자연스럽게 풀어 적어야 합니다.</li>
+            <li><strong>입찰가 구조</strong>: 개별 힌트 문장마다 입찰가를 따로 거는 것이 아니라, 그 힌트들이 묶여 있는 '광고 그룹' 단위로 입찰 전략과 상한가(<code>max_bid</code>)를 공유합니다.</li>
+            <li><strong>타겟팅과의 차이</strong>: 사용자가 힌트에 적은 단어를 그대로 쓰지 않아도 대화 의도가 맞으면 노출되지만, 반대로 "서울 거주자에게만 보여줘" 같은 강제 지역 제한이나 제외 규칙은 힌트로 걸 수 없고 캠페인 설정에서 따로 제어해야 합니다.</li>
+          </ul>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기존 검색광고(키워드) vs ChatGPT 광고(컨텍스트 힌트) 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">기존 검색광고(키워드)</th>
+                  <th scope="col">ChatGPT 광고(컨텍스트 힌트)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">입력하는 것</th>
+                  <td>검색창에 칠 만한 단어를 수백~수천 개 뽑아 키워드로 등록</td>
+                  <td>광고 그룹 1개당 최대 2,000개의 자연어 문장·구</td>
+                </tr>
+                <tr>
+                  <th scope="row">노출 기준</th>
+                  <td>키워드 일치, 일치유형, 입찰가</td>
+                  <td>대화 맥락 + 광고주가 적은 힌트 + 랜딩페이지 내용의 관련성</td>
+                </tr>
+                <tr>
+                  <th scope="row">단어를 그대로 써야 하나</th>
+                  <td>검색어에 등록한 키워드가 있어야 노출</td>
+                  <td>힌트에 적은 단어를 그대로 쓰지 않아도 대화 의도가 맞으면 노출</td>
+                </tr>
+                <tr>
+                  <th scope="row">입찰가 구조</th>
+                  <td>키워드별 입찰가</td>
+                  <td>개별 힌트가 아니라 광고 그룹 단위로 입찰 전략과 상한가(<code>max_bid</code>) 공유</td>
+                </tr>
+                <tr>
+                  <th scope="row">지역·제외 제어</th>
+                  <td>캠페인·광고그룹 설정에서 제어</td>
+                  <td>"서울 거주자에게만 보여줘" 같은 강제 지역 제한·제외 규칙은 힌트로 걸 수 없고 캠페인 설정에서 따로 제어</td>
+                </tr>
+                <tr>
+                  <th scope="row">볼 수 있는 데이터</th>
+                  <td>월간 검색량, 어떤 검색어로 유입되어 클릭했는지 확인</td>
+                  <td>챗GPT 대화는 사적인 대화라 검색량·대화 원문 리포트가 제공되지 않음</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p class="mag-source">출처: <a href="https://help.openai.com/en/articles/20001521-writing-context-hints-for-chatgpt-ads" target="_blank" rel="noopener">OpenAI Help Center, Writing context hints for ChatGPT Ads ↗</a></p>
+
+          <h2 id="why-hard">검색광고보다 세팅은 쉬워졌는데, 운영은 왜 더 어려워졌나요?</h2>
+          <p class="answer-lead">겉으로 보면 키워드 목록을 관리하던 번거로움이 줄어 편해진 것 같지만, 실무에서는 <strong>전략을 짜는 난이도가 오히려 높아졌습니다.</strong></p>
+
+          <p>겉으로 보면 키워드 수천 개를 골라 일치유형을 나누고 제외 키워드를 걸던 노가다가 줄어서 편해진 것처럼 보입니다. 하지만 실무자 입장에서 보면 전략을 짜는 난이도는 오히려 훨씬 높아졌어요.</p>
+
+          <p>가장 큰 이유는 <strong>소비자가 AI에게 실제로 무슨 말을 거는지 볼 수 없는 블랙박스 구조</strong> 때문입니다.</p>
+
+          <p>네이버나 구글은 특정 키워드의 월간 검색량이 몇 건인지, 어떤 검색어로 유입되어 클릭했는지 데이터를 공개합니다. 반면 챗GPT 대화는 개인의 사적인 대화이기 때문에 오픈AI가 검색량이나 대화 원문 리포트를 제공하지 않아요. 결국 광고주는 어떤 질문이 얼마나 자주 나오는지 알 수 없는 상태에서 힌트를 써야 하고, 수많은 경쟁사가 "초보자도 쉽게 배우는~", "가성비 좋은~" 식으로 뭉뚱그려 비슷하게 적어 내면 결국 자본력 있는 회사와 입찰가 싸움을 할 수밖에 없습니다.</p>
+
+          <p class="mag-quote">
+            "소비자가 AI에게 실제로 무슨 말을 거는지 볼 수 없는<br>블랙박스 구조"
+          </p>
+
+          <h2 id="why-not-enough">왜 기존의 '키워드·긍부정' 텍스트 분석으로는 부족할까요?</h2>
+          <p class="answer-lead">고객 리뷰나 상담 내역을 모아 텍스트 분석을 돌리려는 순간, <strong>흔히 빠지는 함정</strong>이 있습니다.</p>
+
+          <p>이 지점에서 많은 분들이 고객 리뷰나 커뮤니티 글, 상담 내역을 모아 텍스트 분석을 돌리려 합니다. 그런데 여기서 흔히 빠지는 함정이 있어요.</p>
+
+          <p>기존의 텍스트 분석은 대부분 원문을 단어 단위로 잘게 쪼개서 통계 숫자로 요약하는 데 머무릅니다. 워드클라우드로 많이 나온 단어를 띄우거나, 긍정 72%·부정 28%처럼 감성 점수를 매기고, 단어끼리 얼마나 자주 같이 등장하는지 키워드 관계망을 그리는 식이죠.</p>
+
+          <p>하지만 원문을 단어로 토막 내는 순간, 컨텍스트 힌트를 쓰는 데 가장 중요한 <strong>"고객이 정확히 어떤 상황에서 무슨 의도로 우리 제품을 찾았는지"</strong>가 전부 증발해 버립니다.</p>
+
+          <p>예를 들어 리뷰에서 '배송', '빠름', '포장'이라는 단어가 많이 나왔다는 통계만으로는 좋은 힌트 문장을 만들 수 없습니다. 대신 원문을 그대로 읽었을 때 <em>"주말 캠핑 가기 전날 밤 급하게 주문했는데 다음 날 아침에 도착해서 다행이었다"</em>라거나 <em>"시부모님 첫 방문이라 선물용 포장이 깔끔한 곳을 찾고 있었다"</em>는 문장이 보인다면 이야기가 완전히 달라집니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기존 통계 텍스트 분석 vs AI 광고 시대 원문 기반 의도 세분화</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">기존 통계 텍스트 분석</th>
+                  <th scope="col">원문 기반 의도 세분화</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">원문을 다루는 방식</th>
+                  <td>단어 단위로 잘게 쪼개 통계 숫자로 요약</td>
+                  <td>문장 원문을 그대로 읽음</td>
+                </tr>
+                <tr>
+                  <th scope="row">대표 산출물</th>
+                  <td>워드클라우드, 긍정·부정 감성 점수(예: 긍정 72%·부정 28%), 키워드 관계망</td>
+                  <td>고객 의도별 세그먼트, 고객 말투를 살린 컨텍스트 힌트 문장</td>
+                </tr>
+                <tr>
+                  <th scope="row">답하는 질문</th>
+                  <td>어떤 단어가 많이 등장했나</td>
+                  <td>고객이 정확히 어떤 상황에서 무슨 의도로 우리 제품을 찾았나</td>
+                </tr>
+                <tr>
+                  <th scope="row">리뷰 예시</th>
+                  <td>'배송', '빠름', '포장' 단어가 많이 나옴</td>
+                  <td>"주말 캠핑 가기 전날 밤 급하게 주문했는데 다음 날 아침에 도착해서 다행이었다", "시부모님 첫 방문이라 선물용 포장이 깔끔한 곳을 찾고 있었다"</td>
+                </tr>
+                <tr>
+                  <th scope="row">컨텍스트 힌트로의 연결</th>
+                  <td>단어 빈도만으로는 좋은 힌트 문장을 만들 수 없음</td>
+                  <td>고객의 실제 상황과 말투가 그대로 힌트 문장의 재료</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="intent">AI 광고 시대, 원문 기반 '의도 세분화'는 어떻게 해야 하나요?</h2>
+          <p class="answer-lead">텍스트 분석의 목적을 '요약'에서 <strong>'원문 기반 맥락 발굴'</strong>로 바꿔야 합니다.</p>
+
+          <p>챗GPT 광고에서 경쟁사와 겹치지 않는 뾰족한 포지셔닝을 잡으려면, 텍스트 분석의 목적을 '요약'에서 <strong>'원문 기반 맥락 발굴'</strong>로 바꿔야 합니다. 산업과 회사의 실제 상황에 맞춰 아래 3단계로 접근해 보세요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>원문 데이터 수집</h3>
+              <p>쇼핑몰 리뷰, CS 문의, 영업·카카오톡 상담 기록, 환불·이탈 사유를 단어로 쪼개기 전 문장 그대로 모읍니다.</p>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>고객 의도 세그먼트</h3>
+              <p>긍정·부정이 아니라 고객이 처한 상황과 해결하려는 문제(의도)별로 묶습니다. 같은 세탁세제도 1인 가구와 부모는 다른 맥락입니다.</p>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>광고 그룹 분리 테스트</h3>
+              <p>의도마다 고객 말투를 살린 힌트 문장을 만들고 광고 그룹을 나눠 입찰가와 랜딩페이지를 연결해 성과를 비교합니다.</p>
+            </div>
+          </div>
+
+          <h3 class="mag-step">1단계. 남의 검색어 대신 자사 고객의 원문 데이터 모으기</h3>
+          <p>쇼핑몰 리뷰, 고객센터(CS) 문의, 영업·카카오톡 상담 기록, 환불·이탈 사유에는 소비자가 챗GPT에 물어볼 법한 고민이 날것 그대로 들어 있습니다. 단어로 쪼개기 전의 문장 원문을 그대로 모아두는 것이 출발점입니다.</p>
+
+          <h3 class="mag-step">2단계. 통계가 아니라 '고객 의도' 기준으로 세그먼트 나누기</h3>
+          <p>모은 원문을 읽을 때 긍정·부정으로만 나누지 말고, 고객이 처한 상황과 해결하려는 문제(의도)별로 덩어리를 묶어보세요. 같은 세탁세제를 팔더라도 '실내 건조 시 수건 쉰내를 없애려는 1인 가구'와 '아기 옷에 남는 잔여 세제가 걱정되는 부모'는 전혀 다른 소비 맥락을 가집니다. 우리 산업과 우리 회사의 강점이 먹히는 의도를 쪼갤수록 힌트가 뾰족해집니다.</p>
+
+          <h3 class="mag-step">3단계. 의도별 문장화 후 광고 그룹을 나눠 테스트하기</h3>
+          <p>세분화한 의도마다 고객의 실제 말투를 살려 컨텍스트 힌트 문장을 만들고, 상황별로 광고 그룹을 따로 쪼개서 입찰가와 랜딩페이지를 연결해 보세요. 구매 직전의 급한 맥락에는 입찰가를 높게, 정보 탐색 맥락에는 낮게 설정해 성과를 비교하면 어떤 맥락에서 실제 전환이 터지는지 데이터로 가려낼 수 있습니다.</p>
+
+          <h2 id="hints-table">덜 유용한 힌트와 좋은 힌트는 어떻게 다를까요?</h2>
+          <p class="answer-lead">힌트를 쓸 때 <strong>단어 나열이나 뭉뚱그린 표현</strong>에 머물면 경쟁사와 구분되지 않습니다. What·Who·When이 살아 있는 문장과 비교해 보세요.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>덜 유용한 힌트 vs 좋은 힌트(What · Who · When) 예시 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">업종·상황</th>
+                  <th scope="col">덜 유용한 힌트</th>
+                  <th scope="col">좋은 힌트 (What · Who · When)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">세탁세제</th>
+                  <td>"가성비 좋은 세탁세제", "초보자도 쉽게 쓰는 세탁세제"</td>
+                  <td>"실내 건조에서도 수건 쉰내가 나지 않게 해 주는 세탁세제 (What) · 장마철 좁은 집에서 빨래를 말리는 1인 가구 (Who) · 수건 냄새 때문에 세제를 바꿔 보려 할 때 (When)"</td>
+                </tr>
+                <tr>
+                  <th scope="row">아기 세탁</th>
+                  <td>"순한 세탁세제", "아기 세탁세제"</td>
+                  <td>"아기 옷에 잔여 세제가 남을까 걱정되는 부모를 위한 저자극 세탁세제 (Who) · 아기 옷을 처음 세탁하기 시작할 때 (When)"</td>
+                </tr>
+                <tr>
+                  <th scope="row">동네 음식점</th>
+                  <td>"맛집", "회식하기 좋은 곳"</td>
+                  <td>"10명 이상 단체 예약과 조용한 룸이 가능한 동네 식당 (What) · 팀 회식 장소를 찾는 팀장 (Who) · 다음 주 회식 예약을 서두를 때 (When)"</td>
+                </tr>
+                <tr>
+                  <th scope="row">러닝화 (오픈AI 공식 예시)</th>
+                  <td>"편한 운동화", "가성비 러닝화"</td>
+                  <td>"Cushioned everyday running shoes for beginners training for their first 5K" (쿠션 좋은 데일리 러닝화, 첫 5K를 준비하는 입문 러너용)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">좋은 컨텍스트 힌트를 고르는 4가지 기준 (오픈AI 공식 가이드)</p>
+            <ul>
+              <li><strong>Additional</strong>: 광고나 랜딩페이지에 이미 드러난 내용에 더해 새로운 맥락을 보탠다</li>
+              <li><strong>Specific</strong>: 구체적인 제품 기능, 서비스 내용, 고객의 고민이나 상황을 적는다</li>
+              <li><strong>Relevant</strong>: 우리 제품과 그 쓰임 사이에 진짜 연결이 있는지 확인한다</li>
+              <li><strong>Accurate</strong>: 실제로 제공하는 제품과 일치해야 하며, 기능·가격·혜택·가능 지역이 바뀌면 힌트도 업데이트한다</li>
+            </ul>
+          </div>
+
+          <h2 id="own-context">결국 살아남는 건 '자사 고객의 맥락'을 아는 회사입니다</h2>
+          <p class="answer-lead">광고 성과는 툴을 다루는 기술보다 <strong>고객을 얼마나 촘촘하게 이해하고 있는가</strong>로 결정됩니다.</p>
+
+          <p>AI가 키워드 대신 문맥을 읽기 시작하면서, 이제 광고 성과는 툴을 다루는 기술보다 <strong>우리가 고객을 얼마나 촘촘하게 이해하고 있는가</strong>로 결정됩니다.</p>
+
+          <p>남들이 다 쓰는 뻔한 요약 통계에서 벗어나, 고객이 남긴 한 줄의 원문 속에서 "아, 이 사람은 지금 이런 상황이라 우리 제품이 필요했구나"를 읽어내는 작업이 앞으로 마케팅과 데이터 분석의 핵심이 될 것입니다.</p>
+
+          <p class="mag-quote">
+            "아, 이 사람은 지금 이런 상황이라<br>우리 제품이 필요했구나"
+          </p>
+
+          <h2 id="prompt">고객 의도 세그먼트와 컨텍스트 힌트를 뽑는 프롬프트</h2>
+          <p class="answer-lead">쇼핑몰 리뷰·CS 문의·상담 원문을 붙여넣으면, 키워드 요약 대신 <strong>'고객 의도별 세그먼트'</strong>와 <strong>'ChatGPT Ads용 Context hints 문장(What·Who·When)'</strong>을 뽑아주는 실무 프롬프트입니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>고객 의도 세분화 · 컨텍스트 힌트 생성 프롬프트</h3>
+                <p>리뷰·CS 문의·상담 원문을 의도 세그먼트와 ChatGPT Ads 힌트 문장으로 바꿉니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-context-hints">너는 ChatGPT Ads(챗GPT 광고)의 컨텍스트 힌트를 설계하는 데이터 분석가야.
+아래는 우리 쇼핑몰에 남은 리뷰·CS 문의·상담 원문이야.
+
+[우리 제품·서비스]
+- 업종:
+- 파는 상품과 가격대:
+- 강점·차별점:
+- 주 고객:
+
+[원문 데이터]
+(리뷰·CS 문의·카카오톡 상담 기록 원문을 여기에 그대로 붙여넣기)
+
+[해줄 일]
+1. 원문을 단어 빈도나 긍정·부정으로 요약하지 말고, 문장을 그대로 읽어
+   '고객이 처한 상황 + 해결하려는 문제(의도)' 기준으로 세그먼트로 묶어줘.
+   - 세그먼트마다 이름, 핵심 의도 한 문장, 근거가 된 원문 문장 2~3개를 붙여줘.
+2. 세그먼트마다 ChatGPT Ads용 컨텍스트 힌트 문장(Context hints)을 만들어줘.
+   - What(제품 특징)·Who(누구의 고민)·When(언제 유용한지)이 한 문장 안에 자연스럽게 들어가게.
+   - "초보자도 쉽게~", "가성비 좋은~" 같은 뭉뚱그린 표현은 쓰지 말고,
+     고객이 실제로 쓴 말투와 상황을 살려서 하나의 아이디어만 담아줘.
+   - 세그먼트당 5개씩, 광고 그룹 1개당 최대 2,000개 한도를 고려해 우선순위 순으로.
+3. 세그먼트별로 광고 그룹을 어떻게 나눌지 제안해줘.
+   - 구매 직전의 급한 맥락(입찰가 높게) vs 정보 탐색 맥락(입찰가 낮게)
+   - 광고 그룹마다 연결하면 좋을 랜딩페이지 메시지 한 줄
+4. 원문에 없는 사실이나 성과 수치는 지어내지 말고, 확인이 필요한 자리는 [확인 필요]로 표시해줘.
+
+[출력 형식]
+표로 정리: 세그먼트 이름 | 고객 상황과 의도 | 근거 원문 | 컨텍스트 힌트 문장(What·Who·When) | 광고 그룹과 입찰 우선순위</pre>
+              <div class="prompt-byline">
+                <span>대괄호 부분과 원문 데이터만 채워 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-context-hints">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 뽑은 세그먼트와 힌트 문장은 초안입니다. 원문에 없는 내용이 지어지지 않았는지,
+              실제 제품·가격·가능 지역과 맞는지 한 번 더 직접 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="sources">자료 출처</h2>
+          <p>컨텍스트 힌트의 작성 기준(What·Who·When)과 타겟팅·게재 제어와의 차이는 아래 오픈AI 공식 가이드를 기준으로 정리했습니다.</p>
+          <ul class="mag-source-list">
+            <li><a href="https://help.openai.com/en/articles/20001521-writing-context-hints-for-chatgpt-ads" target="_blank" rel="noopener">OpenAI Help Center, Writing context hints for ChatGPT Ads</a></li>
+          </ul>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>챗GPT 광고의 컨텍스트 힌트는 키워드 광고와 무엇이 다른가요?</summary>
+              <p>가장 큰 차이는 입력하는 것이 단어가 아니라 자연스러운 문장이라는 점입니다. 키워드 광고는 검색창에 칠 단어를 등록하고 검색어가 일치해야 노출되는 반면, 컨텍스트 힌트는 우리 제품이 어떤 사람에게 어떤 상황에서 필요한지 문장으로 적어 두면 시스템이 대화 맥락·힌트·랜딩페이지를 함께 읽고 관련성을 판단합니다. 사용자가 힌트에 적은 단어를 그대로 쓰지 않아도 대화 의도가 맞으면 노출될 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>컨텍스트 힌트는 몇 개까지, 어떻게 써야 하나요?</summary>
+              <p>광고 그룹 1개당 최대 2,000개의 자연어 문장이나 구를 넣을 수 있습니다. 단어를 나열하지 말고 제품 특징(What), 누구의 고민을 해결하는지(Who), 언제 유용한지(When)를 기준으로 하나의 아이디어씩 자연스럽게 풀어 적는 것이 좋습니다. 오픈AI 가이드도 모든 힌트가 What·Who·When 세 가지를 다 담을 필요는 없다고 안내합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>힌트 문장마다 입찰가를 따로 걸 수 있나요?</summary>
+              <p>아니요. 개별 힌트 문장에 각각 입찰가를 거는 구조가 아니라, 힌트들이 묶여 있는 광고 그룹 단위로 입찰 전략과 상한가(max_bid)를 공유합니다. 그래서 상황별로 광고 그룹을 나눠 입찰가를 다르게 가져가는 설계가 중요합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>서울 거주자에게만 보여주기 같은 지역 제한도 힌트로 걸 수 있나요?</summary>
+              <p>걸 수 없습니다. 컨텍스트 힌트는 관련성을 알려주는 정보일 뿐 타겟팅 규칙이나 게재 지시가 아닙니다. 강제 지역 제한이나 제외 규칙은 힌트로 표현할 수 없고 캠페인 설정에서 따로 제어해야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>챗GPT 광고는 검색량이나 대화 원문 데이터를 볼 수 없나요?</summary>
+              <p>네. 네이버나 구글은 키워드별 월간 검색량과 어떤 검색어로 유입됐는지 데이터를 공개하지만, 챗GPT 대화는 개인의 사적인 대화여서 오픈AI가 검색량이나 대화 원문 리포트를 제공하지 않습니다. 광고주는 어떤 질문이 얼마나 자주 나오는지 모르는 상태에서 힌트를 써야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>워드클라우드·긍부정 분석 같은 기존 텍스트 분석으로는 왜 부족한가요?</summary>
+              <p>기존 방식은 원문을 단어 단위로 쪼개 통계 숫자로 요약하는 데 머무릅니다. 그러면 컨텍스트 힌트에 가장 중요한 "고객이 정확히 어떤 상황에서 무슨 의도로 우리 제품을 찾았는지"가 사라집니다. '배송', '빠름', '포장' 단어가 많이 나왔다는 통계만으로는 좋은 힌트 문장을 만들 수 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>원문 데이터가 많지 않은 소상공인은 어디서부터 시작해야 하나요?</summary>
+              <p>쇼핑몰 리뷰, 고객센터(CS) 문의, 영업·카카오톡 상담 기록, 환불·이탈 사유처럼 이미 남아 있는 원문부터 모으면 됩니다. 단어로 쪼개지 말고 문장 그대로 모아, 고객이 처한 상황과 해결하려는 문제(의도)별로 3~5개 덩어리를 만들어 보는 것이 출발점입니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>우리 고객 리뷰에서 의도 세그먼트부터 뽑고 싶다면</h3>
+              <p>리뷰·CS 문의·상담 원문을 의도별로 나누고 컨텍스트 힌트 문장으로 바꾸는 일을 함께 정리합니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>리뷰 텍스트 분석, 포트폴리오로 만들면 어디가 약할까요?</b>
+              분석한 내용을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형을 무료로 진단하고, 면접 압박 질문 5개까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례</span>
+                <h3>[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
+                <p>가상 이커머스 3개월 데이터를 고객 구성·재구매 코호트로 다시 본 사례로, 원문 리뷰 분석 연습에 이어 쓰기 좋습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../reports/case-02-local-store.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례</span>
+                <h3>[데이터 분석가의 시선] 배달 별점은 올랐는데 왜 재주문이 줄었을까?</h3>
+                <p>가상 식당 「온기국수」의 주문 943건과 리뷰 260건을 고객 유형과 재주문으로 다시 본 사례입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="chatgpt-data-analysis-prompts.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 · 마케팅</span>
+                <h3>[데이터 분석 멘토링] 챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</h3>
+                <p>텍스트 데이터를 포함해 데이터 종류별로 프롬프트를 어떻게 바꿔야 하는지 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 텍스트 분석, 포트폴리오로 만들면 어디가 약할까요?</h3>
+                <p>5문항 1분 무료 진단으로 문제 정의·데이터 설계·해석의 균형을 확인하고, 개선 방향과 면접 질문을 받아보세요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/chatgpt-ads-context-hints-strategy">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>고객 맥락을 읽는<br>텍스트 분석이 필요하다면</h2>
+          <p>어떤 원문부터 모으고 어떻게 의도별로 나눌지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
