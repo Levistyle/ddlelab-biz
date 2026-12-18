@@ -51,11 +51,12 @@ document.querySelectorAll('header a[href="/magazine.html"], header a[href="magaz
 (function () {
   const path=location.pathname;
   const page=/^\/(magazine|guides|reports)\/[a-z0-9-]+\.html$/.test(path);
-  if(!page&&!["/about.html","/magazine.html","/issues.html"].includes(path))return;
+  const menu=["/about.html","/magazine.html","/issues.html","/free-reports.html","/data-library.html","/online-courses.html","/solutions.html","/education.html","/consulting.html","/contact.html"];
+  if(!page&&!menu.includes(path))return;
   const css=document.createElement("link");
-  css.rel="stylesheet";css.href="/content-edit.css?v=2";document.head.append(css);
+  css.rel="stylesheet";css.href="/content-edit.css?v=20261218a";document.head.append(css);
   const script=document.createElement("script");
-  script.src="/content-edit.js?v=1";document.head.append(script);
+  script.src="/content-edit.js?v=20261218a";document.head.append(script);
 })();
 
 document.querySelectorAll(".site-header .header-inner").forEach(row=>{

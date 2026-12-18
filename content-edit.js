@@ -1,12 +1,17 @@
 (async()=>{
 "use strict";
 const path=location.pathname;
-const listPage=path==="/magazine.html"||path==="/issues.html"&&!new URLSearchParams(location.search).has("id");
-const issueId=path==="/issues.html"?new URLSearchParams(location.search).get("id"):null;
+const search=new URLSearchParams(location.search);
+const menuPaths=["/free-reports.html","/data-library.html","/online-courses.html","/solutions.html","/education.html","/consulting.html","/contact.html"];
+const menuPage=menuPaths.includes(path);
+const magazinePage=path==="/magazine.html";
+const listPage=magazinePage||path==="/issues.html"&&!search.has("id");
+const issueId=path==="/issues.html"?search.get("id"):null;
 const about=path==="/about.html";
 const articlePath=/^\/(magazine|guides|reports)\/[a-z0-9-]+\.html$/;
 const staticPage=about||articlePath.test(path)&&!!document.querySelector("#article");
-if(!listPage&&!issueId&&!staticPage)return;
+const heroPage=magazinePage||menuPage;
+if(!listPage&&!issueId&&!staticPage&&!menuPage)return;
 const url="https://oovqaagiuezixwkvjdxe.supabase.co";
 const key="sb_publishable_pVDklE3wpf-nvpQJ1ysYEQ_u24RxbnU";
 const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
@@ -68,19 +73,19 @@ function startFromLink(action){
  history.replaceState(null,"",clean);
 }
 const admin=editorClient();
-if(listPage){
- if(path==="/magazine.html"){
-  const cards=Array.from(document.querySelectorAll(".mag-card,.mag-feature"));
-  const links=cards.map(card=>[card,card.querySelector("h2 a,h3 a")]).filter(([,link])=>link&&articlePath.test(link.pathname));
-  try{
-   const texts=await api("page_copy",{paths:[...new Set(links.map(([,link])=>link.pathname))]});
-   for(const [,link] of links){
-    const title=texts[link.pathname]?.title;
-    if(title){const badge=link.querySelector(".mag-series-inline");link.textContent="";if(badge)link.append(badge," ");link.append(title);}
-   }
-  }catch{}
-  if(await admin)for(const [card,link] of links)(card.querySelector(".mag-card-foot,.mag-feature-body")||card).append(editLink(link.pathname));
- }else if(await admin){
+if(magazinePage){
+ const cards=Array.from(document.querySelectorAll(".mag-card,.mag-feature"));
+ const links=cards.map(card=>[card,card.querySelector("h2 a,h3 a")]).filter(([,link])=>link&&articlePath.test(link.pathname));
+ try{
+  const texts=await api("page_copy",{paths:[...new Set(links.map(([,link])=>link.pathname))]});
+  for(const [,link] of links){
+   const title=texts[link.pathname]?.title;
+   if(title){const badge=link.querySelector(".mag-series-inline");link.textContent="";if(badge)link.append(badge," ");link.append(title);}
+  }
+ }catch{}
+ if(await admin)for(const [card,link] of links)(card.querySelector(".mag-card-foot,.mag-feature-body")||card).append(editLink(link.pathname));
+}else if(listPage){
+ if(await admin){
   const root=document.querySelector("#issues");
   const addLinks=()=>{
    for(const heading of root.querySelectorAll("h2")){
@@ -127,8 +132,9 @@ if(issueId){
 }
 
 const main=document.querySelector("main");
+if(!main)return;
 const titleNode=main.querySelector("h1");
-const blocks=about?main.querySelectorAll("h1,h2,h3,p,li"):main.querySelectorAll(".page-hero h1,.page-hero .lead,#article h2,#article h3,#article h4,#article p,#article li,#article blockquote,#article th,#article td,#article figcaption");
+const blocks=about?main.querySelectorAll("h1,h2,h3,p,li"):heroPage?main.querySelectorAll(".mag-hero h1,.mag-hero .mag-lead,.mp-hero h1,.mp-hero > .wrap > p:not(.da-label),.page-hero h1,.page-hero .lead"):main.querySelectorAll(".page-hero h1,.page-hero .lead,#article h2,#article h3,#article h4,#article p,#article li,#article blockquote,#article th,#article td,#article figcaption");
 const fields=[];
 const visited=new Set();
 for(const block of blocks){
@@ -137,7 +143,13 @@ for(const block of blocks){
   const node=walker.currentNode;
   if(visited.has(node)||!node.data.trim()||node.parentElement.closest("script,style,pre,code,button,textarea"))continue;
   visited.add(node);
-  fields.push({node,original:node.data,block,span:null});
+  let original=node.data;
+  if(heroPage){
+   original=original.replace(/\s+/g," ").trim();
+   if(!original)continue;
+   node.data=original;
+  }
+  fields.push({node,original,block,span:null});
  }
 }
 let documentCopy=null;
@@ -147,11 +159,12 @@ try{
   const field=fields[index];
   if(field&&field.original===value.from)field.node.data=value.to;
  }
- if(documentCopy.title)document.title=documentCopy.title+" | 뜰랩";
+ if(documentCopy.title&&!heroPage)document.title=documentCopy.title+" | 뜰랩";
 }catch{}
 const client=await admin;
 if(!client||!documentCopy||!fields.length)return;
-const {bar,action,cancel,status}=makeBar(about?"소개 수정":"이 글 수정");
+const editLabel=about?"소개 수정":heroPage?"안내 문구 수정":"이 글 수정";
+const {bar,action,cancel,status}=makeBar(editLabel);
 main.before(bar);
 let editing=false;
 const initial=()=>fields.forEach(field=>{
@@ -195,13 +208,13 @@ action.onclick=async()=>{
    if(changes[index]?.from===field.original)field.node.data=changes[index].to;
    else field.node.data=field.original;
   });
-  initial();editing=false;cancel.hidden=true;action.textContent=about?"소개 수정":"이 글 수정";
-  document.title=title+" | 뜰랩";status.textContent="저장했습니다.";
+  initial();editing=false;cancel.hidden=true;action.textContent=editLabel;
+  if(!heroPage)document.title=title+" | 뜰랩";status.textContent="저장했습니다.";
  }catch(error){status.textContent=failure(error);}
  finally{action.disabled=cancel.disabled=false;}
 };
 cancel.onclick=()=>{
- initial();editing=false;cancel.hidden=true;action.textContent=about?"소개 수정":"이 글 수정";status.textContent="변경을 취소했습니다.";action.focus();
+ initial();editing=false;cancel.hidden=true;action.textContent=editLabel;status.textContent="변경을 취소했습니다.";action.focus();
 };
 startFromLink(action);
 })().catch(()=>{});

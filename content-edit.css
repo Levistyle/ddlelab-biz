@@ -1,6 +1,8 @@
-.content-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1100px;margin:14px auto;padding:0 18px}
+.content-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:min(1160px,100% - 48px);margin:14px auto;padding:8px 12px;background:#eef4f0;border:1px solid #c3d5cb;border-radius:10px}
 .content-tools [role=status]{font-size:.9rem;color:#315348}
+.content-tools [role=status]:empty{display:none}
 .content-tools .content-cancel[hidden]{display:none}
+@media(max-width:560px){.content-tools{width:calc(100% - 28px);gap:8px}}
 .content-fragment[contenteditable]{
   color:#172c24;
   background:#f3ecd2;
