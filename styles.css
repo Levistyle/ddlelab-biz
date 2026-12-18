@@ -2331,6 +2331,71 @@ ol.article-list li { padding-left: 30px; }
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- 키워드 검색 ---------- */
+.mag-search {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 460px;
+  min-width: 0;
+}
+.mag-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  pointer-events: none;
+}
+.mag-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 46px 0 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+.mag-search-input::placeholder { color: var(--muted); opacity: 1; }
+.mag-search-input:hover { border-color: var(--accent-soft-2); }
+.mag-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(20, 104, 74, 0.14);
+}
+.mag-search-input::-webkit-search-cancel-button,
+.mag-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.mag-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.mag-search-clear:hover { background: var(--accent); color: #fff; }
+.mag-search-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mag-search-clear[hidden] { display: none; }
+.mag-filter { order: 3; flex: 1 1 100%; min-width: 0; }
+
 /* ---------- 피처드 ---------- */
 .mag-featured-wrap { padding: 40px 0 8px; }
 .mag-feature {
@@ -2482,10 +2547,10 @@ ol.article-list li { padding-left: 30px; }
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
-.mag-tag[data-cat="smallbiz"] { background: #eef2e6; color: #55631f; }
-.mag-tag[data-cat="portfolio"] { background: #eceaf4; color: #453a75; }
-.mag-tag[data-cat="dart"] { background: var(--accent-soft); color: var(--accent-strong); }
-.mag-tag[data-cat="marketing"] { background: #fbf7ec; color: #8a6a2f; }
+.mag-tag[data-cat="mentoring"] { background: var(--accent-soft); color: var(--accent-strong); }
+.mag-tag[data-cat="perspective"] { background: #eceaf4; color: #453a75; }
+.mag-tag[data-cat="ai-guide"] { background: #fbf7ec; color: #8a6a2f; }
+.mag-tag[data-cat="guide"] { background: #eef2e6; color: #55631f; }
 .mag-read-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .mag-card h3 {
   font-size: 17px;
@@ -3054,6 +3119,8 @@ ol.article-list li { padding-left: 30px; }
   .mag-lead { font-size: 15.5px; }
   .mag-stats { gap: 6px 16px; font-size: 12.5px; }
   .mag-controls { padding-top: 20px; }
+  .mag-search { flex: 1 1 100%; max-width: none; }
+  .mag-search-input { height: 44px; font-size: 14px; }
   .mag-featured-wrap { padding-top: 26px; }
   .mag-feature-body { padding: 24px 20px 22px; }
   .mag-feature-aside { padding: 22px 20px; gap: 16px; }

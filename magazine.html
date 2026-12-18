@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>뜰랩(ddlelab) 매거진 | 소상공인 실무 · 취준생 포트폴리오 · 기업 분석 · AI 활용 아티클</title>
-  <meta name="description" content="가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석, AI 활용 가이드 아티클을 발행일·읽는 시간과 함께 모았습니다.">
+  <title>뜰랩(ddlelab) 매거진 | 데이터 분석 멘토링 · 데이터 분석가의 시선 · AI 실전 가이드</title>
+  <meta name="description" content="가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 데이터 분석 멘토링, 데이터 분석가의 시선, AI 실전 가이드, 실전 가이드 시리즈 아티클을 발행일·읽는 시간과 함께 모았습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://resource.stibee.com" crossorigin>
   <!-- 스티비 구독 폼 기본 스타일 (아래 styles.css에서 뜰랩(ddlelab) 톤으로 덮어씁니다) -->
   <link rel="stylesheet" href="https://resource.stibee.com/subscribe/stb_subscribe_form_style.css">
-  <link rel="stylesheet" href="styles.css?v=20261217c">
+  <link rel="stylesheet" href="styles.css?v=20261218a">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -59,7 +59,7 @@
       "@id": "https://ddlelab.com/magazine.html#page",
       "url": "https://ddlelab.com/magazine.html",
       "name": "뜰랩(ddlelab) 매거진",
-      "description": "소상공인 실무, 취준생 포트폴리오, 기업 분석(DART), AI 활용 아티클을 모은 웹 매거진.",
+      "description": "데이터 분석 멘토링, 데이터 분석가의 시선, AI 실전 가이드, 실전 가이드 아티클을 모은 웹 매거진.",
       "inLanguage": "ko",
       "isPartOf": {
         "@id": "https://ddlelab.com/#website",
@@ -197,7 +197,7 @@
         <h1 class="mag-title">데이터로 읽는<br>가게와 일의 구조</h1>
         <p class="mag-lead">
           매출표 한 장, 지원 회사의 사업보고서 한 부. 숫자가 이미 있는데 어디서부터 봐야 할지 몰라 멈추는 지점을
-          글로 정리합니다. 소상공인 실무, 취준생·이직자 포트폴리오, 기업 분석 세 갈래로 나눠 올립니다.
+          글로 정리합니다. 데이터 분석 멘토링, 데이터 분석가의 시선, AI 실전 가이드, 실전 가이드 네 갈래로 나눠 올립니다.
         </p>
         <ul class="mag-stats">
           <li>아티클 <b>17편</b></li>
@@ -207,28 +207,30 @@
         </ul>
 
         <div class="mag-controls">
-          <div class="chips mag-filter" id="mag-filter" role="group" aria-label="카테고리 필터">
+          <div class="mag-search" role="search">
+            <label class="sr-only" for="mag-search">매거진 키워드 검색</label>
+            <svg class="mag-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+            <input type="search" id="mag-search" class="mag-search-input" placeholder="제목·내용 키워드 검색 (예: 포트폴리오, DART, 리뷰)" aria-label="매거진 키워드 검색" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="mag-search-clear" id="mag-search-clear" aria-label="검색어 지우기" hidden><span aria-hidden="true">×</span></button>
+          </div>
+          <p class="mag-count" id="mag-count" aria-live="polite">전체 17편</p>
+          <div class="chips mag-filter" id="mag-filter" role="group" aria-label="시리즈 필터">
             <button type="button" class="chip" data-filter="all" aria-pressed="true">
               전체 <span class="mag-filter-count">17</span>
             </button>
-            <button type="button" class="chip" data-filter="smallbiz" aria-pressed="false">
-              소상공인 실무 <span class="mag-filter-count">3</span>
+            <button type="button" class="chip" data-filter="mentoring" aria-pressed="false">
+              데이터 분석 멘토링 <span class="mag-filter-count">9</span>
             </button>
-            <button type="button" class="chip" data-filter="portfolio" aria-pressed="false">
-              취준생 · 포트폴리오 <span class="mag-filter-count">4</span>
+            <button type="button" class="chip" data-filter="perspective" aria-pressed="false">
+              데이터 분석가의 시선 <span class="mag-filter-count">5</span>
             </button>
-            <button type="button" class="chip" data-filter="dart" aria-pressed="false">
-              기업 분석 · DART <span class="mag-filter-count">1</span>
+            <button type="button" class="chip" data-filter="ai-guide" aria-pressed="false">
+              AI 실전 가이드 <span class="mag-filter-count">1</span>
             </button>
-            <button type="button" class="chip" data-filter="marketing" aria-pressed="false">
-              데이터 분석 · 마케팅 <span class="mag-filter-count">8</span>
-            </button>
-            
-            <button type="button" class="chip" data-filter="ai" aria-pressed="false">
-              AI 활용 · 가이드 <span class="mag-filter-count">1</span>
+            <button type="button" class="chip" data-filter="guide" aria-pressed="false">
+              실전 가이드 <span class="mag-filter-count">2</span>
             </button>
           </div>
-          <p class="mag-count" id="mag-count" aria-live="polite">전체 19편</p>
         </div>
       </div>
     </section><section class="publication-panel" id="publication-editor" aria-labelledby="publication-title" hidden><div class="wrap"><h2 id="publication-title">매거진 글쓰기</h2><form><label>제목<input name="title" maxlength="160" required></label><label>본문<textarea name="body" rows="11" maxlength="20000" required></textarea></label><div class="da-actions"><button type="submit" class="btn btn-primary">공개하기</button> <button type="button" class="btn btn-outline" data-cancel>닫기</button></div><p role="status" aria-live="polite"></p></form></div></section><section class="da-section publication-list" aria-labelledby="publication-list-title" hidden><div class="da-wrap"><h2 id="publication-list-title">새로 발행한 글</h2><p class="publication-list-status" role="status" data-empty=""></p><div class="da-grid"></div></div></section>
@@ -250,7 +252,7 @@
             <p class="mag-meta">
               <span>2026.12.08</span>
               <span>읽는 시간 약 11분</span>
-              <span>기업 분석 · DART</span>
+              <span>데이터 분석 멘토링</span>
             </p>
             <a class="mag-more" href="magazine/dart-financial-analysis.html">아티클 읽기 <span aria-hidden="true">→</span></a>
           </div>
@@ -276,14 +278,14 @@
       <div class="wrap">
         <div class="mag-list-head">
           <h2>아티클</h2>
-          <p class="mag-count">카테고리를 눌러 골라 보세요</p>
+          <p class="mag-count">시리즈를 고르거나 키워드로 찾아보세요</p>
         </div>
 
         <div class="mag-grid" id="mag-grid">
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="perspective">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 11분</span>
             </div>
             <h3><a href="magazine/chatgpt-ads-context-hints-strategy.html"><span class="mag-series-inline">[데이터 분석가의 시선]</span>챗GPT 광고 '컨텍스트 힌트', 키워드 대신 고객 맥락을 읽어야 하는 이유</a></h3>
@@ -296,9 +298,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="portfolio">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="portfolio">취준생 · 포트폴리오</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 12분</span>
             </div>
             <h3><a href="magazine/portfolio-problem-impact.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a></h3>
@@ -311,9 +313,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="portfolio">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="portfolio">취준생 · 포트폴리오</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 12분</span>
             </div>
             <h3><a href="magazine/ecommerce-portfolio-analysis-topics.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?</a></h3>
@@ -326,9 +328,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 10분</span>
             </div>
             <h3><a href="magazine/data-analysis-learning-steps.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</a></h3>
@@ -341,9 +343,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="perspective">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 15분</span>
             </div>
             <h3><a href="magazine/naver-vibe-shutdown-strategy.html"><span class="mag-series-inline">[데이터 분석가의 시선]</span>네이버 바이브 서비스 종료, 8년 만에 접고 스포티파이 손잡은 이유</a></h3>
@@ -357,9 +359,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 14분</span>
             </div>
             <h3><a href="magazine/chatgpt-data-analysis-prompts.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</a></h3>
@@ -372,9 +374,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 13분</span>
             </div>
             <h3><a href="magazine/sales-drop-which-data.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>매출이 갑자기 줄었을 때, 제일 먼저 열어볼 데이터 6가지</a></h3>
@@ -387,9 +389,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="portfolio">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="portfolio">취준생 · 포트폴리오</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 12분</span>
             </div>
             <h3><a href="magazine/analysis-vs-report-order.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>분석한 순서대로 보고서 쓰면 안 읽히는 이유 (결론부터 쓰는 법)</a></h3>
@@ -402,9 +404,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="perspective">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 15분</span>
             </div>
             <h3><a href="magazine/koreanair-asiana-mileage-strategy.html"><span class="mag-series-inline">[데이터 분석가의 시선]</span>대한항공 아시아나 마일리지 합병, 왜 1:0.82로 줄었을까?</a></h3>
@@ -418,9 +420,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="perspective">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 14분</span>
             </div>
             <h3><a href="magazine/tripcom-ota-bundle-strategy.html"><span class="mag-series-inline">[데이터 분석가의 시선]</span>트립닷컴은 왜 항공권·호텔 같이 예약하라고 할까?</a></h3>
@@ -434,9 +436,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="marketing">
+          <article class="mag-card" data-cat="perspective">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="marketing">데이터 분석 · 마케팅</span>
+              <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 12분</span>
             </div>
             <h3><a href="magazine/nintendo-holiday-funnel-analysis.html"><span class="mag-series-inline">[데이터 분석가의 시선]</span>롯데하이마트 닌텐도 특가, 진짜 2만 원대 게임은 몇 개일까?</a></h3>
@@ -450,9 +452,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="ai">
+          <article class="mag-card" data-cat="ai-guide">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="ai">AI 활용 · 가이드</span>
+              <span class="mag-tag" data-cat="ai-guide">AI 실전 가이드</span>
               <span class="mag-read-time">약 15분</span>
             </div>
             <h3><a href="magazine/pickle-ai-guide.html"><span class="mag-series-inline">[AI 실전 가이드]</span>피클(Pickle) AI 비서, 질문 대신 일 통째로 맡기는 15가지 방법</a></h3>
@@ -466,9 +468,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="smallbiz">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="smallbiz">소상공인 실무</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 13분</span>
             </div>
             <h3><a href="magazine/store-sales-drop-diagnosis.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>가게 매출 빠졌을 때 광고부터 켜면 손해 보는 이유 (3가지 체크)</a></h3>
@@ -482,9 +484,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="dart">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="dart">기업 분석 · DART</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 11분</span>
             </div>
             <h3><a href="magazine/dart-financial-analysis.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>지원 회사 재무제표, DART 사업보고서로 5분 만에 읽는 법</a></h3>
@@ -498,9 +500,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="portfolio">
+          <article class="mag-card" data-cat="mentoring">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="portfolio">취준생 · 포트폴리오</span>
+              <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 10분</span>
             </div>
             <h3><a href="magazine/portfolio-3-criteria.html"><span class="mag-series-inline">[데이터 분석 멘토링]</span>차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a></h3>
@@ -514,9 +516,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="smallbiz">
+          <article class="mag-card" data-cat="guide">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="smallbiz">소상공인 실무</span>
+              <span class="mag-tag" data-cat="guide">실전 가이드</span>
               <span class="mag-read-time">약 10분</span>
             </div>
             <h3><a href="guides/smartstore-conversion-review-guide.html">방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</a></h3>
@@ -530,9 +532,9 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="smallbiz">
+          <article class="mag-card" data-cat="guide">
             <div class="mag-card-top">
-              <span class="mag-tag" data-cat="smallbiz">소상공인 실무</span>
+              <span class="mag-tag" data-cat="guide">실전 가이드</span>
               <span class="mag-read-time">약 9분</span>
             </div>
             <h3><a href="guides/restaurant-cafe-review-profit.html">배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면 — 채널별 실마진과 별점 3~4점 리뷰 분석</a></h3>
@@ -551,7 +553,7 @@
           
         </div>
 
-        <p class="mag-empty" id="mag-empty" hidden>이 카테고리의 아티클은 준비 중입니다. 다른 카테고리를 눌러 보세요.</p>
+        <p class="mag-empty" id="mag-empty" hidden>조건에 맞는 아티클이 없습니다. 다른 시리즈를 누르거나 검색어를 바꿔 보세요.</p>
 
         <div class="mag-teaser">
           <div>
@@ -727,7 +729,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="magazine.js?v=publications1"></script>
+  <script src="magazine.js?v=20261218a"></script>
   <script type="text/javascript" src="https://resource.stibee.com/subscribe/stb_subscribe_form.js"></script>
   <script src="nav.js?v=menu-data1" defer></script>
   <!-- Cloudflare Web Analytics -->
