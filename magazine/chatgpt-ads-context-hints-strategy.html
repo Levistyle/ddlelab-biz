@@ -223,6 +223,26 @@
   .callout ul li{position:relative;padding-left:14px;margin:4px 0}
   .callout ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#8a6a1a}
   @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}}
+  /* 12월 베타 테스트 신청 카드 */
+  .beta-offer{margin:44px 0 28px;padding:30px 30px 24px;border:1px solid #b8d6c6;border-radius:var(--radius-lg);background:linear-gradient(180deg,#f1faf5 0%,#ffffff 70%);box-shadow:var(--shadow-sm)}
+  .beta-offer-eyebrow{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:.02em}
+  .beta-offer h2{margin:0 0 12px;font-size:clamp(20px,2.4vw,25px);line-height:1.42;letter-spacing:-.02em;color:var(--accent-strong)}
+  .beta-offer-lead{margin:0 0 20px;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+  .beta-offer-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}
+  .beta-offer-list li{margin:0;padding:16px 15px 15px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+  .beta-offer-list b{display:block;margin-bottom:5px;font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:var(--accent-strong)}
+  .beta-offer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 14px}
+  .beta-offer-btn{flex-shrink:0}
+  .beta-offer-link{font-size:13.5px;font-weight:700;color:var(--accent-strong);border-bottom:1px solid rgba(13,76,54,.3);padding-bottom:1px}
+  .beta-offer-link:hover{border-bottom-color:var(--accent-strong)}
+  .beta-offer-note{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+  @media(max-width:760px){
+    .beta-offer{margin:36px 0 24px;padding:22px 18px 20px}
+    .beta-offer-list{grid-template-columns:1fr;gap:9px}
+    .beta-offer-actions{flex-direction:column;align-items:stretch;gap:12px}
+    .beta-offer-btn{width:100%}
+    .beta-offer-link{text-align:center;border-bottom:none;padding:2px 0}
+  }
 </style>
 </head>
 <body class="guide-page">
@@ -601,14 +621,21 @@
             </details>
           </div>
 
-          <div class="article-cta">
-            <div>
-              <p class="eyebrow">다음 단계</p>
-              <h3>우리 고객 리뷰에서 의도 세그먼트부터 뽑고 싶다면</h3>
-              <p>리뷰·CS 문의·상담 원문을 의도별로 나누고 컨텍스트 힌트 문장으로 바꾸는 일을 함께 정리합니다.</p>
+          <section class="beta-offer" id="review-intent-beta" aria-labelledby="review-intent-beta-title">
+            <p class="beta-offer-eyebrow">12월 베타 테스트 · 사전 신청</p>
+            <h2 id="review-intent-beta-title">우리 매장·쇼핑몰 리뷰 데이터,<br>의도별로 쪼개서 광고 문장 만들어 드립니다</h2>
+            <p class="beta-offer-lead">리뷰·CS 문의 원문 100~500건을 기준으로, 고객이 어떤 상황에서 어떤 의도로 제품을 찾았는지 세그먼트로 나누고 ChatGPT Ads용 컨텍스트 힌트와 상세페이지 개선 문구를 리포트 한 부로 정리해 드립니다.</p>
+            <ul class="beta-offer-list">
+              <li><b>고객 의도 세그먼트 요약표</b>리뷰·CS 원문을 '고객 상황 + 해결하려는 문제' 기준으로 5~8개 세그먼트로 묶고, 세그먼트마다 근거 원문 2~3개를 붙입니다.</li>
+              <li><b>ChatGPT Ads 컨텍스트 힌트 문장</b>세그먼트·광고 그룹별로 What(제품)·Who(고객)·When(상황)이 담긴 자연어 힌트 문장과 입찰 우선순위를 제안합니다.</li>
+              <li><b>상세페이지·광고 문구 개선 포인트</b>세그먼트별 랜딩 메시지 한 줄과 상세페이지에서 먼저 보완할 곳을 짚어 드립니다.</li>
+            </ul>
+            <div class="beta-offer-actions">
+              <a class="btn btn-primary beta-offer-btn" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener" data-review-intent-cta="kakao">카카오톡으로 베타 테스트 신청</a>
+              <a class="beta-offer-link" href="../contact.html" data-review-intent-cta="contact">문의 페이지에서 이메일·채널 확인 <span aria-hidden="true">→</span></a>
             </div>
-            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
-          </div>
+            <p class="beta-offer-note">12월 한정 베타 테스트입니다. 접수해 주시면 리뷰 건수와 형태를 확인한 뒤 진행 범위·일정·비용을 안내드립니다. 리뷰 원문에서 고객 이름·연락처는 빼고 보내주세요. 상품명과 스토어 링크만 먼저 보내셔도 됩니다.</p>
+          </section>
 
           <a class="mag-banner" href="../portfolio.html#diagnose">
             <span class="mag-banner-body">
@@ -746,6 +773,22 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script>
+    (function () {
+      var cta = document.querySelectorAll("[data-review-intent-cta]");
+      for (var i = 0; i < cta.length; i++) {
+        cta[i].addEventListener("click", function () {
+          if (typeof window.gtag !== "function") return;
+          window.gtag("event", "review_intent_report_cta_click", {
+            page_path: location.pathname,
+            cta_type: this.getAttribute("data-review-intent-cta") || "",
+            link_text: (this.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60),
+            section: "review_intent_beta"
+          });
+        });
+      }
+    })();
+  </script>
   <script src="../magazine.js"></script>
   <script src="../nav.js" defer></script>
   <script src="../comments.js?v=20261217" defer></script>
