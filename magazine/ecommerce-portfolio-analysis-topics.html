@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이커머스 데이터 분석 포트폴리오, 장보기 쇼핑몰 예시 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="이커머스라고 다 같은 이커머스가 아닙니다. 종합쇼핑몰·장보기 쇼핑몰·특정 품목몰·배달 전문몰은 소비자의 목적이 달라 측정 항목과 분석 관점도 달라집니다. 장보기 이커머스 가상 기업을 예시로 자사 몰 유입·확대 구매·충성층 확보라는 성장 과제를 로그와 리뷰 텍스트로 확인하는 분석 설계, 실행 제안, 추가 분석 주제 3가지와 복붙 프롬프트를 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?">
+  <meta property="og:description" content="쿠팡·컬리·무신사·배민은 데이터 구조가 비슷해도 소비자의 목적이 다릅니다. 장보기 이커머스 가상 기업으로 분석 주제를 찾는 연습.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html">
+  <meta property="og:image" content="https://ddlelab.com/images/ecommerce-portfolio-analysis-topics-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="이커머스 데이터 분석 포트폴리오, 다 같은 이커머스가 아니다 | 장보기 쇼핑몰 성장 과제 3가지 · 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta property="article:section" content="취준생 · 포트폴리오">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?">
+  <meta name="twitter:description" content="RFM·리텐션·퍼널 기법에만 몰두하면 남들과 차별화가 안 됩니다. 장보기 이커머스 예시로 로그와 리뷰 텍스트를 함께 읽는 순서.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/ecommerce-portfolio-analysis-topics-og.png">
+  <meta name="twitter:image:alt" content="이커머스 데이터 분석 포트폴리오, 다 같은 이커머스가 아니다 | 장보기 쇼핑몰 성장 과제 3가지 · 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html#article",
+      "headline": "[데이터 분석 멘토링] 이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?",
+      "description": "이커머스 포트폴리오가 다 비슷해 보이는 이유는 분석 기법이 같아서가 아니라 산업 맥락이 빠져 있기 때문입니다. 종합쇼핑몰·장보기 쇼핑몰·특정 품목몰·배달 전문몰의 차이를 짚고, 장보기 이커머스 가상 기업의 상황에서 성장 과제 세 가지를 뽑은 뒤 고객 행동 로그와 리뷰·검색 문의 텍스트로 원인을 확인하는 분석 설계, 실행 제안, 추가 분석 주제 3가지, 복붙 프롬프트와 FAQ를 담았습니다.",
+      "datePublished": "2026-12-18T11:00:00+09:00",
+      "dateModified": "2026-12-18T11:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "취준생 · 포트폴리오",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "이커머스 데이터 분석",
+        "데이터 분석 포트폴리오",
+        "장보기 쇼핑몰 분석",
+        "자사 몰 유입 분석",
+        "고객 행동 로그",
+        "리뷰 텍스트 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/ecommerce-portfolio-analysis-topics-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?",
+          "item": "https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이커머스 포트폴리오 주제는 무엇부터 잡아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "분석 기법을 먼저 고르지 말고 그 기업이 지금 겪는 문제부터 적습니다. 장보기 쇼핑몰이라면 신선식품 이후 일반 상품으로 확대 구매가 안 되는 문제, 외부 플랫폼 고객이 자사 몰로 오지 않는 문제, 충성 고객층이 얇은 문제처럼 기업이 실제로 고민하는 지점에서 출발하면 분석 주제가 자연스럽게 나옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "RFM·리텐션·퍼널 분석을 넣으면 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "넣어도 됩니다. 다만 기법에만 몰두하면 현실과 동떨어진 데이터 분석이 되고 남들과 차별화가 되지 않습니다. 같은 RFM 분석이라도 왜 이 산업에서 그 기법이 필요한지, 이 기업의 어떤 측정 항목과 연결되는지를 먼저 설명할 수 있어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실제 기업 데이터가 없어도 연습할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 가상의 기업 환경을 정하고 그 기업이 중요하게 보는 측정 항목을 먼저 정한 뒤, 어떤 데이터가 쌓일지 상상해보는 것부터 연습이 됩니다. 뜰랩의 실무 보고서 사례 1호처럼 가상 기업 데이터를 공개한 연습용 자료를 쓰면 분석 결과와 실행 제안까지 끝까지 만들어 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "장보기 쇼핑몰이 아니어도 같은 방법을 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 순서로 쓸 수 있습니다. 산업 환경과 기업이 추구하는 방향을 먼저 정리하고, 거기서 성장 과제를 뽑고, 그 과제를 확인할 데이터와 지표를 정합니다. 종합쇼핑몰, 특정 품목 쇼핑몰, 배달 전문몰 모두 방문 목적과 행동 형태가 다르므로 측정 항목과 분석 관점도 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리뷰와 검색 문의 텍스트는 어떻게 분석하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고객이 남긴 리뷰와 검색 문의에서 반복되는 표현을 키워드로 뽑아, 로그에서 발견한 이탈 구간과 맞춰 봅니다. 예를 들어 가격 비교 단계에서 이탈이 많다면 리뷰와 문의에서 가격, 배송, 상품 다양성 같은 표현이 얼마나 반복되는지 확인해 실제 이유를 좁힙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI에게 분석 주제를 물어봐도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 다만 산업과 기업 상황, 지금 고민, 판매 채널을 먼저 적어 주어야 쓸 만한 질문이 나옵니다. AI가 뽑은 주제는 초안이므로 우리가 실제로 볼 수 있는 데이터인지, 그 지표가 무엇까지 설명하는지 다시 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "면접에서 이 프로젝트를 어떻게 설명하면 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "문제, 데이터, 실행 세 문장으로 정리해 두면 좋습니다. 이 산업과 기업이 지금 겪는 문제가 무엇이었고, 그래서 어떤 데이터로 무엇을 확인했고, 그래서 무엇을 바꾸자고 제안했는지 순서로 말하면 됩니다. 기법 이름보다 이 연결이 기억에 남습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>취준생 · 포트폴리오</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 산업별 분석 감각 키우기 1편</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 이커머스 데이터 분석 포트폴리오,<br>왜 다 똑같아 보일까?</h1>
+            <p class="lead">
+              데이터 분석 직무 포트폴리오에는 '이커머스 관련 분석 프로젝트'가 거의 빠지지 않습니다.
+              그런데 이커머스라고 다 같은 이커머스가 아닙니다. 쿠팡, G마켓 같은 종합쇼핑몰이 있고,
+              이마트, 컬리 같은 장보기 쇼핑몰이 있고, 무신사, 에이블리 같은 특정 품목 쇼핑몰도 있고,
+              배달의민족, 쿠팡잇츠 같은 배달 전문몰도 있죠.
+              <strong>데이터 구조는 비슷해도 소비자의 목적과 행동이 다르면 기업이 중요하게 보는 측정 항목도, 분석 관점도 달라집니다.</strong>
+              이 글은 장보기 이커머스라는 가상의 기업 환경을 놓고 분석 주제를 찾는 연습을 해봅니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.18</span>
+              <span>읽는 시간 약 12분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">이커머스 데이터 분석이 왜 다 비슷해 보일까</a></li>
+              <li><a href="#types">유형마다 무엇이 달라지나</a></li>
+              <li><a href="#case">장보기 쇼핑몰은 어떤 상황인가</a></li>
+              <li><a href="#tasks">성장 과제 세 가지</a></li>
+              <li><a href="#data">로그와 텍스트, 무엇을 보나</a></li>
+              <li><a href="#analysis">분석은 어떤 순서로 설계하나</a></li>
+              <li><a href="#action">실행 제안과 A/B 테스트</a></li>
+              <li><a href="#topics">추가로 볼 분석 주제 3가지</a></li>
+              <li><a href="#portfolio">포트폴리오에서는 무엇이 달라지나</a></li>
+              <li><a href="#prompt">산업 상황으로 주제 뽑는 프롬프트</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>이커머스 포트폴리오가 다 비슷해 보이는 이유는 기법이 같아서가 아니라 산업 맥락이 빠져 있기 때문입니다.</strong> 종합쇼핑몰, 장보기 쇼핑몰, 특정 품목 쇼핑몰, 배달 전문몰은 데이터 구조가 유사해도 방문하는 소비자의 목적과 의도, 행동 형태가 제각각입니다.</li>
+              <li><strong>기업이 추구하는 가치와 전략 방향이 다르면 분석 관점도 달라집니다.</strong> RFM 분석, 리텐션 분석, 퍼널 분석 같은 기법에만 몰두하면 현실과 동떨어진 분석이 되고, 남들과 차별화가 되지 않습니다.</li>
+              <li><strong>장보기 쇼핑몰은 신선식품 중심의 반복 구매가 강점이지만, 세 가지 성장 과제를 동시에 안고 있습니다.</strong> 일반 상품으로의 확대 구매, 외부 플랫폼 고객의 자사 몰 유입, 확고한 충성층 확보입니다.</li>
+              <li><strong>고객 행동 로그로 흐름을 보고 리뷰·검색 문의 텍스트로 마음을 읽습니다.</strong> 어디서 이탈하는지는 로그가, 왜 떠나는지는 텍스트가 알려줍니다. 이렇게 도출한 원인을 실행 제안과 A/B 테스트로 연결하면 포트폴리오가 훨씬 설득력 있게 완성됩니다.</li>
+            </ul>
+            <p class="key-note">원문의 본문과 문장 흐름은 그대로 살렸고, 유형별 비교표·성장 과제 카드·분석 단계 표·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다. 글에 나오는 기업 환경은 분석 주제를 찾는 연습을 위한 가상 예시입니다.</p>
+          </div>
+
+          <h2 id="why">이커머스 데이터 분석, 왜 다 비슷해 보일까?</h2>
+          <p class="answer-lead">데이터 분석 직무 포트폴리오에 <strong>"이커머스 관련 분석 프로젝트"</strong> 많이 넣으시죠? 그런데 이커머스라고 다 같은 이커머스(쇼핑몰)가 아닙니다.</p>
+          <p>쿠팡, G마켓 같은 종합쇼핑몰이 있고, 이마트, 컬리 같은 장보기 쇼핑몰이 있고, 무신사, 에이블리 같은 특정 품목 쇼핑몰도 있습니다. 배달의민족, 쿠팡잇츠 같은 배달 전문몰도 있죠.</p>
+          <p>데이터가 쌓이는 구조나 데이터 종류는 유사할지 몰라도 방문하는 소비자의 목적이나 의도, 행동 형태는 제각각일 겁니다. 그러니 당연히 기업에서 중요하게 생각하는 측정 항목이 다를 수 있겠죠.</p>
+
+          <p class="mag-quote">
+            기업이 추구하는 가치나 전략적 목표와 방향이 다르기 때문에<br>실제로 데이터 분석가가 분석을 할 때도 "분석 관점"이 달라집니다.
+          </p>
+
+          <p>이 점을 간과하고 RFM 분석, 리텐션 분석, 퍼널 분석 등 분석 기법에만 몰두하면 현실과 동떨어진 데이터 분석이 됩니다. 당연히 남들과 차별화가 안 되겠죠.</p>
+
+          <h2 id="types">유형마다 무엇이 달라질까?</h2>
+          <p class="answer-lead">같은 쇼핑몰이라도 <strong>소비자가 들어오는 이유</strong>가 다르면 먼저 보는 숫자가 달라집니다. 원문이 든 네 가지 유형에 분석 관점의 예를 붙여 정리하면 이렇습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>이커머스 유형별로 달라지는 분석 관점 (원문이 든 네 가지 유형에 예를 붙인 정리)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">유형</th>
+                  <th scope="col">소비자가 들어오는 이유 (예)</th>
+                  <th scope="col">먼저 보게 되는 측정 항목 (예)</th>
+                  <th scope="col">분석 질문의 출발점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">종합쇼핑몰<br>(쿠팡, G마켓)</th>
+                  <td>여러 카테고리를 한 번에 둘러보고 비교하려고</td>
+                  <td>검색 후 구매 전환, 카테고리 간 교차 구매, 배송 경험</td>
+                  <td>탐색이 구매로 이어지지 않는 구간은 어디인가</td>
+                </tr>
+                <tr>
+                  <th scope="row">장보기 쇼핑몰<br>(이마트, 컬리)</th>
+                  <td>신선식품·생필품을 주기적으로 채우려고</td>
+                  <td>재구매 주기, 카테고리 확장률, 자사 몰 재방문율</td>
+                  <td>장보기 고객이 일반 상품으로 왜 넘어오지 않는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">특정 품목 쇼핑몰<br>(무신사, 에이블리)</th>
+                  <td>취향에 맞는 상품과 스타일을 찾으려고</td>
+                  <td>상품 조회 대비 구매, 반품률, 리뷰·찜 반응</td>
+                  <td>어떤 고객이 오래 머물고 어떤 고객이 바로 나가는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">배달 전문몰<br>(배달의민족, 쿠팡잇츠)</th>
+                  <td>지금 바로 먹으려고</td>
+                  <td>주문 빈도, 재주문율, 지역·시간대별 주문</td>
+                  <td>한 번 주문한 고객이 다시 주문하지 않는 이유는 무엇인가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p>표의 측정 항목은 원문의 논지를 이해하기 쉽게 붙인 예시입니다. 실제 기업이 쓰는 지표와는 다를 수 있으니, 포트폴리오에서는 내가 정한 기업의 상황에서 다시 골라야 합니다.</p>
+
+          <h2 id="case">장보기 쇼핑몰은 어떤 상황에 놓여 있을까?</h2>
+          <div class="callout">
+            <p class="callout-title">먼저 짚어 둘 것</p>
+            <p>이제부터 나오는 기업 환경은 분석 주제를 찾는 연습을 위한 <strong>가상의 예시</strong>입니다. 특정 기업의 실제 상황이 아닙니다. 원문도 이 점을 강조하고 있습니다(각 기업이 처한 환경은 예시).</p>
+          </div>
+          <p class="answer-lead">장보기 쇼핑몰은 일반 쇼핑몰 대비 <strong>주기적으로 신선식품, 생필품을 구매하려는 소비자의 유입이 많습니다.</strong></p>
+          <p>그런데 자사 쇼핑몰 뿐만 아니라 네이버스토어 등 유통플랫폼에도 입점을 해서 판매를 하고 있어, 자사몰 이용 고객과 외부 플랫폼 이용 고객으로 나뉘어져 있습니다.</p>
+          <p>유통 범위 확대를 위해 다양한 채널에서 판매하고는 있지만, 자사 파워를 가지려면 결국 자사 쇼핑몰로 사람들을 유입시켜야 합니다. (유치)</p>
+          <p>그리고 소비층 확대를 위해, 또 매출 제고를 위해 장보기 품목 이외 가구나 가전, 패션 등 일반 쇼핑 품목으로 확장하고 싶어 합니다.</p>
+
+          <h2 id="tasks">장보기 쇼핑몰의 성장 과제는 무엇일까?</h2>
+          <p class="answer-lead">정리하면 이렇습니다. 장보기 쇼핑몰은 <strong>신선식품 중심의 반복 구매가 강점</strong>이지만, 고객이 생활용품·패션·가전 등 일반 상품으로 자연스럽게 확대되지 않으면 매출 성장에 한계가 생깁니다.</p>
+          <p>또한 네이버스토어 등 외부 플랫폼에서 편리하게 구매하는 고객을 자사 몰로 끌어들이지 못하면, 장보기라는 초기 유입 강점을 제대로 활용하지 못하는 상황이 됩니다.</p>
+          <p>결과적으로 장보기 쇼핑몰 입장에서는 세 가지가 동시에 중요한 성장 과제입니다.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>일반 상품으로 확대 구매</h3>
+              <p>신선식품을 사러 온 고객이 생활용품·가전·패션까지 사게 만들 수 있는가. 반복 구매가 아무리 강해도 여기서 막히면 매출 성장에 한계가 생깁니다.</p>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>외부 플랫폼 고객의 자사 몰 유입</h3>
+              <p>네이버스토어 등 외부 플랫폼에서 편하게 구매하는 고객을 자사 몰로 데려올 수 있는가. 초기 유입 강점을 자사 자산으로 바꾸는 문제입니다.</p>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>확고한 충성층 확보</h3>
+              <p>가격과 편의만 보고 오는 고객이 아니라, 다시 찾아오는 고객을 얼마나 두텁게 만들 수 있는가.</p>
+            </div>
+          </div>
+
+          <h2 id="data">로그와 텍스트, 무엇을 보면 될까?</h2>
+          <p class="answer-lead">고객 행동 로그(세션 경로, 카테고리 이동, 장바구니, 구매 이벤트, 플랫폼 유입 경로 등)와 <strong>상품 리뷰·검색 문의 텍스트</strong>를 중심으로 분석합니다.</p>
+          <p>두 데이터는 답하는 질문이 다릅니다. 로그는 고객이 어디로 움직였는지를 보여주고, 리뷰와 검색 문의는 왜 그렇게 움직였는지를 알려줍니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>이 분석에서 쓰는 두 가지 데이터 (원문의 데이터 항목 정리)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">데이터</th>
+                  <th scope="col">담고 있는 것</th>
+                  <th scope="col">답하는 질문</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">고객 행동 로그</th>
+                  <td>세션 경로, 카테고리 이동, 장바구니, 구매 이벤트, 플랫폼 유입 경로</td>
+                  <td>어디서 머물고 어디서 나가는가. 어떤 고객이 어느 상품군으로 이동하는가.</td>
+                </tr>
+                <tr>
+                  <th scope="row">리뷰·검색 문의 텍스트</th>
+                  <td>상품 리뷰, 검색 문의에 남은 고객의 표현</td>
+                  <td>왜 그 단계에서 떠나는가. 무엇이 불만이고 무엇을 기대하는가.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="analysis">분석은 어떤 순서로 설계할까?</h2>
+          <p class="answer-lead">성장 과제를 정했으면 <strong>그 과제를 확인할 수 있는 순서</strong>로 분석을 설계합니다.</p>
+          <p>① 신규 장보기 고객을 그룹으로 묶어, 신선식품 구매 후 일반 상품 카테고리 이동율과 확대 구매율을 시간대·상품군·유입 경로별로 살펴봅니다.</p>
+          <p>② 동시에 네이버스토어 등 외부에서 유입된 고객의 자사 몰 재방문율과 구매 전환율을 비교 분석해, 어디서 이탈하거나 머무르는지 구간을 찾아냅니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>분석 설계 다섯 단계 (원문의 ①②와 실행 제안을 순서로 정리)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">단계</th>
+                  <th scope="col">하는 일</th>
+                  <th scope="col">남는 결과물</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">① 고객 그룹 나누기</th>
+                  <td>신규 장보기 고객, 외부 플랫폼 유입 고객처럼 비교할 그룹을 나눕니다.</td>
+                  <td>비교 기준</td>
+                </tr>
+                <tr>
+                  <th scope="row">② 이동과 확대 구매 보기</th>
+                  <td>신선식품 구매 후 일반 상품 카테고리 이동율·확대 구매율을 시간대·상품군·유입 경로별로 봅니다.</td>
+                  <td>카테고리 이동 지표</td>
+                </tr>
+                <tr>
+                  <th scope="row">③ 이탈 구간 찾기</th>
+                  <td>외부 유입 고객의 자사 몰 재방문율·구매 전환율을 비교해 어디서 이탈하거나 머무는지 확인합니다.</td>
+                  <td>이탈 구간</td>
+                </tr>
+                <tr>
+                  <th scope="row">④ 이유 확인하기</th>
+                  <td>이탈 구간 고객의 리뷰와 검색 문의를 키워드 추출로 분석합니다. "가격 메리트 부족", "상품 다양성 부족", "네이버에서 더 편리하다" 같은 실제 이유를 발굴합니다.</td>
+                  <td>원인 문장</td>
+                </tr>
+                <tr>
+                  <th scope="row">⑤ 실행 제안으로 바꾸기</th>
+                  <td>원인에 맞는 제안을 만들고 A/B 테스트로 검증합니다.</td>
+                  <td>실행안과 실험 설계</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>분석 결과, 장보기 후 일반 상품으로 이동하는 고객 중 '생활용품·가전' 카테고리에서 이탈이 높고, 외부 플랫폼 유입 고객은 '가격 비교'나 '리뷰 확인' 단계에서 자사 몰을 떠나는 패턴이 두드러진다면, 해당 고객들의 리뷰와 검색 문의를 키워드 추출로 분석해 "가격 메리트 부족", "상품 다양성 부족", "네이버에서 더 편리하다" 같은 실제 이유를 발굴합니다.</p>
+          <p>이렇게 로그로 행동 흐름을 파악하고 텍스트로 마음을 읽으면, 장보기 고객의 확대 구매 저하와 외부 고객 유입 실패, 충성층 확보 어려움의 핵심 원인을 도출할 수 있습니다.</p>
+
+          <p class="mag-quote">
+            로그로 행동 흐름을 파악하고,<br>텍스트로 마음을 읽습니다.
+          </p>
+
+          <h2 id="action">분석 결과를 실행 제안으로 바꾸면?</h2>
+          <p class="answer-lead">원인이 나왔으면 <strong>바로 실행할 수 있는 제안</strong>으로 옮깁니다. 원문이 든 세 가지 제안입니다.</p>
+          <p><strong>①</strong> 장보기 구매 고객에게 일반 상품(생활용품·가전) 추천 번들 상품과 '첫 확대 구매 시 추가 할인'을 자동 제공합니다.</p>
+          <p><strong>②</strong> 외부 플랫폼 유입 고객 대상으로 '자사 몰 전용 가격 비교 페이지' 강화와 네이버 대비 독점 상품·혜택 강조 푸시 발송을 제안합니다. 단, 이 경우 네이버와 협력 관계도 고려해야 하기 때문에 적절한 줄타기가 중요합니다.</p>
+          <p><strong>③</strong> 카테고리 이동 로그 기반으로 개인화 추천 알고리즘 개선과 옴니채널 연계(오프라인 픽업 + 온라인 일반 상품 제안) 확대를 제안합니다.</p>
+          <p>이 제안들은 A/B 테스트로 바로 검증 가능하며, 마케팅·기획 팀이 데이터로 고객 여정을 개선하는 실무 경험을 쌓는 데도 큰 도움이 됩니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">제안을 쓸 때 함께 적으면 좋은 것</p>
+            <p>이 제안이 <strong>어떤 로그와 어떤 텍스트에서 나왔는지</strong>를 한 줄로 붙여 보세요. 같은 제안이라도 근거가 함께 있으면 읽는 사람이 훨씬 빨리 납득합니다.</p>
+          </div>
+
+          <h2 id="topics">추가로 고려해볼 만한 분석 주제 3가지</h2>
+          <p class="answer-lead">같은 기업 상황에서 <strong>질문을 조금만 비틀면</strong> 다른 분석 주제가 나옵니다. 원문이 든 세 가지입니다.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>추가 분석 주제 세 가지 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">주제</th>
+                  <th scope="col">질문</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">① 확대 구매의 장벽</th>
+                  <td>장보기 고객의 일반 상품 확대 구매를 막는 주요 장벽은 무엇이며, 카테고리 간 추천 전략을 어떻게 세울까?</td>
+                </tr>
+                <tr>
+                  <th scope="row">② 유입 타이밍과 메시지</th>
+                  <td>네이버스토어 등 외부 플랫폼 구매 고객을 자사 몰로 유입하기 위한 최적의 타이밍과 메시지는?</td>
+                </tr>
+                <tr>
+                  <th scope="row">③ 충성층 발굴</th>
+                  <td>장보기 고객 중 충성층으로 성장할 가능성이 높은 그룹을 발굴하고, 이들을 오래 붙잡는 전략은 무엇일까?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="portfolio">포트폴리오에서는 무엇이 달라질까?</h2>
+          <p class="answer-lead">이런 접근으로 <strong>기업이 진짜 고민하는 문제를 먼저 파악하고, 그 문제를 풀기 위한 분석을 설계하는 연습</strong>을 꾸준히 하면 포트폴리오가 훨씬 설득력 있게 완성됩니다.</p>
+          <p>같은 RFM 분석이라도 왜 이 산업에서 RFM이 필요한지, 이 기업의 어떤 측정 항목과 연결되는지를 먼저 설명할 수 있으면 다른 지원서와 달라집니다. 반대로 기법 이름만 나열하면 어느 회사에나 붙일 수 있는 프로젝트처럼 보입니다.</p>
+          <p>그래서 포트폴리오 한 장에는 이 세 문장이 남아 있어야 합니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">포트폴리오에 남길 세 문장</p>
+            <p><strong>① 이 산업과 기업이 지금 겪는 문제 → ② 그래서 어떤 데이터로 무엇을 확인했는지 → ③ 그래서 무엇을 바꾸자고 제안했는지.</strong><br>
+            면접에서도 이 순서로 말하면 기법 설명보다 훨씬 오래 기억에 남습니다.</p>
+          </div>
+
+          <p>포트폴리오가 이미 있다면, 문제와 데이터와 제안이 고르게 들어 있는지 먼저 확인해 보세요. 뜰랩의 무료 진단은 문제 정의, 데이터 설계, 해석의 균형을 항목별로 짚어 줍니다.</p>
+
+          <h2 id="prompt">산업 상황을 넣으면 분석 주제가 나오는 프롬프트</h2>
+          <p class="answer-lead">위 순서를 AI에게 맡겨 볼 수도 있습니다. <strong>산업과 기업 상황, 판매 채널, 지금 고민만 바꿔 넣으면</strong> 분석 질문과 필요한 데이터, 지표, 실행 제안 초안을 한 번에 받습니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>산업 상황 → 분석 주제 5개 프롬프트</h3>
+                <p>기업 상황을 넣으면 질문·데이터 항목·지표·실행 제안을 함께 정리합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-ecommerce-topics">너는 데이터 분석 멘토야.
+아래는 내가 분석 주제를 찾으려는 기업의 상황이야.
+
+[산업·기업 상황]
+- 업종: 장보기 이커머스 (신선식품·생필품을 주기적으로 사는 고객이 많음)
+- 판매 채널: 자사 쇼핑몰 + 네이버스토어 등 외부 유통플랫폼
+- 지금 고민
+  1) 신선식품 고객이 생활용품·가전·패션으로 확대 구매하지 않는다
+  2) 외부 플랫폼 고객이 자사 몰로 오지 않는다
+  3) 다시 찾아오는 충성 고객층이 얇다
+
+[해줄 일]
+1. 위 고민을 데이터로 확인할 수 있는 분석 질문 5개로 바꿔줘.
+2. 질문마다 필요한 데이터 항목(고객 행동 로그, 리뷰·검색 문의 텍스트)과 지표를 정리해줘.
+3. 결과가 나왔다고 가정할 때 실행 제안 3개와 A/B 테스트 설계를 적어줘.
+4. 포트폴리오용으로 문제 → 데이터 → 실행 세 문장 요약을 만들어줘.
+
+[출력 형식]
+- 고민별 분석 질문
+- 필요한 데이터 항목 표
+- 지표와 계산 방법
+- 실행 제안과 실험 설계
+- 세 문장 요약
+
+[주의]
+- 실제 데이터가 없다는 전제로 상상해서 정리해줘.
+- 각 제안이 어떤 데이터와 지표에서 나왔는지 근거를 함께 적어줘.
+- RFM, 리텐션, 퍼널 같은 기법은 이름만 쓰지 말고 이 산업에서 왜 필요한지 한 줄로 설명해줘.</pre>
+              <div class="prompt-byline">
+                <span>우리 기업 상황을 바꿔 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-ecommerce-topics">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 정리한 질문과 항목은 초안입니다. 우리가 실제로 볼 수 있는 데이터인지,
+              이 지표가 무엇까지 설명하는지 한 번 더 직접 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="closing">분석 감각은 어디에서 자랄까?</h2>
+          <p class="answer-lead">데이터 분석 주제 찾는 감각을 키우기 위해서는 <strong>꾸준히 해야 내 것으로 만들 수 있습니다.</strong></p>
+          <p>이 글은 산업별 데이터 분석 감각 키우기 시리즈의 1편입니다. 가상의 기업 환경을 놓고 '데이터 분석 주제를 찾는 연습'을 해보는 구성으로 이어집니다.</p>
+          <p>오늘은 관심 있는 산업 하나를 골라, 그 기업이 지금 겪는 문제를 세 줄로 적어 보세요. 그리고 그중 하나를 데이터로 확인할 질문으로 바꿔 보는 것에서 연습이 시작됩니다.</p>
+          <p>다음 2편은 금융 쪽으로 가보겠습니다. 본 내용은 시리즈로 게재될 예정이니 하나씩 따라와 주세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">오늘 10분, 이 세 줄만 해보세요</p>
+            <p><strong>① 관심 산업의 기업 하나 고르기 → ② 그 기업이 겪는 문제 세 줄로 적기 → ③ 문제 하나를 데이터 질문으로 바꾸고 필요한 데이터 항목 세 개 떠올리기.</strong><br>
+            기법을 고르기 전에 이 세 줄이 먼저입니다.</p>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>이커머스 포트폴리오 주제는 무엇부터 잡아야 하나요?</summary>
+              <p>분석 기법을 먼저 고르지 말고 그 기업이 지금 겪는 문제부터 적습니다. 장보기 쇼핑몰이라면 신선식품 이후 일반 상품으로 확대 구매가 안 되는 문제, 외부 플랫폼 고객이 자사 몰로 오지 않는 문제, 충성 고객층이 얇은 문제처럼 기업이 실제로 고민하는 지점에서 출발하면 분석 주제가 자연스럽게 나옵니다.</p>
+            </details>
+            <details class="faq">
+              <summary>RFM·리텐션·퍼널 분석을 넣으면 안 되나요?</summary>
+              <p>넣어도 됩니다. 다만 기법에만 몰두하면 현실과 동떨어진 데이터 분석이 되고 남들과 차별화가 되지 않습니다. 같은 RFM 분석이라도 왜 이 산업에서 그 기법이 필요한지, 이 기업의 어떤 측정 항목과 연결되는지를 먼저 설명할 수 있어야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>실제 기업 데이터가 없어도 연습할 수 있나요?</summary>
+              <p>네. 가상의 기업 환경을 정하고 그 기업이 중요하게 보는 측정 항목을 먼저 정한 뒤, 어떤 데이터가 쌓일지 상상해보는 것부터 연습이 됩니다. 뜰랩의 실무 보고서 사례 1호처럼 가상 기업 데이터를 공개한 연습용 자료를 쓰면 분석 결과와 실행 제안까지 끝까지 만들어 볼 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>장보기 쇼핑몰이 아니어도 같은 방법을 쓸 수 있나요?</summary>
+              <p>같은 순서로 쓸 수 있습니다. 산업 환경과 기업이 추구하는 방향을 먼저 정리하고, 거기서 성장 과제를 뽑고, 그 과제를 확인할 데이터와 지표를 정합니다. 종합쇼핑몰, 특정 품목 쇼핑몰, 배달 전문몰 모두 방문 목적과 행동 형태가 다르므로 측정 항목과 분석 관점도 달라집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>리뷰와 검색 문의 텍스트는 어떻게 분석하나요?</summary>
+              <p>고객이 남긴 리뷰와 검색 문의에서 반복되는 표현을 키워드로 뽑아, 로그에서 발견한 이탈 구간과 맞춰 봅니다. 예를 들어 가격 비교 단계에서 이탈이 많다면 리뷰와 문의에서 가격, 배송, 상품 다양성 같은 표현이 얼마나 반복되는지 확인해 실제 이유를 좁힙니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI에게 분석 주제를 물어봐도 되나요?</summary>
+              <p>됩니다. 다만 산업과 기업 상황, 지금 고민, 판매 채널을 먼저 적어 주어야 쓸 만한 질문이 나옵니다. AI가 뽑은 주제는 초안이므로 우리가 실제로 볼 수 있는 데이터인지, 그 지표가 무엇까지 설명하는지 다시 확인해야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>면접에서 이 프로젝트를 어떻게 설명하면 좋나요?</summary>
+              <p>문제, 데이터, 실행 세 문장으로 정리해 두면 좋습니다. 이 산업과 기업이 지금 겪는 문제가 무엇이었고, 그래서 어떤 데이터로 무엇을 확인했고, 그래서 무엇을 바꾸자고 제안했는지 순서로 말하면 됩니다. 기법 이름보다 이 연결이 기억에 남습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>주제는 잡았는데, 어디가 약한지 모르겠다면</h3>
+              <p>포트폴리오 본문을 붙여넣으면 문제 정의·데이터 설계·해석의 균형을 항목별로 확인하고, 가장 약한 곳의 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>이커머스 프로젝트, 면접관이 볼 때 어디가 약할까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형을 무료로 진단하고, 면접 압박 질문 5개까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례</span>
+                <h3>[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
+                <p>가상 기업의 3개월 데이터를 고객 구성·재구매 코호트·공헌이익으로 다시 본 사례입니다. 이커머스 분석을 끝까지 만들어 볼 연습용 자료로 쓰기 좋습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="data-analysis-learning-steps.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</h3>
+                <p>기업이 겪는 문제를 데이터 질문으로 바꾸고, 필요한 데이터 항목과 지표, 비교 기준을 붙이는 순서를 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="portfolio-3-criteria.html">
+              <div>
+                <span class="chip chip-static">취준생 · 포트폴리오</span>
+                <h3>[데이터 분석 멘토링] 차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</h3>
+                <p>문제 정의·비교 기준·실행 제안을 포트폴리오에서 어떻게 보여줄지 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/ecommerce-portfolio-analysis-topics">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>이커머스 데이터로<br>포트폴리오를 만들고 싶다면</h2>
+          <p>어떤 산업의 어떤 문제를 분석할지부터 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

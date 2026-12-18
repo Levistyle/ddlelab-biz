@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 10:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] 이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?</title>
+      <link>https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/ecommerce-portfolio-analysis-topics.html</guid>
+      <pubDate>Fri, 18 Dec 2026 11:00:00 +0900</pubDate>
+      <category>취준생 · 포트폴리오</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[이커머스 포트폴리오가 다 비슷해 보이는 이유는 분석 기법이 같아서가 아니라 산업 맥락이 빠져 있기 때문입니다. 종합쇼핑몰·장보기 쇼핑몰·특정 품목몰·배달 전문몰은 데이터 구조가 비슷해도 소비자의 목적이 달라 측정 항목과 분석 관점도 달라집니다. 장보기 이커머스 가상 기업을 예시로 일반 상품 확대 구매, 외부 플랫폼 고객의 자사 몰 유입, 확고한 충성층 확보라는 성장 과제 세 가지를 뽑고, 고객 행동 로그로 흐름을 리뷰·검색 문의 텍스트로 이유를 읽어 실행 제안과 A/B 테스트까지 연결하는 순서를 정리했습니다. 추가 분석 주제 3가지, 포트폴리오에 남길 세 문장, 산업 상황을 넣으면 분석 질문과 지표·실행 제안 초안이 나오는 복붙 프롬프트, FAQ 7개를 포함합니다. 글에 나오는 기업 환경은 가상 예시입니다.]]></description>
+    </item>
 
     <item>
       <title>방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</title>
