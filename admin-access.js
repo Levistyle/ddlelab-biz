@@ -191,13 +191,46 @@ if(mode==="stats"){
  };
  const u=await safe();if(!u){go("/login.html");return;}const load=async()=>{const restore=pending($("stats-refresh"),"새로고침 중"),done=loading("회원 통계를 불러오는 중입니다.");$("stats-kpi").textContent="";$("stats-groups").textContent="";$("stats-monthly").textContent="";try{const r=await client.rpc("member_statistics");check(r);renderStats(r.data);$("stats-panel").hidden=false;markAdmin(true);show("관리자 인증 완료");}catch{markAdmin(false);$("stats-panel").hidden=true;show("관리자 권한이 없거나 인증이 만료되었습니다.");}finally{restore();done();}};$("stats-refresh").addEventListener("click",load);await load();if(!$("stats-panel").hidden){try{await editor();}catch{show("통계는 불러왔지만 초안 목록을 불러오지 못했습니다. 새로고침해 주세요.");}}return;}
 if(mode==="login"){
+ const params=new URLSearchParams(location.search);
+ const verificationCode=params.get("code");
+ const authError=params.has("error")||location.hash.startsWith("#error=");
+ if(verificationCode||authError){
+  history.replaceState(null,"",location.pathname);
+  if(verificationCode){
+   const signupAuth=window.supabase.createClient(PROJECT_URL,KEY,{auth:{
+    flowType:"pkce",storage:localStorage,storageKey:"ddlelab-registration-v1",persistSession:true,autoRefreshToken:false,detectSessionInUrl:false
+   }}).auth;
+   const result=await signupAuth.exchangeCodeForSession(verificationCode);
+   if(result.error)show("인증 링크를 확인하지 못했습니다. 가입을 신청한 브라우저에서 다시 열어 주세요.");
+   else{
+    await signupAuth.signOut({scope:"local"});
+    show("이메일 인증이 완료됐습니다. 가입한 이메일과 비밀번호로 로그인해 주세요.");
+   }
+  }else show("인증 링크를 확인하지 못했습니다. 만료된 경우 가입 화면에서 다시 요청해 주세요.");
+ }
+ async function openAccount(user){
+  const role=await client.from("member_roles").select("role").eq("user_id",user.id).maybeSingle();
+  check(role);
+  const admin=role.data?.role==="admin";
+  markAdmin(admin);
+  go(admin?"/member-admin.html":"/mypage.html");
+ }
  if(sessionStorage.getItem("ddlelab-password-updated")==="1"){
   sessionStorage.removeItem("ddlelab-password-updated");
   history.replaceState(null,"",location.pathname);
   await client.auth.signOut({scope:"local"});
   show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
  }
- if(await safe()){go("/member-admin.html");return;}markAdmin(false);setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/member-admin.html");});}
+ const user=await safe();
+ if(user){await openAccount(user);return;}
+ markAdmin(false);
+ setEnabled("login-form",true);
+ bind("login-form",async d=>{
+  const result=await client.auth.signInWithPassword({email:String(d.get("email")).trim(),password:String(d.get("password"))});
+  check(result);
+  await openAccount(result.data.user);
+ });
+}
 if(mode==="reset"){
  const params=new URLSearchParams(location.search);
  const code=params.get("code");
