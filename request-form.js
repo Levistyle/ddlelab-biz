@@ -76,23 +76,24 @@
         return;
       }
 
-      /* Web3Forms는 폼 그대로의 FormData(멀티파트)를 받습니다. 메일에 보일 항목 이름만 읽기 쉬운 라벨로 바꿉니다. */
-      var fd = new FormData(form);
-      fd.delete("성함");
-      fd.delete("연락처");
-      fd.delete("의뢰 분야");
-      fd.delete("보유 데이터");
-      fd.delete("요청 내용");
-      fd.delete("개인정보 동의");
-      fd.set("성함 / 담당자명", name);
-      fd.set("회신받을 연락처", contact);
-      fd.set("의뢰 분야", category);
-      fd.set("보유 데이터 형태 및 규모", (fields.data ? fields.data.value || "" : "").trim() || "(미입력)");
-      fd.set("요청 내용 및 참고 링크", detail);
-      fd.set("개인정보 수집·이용 동의", "동의함");
-      fd.set("subject", "[뜰랩 데이터 분석 의뢰] " + category + " - " + name);
-      if (isEmail(contact)) fd.set("replyto", contact);
-      else fd.delete("replyto");
+      /* Web3Forms는 application/json 본문을 받습니다(멀티파트 FormData는 CORS 응답이 오지 않음). 폼 값을 JSON 객체로 모읍니다. */
+      var payload = {};
+      new FormData(form).forEach(function (value, key) { payload[key] = value; });
+      delete payload["성함"];
+      delete payload["연락처"];
+      delete payload["의뢰 분야"];
+      delete payload["보유 데이터"];
+      delete payload["요청 내용"];
+      delete payload["개인정보 동의"];
+      payload["성함 / 담당자명"] = name;
+      payload["회신받을 연락처"] = contact;
+      payload["의뢰 분야"] = category;
+      payload["보유 데이터 형태 및 규모"] = (fields.data ? fields.data.value || "" : "").trim() || "(미입력)";
+      payload["요청 내용 및 참고 링크"] = detail;
+      payload["개인정보 수집·이용 동의"] = "동의함";
+      payload["subject"] = "[뜰랩 데이터 분석 의뢰] " + category + " - " + name;
+      if (isEmail(contact)) payload["replyto"] = contact;
+      else delete payload["replyto"];
 
       track("analysis_request_submit", {
         page_path: location.pathname,
@@ -115,8 +116,8 @@
 
       fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Accept": "application/json" },
-        body: fd,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
         signal: ctrl ? ctrl.signal : undefined
       })
         .then(function (res) {
