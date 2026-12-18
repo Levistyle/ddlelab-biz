@@ -306,7 +306,7 @@
         <li><b>안전하게</b>고객 이름·연락처·카드 정보는 빼고 보내주세요. 상담 내용은 의뢰 확인과 회신 목적으로만 씁니다.</li>
       </ul>
     </div>
-    <form class="dl-request-form" id="analysis-request-form" action="https://formsubmit.co/0cf5c2aaa634c79c29ad2c50485b5311" method="POST" data-analysis-request novalidate>
+    <form class="dl-request-form" id="analysis-request-form" action="https://api.web3forms.com/submit" method="POST" data-analysis-request novalidate>
       <div class="dl-req-head">
         <p class="dl-req-kicker">무료 접수 · 확인 후 회신</p>
         <h3>데이터 분석 의뢰 창</h3>
@@ -345,12 +345,10 @@
           <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다. 입력한 성함·연락처·의뢰 내용은 의뢰 확인 및 회신 목적에만 사용하고, 다른 목적으로 이용하거나 제3자에게 제공하지 않으며 상담 완료 후 파기합니다.</span>
         </label>
       </div>
-      <div class="dl-req-hp" aria-hidden="true">
-        <label>웹사이트<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-      </div>
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_subject" value="[뜰랩 데이터 분석 의뢰] 데이터 분석 의뢰 창">
+      <input type="checkbox" name="botcheck" class="dl-req-hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="c198c336-e589-4080-b3b6-cd0c37656735">
+      <input type="hidden" name="subject" value="[뜰랩 데이터 분석 의뢰] 데이터 분석 의뢰 창">
+      <input type="hidden" name="from_name" value="뜰랩 데이터 분석 의뢰">
       <div class="dl-req-actions">
         <button type="submit" class="btn btn-primary btn-lg dl-req-submit">의뢰 접수하기</button>
         <p class="dl-req-note">접수 내용은 <b>datapd@ddlelab.com</b>으로 전달됩니다. 접수가 어려우면 <a href="mailto:datapd@ddlelab.com">datapd@ddlelab.com</a>으로 직접 보내주세요.</p>
@@ -360,7 +358,7 @@
   </div>
 </section>
 </main><footer class="site-footer"><div class="wrap footer-inner"><div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt=""><div><p class="footer-name">뜰랩(ddlelab)</p><p class="footer-desc">누구에게나 열린 데이터·AI 연구실</p></div></div><div class="footer-links"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><a href="/magazine.html">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a><a href="/contact.html#subscribe">뉴스레터 구독</a><a href="https://cafe.naver.com/ddlelab" rel="noopener">뜰랩 카페</a></div></div><div class="wrap footer-bottom"><p>자가진단 결과는 참고 자료이며 채용 결과나 매출·성과를 보장하지 않습니다. 진단·계산기 입력값은 서버로 보내지 않습니다. 댓글의 닉네임과 내용은 댓글 표시를 위해 저장합니다.</p><p>© 2026 뜰랩(ddlelab). All rights reserved.</p></div></footer><script src="/nav.js" defer></script>
-<script src="/request-form.js?v=20261218" defer></script>
+<script src="/request-form.js?v=20261218b" defer></script>
 <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
   <!-- End Cloudflare Web Analytics --></body></html>

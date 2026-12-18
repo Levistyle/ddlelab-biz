@@ -1,10 +1,10 @@
 /* 뜰랩 — 데이터 분석 의뢰 창(#request) 폼 전송
-   FormSubmit AJAX로 datapd@ddlelab.com에 접수하고, 페이지를 떠나지 않은 채 상태 메시지로 결과를 보여 줍니다.
+   Web3Forms(api.web3forms.com/submit)로 datapd@ddlelab.com에 접수하고, 페이지를 떠나지 않은 채 상태 메시지로 결과를 보여 줍니다.
    붙는 곳: consulting.html#request, contact.html#request (form[data-analysis-request]) */
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://formsubmit.co/ajax/0cf5c2aaa634c79c29ad2c50485b5311";
+  var ENDPOINT = "https://api.web3forms.com/submit";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var PHONE_RE = /^[0-9+\-().\s]{7,20}$/;
 
@@ -24,7 +24,7 @@
   Array.prototype.forEach.call(forms, function (form) {
     var status = form.querySelector("[data-req-status]");
     var button = form.querySelector('button[type="submit"]');
-    var subjectInput = form.querySelector('input[name="_subject"]');
+    var subjectInput = form.querySelector('input[name="subject"]');
     var defaultSubject = subjectInput ? subjectInput.value : "";
     var fields = {
       name: form.querySelector('[name="성함"]'),
@@ -76,20 +76,23 @@
         return;
       }
 
-      /* FormData(멀티파트)로 보내면 브라우저가 사전 요청(OPTIONS) 없이 바로 전송합니다. */
+      /* Web3Forms는 폼 그대로의 FormData(멀티파트)를 받습니다. 메일에 보일 항목 이름만 읽기 쉬운 라벨로 바꿉니다. */
       var fd = new FormData(form);
+      fd.delete("성함");
+      fd.delete("연락처");
+      fd.delete("의뢰 분야");
+      fd.delete("보유 데이터");
+      fd.delete("요청 내용");
+      fd.delete("개인정보 동의");
       fd.set("성함 / 담당자명", name);
       fd.set("회신받을 연락처", contact);
       fd.set("의뢰 분야", category);
       fd.set("보유 데이터 형태 및 규모", (fields.data ? fields.data.value || "" : "").trim() || "(미입력)");
       fd.set("요청 내용 및 참고 링크", detail);
       fd.set("개인정보 수집·이용 동의", "동의함");
-      fd.set("_subject", "[뜰랩 데이터 분석 의뢰] " + category + " - " + name);
-      fd.set("_template", "table");
-      fd.set("_captcha", "false");
-      fd.set("_honey", "");
-      if (isEmail(contact)) fd.set("_replyto", contact);
-      else fd.delete("_replyto");
+      fd.set("subject", "[뜰랩 데이터 분석 의뢰] " + category + " - " + name);
+      if (isEmail(contact)) fd.set("replyto", contact);
+      else fd.delete("replyto");
 
       track("analysis_request_submit", {
         page_path: location.pathname,
