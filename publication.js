@@ -26,13 +26,15 @@
  }
  // 무료보고서: 정적 SEO 상세 페이지가 있는 보고서는 그 페이지로, 나머지는 free-reports.html?id= 고유 상세 화면으로 엽니다.
  const reportPages={
-  "a45aa877-ec67-4c80-a855-35b582010ba4":"/reports/coupang-ssg-gmarket-kurly-market-analysis.html"
+  "a45aa877-ec67-4c80-a855-35b582010ba4":"/reports/coupang-ssg-gmarket-kurly-market-analysis.html",
+  "0fcdd99e-f377-4b11-9d4d-6ba994f82e72":"/reports/disaster-relief-consumption-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
   if(reportPages[String(item.id||"").toLowerCase()])return reportPages[String(item.id||"").toLowerCase()];
   const title=String(item.title||"").replace(/\s+/g," ");
   if(/쿠팡/.test(title)&&/SSG닷컴/.test(title)&&/마켓컬리/.test(title)&&/시장\s*동향/.test(title))return "/reports/coupang-ssg-gmarket-kurly-market-analysis.html";
+  if(/재난지원금/.test(title)&&/소비\s*행태/.test(title))return "/reports/disaster-relief-consumption-analysis.html";
   return "";
  }
  function detailHref(item){
