@@ -2039,6 +2039,57 @@ ol.article-list li { padding-left: 30px; }
 .pf-example-row.is-after span { background: var(--accent); border-color: var(--accent); color: #fff; }
 .pf-info-line { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
 
+/* 진단 결과 → 연습 사례(보고서·연습용 CSV) 연결 */
+.pf-practice { padding: 30px 0; border-bottom: 1px solid var(--line); }
+.pf-practice > h3 { font-size: 19px; letter-spacing: -0.015em; margin-bottom: 8px; }
+.pf-practice > p { font-size: 13.5px; line-height: 1.75; color: var(--muted); max-width: 720px; margin-bottom: 18px; }
+.pf-practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pf-practice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #fbfcfb;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.pf-practice-card.is-first { border-color: var(--accent); background: #f7faf8; }
+.pf-practice-badge {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.pf-practice-chip { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); letter-spacing: 0.02em; margin-bottom: 8px; }
+.pf-practice-card h4 { font-size: 15.5px; line-height: 1.45; letter-spacing: -0.015em; margin-bottom: 8px; }
+.pf-practice-card h4 a { color: var(--ink); border-bottom: 1px solid var(--accent-soft-2); }
+.pf-practice-card h4 a:hover { color: var(--accent); }
+.pf-practice-desc { font-size: 13px; line-height: 1.7; color: var(--muted); margin-bottom: 10px; }
+.pf-practice-why { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); background: #f2f6f3; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+.pf-practice-why b { color: var(--accent-strong); }
+.pf-practice-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.pf-practice-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.pf-practice-links a:hover { border-color: var(--accent); color: var(--accent); }
+.pf-practice-links a.is-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pf-practice-links a.is-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+
 /* PDF 스캔 결과 카드 */
 .pf-scan-area:not(:empty) { padding: 30px 0; border-bottom: 1px solid var(--line); }
 .pf-scan {
@@ -2133,6 +2184,9 @@ ol.article-list li { padding-left: 30px; }
   .pf-fix { padding: 16px; }
   .pf-fix-head { gap: 11px; }
   .pf-example { padding: 12px 13px; }
+  .pf-practice { padding: 24px 0; }
+  .pf-practice-grid { grid-template-columns: 1fr; gap: 18px; }
+  .pf-practice-card { padding: 16px; }
   .pf-scan { padding: 16px; }
   .pf-scan-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
   .pf-scan-stats strong { font-size: 17px; }

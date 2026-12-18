@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://ddlelab.com/loyalty-calculator.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://ddlelab.com/portfolio.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -109,8 +109,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ddlelab.com/guides/smartstore-conversion-review-guide.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ddlelab.com/guides/restaurant-cafe-review-profit.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,8 +170,8 @@
   </url>
   <url><loc>https://ddlelab.com/about.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://ddlelab.com/education.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ddlelab.com/solutions.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://ddlelab.com/store-diagnosis.html</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ddlelab.com/solutions.html</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://ddlelab.com/store-diagnosis.html</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
   <url><loc>https://ddlelab.com/consulting.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://ddlelab.com/contact.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
 </urlset>

@@ -849,6 +849,67 @@
     return "portfolio.html#feedback";
   }
 
+  /* 취약 항목에 맞춰 실무 보고서 사례를 이어서 보게 합니다.
+     두 사례 모두 가상 데이터·연습용 CSV·5단계 AI 프롬프트를 무료로 엽니다. */
+  var PRACTICE = [
+    {
+      key: "case02",
+      chip: "실무 보고서 · 사례 2호",
+      href: "reports/case-02-local-store.html",
+      csv: "files/case-02-local-store-sample.csv",
+      csvLabel: "연습용 CSV 943행",
+      title: "배달 별점은 올랐는데 왜 재주문이 줄었을까?",
+      desc: "동네 식당 주문 943건·리뷰 260건으로 문제 정의, 채널 실마진, 3~4점 리뷰 유형, 첫 주문 코호트까지 같은 순서로 계산한 보고서입니다.",
+      tags: ["problem", "message", "visual", "contribution", "interview", "fit"],
+      why: "목차 흐름과 문장 구조를 그대로 따라 쓰기 좋습니다"
+    },
+    {
+      key: "case01",
+      chip: "실무 보고서 · 사례 1호",
+      href: "reports/case-01-ecommerce.html",
+      csv: "files/case01-ecommerce-practice-data.csv",
+      csvLabel: "연습용 CSV 3,000행",
+      title: "할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?",
+      desc: "매출 +17.9% 뒤에 공헌이익 -15.7%, 60일 재구매율 14.1%. 고객 구성·재구매 시점·공헌이익 세 기준으로 같은 3개월을 다시 읽은 보고서입니다.",
+      tags: ["metric", "insight", "action", "logic"],
+      why: "지표 정의와 비교 기준, 공헌이익 계산을 직접 따라 해 볼 수 있습니다"
+    }
+  ];
+
+  function practiceHtml(weakest) {
+    var weakIds = weakest.map(function (row) { return row.c.id; });
+    var scored = PRACTICE.map(function (item) {
+      var hit = item.tags.filter(function (t) { return weakIds.indexOf(t) !== -1; });
+      var names = weakest.filter(function (row) { return hit.indexOf(row.c.id) !== -1; })
+        .map(function (row) { return row.c.short; });
+      return { item: item, hit: hit.length, names: names };
+    }).sort(function (a, b) { return b.hit - a.hit; });
+
+    var cards = scored.map(function (s, idx) {
+      var it = s.item;
+      var why = s.names.length
+        ? '<div class="pf-practice-why"><b>' + escapeHtml(s.names.join(" · ")) + '</b> 항목을 보완할 때 ' + escapeHtml(it.why) + '.</div>'
+        : '<div class="pf-practice-why">진단 점수가 고른 편이라면 ' + escapeHtml(it.why) + '.</div>';
+      return '<article class="pf-practice-card' + (idx === 0 && s.hit > 0 ? " is-first" : "") + '">' +
+        (idx === 0 && s.hit > 0 ? '<span class="pf-practice-badge">먼저 볼 사례</span>' : "") +
+        '<p class="pf-practice-chip">' + escapeHtml(it.chip) + "</p>" +
+        '<h4><a href="' + it.href + '">' + escapeHtml(it.title) + "</a></h4>" +
+        '<p class="pf-practice-desc">' + escapeHtml(it.desc) + "</p>" +
+        why +
+        '<div class="pf-practice-links">' +
+          '<a class="is-primary" href="' + it.href + '">보고서 보기</a>' +
+          '<a href="' + it.csv + '" download>' + escapeHtml(it.csvLabel) + ' 내려받기</a>' +
+        "</div>" +
+        "</article>";
+    }).join("");
+
+    return '<div class="pf-practice">' +
+      "<h3>취약 항목을 실제 데이터로 연습하기</h3>" +
+      "<p>고칠 곳을 알았으면 같은 항목을 실제 숫자로 한 번 계산해 보는 편이 빠릅니다. 아래 두 사례는 모두 가상 데이터로 만든 무료 보고서이고, 표의 숫자를 그대로 재현하는 연습용 CSV와 단계별 AI 프롬프트가 함께 있습니다. 이번 진단에서 낮게 나온 항목에 맞춰 순서를 정했습니다.</p>" +
+      '<div class="pf-practice-grid">' + cards + "</div>" +
+    "</div>";
+  }
+
   function renderResult() {
     var r = computeResult();
     var prompts = buildPrompts();
@@ -907,6 +968,8 @@
           '<div class="pf-fix-list">' + top3 + "</div>" +
           '<p class="pf-info-line">진단 기준: ' + escapeHtml(infoLine) + "</p>" +
         "</div>" +
+
+        practiceHtml(r.weakest) +
 
         '<div class="pf-scan-area" id="pf-scan-area"></div>' +
 

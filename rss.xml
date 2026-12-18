@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</title>
+      <link>https://ddlelab.com/guides/smartstore-conversion-review-guide.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/guides/smartstore-conversion-review-guide.html</guid>
+      <pubDate>Fri, 18 Dec 2026 10:00:00 +0900</pubDate>
+      <category>소상공인 실무</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[방문 수는 그대로인데 결제가 줄었을 때, 스마트스토어 판매자센터 통계를 어떤 순서로 열어야 하는지 정리했습니다. 결제금액을 방문 수·구매전환율·객단가 세 조각으로 나눠 각각 얼마나 기여했는지 계산하는 법, 2026년 6월 개편으로 판매·방문·검색·고객 리포트로 바뀐 메뉴에서 질문별로 여는 곳, 유입 경로별 전환율에서 구성 효과와 성과 효과를 나누는 법, 스마트스토어의 조회 대비 결제와 자사몰 GA4 퍼널(상품 조회→장바구니→결제 시작→구매)을 구분하는 법, 최근 90일 리뷰에서 반복 문장을 찾고 반품 사유와 대조하는 법, 첫 주문 후 30·60·90일 누적 재주문율과 재주문 간격 중앙값으로 알림 시점을 정하는 법을 가상의 생활용품 스토어 수치로 담았습니다. 30분 점검표, 처방 전후 비교표, 복붙용 AI 점검 프롬프트, FAQ 6개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</title>
@@ -152,6 +162,7 @@
       <dc:creator>뜰랩 비즈 편집</dc:creator>
       <description><![CDATA[포트폴리오가 서류에서 읽히지 않는 이유는 차트 완성도가 아니라 문제 정의·비교 기준·실행 제안이 비어 있기 때문입니다. 서류를 훑는 사람이 첫 장에서 결론을 찾게 만드는 세 기준, 수정 전후 문장을 나란히 놓은 비교 표, 제출 전 5문항 점검을 담았습니다.]]></description>
     </item>
+
 
     <item>
       <title>배달앱 정산표는 맞는데, 통장에 남는 돈이 줄었다면 — 채널별 실마진과 별점 3~4점 리뷰 분석</title>
