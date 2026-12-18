@@ -23,3 +23,9 @@
 @media(prefers-reduced-motion:reduce){.member-card button[aria-busy=true]:before,#member-status[data-loading=true]:before{animation:none}}
 #password-feedback:empty,#member-status:empty{display:none}
 #password-feedback{font-size:14px;color:#265847}
+
+.member-fieldset label[for=account-password]{margin-bottom:0}
+.password-entry{display:flex;align-items:stretch;gap:8px;margin:6px 0 14px}
+.member-fieldset .password-entry input{flex:1;margin:0}
+.member-card .password-visibility{margin:0;padding:0 10px;border:1px solid #8fb0a3;border-radius:6px;background:#fff;color:#10563e;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.password-visibility:focus-visible{outline:2px solid #22684f;outline-offset:2px}
