@@ -47,3 +47,13 @@
 document.querySelectorAll('header a[href="/magazine.html"], header a[href="magazine.html"], footer a[href="/magazine.html"], footer a[href="magazine.html"]').forEach(link=>{
   if(link.textContent.trim()==="인사이트")link.textContent="뜰랩 매거진";
 });
+
+(function () {
+  const path=location.pathname;
+  const page=/^\/(magazine|guides|reports)\/[a-z0-9-]+\.html$/.test(path);
+  if(!page&&!["/about.html","/magazine.html","/issues.html"].includes(path))return;
+  const css=document.createElement("link");
+  css.rel="stylesheet";css.href="/content-edit.css?v=1";document.head.append(css);
+  const script=document.createElement("script");
+  script.src="/content-edit.js?v=1";document.head.append(script);
+})();

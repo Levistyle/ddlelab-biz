@@ -29,3 +29,28 @@
 .member-fieldset .password-entry input{flex:1;margin:0}
 .member-card .password-visibility{margin:0;padding:0 10px;border:1px solid #8fb0a3;border-radius:6px;background:#fff;color:#10563e;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
 .password-visibility:focus-visible{outline:2px solid #22684f;outline-offset:2px}
+
+.admin-dashboard{min-height:72vh;background:#eef3ef;padding:36px 18px 60px}
+.admin-shell{width:min(1120px,100%);margin:auto}
+.admin-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.admin-heading h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0;color:#142822}
+.admin-heading h2{margin:0}
+.admin-heading p{margin:6px 0;color:#51645c}
+.admin-tabs,.admin-actions,.admin-quick-links{display:flex;flex-wrap:wrap;gap:8px}
+.admin-tabs{margin:20px 0 14px}
+.admin-tabs button[aria-pressed=true]{background:#145a45;color:#fff;border-color:#145a45}
+.admin-dashboard .stats-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:20px 0}
+.admin-dashboard .stats-grid>div{background:#edf6f1;border:1px solid #d8e8df;padding:16px;border-radius:12px}
+.admin-breakdowns{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;align-items:start}
+.admin-breakdowns>div{min-width:0;overflow:auto}
+.admin-dashboard table{width:100%;border-collapse:collapse}
+.admin-dashboard th,.admin-dashboard td{padding:7px 9px;border-bottom:1px solid #e4ece8;text-align:left}
+.admin-quick-links{margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid #dbe5e0}
+.admin-editor-grid{display:grid;grid-template-columns:minmax(190px,32%) minmax(0,1fr);gap:20px;margin-top:12px}
+.admin-editor-grid aside{padding:12px;background:#eef5f0;border-radius:10px}
+.admin-editor-grid aside h3{margin:0 0 8px}
+.admin-dashboard #drafts button{display:flex;align-items:flex-start;gap:7px;text-align:left;width:100%;white-space:normal;background:#fff}
+.admin-badge{font-size:.73rem;background:#daeee2;color:#135740;padding:2px 6px;border-radius:7px;white-space:nowrap;margin-top:2px}
+.admin-dashboard textarea{display:block;width:100%;padding:10px;border:1px solid #b8c9bd;border-radius:7px;font:inherit;resize:vertical}
+.admin-legacy{margin-top:20px;padding-top:14px;border-top:1px solid #dbe5e0;color:#51645c}
+@media(max-width:700px){.admin-breakdowns,.admin-editor-grid{grid-template-columns:minmax(0,1fr)}.admin-dashboard{padding:24px 12px 40px}.admin-dashboard .member-card{padding:16px}}

@@ -116,10 +116,15 @@ async function editor(){
  async function refresh(){
   const items=await call("list");
   list.textContent="";
+  if(!items.length)list.textContent="작성한 글이 없습니다.";
   for(const item of items){
    const b=document.createElement("button");
    b.type="button"; b.className="btn";
-   b.textContent=(item.published?"발행 · ":"초안 · ")+item.title;
+   b.append(document.createTextNode(item.title));
+   const badge=document.createElement("small");
+   badge.className="admin-badge";
+   badge.textContent=item.published?"발행":"초안";
+   b.prepend(badge);
    b.onclick=()=>run(b,"불러오는 중",async()=>{if(canLeave())fill(await call("read",{id:item.id}));});
    list.append(b);
   }
@@ -159,11 +164,23 @@ async function editor(){
    await refresh();
   });
  };
- fill();const ready=loading("초안 목록을 불러오는 중입니다.");try{await refresh();$("studio").hidden=false;}finally{ready();}
+ fill();const ready=loading("글 목록을 불러오는 중입니다.");try{await refresh();$("studio").hidden=false;}finally{ready();}
+}
+function initAdminSections(){
+ const buttons=Array.from(document.querySelectorAll("[data-admin-section]"));
+ if(!buttons.length)return;
+ const select=section=>{
+  $("admin-overview").hidden=section!=="overview";
+  $("admin-content").hidden=section!=="content";
+  for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.adminSection===section));
+ };
+ for(const button of buttons)button.addEventListener("click",()=>select(button.dataset.adminSection));
+ select("overview");
 }
 async function init(){
 
 if(mode==="stats"){
+ initAdminSections();
  $("logout").onclick=async()=>{
   const restore=pending($("logout"),"로그아웃 중");try{
   $("stats-panel").hidden=true;
