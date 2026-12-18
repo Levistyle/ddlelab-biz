@@ -24,6 +24,36 @@
   if(fileNote&&fileNote.tagName==="SMALL")fileNote.after(hint);
   else form.insertBefore(hint,submit.closest(".da-actions")||status);
  }
+ // 무료보고서: 정적 SEO 상세 페이지가 있는 보고서는 그 페이지로, 나머지는 free-reports.html?id= 고유 상세 화면으로 엽니다.
+ const reportPages={
+  "a45aa877-ec67-4c80-a855-35b582010ba4":"/reports/coupang-ssg-gmarket-kurly-market-analysis.html"
+ };
+ function reportPage(item){
+  if(!item)return "";
+  if(reportPages[String(item.id||"").toLowerCase()])return reportPages[String(item.id||"").toLowerCase()];
+  const title=String(item.title||"").replace(/\s+/g," ");
+  if(/쿠팡/.test(title)&&/SSG닷컴/.test(title)&&/마켓컬리/.test(title)&&/시장\s*동향/.test(title))return "/reports/coupang-ssg-gmarket-kurly-market-analysis.html";
+  return "";
+ }
+ function detailHref(item){
+  return reportPage(item)||"/free-reports.html?id="+encodeURIComponent(item.id);
+ }
+ const storageUrl=item=>endpoint+"/storage/v1/object/public/ddlelab-publications/"+item.file_path;
+ const requestedId=section==="reports"?new URLSearchParams(location.search).get("id"):null;
+ const viewId=requestedId&&/^[0-9a-f-]{36}$/i.test(requestedId)?requestedId.toLowerCase():"";
+ let reportItems=[],detailSection=null;
+ function summaryOf(body){
+  const lines=String(body||"").split(/\r?\n/).map(line=>line.trim()).filter(line=>line&&!/^(\[[^\]]+\]|※|·|•|-|\d+[.)]|[①-⑨])/.test(line));
+  let out="";
+  for(const line of lines){
+   const next=out?out+" "+line:line;
+   if(out&&next.length>170)break;
+   out=next;
+   if(out.length>=70)break;
+  }
+  if(!out)out=String(body||"").replace(/\s+/g," ").trim();
+  return out.length>190?out.slice(0,188).trimEnd()+"…":out;
+ }
  let admin=false,editingId=null,deleting=false;
  async function request(op,payload={},token){
   const headers={"Content-Type":"application/json"};
@@ -46,7 +76,85 @@
   if(code===400)return error.message&&error.message!=="요청을 처리하지 못했습니다."?error.message:action+"하지 못했습니다. 기능이 아직 서버에 반영되지 않았을 수 있습니다. 잠시 후 다시 시도해 주세요.";
   return error&&error.message?error.message:"네트워크를 확인한 뒤 다시 시도해 주세요.";
  }
+ function adminButtons(actions,item){
+  if(!admin||section==="magazine")return;
+  const edit=element("button","수정","btn btn-outline btn-sm publication-edit");
+  edit.type="button";
+  edit.onclick=()=>startEdit(item);
+  const remove=element("button","삭제","btn btn-outline btn-sm publication-delete");
+  remove.type="button";
+  remove.onclick=()=>removeItem(item,remove);
+  actions.append(edit,remove);
+ }
+ function renderReports(items){
+  reportItems=items;
+  if(viewId){
+   const found=items.find(item=>String(item.id||"").toLowerCase()===viewId);
+   const page=found&&reportPage(found);
+   if(page){location.replace(page);return;}
+   renderReportDetail(found);
+   return;
+  }
+  const children=[];
+  for(const item of items){
+   if(!/^[0-9a-f-]{36}\.(pdf|csv|xlsx|tsv|json)$/.test(item.file_path||""))continue;
+   const href=detailHref(item),url=storageUrl(item);
+   const card=element("article",null,"da-card da-report-card"),actions=element("div",null,"da-actions");
+   const title=element("h3",null,"da-report-title"),titleLink=element("a",item.title);
+   titleLink.href=href;
+   title.append(titleLink);
+   const view=element("a","내용 보기","btn btn-primary");
+   view.href=href;
+   const pdf=element("a","PDF 열기","btn btn-outline");
+   pdf.href=url;pdf.target="_blank";pdf.rel="noopener";
+   actions.append(view,pdf);
+   adminButtons(actions,item);
+   card.append(title,element("p",summaryOf(item.body),"da-report-preview"),actions);
+   children.push(card);
+  }
+  grid.replaceChildren(...children);
+  note.textContent=children.length?"":note.dataset.empty||"";
+  list.hidden=!children.length&&!note.textContent;
+ }
+ function ensureDetail(){
+  if(detailSection)return detailSection;
+  document.body.classList.add("publication-view-detail");
+  detailSection=element("section",null,"da-section publication-detail");
+  detailSection.id="publication-detail";
+  detailSection.append(element("div",null,"da-wrap"));
+  list.parentNode.insertBefore(detailSection,list);
+  list.hidden=true;
+  return detailSection;
+ }
+ function backLink(className){
+  const back=element("a","← 무료보고서 목록으로",className||"publication-back-link");
+  back.href="/free-reports.html";
+  return back;
+ }
+ function renderReportDetail(item){
+  const root=ensureDetail(),wrap=root.querySelector(".da-wrap");
+  if(!item){
+   document.title="무료보고서를 찾을 수 없습니다 | 뜰랩(ddlelab)";
+   const box=element("article",null,"publication-detail-article");
+   box.append(element("p","요청하신 무료보고서를 찾을 수 없습니다. 삭제되었거나 주소가 바뀌었을 수 있습니다.","publication-detail-missing"),backLink("btn btn-outline"));
+   wrap.replaceChildren(box);
+   return;
+  }
+  document.title=item.title+" | 뜰랩(ddlelab) 무료보고서";
+  const article=element("article",null,"publication-detail-article");
+  const heading=element("h1",item.title);
+  heading.id="publication-detail-title";
+  const actions=element("div",null,"da-actions da-report-actions");
+  const pdf=element("a","PDF 열기","btn btn-primary");
+  pdf.href=storageUrl(item);pdf.target="_blank";pdf.rel="noopener";
+  actions.append(pdf,backLink("btn btn-outline"));
+  adminButtons(actions,item);
+  article.append(element("p","무료보고서","da-label"),heading,element("div",item.body,"publication-detail-body"),actions);
+  wrap.replaceChildren(article);
+  root.setAttribute("aria-labelledby","publication-detail-title");
+ }
  function render(items){
+  if(section==="reports"){renderReports(items);return;}
   const children=[];
   for(const item of items){
    const card=element("article",null,"da-card"),actions=element("div",null,"da-actions"),link=element("a",null,"btn btn-primary");
@@ -59,21 +167,13 @@
     link.textContent="유튜브에서 보기";link.target="_blank";link.rel="noopener";
    }else{
     if(!/^[0-9a-f-]{36}\.(pdf|csv|xlsx|tsv|json)$/.test(item.file_path||""))continue;
-    const url=endpoint+"/storage/v1/object/public/ddlelab-publications/"+item.file_path;
+    const url=storageUrl(item);
     link.href=section==="reports"?url:url+"?download="+encodeURIComponent(item.filename);
     link.textContent=section==="reports"?"PDF 열기":"데이터 내려받기";
     if(section==="reports"){link.target="_blank";link.rel="noopener";}
    }
    actions.append(link);
-   if(admin&&section!=="magazine"){
-    const edit=element("button","수정","btn btn-outline btn-sm publication-edit");
-    edit.type="button";
-    edit.onclick=()=>startEdit(item);
-    const remove=element("button","삭제","btn btn-outline btn-sm publication-delete");
-    remove.type="button";
-    remove.onclick=()=>removeItem(item,remove);
-    actions.append(edit,remove);
-   }
+   adminButtons(actions,item);
    card.append(element("h3",item.title),element("p",item.body),actions);
    children.push(card);
   }
@@ -87,8 +187,17 @@
    render(Array.isArray(data)?data:[]);
   }catch{
    if(section!=="magazine"){
-    note.textContent="새로 등록된 글을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
-    list.hidden=false;
+    if(section==="reports"&&viewId){
+     const root=ensureDetail();
+     if(!root.querySelector(".publication-detail-article")){
+      const box=element("article",null,"publication-detail-article");
+      box.append(element("p","무료보고서를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.","publication-detail-missing"),backLink("btn btn-outline"));
+      root.querySelector(".da-wrap").replaceChildren(box);
+     }
+    }else{
+     note.textContent="새로 등록된 글을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
+     list.hidden=false;
+    }
    }
   }
  }
@@ -129,13 +238,16 @@
   panel.scrollIntoView({block:"start"});form.elements.title.focus();
  }
  function closePanel(){
-  panel.hidden=true;write.setAttribute("aria-expanded","false");write.focus();
+  panel.hidden=true;write.setAttribute("aria-expanded","false");
+  const title=detailSection&&detailSection.querySelector("#publication-detail-title");
+  (title||write).focus({preventScroll:!!title});
  }
  function startEdit(item){
   if(!auth)return;
   form.reset();
   setMode(item);
-  openPanel();
+  panel.hidden=false;write.setAttribute("aria-expanded","true");
+  panel.scrollIntoView({block:"start"});form.elements.title.focus();
  }
  write.onclick=()=>{
   form.reset();
@@ -192,7 +304,9 @@
    }else{
     status.textContent="등록했습니다. 아래 목록에서 확인할 수 있습니다.";
    }
+   if(section==="reports"&&viewId&&!editing){location.href="/free-reports.html";return;}
    await reload();
+   if(editing&&section==="reports"&&viewId)closePanel();
   }catch(error){status.textContent=errorMessage(error,editing?"수정":"등록");}
   finally{submit.disabled=cancel.disabled=false;}
  };
@@ -209,6 +323,7 @@
    }
    await request("publication_delete",{id:item.id,section},sessionData.session.access_token);
    if(editingId===item.id){form.reset();setMode(null);panel.hidden=true;write.setAttribute("aria-expanded","false");}
+   if(section==="reports"&&viewId){location.href="/free-reports.html";return;}
    await reload();
    note.textContent="삭제했습니다.";
    list.hidden=false;

@@ -38,6 +38,10 @@
 
 - [[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?](https://ddlelab.com/reports/case-01-ecommerce.html): 가상 기업 ㈜어반리빙의 5~7월 매출·고객 데이터를 고객 구성·60일 재구매율·공헌이익으로 다시 본 14쪽 실무 보고서 PDF(무료)와 3,000행 연습용 가상 데이터 CSV(무료)를 함께 제공합니다. 상황 개요 → 핵심 요약 → 데이터 설계 → 정제 → 분석 3단계(구성·코호트·마진) → 실행 제안 → 부록 8단계 체크리스트 순서입니다. 코딩 없이 챗GPT·제미나이에 CSV를 올려 따라 하는 5단계 AI 분석 프롬프트도 무료로 받을 수 있습니다(월별 매출·공헌이익 → 할인 구간별 손익분기 → 고객 유형별 기여도 → 신규 고객 재구매 코호트 → 실무 보고용 액션 플랜). 파일 주소: https://ddlelab.com/files/case01-ecommerce-promotion-report.pdf · https://ddlelab.com/files/case01-ecommerce-practice-data.csv · https://ddlelab.com/files/case01-ecommerce-ai-prompts.txt (인용 시 출처 표기)
 
+## 무료보고서
+
+- [쿠팡·SSG닷컴·G마켓·마켓컬리 4개 브랜드 SNS 빅데이터 시장 동향 분석 (77쪽 PDF)](https://ddlelab.com/reports/coupang-ssg-gmarket-kurly-market-analysis.html): 쿠팡·SSG닷컴·G마켓·마켓컬리 4개 브랜드를 같은 기준으로 놓고 매출(2016~2022년 전자공시 재무제표), SNS·커뮤니티 언급량(2021.01~2023.10), 네이버 검색량(2018.01~2023.10), WordCloud·SNA·MCA 키워드, 프로모션·멤버십 위상을 비교한 77쪽 무료 PDF 보고서입니다. 2022년 매출은 쿠팡 25조 7,684억원, 마켓컬리 2조 336억원, SSG닷컴 1조 6,086억원, G마켓 1조 3,185억원이며, 프로모션 언급량은 비스마일데이 7,279건·11절 3,454건·SSG 2,569건·롯키데이 242건, 멤버십 언급량은 스마일클럽 8,832건·쿠팡와우 1,402건·SSG 멤버십 1,240건·컬리멤버스 969건입니다. 2023년 11월 기준 데이터 분석 예시 자료이며 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 목록: https://ddlelab.com/free-reports.html · PDF 파일 주소: https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/26aa4faf-e01c-409f-8afe-17280df1d27e.pdf (인용 시 출처 표기)
+
 ## 매거진
 
 - [매거진 홈](https://ddlelab.com/magazine.html): 소상공인 실무, 취준생·포트폴리오, 기업 분석, AI 활용 네 갈래의 아티클을 모아 둡니다.
