@@ -29,3 +29,7 @@
 .member-fieldset .password-entry input{flex:1;margin:0}
 .member-card .password-visibility{margin:0;padding:0 10px;border:1px solid #8fb0a3;border-radius:6px;background:#fff;color:#10563e;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
 .password-visibility:focus-visible{outline:2px solid #22684f;outline-offset:2px}
+
+.signup-profile{margin:18px 0;padding:14px 16px;border:1px solid #d8e5df;border-radius:12px;background:#f7faf8}
+.signup-profile h2{margin:0;font-size:18px}
+.signup-profile [hidden]{display:none!important}

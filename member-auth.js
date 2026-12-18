@@ -6,6 +6,12 @@ const show=t=>{status.textContent=t;};
 if(!ENABLED){show("회원 서비스 준비 중입니다. 아직 개인정보를 입력하거나 제출할 수 없습니다.");return;}
 if(!window.supabase){show("인증 모듈을 불러오지 못했습니다.");return;}
 const mode=document.body.dataset.memberMode;
+if(mode==="register"){
+ try{
+  const saved=JSON.parse(localStorage.getItem("ddlelab-signup-profile")||"null");
+  if(saved&&saved.expiresAt<=Date.now())localStorage.removeItem("ddlelab-signup-profile");
+ }catch{}
+}
 const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="register"||mode==="reset"?localStorage:sessionStorage,persistSession:true,autoRefreshToken:mode!=="register",detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:mode==="register"?{storageKey:"ddlelab-registration-v1"}:{})}});
 
 const go=p=>location.replace(p);
@@ -77,7 +83,7 @@ const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",asyn
 const check=({error})=>{if(error)throw error;};
 const pw=d=>{const p=String(d.get("password"));const hint=passwordHint(p,d.get("confirm"));if(hint)throw new PasswordInputError(hint);return p;};
 const safe=async()=>{const r=await client.auth.getUser();return r.error?null:r.data.user;};
-const sync=()=>{const f=$("profile-form");if(!f)return;const active=f.elements.profile_agreed.checked;const opt=$("optional-profile");opt.hidden=!active;for(const el of opt.querySelectorAll("input,select"))el.disabled=!active;for(const [a,b] of [["gender","gender_other"],["occupation","occupation_other"],["job_function","job_function_other"],["affiliation","affiliation_other"],["interest-other-choice","interests_other"]]){const c=$(a),i=$(b),w=$(b+"-wrap");const on=active&&(c.type==="checkbox"?c.checked:c.value==="other");w.hidden=!on;i.disabled=!on;if(!on)i.value="";}};
+const sync=()=>{const f=$("profile-form")||$("register-form");if(!f)return;const active=f.elements.profile_agreed.checked;const opt=$("optional-profile");opt.hidden=!active;for(const el of opt.querySelectorAll("input,select"))el.disabled=!active;for(const [a,b] of [["gender","gender_other"],["occupation","occupation_other"],["job_function","job_function_other"],["affiliation","affiliation_other"],["interest-other-choice","interests_other"]]){const c=$(a),i=$(b),w=$(b+"-wrap");const on=active&&(c.type==="checkbox"?c.checked:c.value==="other");w.hidden=!on;i.disabled=!on;if(!on)i.value="";}};
 const labels={"gender":{"":"선택하지 않음","male":"남성","female":"여성","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"age_group":{"":"선택하지 않음","14~19세":"14~19세","20대":"20대","30대":"30대","40대":"40대","50대":"50대","60대 이상":"60대 이상","응답하지 않음":"응답하지 않음"},"occupation":{"":"선택하지 않음","student":"대학생·대학원생","jobseeker":"취업준비생","employee":"직장인","smallbiz":"소상공인·자영업자","freelancer":"프리랜서·1인 사업자","education":"교육·연구 종사자","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"job_function":{"":"선택하지 않음","analytics":"데이터 분석·BI","datascience":"데이터 사이언스·AI·머신러닝","engineering":"개발·IT·데이터 엔지니어링","marketing":"마케팅·광고·브랜드","product":"서비스·상품 기획·PM","strategy":"경영전략·사업기획·컨설팅","research":"시장조사·리서치","sales":"영업·사업개발","design":"디자인·UX/UI","content":"콘텐츠·미디어","finance":"재무·회계","hr":"인사·총무·일반사무","education":"교육·연구","operations":"매장 운영·고객 서비스","manufacturing":"생산·품질·물류","none":"해당 직무 없음","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"affiliation":{"":"선택하지 않음","large":"대기업·중견기업","sme":"중소기업","startup":"스타트업·벤처기업","public":"공공기관·정부·지자체","school":"학교·대학교","research":"연구기관","nonprofit":"협회·비영리단체","self":"개인사업체·1인 기업","none":"소속 없음","other":"기타 (직접 입력)","undisclosed":"응답하지 않음"},"interests":{"ai":"생성형 AI 활용","data":"데이터 분석·시각화","marketing":"브랜드·마케팅","customer":"고객·광고 데이터 분석","smallbiz":"소상공인 매장 운영","career":"취업·포트폴리오","automation":"업무 자동화","reports":"실무 보고서 작성","other":"기타 (직접 입력)"}},fields={"gender":"성별","age_group":"연령대","occupation":"현재 하는 일","job_function":"주요 직무","affiliation":"소속 유형","interests":"관심 분야"};
 const label=(k,v)=>v===null?"미응답":labels[k]?.[v]||"기타";
 const pct=(n,total)=>total? (100*n/total).toFixed(1)+"%":"0%";
@@ -200,7 +206,41 @@ if(mode==="login"){
   show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
  }
  if(await safe()){go("/mypage.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/mypage.html");});}
-if(mode==="register"){ setEnabled("register-form",true);bind("register-form",async(d,f)=>{if(!d.has("age")||!d.has("privacy")||!d.has("overseas"))throw Error("consent");check(await client.auth.signUp({email:String(d.get("email")).trim(),password:pw(d),options:{emailRedirectTo:location.origin+"/login.html",data:{signup_privacy_version:"2026-12-18",signup_privacy_agreed:true,signup_overseas_agreed:true,signup_age_confirmed:true}}}));f.reset();show("인증 메일이 발송되면 가입을 신청한 브라우저에서 링크를 열어 주세요.");});}
+if(mode==="register"){
+ const form=$("register-form");
+ setEnabled("register-form",true);
+ form.addEventListener("change",sync);
+ sync();
+ bind("register-form",async(d,f)=>{
+  if(!d.has("age")||!d.has("privacy")||!d.has("overseas"))throw Error("consent");
+  const agreed=d.has("profile_agreed");
+  const profile={};
+  if(agreed){
+   for(const key of ["gender","gender_other","age_group","occupation","occupation_other","job_function","job_function_other","affiliation","affiliation_other","interests_other"]){
+    profile[key]=String(d.get(key)||"").trim();
+   }
+   profile.interests=d.getAll("interests");
+  }
+  const result=await client.auth.signUp({email:String(d.get("email")).trim(),password:pw(d),options:{
+   emailRedirectTo:location.origin+"/login.html",
+   data:{signup_privacy_version:"2026-12-18",signup_privacy_agreed:true,signup_overseas_agreed:true,signup_age_confirmed:true}
+  }});
+  check(result);
+  const id=result.data.user?.id;
+  let saved=false;
+  if(id&&result.data.user.identities?.length){
+   try{
+    const payload={p_profile:profile,p_age_confirmed:true,p_privacy:true,p_profile_agreed:agreed,p_newsletter:d.has("newsletter")};
+    localStorage.setItem("ddlelab-signup-profile",JSON.stringify({id,expiresAt:Date.now()+24*60*60*1000,payload}));
+    saved=true;
+   }catch{}
+  }
+  f.reset();
+  sync();
+  show(saved?"가입을 신청한 브라우저에서 인증 메일 링크를 열어 주세요.":"가입을 신청한 브라우저에서 인증 메일 링크를 열어 주세요. 선택 정보는 로그인 후 마이페이지에서도 등록할 수 있습니다.");
+ });
+}
+
 if(mode==="reset"){
  const params=new URLSearchParams(location.search);
  const code=params.get("code");

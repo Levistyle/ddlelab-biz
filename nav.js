@@ -63,3 +63,23 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
   if(!action)return;
   row.querySelectorAll('.site-nav a[href="/contact.html"]').forEach(link=>link.remove());
 });
+
+(function () {
+  const menu=[["/about.html","소개"],["/magazine.html","뜰랩매거진"],["/solutions.html","솔루션"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
+  const path=location.pathname;
+  for(const row of document.querySelectorAll(".site-header .header-inner")){
+    const desktop=row.querySelector(".site-nav");
+    const mobile=row.querySelector(".nav-mobile-panel");
+    for(const [panel,items] of [[desktop,menu],[mobile,[...menu,["/contact.html","문의하기"]]]]){
+      if(!panel)continue;
+      panel.textContent="";
+      for(const [href,label] of items){
+        const link=document.createElement("a");
+        link.href=href;
+        link.textContent=label;
+        if(path===href)link.setAttribute("aria-current","page");
+        panel.append(link);
+      }
+    }
+  }
+})();

@@ -13,6 +13,30 @@ function markAdmin(active){
  }catch{}
  window.dispatchEvent(new Event("ddle-account-change"));
 }
+const signupDraftKey="ddlelab-signup-profile";
+const signupTtl=24*60*60*1000;
+function readSignupDraft(){
+ try{
+  const raw=localStorage.getItem(signupDraftKey);
+  if(!raw)return null;
+  const saved=JSON.parse(raw);
+  if(!saved||saved.expiresAt<=Date.now()){localStorage.removeItem(signupDraftKey);return null;}
+  return saved;
+ }catch{return null;}
+}
+async function applySignupDraft(authenticatedClient,user){
+ const saved=readSignupDraft();
+ if(!user?.email_confirmed_at||saved?.id!==user.id)return null;
+ const consent=await authenticatedClient.from("member_consents").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(consent.error)return false;
+ if(!consent.data){
+  const result=await authenticatedClient.rpc("save_member_profile",saved.payload);
+  if(result.error)return false;
+ }
+ try{localStorage.removeItem(signupDraftKey);}catch{}
+ return true;
+}
+readSignupDraft();
 const go=p=>{if(p.startsWith("/login.html"))markAdmin(false);location.replace(p);};
 const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
 function passwordHint(p,confirm){
@@ -197,14 +221,16 @@ if(mode==="login"){
  if(verificationCode||authError){
   history.replaceState(null,"",location.pathname);
   if(verificationCode){
-   const signupAuth=window.supabase.createClient(PROJECT_URL,KEY,{auth:{
+   const signupClient=window.supabase.createClient(PROJECT_URL,KEY,{auth:{
     flowType:"pkce",storage:localStorage,storageKey:"ddlelab-registration-v1",persistSession:true,autoRefreshToken:false,detectSessionInUrl:false
-   }}).auth;
+   }});
+   const signupAuth=signupClient.auth;
    const result=await signupAuth.exchangeCodeForSession(verificationCode);
    if(result.error)show("인증 링크를 확인하지 못했습니다. 가입을 신청한 브라우저에서 다시 열어 주세요.");
    else{
+    const applied=await applySignupDraft(signupClient,result.data.user).catch(()=>false);
     await signupAuth.signOut({scope:"local"});
-    show("이메일 인증이 완료됐습니다. 가입한 이메일과 비밀번호로 로그인해 주세요.");
+    show(applied===false?"이메일 인증이 완료됐습니다. 로그인하면 가입 때 선택한 정보를 다시 저장합니다.":"이메일 인증이 완료됐습니다. 가입한 이메일과 비밀번호로 로그인해 주세요.");
    }
   }else show("인증 링크를 확인하지 못했습니다. 만료된 경우 가입 화면에서 다시 요청해 주세요.");
  }
@@ -213,6 +239,7 @@ if(mode==="login"){
   check(role);
   const admin=role.data?.role==="admin";
   markAdmin(admin);
+  if(!admin)await applySignupDraft(client,user).catch(()=>false);
   go(admin?"/member-admin.html":"/mypage.html");
  }
  if(sessionStorage.getItem("ddlelab-password-updated")==="1"){
