@@ -39,13 +39,74 @@ async function drain(db){
   if(op!=="sent") break;
  }
 }
+const PUBLICATION_BUCKET="ddlelab-publications";
+const fileTypes={
+ pdf:"application/pdf",
+ csv:"text/csv",
+ tsv:"text/tab-separated-values",
+ json:"application/json",
+ xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+};
+function youtubeId(value){
+ try{
+  const url=new URL(value);
+  if(url.protocol!=="https:"||url.username||url.password||url.port)return null;
+  const path=url.pathname.split("/").filter(Boolean);
+  let id=null;
+  if(url.hostname==="youtu.be"&&path.length===1)id=path[0];
+  else if(["www.youtube.com","youtube.com","m.youtube.com"].includes(url.hostname)){
+   if(url.pathname==="/watch")id=url.searchParams.get("v");
+   else if(["shorts","live","embed"].includes(path[0])&&path.length===2)id=path[1];
+  }
+  return /^[a-zA-Z0-9_-]{11}$/.test(id||"")?id:null;
+ }catch{return null;}
+}
+async function publishContent(db,user,sid,payload){
+ const {section}=payload;
+ const title=typeof payload.title==="string"?payload.title.trim():"";
+ const body=typeof payload.body==="string"?payload.body.trim():"";
+ if(!["magazine","reports","datasets","courses"].includes(section)||!title||title.length>160||!body||body.length>20000)
+  return reply({error:"제목과 내용을 확인해 주세요."},400);
+ const entry={section,title,body};
+ if(section==="courses"){
+  entry.video_id=youtubeId(payload.youtube);
+  if(!entry.video_id)return reply({error:"유튜브 영상 링크를 입력해 주세요."},400);
+ }
+ if(section==="reports"||section==="datasets"){
+  const name=typeof payload.filename==="string"?payload.filename.trim():"";
+  const ext=name.toLowerCase().split(".").pop();
+  const allowed=section==="reports"?["pdf"]:["csv","tsv","xlsx","json"];
+  if(!name||name.length>120||/[\\/\x00-\x1f]/.test(name)||!allowed.includes(ext)||
+     typeof payload.file!=="string"||payload.file.length>6990510)
+   return reply({error:"지원하는 형식으로 5MB 이하 파일을 첨부해 주세요."},400);
+  let bytes;
+  try{bytes=Uint8Array.from(atob(payload.file),c=>c.charCodeAt(0));}catch{return reply({error:"파일을 읽지 못했습니다."},400);}
+  if(!bytes.length||bytes.length>5242880)return reply({error:"5MB 이하의 비어 있지 않은 파일을 첨부해 주세요."},400);
+  if(ext==="pdf"&&String.fromCharCode(...bytes.slice(0,5))!=="%PDF-")return reply({error:"PDF 형식이 올바르지 않습니다."},400);
+  if(ext==="xlsx"&&!(bytes[0]===80&&bytes[1]===75&&bytes[2]===3&&bytes[3]===4))return reply({error:"엑셀 파일 형식이 올바르지 않습니다."},400);
+  if(["csv","tsv","json"].includes(ext)&&bytes.includes(0))return reply({error:"텍스트로 저장한 데이터 파일을 첨부해 주세요."},400);
+  if(ext==="json"){
+   try{JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}catch{return reply({error:"유효한 UTF-8 JSON 파일을 첨부해 주세요."},400);}
+  }
+  entry.file_path=crypto.randomUUID()+"."+ext;
+  entry.filename=name;
+  const uploaded=await db.storage.from(PUBLICATION_BUCKET).upload(entry.file_path,bytes,{contentType:fileTypes[ext],upsert:false});
+  if(uploaded.error)return reply({error:"파일을 저장하지 못했습니다."},503);
+ }
+ try{return reply(await rpc(db,"write_publication",{actor:user.id,sid,entry}),201);}
+ catch(e){
+  if(entry.file_path)await db.storage.from(PUBLICATION_BUCKET).remove([entry.file_path]);
+  return reply({error:"게시물을 등록하지 못했습니다."},400);
+ }
+}
+
 Deno.serve(async req=>{
  if(req.method==="OPTIONS")return new Response(null,{headers});
  if(req.method!=="POST")return reply({},403);
  try{
   const db=client("SUPABASE_SERVICE_ROLE_KEY");
   const {op,payload={}}=await req.json();
-  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed","page_copy","save_page_copy","withdraw"].includes(op))return reply({},403);
+  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed","page_copy","save_page_copy","withdraw","publication_list","publication_access","publication_write"].includes(op))return reply({},403);
   if(op==="drain"){
    const ticket=req.headers.get("x-worker");
    if(!ticket || !/^[0-9a-f-]{36}$/.test(ticket) ||
@@ -55,6 +116,10 @@ Deno.serve(async req=>{
   }
   if(req.headers.get("origin")!==origin)return reply({},403);
   if(op==="feed")return reply(await rpc(db,"feed",{target:payload.id||null}));
+  if(op==="publication_list"){
+   if(!["reports","datasets","courses"].includes(payload.section))return reply({},400);
+   return reply(await rpc(db,"list_publications",{section_name:payload.section}));
+  }
   if(op==="page_copy"){
    if(!Array.isArray(payload.paths)||payload.paths.length>100||payload.paths.some(path=>typeof path!=="string"||path.length>200))return reply({},400);
    const result=await rpc(db,"get_page_copy",{paths:payload.paths});
@@ -76,6 +141,11 @@ Deno.serve(async req=>{
    return reply({removed:true});
   }
   const sid=JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).session_id;
+  if(op==="publication_access"||op==="publication_write"){
+   if(await rpc(db,"publication_admin",{actor:user.id,sid})!==true)return reply({},403);
+   if(op==="publication_access")return reply({allowed:true});
+   return publishContent(db,user,sid,payload);
+  }
   if(op==="save_page_copy"){
    const {data,error}=await db.rpc("ddlelab_save_page_copy",{
     actor:user.id,sid,target:payload.path,expected:payload.revision,edits:payload.changes,new_title:payload.title

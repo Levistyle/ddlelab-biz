@@ -11,7 +11,6 @@
     portfolio: "취준생 · 포트폴리오",
     dart: "기업 분석 · DART",
     marketing: "데이터 분석 · 마케팅",
-    report: "실무 보고서 · 사례",
     ai: "AI 활용 · 가이드"
   };
 
