@@ -40,10 +40,10 @@
  function errorMessage(error,action){
   const code=error&&error.status;
   if(code===401)return "관리자 로그인을 다시 확인해 주세요.";
-  if(code===403)return "관리자 권한을 확인하지 못했습니다. 관리자 계정으로 다시 로그인한 뒤 시도해 주세요.";
+  if(code===403)return "관리자 권한을 확인하지 못했거나 기능이 아직 서버에 반영되지 않았습니다. 다시 로그인한 뒤 시도해 주세요.";
   if(code===404)return "이미 삭제되었거나 찾을 수 없는 게시물입니다.";
   if(code>=500)return "서버 오류로 "+action+"하지 못했습니다. 잠시 후 다시 시도해 주세요.";
-  if(code===400)return error.message&&error.message!=="요청을 처리하지 못했습니다."?error.message:action+"하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  if(code===400)return error.message&&error.message!=="요청을 처리하지 못했습니다."?error.message:action+"하지 못했습니다. 기능이 아직 서버에 반영되지 않았을 수 있습니다. 잠시 후 다시 시도해 주세요.";
   return error&&error.message?error.message:"네트워크를 확인한 뒤 다시 시도해 주세요.";
  }
  function render(items){
