@@ -45,7 +45,7 @@ Deno.serve(async req=>{
  try{
   const db=client("SUPABASE_SERVICE_ROLE_KEY");
   const {op,payload={}}=await req.json();
-  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed"].includes(op))return reply({},403);
+  if(env("MEMBER_ENABLED")!=="yes" && !["list","read","save","discard","publish_web","retract_web","feed","page_copy","save_page_copy"].includes(op))return reply({},403);
   if(op==="drain"){
    const ticket=req.headers.get("x-worker");
    if(!ticket || !/^[0-9a-f-]{36}$/.test(ticket) ||
@@ -55,6 +55,11 @@ Deno.serve(async req=>{
   }
   if(req.headers.get("origin")!==origin)return reply({},403);
   if(op==="feed")return reply(await rpc(db,"feed",{target:payload.id||null}));
+  if(op==="page_copy"){
+   if(!Array.isArray(payload.paths)||payload.paths.length>100||payload.paths.some(path=>typeof path!=="string"||path.length>200))return reply({},400);
+   const result=await rpc(db,"get_page_copy",{paths:payload.paths});
+   return reply(result);
+  }
   const token=req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
   if(!token)return reply({},401);
   const {data:{user},error}=await db.auth.getUser(token);
@@ -71,8 +76,16 @@ Deno.serve(async req=>{
    return reply({removed:true});
   }
   const sid=JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).session_id;
+  if(op==="save_page_copy"){
+   const {data,error}=await db.rpc("ddlelab_save_page_copy",{
+    actor:user.id,sid,target:payload.path,expected:payload.revision,edits:payload.changes,new_title:payload.title
+   });
+   if(error)return reply({},error.code==="40001"?409:error.code==="42501"?403:400);
+   return reply(data);
+  }
   const item=await rpc(db,"editor",{actor:user.id,sid,op,payload});
   if(op==="publish" && env("MAIL_ENABLED")==="yes")EdgeRuntime.waitUntil(drain(db));
   return reply(item);
  }catch{return reply({},400);}
 });
+
