@@ -42,3 +42,8 @@
   window.addEventListener('pageshow',update);
   window.addEventListener('ddle-account-change',update);
 })();
+
+// Older pages share this header script.
+document.querySelectorAll('header a[href="/magazine.html"], header a[href="magazine.html"], footer a[href="/magazine.html"], footer a[href="magazine.html"]').forEach(link=>{
+  if(link.textContent.trim()==="인사이트")link.textContent="뜰랩 매거진";
+});

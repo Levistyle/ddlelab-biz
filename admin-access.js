@@ -53,11 +53,30 @@ function loading(message){
 }
 for(const box of document.querySelectorAll(".password-rules[data-check]")){
  const input=box.previousElementSibling.querySelector("input");
- input.addEventListener("input",()=>{
-  const p=input.value;
-  const tests=[Array.from(p).length>=8&&new TextEncoder().encode(p).length<=72,/[A-Z]/.test(p),/[a-z]/.test(p),/[0-9]/.test(p),/[^A-Za-z0-9\s]/.test(p)];
-  Array.from(box.children).forEach((el,i)=>el.classList.toggle("met",tests[i]));
- });
+ const updateRules=()=>{
+  const password=input.value;
+  const tests=[Array.from(password).length>=8&&new TextEncoder().encode(password).length<=72,/[A-Z]/.test(password),/[a-z]/.test(password),/[0-9]/.test(password),/[^A-Za-z0-9\s]/.test(password)];
+  Array.from(box.children).forEach((rule,index)=>{
+   rule.classList.toggle("met",tests[index]);
+   rule.setAttribute("aria-label",rule.textContent+(tests[index]?", 충족":", 미충족"));
+  });
+ };
+ input.addEventListener("input",updateRules);
+ input.addEventListener("change",updateRules);
+ input.addEventListener("focus",updateRules);
+ window.addEventListener("pageshow",updateRules);
+ updateRules();
+ const toggle=box.previousElementSibling.querySelector(".password-visibility");
+ if(toggle){
+  toggle.hidden=false;
+  toggle.addEventListener("click",()=>{
+   const visible=input.type==="password";
+   const start=input.selectionStart,end=input.selectionEnd;
+   input.type=visible?"text":"password";
+   if(start!==null&&end!==null)input.setSelectionRange(start,end);
+   toggle.textContent=visible?"비밀번호 숨기기":"비밀번호 보기";
+  });
+ }
 }
 const bind=(id,fn)=>{const f=$(id);if(!f)return;f.addEventListener("submit",async e=>{e.preventDefault();const fs=f.querySelector("fieldset");if(fs.disabled)return;const d=new FormData(f);const label=labelsBusy[id]||"처리 중";const restore=pending(f.querySelector("button[type=submit]"),label),done=loading(label);fs.disabled=true;try{await fn(d,f);}catch(error){show(messageFor(error));}finally{fs.disabled=false;restore();done();}});};
 const check=({error})=>{if(error)throw error;};
@@ -91,8 +110,8 @@ async function editor(){
   $("live-issue").href="/issues.html?id="+encodeURIComponent(item.id||"");
   f.elements.title.value=item.title||"";
   f.elements.body.value=item.body||"";
-  f.querySelector("fieldset").disabled=!!item.published;
-  $("discard").disabled=!item.id;
+  f.querySelector('[value="save"]').textContent=item.published?"수정 사항 저장":"초안 저장";
+  $("discard").disabled=!item.id||!!item.published;
  }
  async function refresh(){
   const items=await call("list");
@@ -111,7 +130,7 @@ async function editor(){
   if(busy)return;
   $("editor-result").textContent="";busy=true;$("studio").inert=true;const done=loading(label),restore=pending(button,label);
   try{await fn();}catch{show("처리 결과를 확인하지 못했습니다. 목록을 다시 불러와 확인해 주세요.");}
-  finally{restore();$("editor-result").textContent=status.textContent===label?"":status.textContent;$("web-action").disabled=!current.id;$("web-action").textContent=current.published?"공개 취소 · 초안으로 전환":"홈페이지에 공개";$("discard").disabled=!current.id;if($("publish"))$("publish").disabled=!current.id;done();busy=false;$("studio").inert=false;}
+  finally{restore();$("editor-result").textContent=status.textContent===label?"":status.textContent;$("web-action").disabled=!current.id;$("web-action").textContent=current.published?"공개 취소 · 초안으로 전환":"홈페이지에 공개";$("discard").disabled=!current.id||!!current.published;if($("publish"))$("publish").disabled=!current.id;done();busy=false;$("studio").inert=false;}
  }
  $("web-action").onclick=()=>{
   if(busy||!current.id)return;
@@ -129,13 +148,14 @@ async function editor(){
  f.onsubmit=e=>{
   e.preventDefault();
   const button=e.submitter||f.querySelector('[value="save"]');
-  run(button,({save:"초안 저장 중",discard:"삭제 중",publish:"발행 중"})[button.value]||"처리 중",async()=>{
+  const editingPublished=!!current.published;
+  run(button,({save:editingPublished?"수정 사항 저장 중":"초안 저장 중",discard:"삭제 중",publish:"발행 중"})[button.value]||"처리 중",async()=>{
    const op=e.submitter?.value||"save";
    if(!["save","discard"].includes(op))return;
    if(op!=="save"&&!confirm("이 초안을 삭제할까요?"))return;
    const item=await call(op,{id:current.id,revision:current.revision,title:f.elements.title.value,body:f.elements.body.value});
    fill(op==="discard"?{}:item);
-   show({save:"초안을 저장했습니다.",discard:"초안을 삭제했습니다."}[op]);
+   show({save:editingPublished?"수정한 내용을 공개 글에 반영했습니다.":"초안을 저장했습니다.",discard:"초안을 삭제했습니다."}[op]);
    await refresh();
   });
  };

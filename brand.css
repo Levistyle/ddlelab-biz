@@ -19,3 +19,7 @@
 @media(max-width:1180px){.site-header .ddle-account{margin-left:auto}.dl-common-header .ddle-account+.header-cta{margin-left:0}}
 @media(max-width:550px){.dl-common-header .ddle-account+.header-cta{display:none}.site-header .ddle-account{min-height:38px;font-size:13px;padding:0 13px}.dl-common-header .header-inner{gap:8px;width:calc(100% - 28px)}}
 @media(max-width:360px){.site-header .ddle-account{padding:0 10px}.dl-common-header .header-inner{gap:6px;width:calc(100% - 20px)}}
+
+.mag-summary-link{display:block;color:inherit;text-decoration:none}
+.mag-summary-link:hover{text-decoration:underline}
+.mag-summary-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
