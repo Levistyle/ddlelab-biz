@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 분석 포트폴리오, 기술 나열이 안 통하는 이유 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="데이터 분석 포트폴리오에 'Python 사용', 'SQL 가능'만 적고 멈췄다면 채용자는 문제 해결 능력을 볼 수 없습니다. 문제 → 접근 → 결과 → 임팩트 4단 구조, 속도와 자동화 경험, 도메인 전문성, 설득용 시각화, 임원 보고 스타일, 소개 페이지까지 실무형 포트폴리오 작성법을 정리했습니다. 4단 구조로 바꾸는 복붙 프롬프트와 FAQ 포함.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/assets/ddlelab-mark.png" type="image/png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/portfolio-problem-impact.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?">
+  <meta property="og:description" content="채용자는 기술보다 문제 해결 능력을 먼저 봅니다. 문제 → 접근 → 결과 → 임팩트 4단 구조와 AI 자동화 경험, 임원 보고 스타일까지 실무형 포트폴리오 작성법.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/portfolio-problem-impact.html">
+  <meta property="og:image" content="https://ddlelab.com/images/portfolio-problem-impact-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="기술 나열은 그만, 문제 → 결과 → 임팩트 | 데이터 분석 포트폴리오 4단 구조 · 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta property="article:section" content="취준생 · 포트폴리오">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?">
+  <meta name="twitter:description" content="Problem → Approach → Result → Impact 4단 구조. 가장 중요한 섹션은 Impact입니다. 복붙 프롬프트와 FAQ까지.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/portfolio-problem-impact-og.png">
+  <meta name="twitter:image:alt" content="기술 나열은 그만, 문제 → 결과 → 임팩트 | 데이터 분석 포트폴리오 4단 구조 · 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/portfolio-problem-impact.html#article",
+      "headline": "[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?",
+      "description": "데이터 분석 포트폴리오에 기술 스택만 나열하면 효과가 없는 이유와 문제 → 접근 → 결과 → 임팩트 4단 구조, 속도와 자동화 경험, 도메인 전문성, 설득용 시각화, 임원 보고 스타일, 의미가 보이는 작은 프로젝트, 소개 페이지 작성법, AI 시대 포트폴리오의 핵심('보여주는 힘'), 4단 구조로 바꾸는 복붙 프롬프트와 FAQ를 담았습니다.",
+      "datePublished": "2026-12-18T17:00:00+09:00",
+      "dateModified": "2026-12-18T17:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "취준생 · 포트폴리오",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/portfolio-problem-impact.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 포트폴리오",
+        "포트폴리오 작성법",
+        "Problem Approach Result Impact",
+        "AI 활용 능력",
+        "임원 보고 스타일",
+        "취업 준비"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/portfolio-problem-impact-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?",
+          "item": "https://ddlelab.com/magazine/portfolio-problem-impact.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "데이터 분석 포트폴리오에 기술 스택은 아예 쓰면 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쓸 수 있지만 나열로 끝나면 효과가 없습니다. 채용자는 기술보다 문제 해결 능력을 첫 번째로 보고, 기술은 문제 해결을 위한 도구로 봅니다. 'Python 사용', 'SQL 가능'처럼 쓰고 멈추지 말고, 그 도구로 어떤 문제를 풀어 어떤 비즈니스 가치를 만들었는지와 함께 적어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오 4단 구조에서 가장 중요한 섹션은 어디인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Impact(임팩트)입니다. 문제 → 접근 → 결과까지 잘 정리했어도 숫자가 비즈니스에 어떤 변화를 만들었는지가 빠지면 평가가 낮아집니다. 전환율이 어떻게 달라졌는지, 특정 고객군의 유지율이 얼마나 개선됐는지, 비용이 얼마나 절감됐는지, KPI와 어떻게 직접 연결되는지를 숫자로 적습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프로젝트 결과가 기대만큼 좋지 않았어도 포트폴리오에 넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 원문이 강조하는 것은 가설이 명확하고 분석이 논리적이며 결과가 행동(의사결정)으로 이어질 수 있는가입니다. 데이터 부족·편향·노이즈 같은 제한사항을 어떻게 다뤘는지, 한계점과 다음 단계 제안을 함께 적으면 의미 있는 프로젝트가 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "거대한 프로젝트가 없는데 어떻게 의미를 보여주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "처음부터 거대한 프로젝트를 할 필요는 없습니다. 리뷰 텍스트 200개를 분석해 이탈 요인을 도출하거나, 학습 사이트 로그 2주 데이터로 사용자 모듈 리텐션을 분석하거나, SNS 댓글에서 부정 비율을 파악해 PR 전략 개선 포인트를 도출하는 것처럼 작은 데이터로도 가설과 의사결정을 보여줄 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 활용 경험은 포트폴리오에 꼭 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이제 대부분 회사가 ChatGPT·Claude·OpenAI API로 리포트 자동화, Python + AI로 데이터 정제 자동화, 자동 EDA 도구 활용, SQL 자동 생성·검증, 반복 업무 자동화 경험을 평가합니다. 'AI 활용 능력'이 한 꼭지 들어가면 현업에서 바로 활용 가능한 인재로 보입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오 첫 장 소개 페이지에는 무엇을 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 데이터로 문제를 해결하는 사람이라는 정체성 ② 내가 강한 도메인 ③ 나만의 무기 세 가지를 한 페이지에 담습니다. 채용자는 이 한 페이지를 보고 '이 사람이 어떤 분석가인지'를 바로 파악합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오 시각화는 얼마나 화려해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시각화는 '설득용'이지 '꾸미기용'이 아닙니다. 메시지가 명확해야 하고 한 그래프에 하나의 의미만 담아야 하며, 과한 색·3D·장식은 제거하고 핵심 지점을 강조 표시(Insight highlight)해야 합니다. 잘 만든 그래프 하나가 10장의 텍스트보다 빠르게 이해됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-pillar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-pillar{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px 22px}
+  .mag-pillar.is-impact{background:#f3f8f4;border-color:#b9d8c6;box-shadow:inset 0 0 0 1px #b9d8c6}
+  .mag-pillar-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .mag-pillar-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;flex:none}
+  .mag-pillar.is-impact .mag-pillar-num{background:#14684a;color:#fff}
+  .mag-pillar h3{font-size:17px;margin:0;letter-spacing:-.01em}
+  .mag-pillar .pillar-tag{font-size:12px;font-weight:800;color:#8f4227;background:#f6e0d7;border-radius:99px;padding:3px 9px;margin-left:auto;white-space:nowrap}
+  .mag-pillar ul{margin:0;padding-left:18px;color:#3b4a42;font-size:14.5px;line-height:1.7}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  @media(max-width:760px){.mag-pillar-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>취준생 · 포트폴리오</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 실무형 포트폴리오 작성법</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 데이터 분석 포트폴리오,<br>기술 나열이 왜 안 통할까?</h1>
+            <p class="lead">
+              데이터 분석 포트폴리오에 'Python 사용', 'SQL 가능', '머신러닝 모델링 경험'만 적고 마무리하셨나요?
+              채용자가 첫 번째로 보는 것은 기술 목록이 아니라 문제 해결 능력입니다.
+              <strong>기술은 문제 해결을 위한 도구일 뿐, "이 도구로 어떤 비즈니스 가치를 만들었는가?"가 핵심입니다.</strong>
+              이 글은 실무형이자 AI 시대에 맞춘 포트폴리오 작성 전략을 문제 → 접근 → 결과 → 임팩트 4단 구조부터
+              임원 보고 스타일, 소개 페이지, '보여주는 힘'까지 정리합니다.
+              아래 정리된 내용만 잘 따라해도 합격률이 올라갈 겁니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.18</span>
+              <span>읽는 시간 약 12분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">기술 나열 포트폴리오는 왜 효과가 없을까</a></li>
+              <li><a href="#structure">4단 구조는 어떻게 쓰나</a></li>
+              <li><a href="#automation">속도와 자동화 경험은 왜 강조하나</a></li>
+              <li><a href="#domain">도메인 전문성이 가장 강력한 이유</a></li>
+              <li><a href="#visual">시각화는 설득용이지 꾸미기용이 아니다</a></li>
+              <li><a href="#executive">임원 보고 스타일은 어떤 구조인가</a></li>
+              <li><a href="#meaning">의미가 보이면 강력해지는 이유</a></li>
+              <li><a href="#intro-page">소개 페이지는 어떻게 써야 하나</a></li>
+              <li><a href="#show">AI 시대 포트폴리오의 핵심</a></li>
+              <li><a href="#prompt">4단 구조로 바꾸는 프롬프트</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>기술 나열 포트폴리오는 효과가 없습니다.</strong> 실제 채용자는 기술보다 문제 해결 능력을 첫 번째로 봅니다. 기술은 문제 해결을 위한 도구일 뿐, "이 도구로 어떤 비즈니스 가치를 만들었는가?"가 핵심입니다.</li>
+              <li><strong>포트폴리오는 문제 → 접근 → 결과 → 임팩트 4단 구조가 정답입니다.</strong> 가장 중요한 섹션은 Impact이며, "숫자가 비즈니스에 어떤 변화를 만들었는가?"가 포트폴리오에서 가장 높은 평가를 받습니다.</li>
+              <li><strong>속도와 자동화 경험, 도메인 전문성, 설득용 시각화, 임원 보고 스타일, 소개 페이지까지 갖추면</strong> 현업에서 바로 활용 가능한 인재로 보입니다. 처음부터 거대한 프로젝트를 할 필요는 없습니다.</li>
+              <li><strong>AI 시대 포트폴리오의 핵심은 '보여주는 힘'입니다.</strong> 대부분은 '어떻게 보여줄지'를 모르기 때문에 비슷한 포트폴리오를 냅니다. '읽히는 문서', '기억되는 분석가'가 되는 구성이 합격을 가릅니다.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·핵심 의도는 그대로 살렸고, 4단 구조 카드·비교표·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다. 원문 마지막의 무료 강의 안내와 신청 링크는 개인 홍보 링크여서 뜰랩 무료 포트폴리오 진단으로 바꿨습니다.</p>
+          </div>
+
+          <h2 id="why">기술 나열 포트폴리오는 왜 효과가 없을까?</h2>
+          <p class="answer-lead">많은 지원자가 포트폴리오에 이렇게 씁니다. <strong>'Python 사용', 'SQL 가능', '머신러닝 모델링 경험'</strong>처럼 쓴 기술 목록뿐입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">흔한 기술 나열 예시</p>
+            <p>Python 사용 · SQL 가능 · 머신러닝 모델링 경험</p>
+          </div>
+
+          <p>그러나 실제 채용자는 <strong>기술보다 문제 해결 능력을 첫 번째로 봅니다.</strong> 기술은 단지 문제 해결을 위한 도구일 뿐입니다. (왼손은 거들 뿐..)</p>
+
+          <p class="mag-quote">
+            "이 도구로 어떤 비즈니스 가치를 만들었는가?"가<br>핵심입니다.
+          </p>
+
+          <h2 id="structure">포트폴리오 4단 구조, 문제 → 접근 → 결과 → 임팩트는 어떻게 쓰나?</h2>
+          <p class="answer-lead">모든 프로젝트는 <strong>문제(Problem) → 접근(Approach) → 결과(Result) → 임팩트(Impact)</strong> 4단 구조로 정리하면 좋습니다.</p>
+
+          <div class="mag-pillar-grid">
+            <div class="mag-pillar">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">1</span>
+                <h3>Problem · 문제</h3>
+              </div>
+              <ul>
+                <li>어떤 문제를 해결하려 했는가?</li>
+                <li>왜 이 문제가 중요한가?</li>
+                <li>회사의 어떤 KPI와 연결되는가?</li>
+              </ul>
+            </div>
+            <div class="mag-pillar">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">2</span>
+                <h3>Approach · 접근</h3>
+              </div>
+              <ul>
+                <li>어떤 데이터를 어떻게 수집/전처리/분석했는가?</li>
+                <li>어떤 가설을 세웠는가?</li>
+                <li>어떤 모델·기법을 선택했는가?</li>
+                <li>제한사항(데이터 부족·편향·노이즈 등)은 어떻게 해결했는가?</li>
+              </ul>
+            </div>
+            <div class="mag-pillar">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">3</span>
+                <h3>Result · 결과</h3>
+              </div>
+              <ul>
+                <li>주요 인사이트 3~5개</li>
+                <li>시각자료 1~2개</li>
+                <li>모형 성능은 간단 명료하게</li>
+              </ul>
+            </div>
+            <div class="mag-pillar is-impact">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">4</span>
+                <h3>Impact · 임팩트</h3>
+                <span class="pillar-tag">가장 중요</span>
+              </div>
+              <ul>
+                <li>가장 중요한 섹션!!!</li>
+                <li>전환율이 어떻게 달라졌는가?</li>
+                <li>특정 고객군의 유지율이 얼마나 개선됐는가?</li>
+                <li>비용이 얼마나 절감됐는가?</li>
+                <li>KPI와 어떻게 직접 연결되는가?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>4단 구조 한눈에 보기 (원문의 각 섹션 질문 정리)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">섹션</th>
+                  <th scope="col">답해야 할 질문</th>
+                  <th scope="col">남겨야 할 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Problem</th>
+                  <td>어떤 문제를 해결하려 했고, 왜 중요하며, 회사의 어떤 KPI와 연결되는가?</td>
+                  <td>문제 정의와 KPI 연결</td>
+                </tr>
+                <tr>
+                  <th scope="row">Approach</th>
+                  <td>데이터를 어떻게 수집/전처리/분석했고, 가설·모델·기법은 무엇이며, 제한사항은 어떻게 해결했는가?</td>
+                  <td>분석 과정과 가설</td>
+                </tr>
+                <tr>
+                  <th scope="row">Result</th>
+                  <td>주요 인사이트는 무엇이고, 어떤 시각자료로 보여주며, 모형 성능은 어떤가?</td>
+                  <td>인사이트 3~5개, 시각자료 1~2개</td>
+                </tr>
+                <tr>
+                  <th scope="row">Impact</th>
+                  <td>전환율·유지율·비용·KPI가 어떻게 달라졌는가?</td>
+                  <td>숫자로 보여주는 비즈니스 변화</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p class="mag-quote">
+            “숫자가 비즈니스에 어떤 변화를 만들었는가?”가<br>포트폴리오에서 가장 높은 평가를 받습니다.
+          </p>
+
+          <h2 id="automation">'속도'와 '자동화 경험'은 왜 강조해야 할까?</h2>
+          <p class="answer-lead">이제 대부분 회사는 다음 같은 역량을 평가하고자 할 것입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>회사가 평가하는 역량 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">평가하는 역량</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>ChatGPT/Claude/OpenAI API로 리포트 자동화</td></tr>
+                <tr><td>Python + AI로 데이터 정제 자동화</td></tr>
+                <tr><td>자동 EDA 도구 활용</td></tr>
+                <tr><td>SQL 자동 생성·검증 능력</td></tr>
+                <tr><td>반복 업무의 자동화 경험</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>따라서 포트폴리오에 이런 내용들이 <strong>한 꼭지</strong>로 들어가면 좋습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">✔ "AI 활용 능력" 섹션 예시</p>
+            <p>· ChatGPT로 KPI 보고서 자동 생성 파이프라인 구축<br>
+            · LLM + Python을 이용한 EDA 자동화 코드 구현<br>
+            · SQL 생성/검수 프롬프트 템플릿 제작<br>
+            · 매주 반복되는 리포트 생성 시간 70% 단축</p>
+          </div>
+
+          <p>이런 내용이 있으면 현업에서 바로 활용 가능한 인재로 보입니다.</p>
+
+          <h2 id="domain">도메인 전문성을 보여주는 프로젝트가 가장 강력한 이유는?</h2>
+          <p class="answer-lead">아무 데이터나 분석한 포트폴리오보다 <strong>특정 산업을 깊게 이해한 분석</strong>이 훨씬 높은 평가를 받습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>산업별 분석 예시 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">산업</th>
+                  <th scope="col">분석 예시</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">이커머스</th><td>구매 전환 경로 분석 / 장바구니 이탈 요인 분석</td></tr>
+                <tr><th scope="row">앱/웹 서비스</th><td>퍼널 분석 / 사용자 리텐션 분석</td></tr>
+                <tr><th scope="row">헬스케어</th><td>검사·진료 패턴 분석 / 예측 모델링</td></tr>
+                <tr><th scope="row">금융</th><td>리스크 점수 예측 / 이상탐지</td></tr>
+                <tr><th scope="row">콘텐츠 플랫폼</th><td>A/B 테스트 설계 / 추천 시스템 등</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>기업 입장에서는 <strong>"우리 산업 이해도가 높은 분석가"</strong>가 곧 즉시 전력입니다.</p>
+
+          <h2 id="visual">시각화는 '설득용'이지 '꾸미기용'이 아닌 이유는?</h2>
+          <p class="answer-lead">잘 만든 그래프는 10장 텍스트보다 빠르게 이해됩니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">좋은 시각화의 기준</p>
+            <ul>
+              <li>메시지가 명확해야 한다</li>
+              <li>한 그래프에 하나의 의미만 담아야 한다</li>
+              <li>이해에 방해되는 요소(과한 색·3D·장식)는 제거해야 한다</li>
+              <li>Insight highlight(핵심 지점 강조 표시)가 있어야 한다</li>
+            </ul>
+          </div>
+
+          <p>예시 문구는 이렇습니다.</p>
+          <ul>
+            <li>“이 시점에서 이탈률이 급격히 증가함”</li>
+            <li>“A 고객군이 전체 매출의 42%를 차지함”</li>
+            <li>“재구매 간격이 짧을수록 LTV가 급격히 증가함”</li>
+          </ul>
+
+          <h2 id="executive">'임원 보고 스타일'은 어떤 구조일까?</h2>
+          <p class="answer-lead">기업은 아래 구조를 가장 선호합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>임원 보고 스타일 4파트 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">파트</th>
+                  <th scope="col">들어갈 내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">✔ 표지</th>
+                  <td>프로젝트 제목 · 사용 데이터 · 기간</td>
+                </tr>
+                <tr>
+                  <th scope="row">✔ 요약</th>
+                  <td>핵심결론 3줄 · 인사이트 3개 · 제안/의미 2개</td>
+                </tr>
+                <tr>
+                  <th scope="row">✔ 본문</th>
+                  <td>문제 정의 · 분석 과정 · 시각화 및 인사이트 · 한계점 · 다음 단계 제안</td>
+                </tr>
+                <tr>
+                  <th scope="row">✔ 부록</th>
+                  <td>코드 · 데이터 설명 · 추가 분석</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 구조는 현업 분석가들이 매일 쓰는 보고서 포맷과 동일합니다.</p>
+
+          <h2 id="meaning">'의미'가 보이면 강력해지는 이유는?</h2>
+          <p class="answer-lead">처음부터 거대한 프로젝트를 할 필요는 없습니다.</p>
+          <p>중요한 것은, <strong>가설이 명확하고</strong> <strong>분석이 논리적이며</strong> <strong>결과가 행동(의사결정)으로 이어질 수 있는가</strong>입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">작은 데이터로도 의미를 보여주는 예시</p>
+            <p>· “리뷰 텍스트 200개를 분석해 이탈 요인을 도출”<br>
+            · “학습 사이트 로그 2주 데이터를 기반으로 사용자 모듈 리텐션 분석”<br>
+            · “SNS 댓글에서 부정 비율을 파악해 PR 전략 개선 포인트 도출”</p>
+          </div>
+
+          <h2 id="intro-page">포트폴리오의 '소개 페이지'는 어떻게 써야 할까?</h2>
+          <p class="answer-lead">첫 페이지 소개 섹션에는 이렇게 써야 좋습니다.</p>
+
+          <div class="mag-pillar-grid">
+            <div class="mag-pillar">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">1</span>
+                <h3>데이터로 문제를 해결하는 사람이라는 정체성</h3>
+              </div>
+              <ul>
+                <li>예: “데이터를 통해 비즈니스의 핵심 문제를 정의하고 해결하는 분석가입니다.”</li>
+              </ul>
+            </div>
+            <div class="mag-pillar">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">2</span>
+                <h3>내가 강한 도메인</h3>
+              </div>
+              <ul>
+                <li>예: “광고 효율 분석·GA4·전환 퍼널 분석에 특화되어 있습니다.”</li>
+              </ul>
+            </div>
+            <div class="mag-pillar" style="grid-column:1 / -1">
+              <div class="mag-pillar-head">
+                <span class="mag-pillar-num">3</span>
+                <h3>나만의 무기</h3>
+              </div>
+              <ul>
+                <li>구조화된 문제 해결 프로세스</li>
+                <li>AI 기반 분석 자동화 능력</li>
+                <li>강력한 문서·스토리텔링 능력</li>
+              </ul>
+            </div>
+          </div>
+
+          <p>채용자는 이 한 페이지를 보고 <strong>“이 사람이 어떤 분석가인지”</strong>를 바로 파악합니다.</p>
+
+          <h2 id="show">AI 시대 포트폴리오의 핵심은 무엇일까?</h2>
+          <p class="answer-lead">✔ AI 시대 포트폴리오 핵심 요약, 바로 <strong>'보여주는 힘'</strong>입니다!</p>
+          <p><strong>“왜 다들 비슷한 포트폴리오를 낸다”</strong>고 할까요? 대부분 <strong>'어떻게 보여줄지'</strong>를 모르기 때문입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">이렇게 생각하고 있지 않나요?</p>
+            <p>❌ “전문가들이니까 이 정도면 알아서 이해하겠지”<br>❌ “전문용어 많이 쓰면 있어 보이겠지”</p>
+          </div>
+
+          <p>현실은요, 여러분 옆에서 직접 설명해줘도 이해 못 할 가능성이 높습니다...</p>
+
+          <h2 id="prompt">내 포트폴리오를 4단 구조로 바꾸는 프롬프트</h2>
+          <p class="answer-lead">위 기준을 AI에게 맡겨 볼 수도 있습니다. <strong>프로젝트 설명을 붙여넣으면</strong> 문제 → 접근 → 결과 → 임팩트 4단 구조 초안과 임팩트 한 줄, 임원 보고 스타일 목차, 소개 페이지 문장까지 한 번에 받습니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>포트폴리오 4단 구조 점검·변환 프롬프트</h3>
+                <p>기술 나열을 지우고 문제 → 접근 → 결과 → 임팩트로 다시 쓰게 합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-portfolio-impact">너는 데이터 분석 취업 멘토야.
+아래는 내가 준비 중인 데이터 분석 포트폴리오 프로젝트 설명이야.
+
+[프로젝트 설명]
+- 프로젝트 제목:
+- 해결하려 했던 문제:
+- 사용한 데이터와 기간:
+- 수집·전처리·분석 방법과 가설:
+- 사용한 모델·기법과 제한사항(데이터 부족·편향·노이즈 등):
+- 결과(주요 인사이트, 시각자료, 모형 성능):
+- 비즈니스 변화(전환율·유지율·비용 절감·KPI 연결):
+- AI 활용·자동화 경험(있다면):
+
+[해줄 일]
+1. 이 프로젝트를 문제(Problem) → 접근(Approach) → 결과(Result) → 임팩트(Impact) 4단 구조로 다시 써줘.
+2. 각 단계에서 빠진 질문을 짚어줘.
+   - Problem: 어떤 문제를 해결하려 했고, 왜 중요하며, 회사의 어떤 KPI와 연결되는가
+   - Approach: 데이터 수집·전처리·분석, 가설, 모델·기법, 제한사항 해결
+   - Result: 주요 인사이트 3~5개, 시각자료 1~2개, 모형 성능은 간단 명료하게
+   - Impact: 전환율·유지율·비용 절감·KPI 연결을 숫자로
+3. Impact가 가장 중요하니, "숫자가 비즈니스에 어떤 변화를 만들었는가"를 한 문장으로 먼저 뽑아줘.
+4. 위 내용을 임원 보고 스타일(표지 → 요약 → 본문 → 부록) 목차로 정리해줘.
+   - 요약: 핵심 결론 3줄, 인사이트 3개, 제안·의미 2개
+   - 본문: 문제 정의, 분석 과정, 시각화 및 인사이트, 한계점, 다음 단계 제안
+   - 부록: 코드, 데이터 설명, 추가 분석
+5. 포트폴리오 첫 장 소개 페이지에 넣을 정체성 한 문장, 강한 도메인 한 문장, 나만의 무기 3가지를 제안해줘.
+6. 좋은 시각화 기준(메시지 명확, 그래프 하나에 의미 하나, 장식 제거, 핵심 지점 강조)에 맞춰
+   그래프 제목과 강조 문구 예시를 3개 만들어줘.
+
+[주의]
+- 없는 성과 숫자는 지어내지 말고, 비워 둘 자리에는 [숫자 입력]이라고 표시해줘.
+- 기술 스택은 나열하지 말고 "이 도구로 어떤 비즈니스 가치를 만들었는가"로만 적어줘.</pre>
+              <div class="prompt-byline">
+                <span>내 프로젝트 설명을 채워 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-portfolio-impact">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 만든 문장은 초안입니다. 없는 성과 숫자가 지어지지 않았는지,
+              Impact가 실제 KPI와 연결되는지 한 번 더 직접 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="audience">'읽히는 문서', '기억되는 분석가'가 되려면?</h2>
+          <p class="answer-lead">'읽히는 문서', '기억되는 분석가'를 만드는 포트폴리오 구성 전략과 실전 표현법을 알려드립니다.</p>
+          <div class="callout">
+            <p class="callout-title">✅ 이런 분들께 꼭 필요합니다</p>
+            <ul class="mag-check-list">
+              <li>분석은 할 줄 아는데, 포트폴리오 작성이 막막한 분</li>
+              <li>"이걸 어떻게 표현해야 하지?" 고민만 하다 시간 보낸 분</li>
+              <li>공모전·인턴 경험을 제대로 정리하고 싶은 분</li>
+              <li>현직자 관점의 실전 피드백이 필요한 분</li>
+            </ul>
+          </div>
+          <p>원문 마지막에 있던 무료 강의 일정과 신청 폼은 지난 일정이 담긴 개인 홍보 링크여서, 뜰랩에서는 아래 무료 포트폴리오 진단으로 안내합니다. 포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형을 항목별로 짚어 주고, 면접 압박 질문 5개까지 받아볼 수 있습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>데이터 분석 포트폴리오에 기술 스택은 아예 쓰면 안 되나요?</summary>
+              <p>쓸 수 있지만 나열로 끝나면 효과가 없습니다. 채용자는 기술보다 문제 해결 능력을 첫 번째로 보고, 기술은 문제 해결을 위한 도구로 봅니다. 'Python 사용', 'SQL 가능'처럼 쓰고 멈추지 말고, 그 도구로 어떤 문제를 풀어 어떤 비즈니스 가치를 만들었는지와 함께 적어야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오 4단 구조에서 가장 중요한 섹션은 어디인가요?</summary>
+              <p>Impact(임팩트)입니다. 문제 → 접근 → 결과까지 잘 정리했어도 숫자가 비즈니스에 어떤 변화를 만들었는지가 빠지면 평가가 낮아집니다. 전환율이 어떻게 달라졌는지, 특정 고객군의 유지율이 얼마나 개선됐는지, 비용이 얼마나 절감됐는지, KPI와 어떻게 직접 연결되는지를 숫자로 적습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>프로젝트 결과가 기대만큼 좋지 않았어도 포트폴리오에 넣을 수 있나요?</summary>
+              <p>네. 원문이 강조하는 것은 가설이 명확하고 분석이 논리적이며 결과가 행동(의사결정)으로 이어질 수 있는가입니다. 데이터 부족·편향·노이즈 같은 제한사항을 어떻게 다뤘는지, 한계점과 다음 단계 제안을 함께 적으면 의미 있는 프로젝트가 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>거대한 프로젝트가 없는데 어떻게 의미를 보여주나요?</summary>
+              <p>처음부터 거대한 프로젝트를 할 필요는 없습니다. 리뷰 텍스트 200개를 분석해 이탈 요인을 도출하거나, 학습 사이트 로그 2주 데이터로 사용자 모듈 리텐션을 분석하거나, SNS 댓글에서 부정 비율을 파악해 PR 전략 개선 포인트를 도출하는 것처럼 작은 데이터로도 가설과 의사결정을 보여줄 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI 활용 경험은 포트폴리오에 꼭 넣어야 하나요?</summary>
+              <p>이제 대부분 회사가 ChatGPT·Claude·OpenAI API로 리포트 자동화, Python + AI로 데이터 정제 자동화, 자동 EDA 도구 활용, SQL 자동 생성·검증, 반복 업무 자동화 경험을 평가합니다. 'AI 활용 능력'이 한 꼭지 들어가면 현업에서 바로 활용 가능한 인재로 보입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오 첫 장 소개 페이지에는 무엇을 써야 하나요?</summary>
+              <p>① 데이터로 문제를 해결하는 사람이라는 정체성 ② 내가 강한 도메인 ③ 나만의 무기 세 가지를 한 페이지에 담습니다. 채용자는 이 한 페이지를 보고 '이 사람이 어떤 분석가인지'를 바로 파악합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오 시각화는 얼마나 화려해야 하나요?</summary>
+              <p>시각화는 '설득용'이지 '꾸미기용'이 아닙니다. 메시지가 명확해야 하고 한 그래프에 하나의 의미만 담아야 하며, 과한 색·3D·장식은 제거하고 핵심 지점을 강조 표시(Insight highlight)해야 합니다. 잘 만든 그래프 하나가 10장의 텍스트보다 빠르게 이해됩니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>기술 나열은 지웠는데, 무엇으로 채울지 막막하다면</h3>
+              <p>포트폴리오 본문을 붙여넣으면 문제 정의·데이터 설계·해석의 균형을 항목별로 확인하고, 가장 약한 곳의 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>이 포트폴리오, 임원 보고 스타일로 보면 어디가 약할까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형을 무료로 진단하고, 면접 압박 질문 5개까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="portfolio-3-criteria.html">
+              <div>
+                <span class="chip chip-static">취준생 · 포트폴리오</span>
+                <h3>[데이터 분석 멘토링] 차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</h3>
+                <p>문제 정의·비교 기준·실행 제안을 포트폴리오에서 어떻게 보여줄지 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="ecommerce-portfolio-analysis-topics.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?</h3>
+                <p>장보기 쇼핑몰 성장 과제 세 가지에서 분석 주제를 찾고, 로그와 리뷰로 원인을 찾는 순서.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 사례</span>
+                <h3>[데이터 분석가의 시선] 할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
+                <p>가상 기업의 3개월 데이터를 고객 구성·재구매 코호트·공헌이익으로 다시 본 사례로, 4단 구조 연습용 자료로 쓰기 좋습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="data-analysis-learning-steps.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</h3>
+                <p>업무 문장을 데이터 질문으로 바꾸는 5단계. 파이썬은 그다음에 배워도 늦지 않습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/portfolio-problem-impact">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+<section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>기술 나열 대신<br>임팩트로 보여주고 싶다면</h2>
+          <p>어떤 문제를 어떤 구조로 쓸지부터 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
