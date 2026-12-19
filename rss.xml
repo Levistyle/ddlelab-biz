@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 11:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] AI에게 분석·보고서를 다 맡기면 왜 안 될까? 생각을 남기는 6단계</title>
+      <link>https://ddlelab.com/magazine/ai-data-analysis-thinking-process.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/ai-data-analysis-thinking-process.html</guid>
+      <pubDate>Sat, 19 Dec 2026 11:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[데이터 분석을 배우는 단계에서 AI를 어디까지 활용해야 할까요? 데이터를 올리기 전에 문제부터 직접 정의하고, 데이터 처리와 분석 기술은 AI를 적극 활용하되 계산 기준은 사람이 이해합니다. 분석 결과는 먼저 직접 해석해 가설을 세우고, 보고서 목차와 초안을 직접 쓴 뒤 AI에게 비판적으로 검토받고, 마지막에는 자신의 언어로 설명합니다. 원문의 6단계 정리표와 단계별 복붙 프롬프트 6개, 셀프 체크리스트, FAQ 7개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[AI 실전 가이드] 챗GPT 데이터 분석, 왜 뻔한 요약만 돌아올까? 프롬프트 3원칙</title>
