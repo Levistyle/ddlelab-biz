@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 17:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석가의 시선] AI가 매출 하락 원인을 찾는 시대, 분석가는 무엇을 확인해야 할까?</title>
+      <link>https://ddlelab.com/magazine/ai-sales-drop-cause-analysis.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/ai-sales-drop-cause-analysis.html</guid>
+      <pubDate>Sat, 19 Dec 2026 17:00:00 +0900</pubDate>
+      <category>데이터 분석가의 시선</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[Databricks가 2026년 9월 2일 모든 Genie Agents에 Agent mode를 적용했습니다. 질문을 하나의 SQL로 바꾸던 AI가 이제 분석계획을 세우고 여러 쿼리를 반복 실행하며, Unity Catalog Volume에 저장된 PDF·문서·슬라이드·이미지도 테이블과 함께 분석합니다. AI가 만든 분석경로에서 사람이 확인해야 할 8가지 질문, 게임 매출 하락을 맡겼을 때의 6단계 분석 흐름, 표와 문서를 연결할 때 확인할 대표성·시점·비교집단, 분석 에이전트 운영 점검, 공유 분석의 스냅숏, 분석가 역할의 이동을 정리했습니다. 복붙 검토 프롬프트 4종과 FAQ 8개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] AI에게 분석·보고서를 다 맡기면 왜 안 될까? 생각을 남기는 6단계</title>
