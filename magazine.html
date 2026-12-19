@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://resource.stibee.com" crossorigin>
   <!-- 스티비 구독 폼 기본 스타일 (아래 styles.css에서 뜰랩(ddlelab) 톤으로 덮어씁니다) -->
   <link rel="stylesheet" href="https://resource.stibee.com/subscribe/stb_subscribe_form_style.css">
-  <link rel="stylesheet" href="styles.css?v=20261218b">
+  <link rel="stylesheet" href="styles.css?v=20261219a">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -244,6 +244,21 @@
       </div>
     </section><section class="publication-panel" id="publication-editor" aria-labelledby="publication-title" hidden><div class="wrap"><h2 id="publication-title">매거진 글쓰기</h2><form><label>제목<input name="title" maxlength="160" required></label><label>본문<textarea name="body" rows="11" maxlength="20000" required></textarea></label><div class="da-actions"><button type="submit" class="btn btn-primary">공개하기</button> <button type="button" class="btn btn-outline" data-cancel>닫기</button></div><p role="status" aria-live="polite"></p></form></div></section><section class="da-section publication-list" aria-labelledby="publication-list-title" hidden><div class="da-wrap"><h2 id="publication-list-title">새로 발행한 글</h2><p class="publication-list-status" role="status" data-empty=""></p><div class="da-grid"></div></div></section>
 
+    <!-- 해시태그로 모아보기 -->
+    <section class="mag-tagcloud-section" id="mag-tagcloud" aria-labelledby="mag-tagcloud-title">
+      <div class="wrap">
+        <div class="mag-tagcloud-head">
+          <div>
+            <h2 id="mag-tagcloud-title">해시태그로 모아보기</h2>
+            <p class="mag-tagcloud-desc">관심 있는 주제를 누르면 그 태그가 달린 글만 추려 보여 드립니다. 다시 누르거나 <b>전체 보기</b>로 해제합니다.</p>
+          </div>
+          <button type="button" class="mag-tagcloud-reset" id="mag-tagcloud-reset" hidden>전체 보기</button>
+        </div>
+        <div class="mag-tagcloud" id="mag-tagcloud-list" role="group" aria-label="해시태그 목록"></div>
+        <p class="mag-tagcloud-empty" id="mag-tagcloud-empty" hidden>해시태그를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+      </div>
+    </section>
+
     <!-- 피처드 -->
     <section class="mag-featured-wrap" id="mag-featured" aria-labelledby="mag-featured-title">
       <div class="wrap">
@@ -293,7 +308,7 @@
         <div class="mag-grid" id="mag-grid">
 
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="역주행 음원차트 예측분석 검색트렌드" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 13분</span>
@@ -309,7 +324,7 @@
           </article>
 
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="AI분석 매출하락 원인분석 에이전트" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 11분</span>
@@ -325,7 +340,7 @@
           </article>
 
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="AI활용 데이터분석 문제정의 보고서 프롬프트" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 10분</span>
@@ -340,7 +355,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="ai-guide">
+          <article class="mag-card" data-tags="챗GPT 프롬프트 데이터분석 AI활용" data-cat="ai-guide">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="ai-guide">AI 실전 가이드</span>
               <span class="mag-read-time">약 9분</span>
@@ -355,7 +370,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="챗GPT광고 컨텍스트힌트 리뷰분석 고객의도 텍스트분석" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 11분</span>
@@ -370,7 +385,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="포트폴리오 데이터분석 취업준비 문제해결" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 12분</span>
@@ -385,7 +400,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="포트폴리오 이커머스 데이터분석 분석주제" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 12분</span>
@@ -400,7 +415,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="데이터분석 비전공자 공부법 데이터리터러시" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 10분</span>
@@ -415,7 +430,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="네이버 스포티파이 구독경제 기업분석" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 15분</span>
@@ -431,7 +446,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="챗GPT 프롬프트 데이터분석 AI활용" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 14분</span>
@@ -446,7 +461,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="매출하락 원인분석 데이터분석 퍼널분석 소상공인" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 13분</span>
@@ -461,7 +476,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="보고서작성 데이터분석 커뮤니케이션 보고서" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 12분</span>
@@ -476,7 +491,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="대한항공 아시아나 마일리지 가격전략 기업분석" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 15분</span>
@@ -492,7 +507,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="트립닷컴 OTA 번들전략 기업분석 교차판매" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 14분</span>
@@ -508,7 +523,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="perspective">
+          <article class="mag-card" data-tags="닌텐도 퍼널분석 가격전략 커머스" data-cat="perspective">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="perspective">데이터 분석가의 시선</span>
               <span class="mag-read-time">약 12분</span>
@@ -524,7 +539,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="ai-guide">
+          <article class="mag-card" data-tags="피클 AI비서 업무자동화 생산성" data-cat="ai-guide">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="ai-guide">AI 실전 가이드</span>
               <span class="mag-read-time">약 15분</span>
@@ -540,7 +555,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="소상공인 매출하락 광고비 원인분석 매장운영" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 13분</span>
@@ -556,7 +571,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="DART 재무제표 기업분석 취업준비 사업보고서" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 11분</span>
@@ -572,7 +587,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="포트폴리오 데이터분석 취업준비 문제정의" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 10분</span>
@@ -588,7 +603,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="스마트스토어 전환율 리뷰분석 재구매 이커머스" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 10분</span>
@@ -604,7 +619,7 @@
             </div>
           </article>
 
-          <article class="mag-card" data-cat="mentoring">
+          <article class="mag-card" data-tags="배달앱 실마진 리뷰분석 소상공인 음식점" data-cat="mentoring">
             <div class="mag-card-top">
               <span class="mag-tag" data-cat="mentoring">데이터 분석 멘토링</span>
               <span class="mag-read-time">약 9분</span>
@@ -782,6 +797,7 @@
       </div>
       <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
         <a href="magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
         <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
         <a href="portfolio.html">취준생 포트폴리오 진단</a>
         <a href="guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
@@ -801,9 +817,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="magazine.js?v=20261218b"></script>
+  <script src="magazine.js?v=20261219a"></script>
   <script type="text/javascript" src="https://resource.stibee.com/subscribe/stb_subscribe_form.js"></script>
-  <script src="nav.js?v=menu-copy1" defer></script>
+  <script src="nav.js?v=menu-store1" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -9,7 +9,7 @@
 - RSS: https://ddlelab.com/rss.xml
 - 문의: 카카오톡 오픈채팅 https://open.kakao.com/o/shuRn7Zi · 이메일 datapd@ddlelab.com
 - 운영 주체: 뜰랩(ddlelab)
-- 사이트 안내: 소개 https://ddlelab.com/about.html · 교육 https://ddlelab.com/education.html · 솔루션 https://ddlelab.com/solutions.html · 인사이트 https://ddlelab.com/magazine.html · 컨설팅 https://ddlelab.com/consulting.html · 문의 https://ddlelab.com/contact.html
+- 사이트 안내: 소개 https://ddlelab.com/about.html · 교육 https://ddlelab.com/education.html · 솔루션 https://ddlelab.com/solutions.html · 뜰랩스토어 https://ddlelab.com/store.html · 인사이트 https://ddlelab.com/magazine.html · 컨설팅 https://ddlelab.com/consulting.html · 문의 https://ddlelab.com/contact.html
 - 사이트 성격: 빌드 도구 없는 정적 사이트. 무료 도구는 모두 브라우저 안에서만 계산하며 입력값을 서버로 전송하거나 저장하지 않습니다.
 
 ## 콘텐츠 시리즈
@@ -26,6 +26,14 @@
 - [가게 운영 1분 무료 자가진단](https://ddlelab.com/store-diagnosis.html): 5문항으로 매출·리뷰 관리 상태를 진단하고, 업종과 고민에 맞춘 개선 액션 3가지와 AI에 붙여넣을 수 있는 맞춤 프롬프트를 제공합니다. 업종(음식점·카페, 스마트스토어, 미용·서비스, 학원·교육, 기타 매장)별로 처방이 달라집니다.
 - [배달앱 손익 계산기 4종 (마진·프로모션·광고·배달 적정가)](https://ddlelab.com/margin-calculator.html): 탭 4개로 사장님의 네 가지 판단을 계산합니다. ① 건당 실수령 마진 — 판매가에서 원가·포장비·중개수수료·결제수수료·점주 부담 배달비·할인·부가세를 빼고 건당 순이익과 실마진율, 목표 월 순이익에 필요한 주문 건수를 계산합니다. ② 프로모션 참여 판별 — 행사 총 할인과 점주 부담·본사 지원금을 나눠 참여 전후 건당 이익, 최대 허용 점주 부담, 손익분기 최소 주문 증가율(참여 전 이익 ÷ 참여 후 이익 − 1)을 보여줍니다. ③ 광고비·ROAS 손익 — 손익분기 ROAS(1 ÷ 마진율), 본전 최소 추가 주문 수, 클릭당 최대 광고비(건당 이익 × 전환율)를 계산합니다. ④ 배달 적정가 역산 — 홀과 같은 순이익이 나오는 배달앱 판매가((홀 순이익 + 원가 + 포장비 + 배달비) ÷ (1 − 수수료율)), 같은 마진율 유지 가격, 권장 최소주문금액을 제시합니다. 탭끼리 값이 연동되고 수수료 부가세 별도 여부·중개수수료 기준금액(할인 전 판매가 / 할인 후 결제금액)을 선택할 수 있으며, 결과 요약을 복사해 쓸 수 있습니다.
 - [브랜드 충성도·5A 퍼널 계산기](https://ddlelab.com/loyalty-calculator.html): 인지·호감·질문·행동·옹호(마켓 4.0 5A) 고객 수를 넣어 PAR(구매행동률)·BAR(브랜드옹호율)·팬덤 전환율과 5A 아키텍처(나비넥타이·문손잡이·금붕어·나팔·깔때기)를 진단합니다. 단계별 전환율과 최대 병목 구간, 평균 객단가 기준 병목 +5%p 개선 시 늘어나는 구매 건수·매출을 계산하고, 스마트스토어·자사몰(카페24·아임웹+GA4)·쿠팡에서 단계별 숫자를 확인하는 메뉴와 주의점(기간·모수 맞추기, 폐쇄형 vs 개방형 퍼널, 추천 의향 1문항)을 함께 제공합니다. 질문(Ask) 0명은 ‘건너뜀 또는 미측정’으로 분리해 병목을 오진하지 않습니다.
+
+## 뜰랩스토어
+
+- [뜰랩스토어](https://ddlelab.com/store.html): 비전공자를 위한 실전 데이터·AI 워크북과 분석 서비스를 파는 페이지입니다. 1단계 오픈 형태로, 상품 카드의 [구매 신청하기]를 누르면 신청서 모달이 열리고 접수 후 입금 안내와 파일 발송으로 이어집니다(카드 결제는 준비 중).
+  - 《50대·비전공자 눈높이 AI 웹사이트 제작 실전 워크북》(전자책 PDF, 19,000원 가안): 기획부터 무료 배포까지 따라 하는 입문 워크북. 본문 6장과 부록 A~D(AI 지시문 18종, 해결표 10가지, 오픈 전 점검표 20개, 영어 메뉴 뜻풀이).
+  - 《직장인 칼퇴 치트키: 챗GPT 데이터 분석 실무 프롬프트 100》(전자책 PDF + 예제 CSV, 24,000원 가안): 바로 복붙해 쓰는 실무 분석 프롬프트 100선(PDF 91쪽).
+  - 《쇼핑몰·매장 리뷰 의도 분석 리포트 (12월 베타)》(맞춤 분석 서비스, 29,000원 가안): 실제 고객 리뷰 100~500건 세그먼트 분석과 광고·상세페이지 개선 문구 리포트. 안내 글은 https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html#review-intent-beta 입니다.
+  - 표시 가격은 가안이며, 신청 후 안내드리는 최종 금액이 기준입니다.
 
 ## 업종별 가이드
 

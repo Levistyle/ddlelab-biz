@@ -2,7 +2,7 @@
 "use strict";
 const path=location.pathname;
 const search=new URLSearchParams(location.search);
-const menuPaths=["/free-reports.html","/data-library.html","/online-courses.html","/solutions.html","/education.html","/consulting.html","/contact.html"];
+const menuPaths=["/free-reports.html","/data-library.html","/online-courses.html","/solutions.html","/education.html","/consulting.html","/contact.html","/store.html"];
 const menuPage=menuPaths.includes(path);
 const magazinePage=path==="/magazine.html";
 const listPage=magazinePage||path==="/issues.html"&&!search.has("id");

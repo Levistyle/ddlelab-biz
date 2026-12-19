@@ -1,5 +1,5 @@
 /* =========================================================
-   뜰랩 비즈 매거진 — 카테고리 필터 · 프롬프트 복사
+   뜰랩(ddlelab) 매거진 — 시리즈 필터 · 키워드 검색 · 해시태그 클라우드 · 프롬프트 복사
    순수 JavaScript, 외부 라이브러리 없음
    ========================================================= */
 (function () {
@@ -104,7 +104,7 @@
     });
   }
 
-  /* ---------- 시리즈 필터 · 키워드 검색 ---------- */
+  /* ---------- 시리즈 필터 · 키워드 검색 · 해시태그 클라우드 ---------- */
   function initFilter() {
     var filterWrap = document.getElementById("mag-filter");
     var grid = document.getElementById("mag-grid");
@@ -117,56 +117,128 @@
     var emptyEl = document.getElementById("mag-empty");
     var searchInput = document.getElementById("mag-search");
     var clearBtn = document.getElementById("mag-search-clear");
+    var cloudWrap = document.getElementById("mag-tagcloud-list");
+    var cloudReset = document.getElementById("mag-tagcloud-reset");
+    var cloudEmpty = document.getElementById("mag-tagcloud-empty");
 
-    // 카드마다 제목(h3)·요약(.mag-card-sum)·태그(.mag-tag)를 합친 검색 색인을 만듭니다.
+    // 카드마다 태그 목록과 검색 색인(제목·요약·시리즈·해시태그)을 만듭니다.
     cards.forEach(function (card) {
       var titleEl = card.querySelector("h3");
       var sumEl = card.querySelector(".mag-card-sum");
       var tagEl = card.querySelector(".mag-tag");
+      var rawTags = (card.getAttribute("data-tags") || "").replace(/\s+/g, " ").trim();
+      card._magTagLabels = rawTags ? rawTags.split(" ") : [];
+      card._magTags = card._magTagLabels.map(function (label) { return normalizeText(label); });
       card._magIndex = normalizeText(
         (titleEl ? titleEl.textContent : "") + " " +
         (sumEl ? sumEl.textContent : "") + " " +
-        (tagEl ? tagEl.textContent : "")
+        (tagEl ? tagEl.textContent : "") + " " +
+        rawTags
       );
     });
 
-    var state = { filter: "all", query: "" };
+    // 해시태그 빈도 집계 (빈도 높은 순, 같으면 가나다순)
+    var tagMap = {};
+    var tagList = [];
+    cards.forEach(function (card) {
+      card._magTagLabels.forEach(function (label) {
+        var key = normalizeText(label);
+        if (!key) return;
+        if (!tagMap[key]) {
+          tagMap[key] = { key: key, label: label, count: 0 };
+          tagList.push(tagMap[key]);
+        }
+        tagMap[key].count += 1;
+      });
+    });
+    tagList.sort(function (a, b) {
+      if (b.count !== a.count) return b.count - a.count;
+      return a.label.localeCompare(b.label, "ko");
+    });
 
-    function render(updateHash) {
+    var state = { filter: "all", query: "", tag: "" };
+    var maxCount = tagList.reduce(function (m, t) { return Math.max(m, t.count); }, 1);
+
+    // 태그 클라우드 버튼 생성: 글 수에 따라 13~22px, 색·굵기 3단계
+    var cloudButtons = [];
+    if (cloudWrap) {
+      cloudWrap.textContent = "";
+      tagList.forEach(function (t) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var size = 13 + Math.round(((t.count - 1) / Math.max(1, maxCount - 1)) * 9);
+        btn.className = "tagcloud-tag " + (t.count >= 6 ? "is-top" : t.count >= 3 ? "is-mid" : "is-low");
+        btn.style.fontSize = size + "px";
+        btn.setAttribute("data-tag", t.label);
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "#" + t.label + " 글 " + t.count + "편");
+        btn.appendChild(document.createTextNode("#" + t.label));
+        var cnt = document.createElement("span");
+        cnt.className = "tagcloud-count";
+        cnt.setAttribute("aria-hidden", "true");
+        cnt.textContent = "· " + t.count;
+        btn.appendChild(cnt);
+        btn.addEventListener("click", function () {
+          var label = btn.getAttribute("data-tag") || "";
+          state.tag = normalizeText(state.tag) === normalizeText(label) ? "" : label;
+          render(true);
+        });
+        cloudWrap.appendChild(btn);
+        cloudButtons.push(btn);
+      });
+      if (cloudEmpty) cloudEmpty.hidden = tagList.length !== 0;
+    }
+
+    function buildUrl() {
+      var hash = state.filter === "all" ? "" : "#" + state.filter;
+      var query = state.tag ? "?tag=" + encodeURIComponent(state.tag) : "";
+      return window.location.pathname + query + hash;
+    }
+
+    function render(updateUrl) {
       var filter = state.filter;
       var query = state.query;
+      var rawTag = state.tag;
+      var tagKey = normalizeText(rawTag);
       var rawQuery = searchInput ? searchInput.value.trim() : "";
       var shown = 0;
 
       cards.forEach(function (card) {
         var catOk = filter === "all" || card.getAttribute("data-cat") === filter;
         var queryOk = !query || card._magIndex.indexOf(query) !== -1;
-        var match = catOk && queryOk;
+        var tagOk = !tagKey || (card._magTags || []).indexOf(tagKey) !== -1;
+        var match = catOk && queryOk && tagOk;
         card.classList.toggle("is-hidden", !match);
         if (match) shown += 1;
       });
 
-      // 대표 글은 '전체'에서 검색어가 비어 있을 때만 보여 목록과 겹치지 않게 합니다.
-      var showFeatured = filter === "all" && !query;
+      // 대표 글은 '전체'에서 검색어·태그가 비어 있을 때만 보여 목록과 겹치지 않게 합니다.
+      var showFeatured = filter === "all" && !query && !tagKey;
       if (featured) featured.classList.toggle("is-hidden", !showFeatured);
 
       var label = LABELS[filter] || LABELS.all;
       var hasQuery = query !== "";
 
       if (countEl) {
-        if (!hasQuery) {
-          countEl.textContent = label + " " + shown + "편";
-        } else if (filter === "all") {
-          countEl.textContent = "'" + rawQuery + "' 검색 결과 " + shown + "편";
+        var parts = [];
+        if (tagKey) parts.push("#" + rawTag);
+        if (filter !== "all") parts.push(label);
+        if (hasQuery) parts.push("'" + rawQuery + "'");
+        if (!parts.length) {
+          countEl.textContent = "전체 " + shown + "편";
+        } else if (hasQuery) {
+          countEl.textContent = parts.join(" · ") + " 검색 결과 " + shown + "편";
         } else {
-          countEl.textContent = label + " · '" + rawQuery + "' " + shown + "편";
+          countEl.textContent = parts.join(" · ") + " " + shown + "편";
         }
       }
 
       if (emptyEl) {
         emptyEl.hidden = shown !== 0;
         if (shown === 0) {
-          if (hasQuery && filter !== "all") {
+          if (tagKey) {
+            emptyEl.textContent = "'#" + rawTag + "' 태그가 달린 아티클이 없습니다. 다른 태그를 누르거나 전체 보기를 눌러 보세요.";
+          } else if (hasQuery && filter !== "all") {
             emptyEl.textContent = "'" + rawQuery + "'에 해당하는 " + label + " 아티클이 없습니다. 검색어를 바꾸거나 다른 시리즈를 눌러 보세요.";
           } else if (hasQuery) {
             emptyEl.textContent = "'" + rawQuery + "'와 일치하는 아티클이 없습니다. 다른 키워드로 검색해 보세요. (예: 포트폴리오, DART, 리뷰)";
@@ -180,12 +252,18 @@
         btn.setAttribute("aria-pressed", btn.getAttribute("data-filter") === filter ? "true" : "false");
       });
 
+      cloudButtons.forEach(function (btn) {
+        var on = Boolean(tagKey) && normalizeText(btn.getAttribute("data-tag")) === tagKey;
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.classList.toggle("is-active", on);
+      });
+      if (cloudReset) cloudReset.hidden = !tagKey;
+
       if (clearBtn) clearBtn.hidden = !(searchInput && searchInput.value !== "");
 
-      // 필터를 바꾼 뒤 주소에 상태를 남겨 공유·뒤로가기가 되게 합니다.
-      if (updateHash && window.history && window.history.replaceState) {
-        var hash = filter === "all" ? "" : "#" + filter;
-        window.history.replaceState(null, "", window.location.pathname + hash);
+      // 필터·태그를 바꾼 뒤 주소에 상태를 남겨 공유·뒤로가기가 되게 합니다.
+      if (updateUrl && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", buildUrl());
       }
     }
 
@@ -195,6 +273,13 @@
         render(true);
       });
     });
+
+    if (cloudReset) {
+      cloudReset.addEventListener("click", function () {
+        state.tag = "";
+        render(true);
+      });
+    }
 
     if (searchInput) {
       searchInput.addEventListener("input", function () {
@@ -217,11 +302,25 @@
       });
     }
 
-    // 주소에 남은 필터로 시작 (예: magazine.html#mentoring). 이전 해시는 새 시리즈로 매핑합니다.
+    // 주소에 남은 필터(#mentoring)와 해시태그(?tag=역주행)로 시작합니다.
     var initialRaw = (window.location.hash || "").replace("#", "");
-    var initial = resolveFilter(initialRaw);
-    state.filter = initial;
-    render(Boolean(initialRaw && initialRaw !== initial));
+    var initialFilter = resolveFilter(initialRaw);
+    state.filter = initialFilter;
+
+    var initialTag = "";
+    try {
+      initialTag = new URLSearchParams(window.location.search).get("tag") || "";
+    } catch (e) {
+      initialTag = "";
+    }
+    initialTag = initialTag.replace(/^#/, "").trim();
+    if (initialTag) {
+      var initialKey = normalizeText(initialTag);
+      if (tagMap[initialKey]) initialTag = tagMap[initialKey].label;
+      state.tag = initialTag;
+    }
+
+    render(Boolean(initialRaw && initialRaw !== initialFilter) || Boolean(initialTag));
   }
 
   /* ---------- 초기화 ---------- */

@@ -51,12 +51,12 @@ document.querySelectorAll('header a[href="/magazine.html"], header a[href="magaz
 (function () {
   const path=location.pathname;
   const page=/^\/(magazine|guides|reports)\/[a-z0-9-]+\.html$/.test(path);
-  const menu=["/about.html","/magazine.html","/issues.html","/free-reports.html","/data-library.html","/online-courses.html","/solutions.html","/education.html","/consulting.html","/contact.html"];
+  const menu=["/about.html","/magazine.html","/issues.html","/free-reports.html","/data-library.html","/online-courses.html","/solutions.html","/education.html","/consulting.html","/contact.html","/store.html"];
   if(!page&&!menu.includes(path))return;
   const css=document.createElement("link");
-  css.rel="stylesheet";css.href="/content-edit.css?v=20261218a";document.head.append(css);
+  css.rel="stylesheet";css.href="/content-edit.css?v=20261219a";document.head.append(css);
   const script=document.createElement("script");
-  script.src="/content-edit.js?v=20261218a";document.head.append(script);
+  script.src="/content-edit.js?v=20261219a";document.head.append(script);
 })();
 
 document.querySelectorAll(".site-header .header-inner").forEach(row=>{
@@ -66,7 +66,7 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
 });
 
 (function () {
-  const menu=[["/about.html","소개"],["/magazine.html","뜰랩매거진"],["/solutions.html","솔루션"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
+  const menu=[["/about.html","소개"],["/magazine.html","뜰랩매거진"],["/solutions.html","솔루션"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
   const path=location.pathname;
   for(const row of document.querySelectorAll(".site-header .header-inner")){
     const desktop=row.querySelector(".site-nav");
@@ -82,5 +82,20 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
         panel.append(link);
       }
     }
+  }
+})();
+
+// 푸터 메뉴에 뜰랩스토어 링크를 고르게 넣습니다. (정적 링크가 이미 있으면 건너뜁니다)
+(function () {
+  const boxes=document.querySelectorAll(".site-footer .footer-links");
+  for(const box of boxes){
+    if(box.querySelector('a[href="/store.html"]'))continue;
+    const link=document.createElement("a");
+    link.href="/store.html";
+    link.textContent="뜰랩스토어";
+    const magazine=Array.from(box.querySelectorAll("a")).find(a=>/(^|\/)magazine\.html$/.test(a.getAttribute("href")||""));
+    if(magazine&&magazine.nextSibling)box.insertBefore(link,magazine.nextSibling);
+    else if(magazine)box.append(link);
+    else box.prepend(link);
   }
 })();
