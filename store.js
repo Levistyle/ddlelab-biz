@@ -51,7 +51,7 @@
     if (successEl) successEl.hidden = false;
     if (successText) {
       successText.textContent =
-        "입력하신 이메일(" + email + ")로 최종 금액과 입금 계좌를 안내드립니다. 메일함을 확인해 주세요. 입금이 확인되면 파일을 발송합니다.";
+        "입력하신 이메일(" + email + ")로 결제 링크와 받으실 파일 안내를 보내드립니다. 메일함을 확인해 주세요.";
     }
     if (successClose) successClose.focus();
   }
