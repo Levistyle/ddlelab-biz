@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>리뷰 데이터로 알아보는 ‘배달의 민족’ 인식 변화 분석 — 2020년, 별점은 왜 꺾였을까? (46쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2017~2019년 리뷰 66,237건과 2020~2022년 37,087건을 평점·t-test·TF-IDF·LDA로 비교한 46쪽 무료 보고서. 2020년 기점 평점 하락(Welch t 108.04, p 0.00), TF-IDF 1위 키워드 ‘하고-좋아요’ → ‘고객-센터’, 2021년 7월 배달의민족 점유율 56.30% 등 핵심 수치를 표로 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/baemin-review-perception-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="리뷰 데이터로 알아보는 ‘배달의 민족’ 인식 변화 분석 — 2020년, 별점은 왜 꺾였을까? (46쪽 PDF)">
+  <meta property="og:description" content="2017~2019년 66,237건 → 2020~2022년 37,087건. 2020년 기점 평점 하락(Welch t 108.04, p 0.00), TF-IDF 1위 ‘하고-좋아요’ → ‘고객-센터’, 2021년 7월 배달의민족 점유율 56.30%. 46쪽 무료 PDF 보고서.">
+  <meta property="og:url" content="https://ddlelab.com/reports/baemin-review-perception-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/baemin-review-perception-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2020년, 배달의민족의 별점은 왜 꺾였을까? — 46쪽 무료 PDF | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="리뷰 데이터로 알아보는 ‘배달의 민족’ 인식 변화 분석 — 2020년, 별점은 왜 꺾였을까? (46쪽 PDF)">
+  <meta name="twitter:description" content="2017~2019년 66,237건 → 2020~2022년 37,087건. 2020년 기점 평점 하락(Welch t 108.04, p 0.00), TF-IDF 1위 ‘하고-좋아요’ → ‘고객-센터’. 46쪽 무료 PDF 보고서.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/baemin-review-perception-og.png">
+  <meta name="twitter:image:alt" content="2020년, 배달의민족의 별점은 왜 꺾였을까? — 46쪽 무료 PDF | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": ["https://cafe.naver.com/ddlelab"]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/baemin-review-perception-analysis.html#report",
+      "headline": "리뷰 데이터로 알아보는 ‘배달의 민족’ 인식 변화 분석 — 2020년, 별점은 왜 꺾였을까? (46쪽 PDF)",
+      "name": "리뷰 데이터로 알아보는 배달의민족 인식 변화 분석",
+      "description": "2010~2022년 배달의민족 리뷰 데이터를 평점(수치형)과 리뷰 문장(텍스트)으로 나눠 인식 변화를 분석한 46쪽 무료 데이터 분석 보고서입니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-19T10:00:00+09:00",
+      "dateModified": "2026-12-19T10:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/baemin-review-perception-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/baemin-review-perception-analysis.html",
+      "author": { "@id": "https://ddlelab.com/#organization" },
+      "publisher": { "@id": "https://ddlelab.com/#organization" },
+      "about": ["배달의민족", "리뷰 데이터 분석", "인식 변화", "평점 분석", "t-test", "TF-IDF", "LDA 토픽모델링", "배달앱 시장"],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/baemin-review-perception-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_배달의민족_리뷰_인식변화_분석보고서.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/ad408fdb-0702-4311-9cb7-908b4acb04de.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "1.67MB"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "뜰랩(ddlelab)", "item": "https://ddlelab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "무료보고서", "item": "https://ddlelab.com/free-reports.html" },
+        { "@type": "ListItem", "position": 3, "name": "배달의민족 리뷰 인식 변화 분석", "item": "https://ddlelab.com/reports/baemin-review-perception-analysis.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/baemin-review-perception-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 46쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "데이터는 어느 시점 기준인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2010~2022년 배달의민족 리뷰 데이터와 2017~2019년·2020~2022년 비교를 2022년 12월에 정리한 보고서입니다. 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "평점 차이 검정은 어떤 방법으로 했나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2017~2019년 66,237건과 2020~2022년 37,087건을 두 집단으로 나눠 Levene 등분산성 검정을 먼저 했고, 등분산성 가정이 만족되지 않아 Welch's t-test를 적용했습니다. t 108.04, df 66,504, p 0.00으로 유의수준 0.05에서 두 기간 평점 평균에 차이가 있다고 결론 내렸습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "TF-IDF와 LDA는 무엇을 본 것인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "TF-IDF는 리뷰에서 특정 키워드(조합)가 얼마나 중요한지 가중치로 나타낸 것이고, LDA는 리뷰 묶음을 연도별 3개 주제로 나눠 각 주제의 비중을 비교한 토픽모델링입니다. 두 분석 모두 원문 리뷰 문장을 정제한 뒤 진행했습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+  <style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>배달의민족 리뷰 인식 변화 분석</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 배달의민족 리뷰 데이터 분석</p>
+            <h1><span class="mag-series">[무료보고서]</span> 리뷰 데이터로 알아보는 ‘배달의 민족’ 인식 변화 분석 — 2020년, 별점은 왜 꺾였을까?</h1>
+            <p class="lead">
+              2010~2022년 배달의민족 리뷰를 <strong>평점(숫자)</strong>과 <strong>리뷰 문장(텍스트)</strong> 두 갈래로 나눠 인식 변화를 따라간 46쪽 보고서입니다.
+              Box-plot과 Welch's t-test, TF-IDF, LDA 토픽모델링으로 <strong>2017~2019년</strong>과 <strong>2020~2022년</strong>을 비교했습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/ad408fdb-0702-4311-9cb7-908b4acb04de.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (46쪽 · 1.67MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.19</span>
+              <span>PDF 46쪽 · 1.67MB</span>
+              <span>2010~2022년 리뷰 · 2022년 12월 정리</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#market">시장 규모와 점유율</a></li>
+              <li><a href="#rating">평점은 언제부터 떨어졌나</a></li>
+              <li><a href="#keyword">키워드·TF-IDF로 본 인식</a></li>
+              <li><a href="#lda">LDA 토픽모델링</a></li>
+              <li><a href="#toc">46쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 모두 2010~2022년 배달의민족 리뷰 데이터와 2017~2019년·2020~2022년 비교를 2022년 12월에 정리한 PDF 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2020년을 기점으로 평점이 떨어졌습니다.</strong> Box-plot에서 2019년까지 높던 평점 분포와 평균이 2020년부터 내려갔습니다. 2017~2019년 66,237건과 2020~2022년 37,087건을 비교한 Welch's t-test는 t 108.04, df 66,504, p 0.00으로 두 기간 평점 평균 차이가 유의했습니다.</li>
+              <li><strong>리뷰 키워드도 달라졌습니다.</strong> TF-IDF 상위 조합 1위가 2017~2019년 ‘하고-좋아요’에서 2020~2022년 ‘고객-센터’로 바뀌었고, ‘주문-취소’와 ‘배달-기사’가 뒤를 이었습니다. 명사 기준 연간 순위에서는 2020년 ‘삭제’가 ‘배달’·‘배민’을 빼고 가장 높았고 ‘탈퇴’·‘취소’도 새로 등장했습니다.</li>
+              <li><strong>연도별 이슈가 인식을 갈랐습니다.</strong> 2017년 바로-결제, 2018년 개인정보-유출, 2019년 할인 쿠폰, 2020년 수수료-인상·탈퇴·삭제, 2021년 배달기사·배달시간, 2022년 여러 갈래의 고객센터 불만이 연도별 TF-IDF 상위에 올랐습니다.</li>
+              <li><strong>시장은 커졌고 구도는 흔들렸습니다.</strong> 음식 배달 산업 결제 금액은 2017년 27,326억 원에서 2021년 256,847억 원(연평균 75.1%)으로 늘었고, 2021년 7월 기준 배달의민족 점유율은 56.30%(요기요 21.55%, 쿠팡이츠 19.17%)였습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 리뷰 데이터와 공개 통계 자료 기준이며, 현재 시점의 시장 상황과 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="market">배달의민족은 시장에서 어느 정도 위치였나요?</h2>
+          <p class="answer-lead">2021년 7월 기준 <strong>배달의민족 앱 점유율은 56.30%</strong>로 1위, 2021년 음식 배달 산업 결제 금액은 <strong>256,847억 원</strong>으로 2017년의 9배가 넘습니다.</p>
+
+          <p>통계청 자료 기준 음식 배달 산업 결제 금액은 2017년 27,326억 원에서 2018년 52,628억 원, 2019년 97,328억 원, 2020년 173,336억 원, 2021년 256,847억 원으로 늘었습니다. 연평균 성장률은 75.1%이고, 코로나19 이후 최근 2년간은 연평균 163.9%였습니다. 배달업 종사자는 40만 명을 넘어 42만 명으로 최근 3년 사이 35.1% 늘었습니다.</p>
+
+          <p>와이즈앱 자료로 보면 만 20세 이상 개인의 연간 배달 앱 결제 규모는 2018년 3.9조 원에서 2021년 23.4조 원까지 커졌습니다. 다만 2021년 4분기에는 위드코로나 선언의 영향으로 분기 결제 규모가 2018년 1분기 이후 처음으로 감소(−7.6%)했습니다.</p>
+
+          <p>배달 앱 사용자 수는 2021년 6월 안드로이드 기준 배달의민족 1,263만 명, 요기요 564만 명, 쿠팡이츠 367만 명, 위메프오 22만 명이었습니다. 2022년 7월에는 배달의민족 2,020.6만 명, 요기요 760.4만 명, 쿠팡이츠 419만 명, 배달특급 47.9만 명, 땡겨요 38만 명, 위메프오 17.9만 명으로 나타났습니다. 2021년 7월 점유율은 배달의민족 56.30%, 요기요 21.55%, 쿠팡이츠 19.17%, 위메프오 1.02%, 기타 1.96%였고, 2020년과 비교하면 배달의민족 59% → 53%, 요기요 39% → 27%, 쿠팡이츠 2% → 20%로 쿠팡이츠만 잔을 키웠습니다.</p>
+
+          <h2 id="rating">배달의민족 평점은 언제부터 떨어졌나요?</h2>
+          <p class="answer-lead">2019년까지 높던 평점이 <strong>2020년을 기점으로 내려갔습니다</strong>. 2017~2019년과 2020~2022년 평점 평균 차이는 <strong>Welch's t-test(Welch t 108.04, p 0.00)</strong>로 유의했습니다.</p>
+
+          <p>2015~2022년 연도별 평점 분포를 Box-plot으로 그리면 2019년까지는 높은 점수가 유지되다가, 2020년부터 분포가 크게 흔들리고 평균도 함께 내려갑니다. 보고서는 2019년과 2020년 사이의 변화가 가장 컸다고 봤습니다.</p>
+
+          <p>이를 확인하려고 2017~2019년 66,237건과 2020~2022년 37,087건 두 집단으로 나눠 독립표본 t-test를 진행했습니다. 유의수준 0.05에서 Levene 등분산성 검정 결과 p 0.00으로 등분산성 가정이 만족되지 않아 Welch's t-test를 적용했고, t 108.04, df 66,504, p 0.00으로 귀무가설을 기각했습니다. 2017~2019년과 2020~2022년의 평점 평균은 차이가 있다는 결론입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2017~2019년 vs 2020~2022년 평점 차이 검정 결과 (유의수준 0.05)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">값</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2017~2019년 표본</th><td>66,237건</td></tr>
+                <tr><th scope="row">2020~2022년 표본</th><td>37,087건</td></tr>
+                <tr><th scope="row">Levene 등분산성 검정</th><td>F 0.70893 · p 0.00 → 등분산성 불만족</td></tr>
+                <tr><th scope="row">Welch's t-test</th><td>t 108.04 · df 66,504 · p 0.00</td></tr>
+                <tr><th scope="row">결론</th><td>귀무가설 기각 — 두 기간 평점 평균 차이가 있다</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="keyword">리뷰 키워드로 본 인식, 무엇이 달라졌나요?</h2>
+          <p class="answer-lead">2017~2019년 TF-IDF 1위 조합은 <strong>‘하고-좋아요’</strong>, 2020~2022년 1위는 <strong>‘고객-센터’</strong>입니다. ‘주문-취소’, ‘배달-기사’, ‘탈퇴-하고’처럼 불만 키워드가 상위로 올라왔습니다.</p>
+
+          <p>단순 명사 빈도 순위에서는 2010~2019년까지 ‘어플’ ‘배달’ ‘좋아요’가 앞자리였지만, 2020년에는 ‘배달’·‘배민’ 같은 일반 명사를 빼면 ‘삭제’가 가장 높은 빈도를 기록했습니다. ‘탈퇴’·‘취소’도 2020년 이후 새로 순위권에 들어왔습니다. 모든 품사를 기준으로 보면 ‘좋아요’의 순위가 2020년을 기점으로 하락했고, 부정적인 서술어와 함께 쓰이는 ‘너무’의 언급량이 늘었으며 ‘아니’도 2020년 이후 처음 순위권에 자리 잡았습니다.</p>
+
+          <p>TF-IDF로 키워드 조합의 중요도를 보면 변화가 더 분명합니다. 2017~2019년 상위 20개 조합은 ‘하고-좋아요’, ‘편리-하고’, ‘이용-하고’, ‘자주-이용’, ‘너무-좋아요’처럼 긍정적인 조합이 주를 이뤘습니다. 2020~2022년에는 ‘고객-센터’가 한 쌍의 조합에서 압도적으로 높은 가중치를 기록했고 ‘주문-취소’, ‘배달-기사’, ‘너무-맛있’, ‘요청-사항’, ‘배달-시간’이 뒤를 이었습니다. ‘맛있게-먹었습니다’ 같은 긍정 조합도 남아 있었지만 부정 조합의 가중치가 더 컸습니다.</p>
+
+          <p>연도별로 보면 이슈가 뚜렷합니다. 2017년에는 바로-결제(만나서 결제 리뷰를 쓸 수 없다는 불만), 2018년에는 개인정보-유출, 2019년에는 할인 쿠폰, 2020년에는 수수료-인상과 탈퇴·삭제, 2021년에는 배달기사·배달시간·주문-취소, 2022년에는 특정 이슈 없이 여러 갈래의 고객-센터 불만이 상위에 올랐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>배달의민족 리뷰 인식 비교 — 2017~2019년 vs 2020~2022년</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">2017~2019년</th>
+                  <th scope="col">2020~2022년</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">평점 흐름</th><td>2019년까지 높은 평점 유지</td><td>2020년을 기점으로 분포·평균 하락</td></tr>
+                <tr><th scope="row">TF-IDF 1위 조합</th><td>하고-좋아요</td><td>고객-센터</td></tr>
+                <tr><th scope="row">상위 조합</th><td>편리-하고, 이용-하고, 자주-이용, 너무-좋아요</td><td>주문-취소, 배달-기사, 너무-맛있, 요청-사항, 배달-시간</td></tr>
+                <tr><th scope="row">연도별 이슈</th><td>2017 바로-결제 · 2018 개인정보-유출 · 2019 할인 쿠폰</td><td>2020 수수료-인상·탈퇴·삭제 · 2021 배달기사·배달시간 · 2022 고객센터 불만</td></tr>
+                <tr><th scope="row">주된 인식</th><td>긍정 (편리·간편·만족)</td><td>부정 (고객센터·취소·불편)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="lda">LDA 토픽모델링은 어떤 주제로 나눴나요?</h2>
+          <p class="answer-lead">연도별 리뷰를 <strong>3개 토픽</strong>으로 나눈 LDA 분석에서 2017~2019년은 ‘쿠폰·이용·만족’ 쪽 토픽이, 2020~2022년은 ‘주문·고객·취소’ 쪽 토픽이 가장 큰 비중을 차지했습니다.</p>
+
+          <p>Gibbs sampling 기반 LDA 토픽모델링을 연도별로 돌렸습니다. 토픽 수는 연도마다 3개로 고정했고, 각 연도 결과와 두 기간(2017~2019년, 2020~2022년) 통합 결과를 함께 비교했습니다. 2017년 토픽은 ①바로 결제 불만 ②배달 주문의 편리·간편 ③최고의 배달 앱·만족감으로 나뉘었고, 2020~2022년 통합 토픽은 ①배달·리뷰·주문·메뉴 같은 이용 경험(58.1%) ②주문·쿠폰·결제·취소·로그인 같은 주문·계정 이슈(26.7%) ③수수료·배민1·쿠팡이츠·삭제 같은 플랫폼·경쟁 이슈(15.2%)로 갈렸습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연도별 LDA 토픽 비율 (토픽 3개 고정)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">Topic 1</th>
+                  <th scope="col">Topic 2</th>
+                  <th scope="col">Topic 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2017</th><td>28.7%</td><td>48.5%</td><td>22.7%</td></tr>
+                <tr><th scope="row">2018</th><td>31.3%</td><td>45.9%</td><td>22.8%</td></tr>
+                <tr><th scope="row">2019</th><td>35.6%</td><td>36.2%</td><td>28.2%</td></tr>
+                <tr><th scope="row">2017~2019</th><td>35.2%</td><td>37.0%</td><td>27.8%</td></tr>
+                <tr><th scope="row">2020</th><td>26.0%</td><td>48.8%</td><td>25.2%</td></tr>
+                <tr><th scope="row">2021</th><td>40.5%</td><td>45.5%</td><td>14.0%</td></tr>
+                <tr><th scope="row">2022</th><td>20.9%</td><td>58.3%</td><td>20.8%</td></tr>
+                <tr><th scope="row">2020~2022</th><td>58.1%</td><td>26.7%</td><td>15.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="toc">46쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지와 마지막 장을 포함해 <strong>CHAPTER 1 시장통계자료</strong>, <strong>CHAPTER 2 소비자 인식 자료 분석</strong> 두 갈래로 구성되어 있습니다.</p>
+          <ol>
+            <li><strong>CHAPTER 1. 시장통계자료</strong> — 음식 배달 산업 결제 금액·종사자 수, 연간·분기별 배달 앱 결제 규모, 배달의민족 연간 이용자 수, 주요 배달앱 사용자 수와 시장 점유율</li>
+            <li><strong>CHAPTER 2. 소비자 인식 자료 분석</strong> — 수치형 자료(평점 데이터): Box-plot 연도별 평점 분포, t-test 절차와 검정 / 텍스트 자료(리뷰 데이터): 연간 키워드 순위, TF-IDF 키워드 중요도, 연도별 TF-IDF, LDA 토픽모델링</li>
+          </ol>
+          <p>표지·간지·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 46쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>데이터는 어느 시점 기준인가요?</summary>
+              <p>2010~2022년 배달의민족 리뷰 데이터와 2017~2019년·2020~2022년 비교를 2022년 12월에 정리한 보고서입니다. 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>평점 차이 검정은 어떤 방법으로 했나요?</summary>
+              <p>2017~2019년 66,237건과 2020~2022년 37,087건을 두 집단으로 나눠 Levene 등분산성 검정을 먼저 했고, 등분산성 가정이 만족되지 않아 Welch's t-test를 적용했습니다. t 108.04, df 66,504, p 0.00으로 유의수준 0.05에서 두 기간 평점 평균에 차이가 있다고 결론 내렸습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>TF-IDF와 LDA는 무엇을 본 것인가요?</summary>
+              <p>TF-IDF는 리뷰에서 특정 키워드(조합)가 얼마나 중요한지 가중치로 나타낸 것이고, LDA는 리뷰 묶음을 연도별 3개 주제로 나눠 각 주제의 비중을 비교한 토픽모델링입니다. 두 분석 모두 원문 리뷰 문장을 정제한 뒤 진행했습니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>46쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>시장 통계부터 평점 Box-plot·Welch's t-test, TF-IDF 키워드 조합, 연도별 LDA 토픽 비율표까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/ad408fdb-0702-4311-9cb7-908b4acb04de.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (46쪽 · 1.67MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="disaster-relief-consumption-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>빅데이터로 본 재난지원금 소비 행태 분석 — 전국민 용돈 재난지원금, 어디에 썼을까?</h3>
+                <p>2020년 1차·2021년 5차 재난지원금 언급량을 12개 소비 카테고리로 나눠 비교한 46쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="coupang-ssg-gmarket-kurly-market-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>쿠팡·SSG닷컴·G마켓·마켓컬리 4개 브랜드 SNS 빅데이터 시장 동향 분석</h3>
+                <p>매출·SNS 언급량·WordCloud·SNA·MCA·프로모션·멤버십을 같은 기준으로 비교한 77쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/baemin-review-perception-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
