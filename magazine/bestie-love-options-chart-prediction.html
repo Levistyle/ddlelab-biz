@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석가의 시선] 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까? | 뜰랩(ddlelab) 매거진</title>
+  <meta name="description" content="2013년 베스티 〈연애의 조건〉이 13년 만에 멜론·지니·벅스 일간 2위까지 올랐습니다. 틱톡 음원 사용 390만 건, 유튜브 뮤직 1억 회, EXID·브레이브걸스의 역주행 시간표와 검색 추이를 겹쳐 1위 달성 시기와 그다음 행보를 데이터로 조심스레 점쳐 봤습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/bestie-love-options-chart-prediction.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석가의 시선] 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까?">
+  <meta property="og:description" content="EXID·브레이브걸스의 역주행 시간표와 구글·유튜브·네이버 검색 추이를 겹쳐 본 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석. 13년 만의 역주행은 어디까지 갈까?">
+  <meta property="og:url" content="https://ddlelab.com/magazine/bestie-love-options-chart-prediction.html">
+  <meta property="og:image" content="https://ddlelab.com/images/bestie-love-options-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까? | 데이터 분석가의 시선 · 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:modified_time" content="2026-12-19">
+  <meta property="article:section" content="데이터 분석 · 음원 차트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석가의 시선] 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까?">
+  <meta name="twitter:description" content="틱톡 390만 건, 유튜브 뮤직 1억 회, 일간 2위. 데이터로 점쳐 본 베스티 1위 달성 시기와 그다음 이야기.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/bestie-love-options-analysis-og.png">
+  <meta name="twitter:image:alt" content="베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까? | 데이터 분석가의 시선 · 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/bestie-love-options-chart-prediction.html#article",
+      "headline": "[데이터 분석가의 시선] 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까?",
+      "description": "2013년 베스티 〈연애의 조건〉이 13년 만에 멜론·지니·벅스 일간 2위까지 올랐습니다. 틱톡 음원 사용 390만 건, 유튜브 뮤직 1억 회, EXID·브레이브걸스의 역주행 시간표와 검색 추이를 겹쳐 1위 달성 시기와 그다음 행보를 데이터로 조심스레 점쳐 봤습니다.",
+      "datePublished": "2026-12-19T20:50:00+09:00",
+      "dateModified": "2026-12-19T20:50:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "데이터 분석 · 음원 차트",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/bestie-love-options-chart-prediction.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "베스티",
+        "연애의 조건",
+        "역주행",
+        "멜론 차트",
+        "구글 트렌드",
+        "유튜브 검색 추이",
+        "EXID",
+        "브레이브걸스"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/bestie-love-options-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "베스티, 연애의 조건, 1위 달성 시기 예측 분석, 역주행, 멜론 차트, 구글 트렌드, 유튜브 검색 추이"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석가의 시선] 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까?",
+          "item": "https://ddlelab.com/magazine/bestie-love-options-chart-prediction.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "베스티 〈연애의 조건〉은 어떤 곡인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2013년 10월 17일에 발매한 곡입니다. 용감한형제가 작사·작곡을 맡고 별들의 전쟁이 공동 편곡을 맡았습니다. 123 BPM의 경쾌한 디스코 리듬에 이상형의 조건을 능청스럽게 나열하는 가사와 팔과 다리를 시원하게 뻗는 안무가 어울린 곡입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "베스티 역주행을 시작한 건 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 7월 말, 후배 그룹 하츠투하츠의 'Lemon Tang' 안무 영상에 누리꾼이 〈연애의 조건〉을 입힌 팬 매시업 영상이 시작이었습니다. 이 영상이 숏폼에서 퍼진 뒤 틱톡 음원 사용 영상이 9월 말 57만 건, 12월 14일 390만 건을 넘어섰고, 유튜브 쇼츠 22만 건과 인스타그램 릴스 15만 건도 함께 늘었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 12월 셋째 주 지금 순위는 몇 위인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "멜론, 지니뮤직, 벅스 등 주요 음원 차트 일간 기준으로 2위입니다. 1위는 AI를 사용해 만든 음악인 머무르의 '꿈꾸던 어른이 되었나요?'입니다. 베스티는 9월 26일 멜론 TOP100에 처음 진입해 11월 9일 9위, 11월 16일 5위를 거쳐 12월에 2위까지 올랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1위 달성 시기는 언제쯤으로 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공개 데이터를 기준으로 보면 12월 말부터 1월 초 사이, 멜론 TOP100 진입(9월 26일) 기준 13~15주 차가 첫 번째 기대 구간입니다. 2위까지 10~11주가 걸린 속도가 11주 만에 1위에 닿은 EXID 〈위아래〉와 닮아 있고, 연말·연초에는 대형 신곡 공백기가 시작되기 때문입니다. 확정된 예측은 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "EXID·브레이브걸스와 다른 점은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 선배 팀이 국내 차트와 방송 무대를 중심으로 사랑을 받았다면, 베스티는 글로벌 차트와 영상 중심의 흐름이 더해졌습니다. 구글 트렌드 대한민국 기준으로 베스티는 웹 검색(2026년 11월 28)보다 YouTube 검색(34)이 높게 나왔습니다. 대만 스포티파이 40일 1위, QQ뮤직 핫 송즈 1위, 빌보드 재팬 히트시커스 5주 연속 1위, 미국 빌보드 글로벌 200 3주 연속 진입(최고 145위)도 기록했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "구글 트렌드 숫자는 어떻게 읽어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 번의 조회 안에서 가장 높았던 달을 100으로 맞춘 상대지수입니다. 웹 검색과 YouTube 검색은 각각 따로 정규화되기 때문에 28과 34를 절대 검색량으로 비교할 수 없습니다. 같은 조회 안에서 팀끼리 비교한 값으로 읽어 주세요. 네이버 데이터랩은 2016년 이후만 조회할 수 있어 EXID가 역주행하던 2014~2015년과는 직접 비교할 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "베스티는 신보를 준비하고 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 2026년 12월 보도 기준으로 신보 작업을 진행 중입니다. 정확한 발매 시점은 공식 발표를 확인해야 합니다. 신보가 나오면 〈연애의 조건〉에 쏠린 관심이 신곡으로 옮겨 갈 수도 있고, 반대로 신보 관심이 다시 원곡으로 돌아오는 선순환도 기대해 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 글의 1위 예측은 확정된 답인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 공개된 차트와 검색 추이를 바탕으로 조건과 시나리오를 정리한 추정입니다. 차트는 매일 다시 계산되고, 대형 컴백이나 숏폼 열기의 변화, 신보 발매 시점 같은 변수 하나에 판도가 바뀔 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .forecast-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .forecast-card{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .forecast-card .forecast-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#14684a;background:#e7f2ec;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  .forecast-card h3{font-size:16.5px;margin:0 0 8px;letter-spacing:-.01em}
+  .forecast-card p{font-size:14px;color:#4b5a52;line-height:1.7;margin:0}
+  .forecast-card .forecast-when{display:block;margin-top:10px;font-size:13px;font-weight:800;color:#a8563c}
+  @media(max-width:760px){.forecast-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>데이터 분석 · 음원 차트</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석가의 시선 · 베스티 〈연애의 조건〉 역주행</p>
+            <h1><span class="mag-series">[데이터 분석가의 시선]</span> 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석,<br>13년 만의 역주행은 어디까지 갈까?</h1>
+            <p class="lead">
+              2013년 10월 17일에 나온 베스티의 〈연애의 조건〉이 13년이 지나 멜론과 지니, 벅스 일간 차트 2위까지 올랐습니다.
+              한 곡이 다시 빛을 보는 데 이만큼 오랜 시간이 걸릴 수도 있구나 싶어, 차트와 검색 숫자를 하나씩 펼쳐 보았습니다.
+              이 글이 답하려는 질문은 두 가지입니다. 베스티는 언제 1위에 닿을 수 있을까, 그리고 그다음에는 어디까지 갈 수 있을까.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.19</span>
+              <span>읽는 시간 약 13분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#rise">13년 만에 다시 무대에 선 노래</a></li>
+              <li><a href="#timeline">9월 26일 진입에서 12월 2위까지</a></li>
+              <li><a href="#seniors">길을 열어준 두 선배의 시간표</a></li>
+              <li><a href="#compare">세 팀의 역주행 데이터 비교</a></li>
+              <li><a href="#trend">검색 추이로 본 베스티만의 결</a></li>
+              <li><a href="#when">1위 달성 시기는 언제일까</a></li>
+              <li><a href="#after">1위 이후, 어디까지 갈까</a></li>
+              <li><a href="#check">이 예측이 빗나가려면</a></li>
+              <li><a href="#sources">자료와 산출 기준</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">이 글은 데이터 분석 에세이입니다</p>
+            <p>
+              본 글은 데이터 분석과 콘텐츠 분석을 공부할 목적으로 공개된 차트, 기사, 검색 추이를 정리한 분석 에세이입니다.
+              1위 달성 시기와 이후 행보는 공개 데이터를 바탕으로 한 추정이며, 확정된 예측이 아닙니다.
+            </p>
+            <p>
+              수치는 2026년 12월 19일 조회 기준입니다. 차트 순위는 집계 시간대와 일간·주간 기준에 따라,
+              검색 지수는 조회 조건에 따라 달라질 수 있습니다.
+            </p>
+          </div>
+
+          <figure class="mag-fig">
+            <img src="../images/bestie-exid-trend-chart.png" width="1600" height="1160" decoding="async" alt="베스티 〈연애의 조건〉 역주행 비교 차트. A: 역주행 첫 달을 0으로 맞춘 YouTube 검색 추이로 EXID는 2014년 11월 38, 12월 70, 2015년 1월 74, 2015년 4월 후속곡 아예 시점 100이고 베스티는 2026년 9월 4, 10월 4, 11월 34, 12월 31(진행 중)이며 브레이브걸스 피크 74가 참고선으로 표시되어 있다. B: 베스티 멜론 TOP100 주차별 순위 궤적으로 9월 26일 진입, 9월 28일 64위, 11월 9일 6주 차 9위, 11월 16일 7주 차 5위, 12월 일간 2위이고 13~15주 차에 1위 기대 구간이 표시되어 있다. C: 베스티의 구글 웹 검색(9월 4, 10월 6, 11월 28, 12월 24)보다 YouTube 검색(9월 4, 10월 4, 11월 34, 12월 31)이 11월과 12월에 더 높다는 막대그래프이다.">
+            <figcaption>
+              <b>이 글의 근거를 한 장에 모은 그림</b>입니다. A는 역주행 첫 달을 0으로 맞춘 YouTube 검색 추이, B는 베스티의 멜론 TOP100 주차별 순위 궤적, C는 베스티의 구글 웹·YouTube 검색 지수입니다. 구글 트렌드(대한민국)와 네이버 데이터랩, 멜론 차트 보도를 종합해 뜰랩이 직접 그렸습니다.
+            </figcaption>
+          </figure>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>베스티 〈연애의 조건〉이 13년 만에 역주행했습니다.</strong> 2013년 10월 17일 발매한 곡이 2026년 9월 26일 멜론 TOP100에 진입해 11월 9일 9위, 11월 16일 5위, 12월에는 멜론·지니·벅스 일간 2위까지 올랐습니다. 1위 자리는 AI 음악 '머무르'가 지키고 있습니다.</li>
+              <li><strong>곡의 체력은 아직 커지고 있습니다.</strong> 틱톡 음원 사용 영상이 9월 말 57만 건에서 11월 말 320만 건, 12월 14일 390만 건을 넘었고, 유튜브 뮤직 누적 스트리밍 1억 회와 음악방송 5주 합산 조회수 5,000만 뷰도 돌파했습니다.</li>
+              <li><strong>1위 달성 시기는 12월 말~1월 초(진입 13~15주 차)가 열려 있습니다.</strong> EXID 〈위아래〉는 약 11주, 브레이브걸스 〈롤린〉은 15일 만에 1위에 닿았고, 베스티는 2위까지 10~11주가 걸렸습니다. 대형 컴백이 숨을 고르는 연말·연초가 첫 번째 창입니다.</li>
+              <li><strong>베스티만의 결은 영상과 글로벌입니다.</strong> 유튜브 검색 지수(34)가 웹 검색(28)보다 높고, 대만 스포티파이 40일 1위, QQ뮤직 핫 송즈 1위, 빌보드 재팬 히트시커스 5주 연속 1위, 미국 빌보드 글로벌 200 3주 연속 진입이 이를 뒷받침합니다.</li>
+            </ul>
+            <p class="key-note">모든 수치는 2026년 12월 19일 조회 기준의 공개 자료입니다. 12월 검색 지수와 차트 순위는 진행 중인 값이고, 1위 달성 시기와 이후 행보는 이 데이터를 바탕으로 한 추정입니다.</p>
+          </div>
+
+          <h2 id="rise">13년 만에 다시 무대에 선 노래, 무엇이 불을 붙였을까요?</h2>
+          <p class="answer-lead">베스티의 〈연애의 조건〉은 2013년 10월 17일에 나온 디스코 곡입니다. <strong>2026년 7월 말, 후배 그룹의 안무 영상에 이 곡을 입힌 팬 매시업 하나가 숏폼에서 퍼지며 13년 만의 역주행이 시작됐습니다.</strong></p>
+
+          <p>곡은 용감한형제가 작사·작곡을 맡고 별들의 전쟁이 공동 편곡을 맡았습니다. 123 BPM의 경쾌한 디스코 리듬 위로 “키 조금 크고 강동원 살짝 닮고”처럼 이상형의 조건을 능청스럽게 나열하는 가사가 올라갑니다.</p>
+
+          <p>무대 위에서는 팔과 다리를 시원하게 뻗어 내는 전신 안무가 눈에 먼저 들어옵니다. 최근 K팝 안무가 손동작과 표정 중심으로 짧아진 것과 달리, 몸 전체를 쓰는 동작이라 화면으로 봐도 “춤을 보는 맛”이 살아 있습니다.</p>
+
+          <p>불을 붙인 건 원곡 무대가 아니라 후배의 영상이었습니다. 하츠투하츠가 6월 22일 공개한 미니 2집 타이틀곡 'Lemon Tang' 퍼포먼스 영상에, 7월 말 한 누리꾼이 원곡을 걷어 내고 〈연애의 조건〉의 “뚜뚜루 뚜뚜 뚜루뚜” 소절을 입힌 매시업을 올렸습니다.</p>
+
+          <p>5세대 소녀들의 당당한 워킹과 경쾌한 스텝 위에 2013년의 통통 튀는 디스코 리듬이 얹히자, 이 영상은 숏폼에서 “어떤 영상에 붙여도 완성도가 올라가는 곡”이라는 평과 함께 빠르게 퍼졌습니다. 멤버 강혜연은 라디오 '두시탈출 컬투쇼'에서 “올해 5월부터 주변에서 노래가 들린다는 소식을 전해 줬다”고 당시를 떠올렸습니다.</p>
+
+          <p>십 년 넘게 멈춰 있던 노래가 다시 걷기 시작하자, 베스티는 10월 17일 재결합 소식을 알렸습니다. 발매일과 꼭 같은 날이었습니다.</p>
+
+          <p>10월 31일에는 MBC '쇼! 음악중심'에 네 명이 함께 올라 완전체 무대를 펼쳤습니다. 약 4,000일 만에 다시 선 음악방송 무대였고, 이후 KBS 2TV '뮤직뱅크'와 SBS '인기가요'로 이어졌습니다.</p>
+
+          <figure class="mag-fig">
+            <img src="../images/bestie-stage-01.jpg" width="1280" height="720" decoding="async" alt="2026년 10월 31일 MBC 쇼! 음악중심 무대에서 베스티 멤버들이 〈연애의 조건〉 안무를 추고 있는 장면. 하단에 곡명과 용감한형제 크레딧 자막이 보인다.">
+            <figcaption>
+              <b>사진=MBC <쇼! 음악중심>(MBCkpop) 공식 유튜브 영상 캡처</b> · 2026년 10월 31일 방송, 〈연애의 조건〉 무대에서.
+            </figcaption>
+          </figure>
+
+          <figure class="mag-fig">
+            <img src="../images/bestie-stage-02.jpg" width="1280" height="720" decoding="async" alt="MBC 쇼! 음악중심 무대 전경. 베스티 네 멤버와 백댄서들이 무대 전체를 가득 채우고 서 있다.">
+            <figcaption>
+              <b>사진=MBC <쇼! 음악중심>(MBCkpop) 공식 유튜브 영상 캡처</b> · 네 명의 멤버와 백댄서가 함께 만든 무대 전경.
+            </figcaption>
+          </figure>
+
+          <p class="mag-quote">“13년 전 노래를 다시 꺼내 든 건,<br>결국 사람들이었습니다.”</p>
+
+          <h2 id="timeline">9월 26일 차트 진입에서 12월 2위까지, 어떤 순서로 올라왔을까요?</h2>
+          <p class="answer-lead">베스티의 상승은 한 번에 튀어 오르기보다 계단을 하나씩 밟는 모양이었습니다. <strong>차트 진입부터 12월 2위까지 공개된 기록을 시간 순으로 정리했습니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>베스티 〈연애의 조건〉 역주행 주요 기록 (2026년 12월 19일 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">날짜·시점</th>
+                  <th scope="col">기록</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013.10.17</th><td>〈연애의 조건〉 발매. 용감한형제 작사·작곡, 별들의 전쟁 공동 편곡.</td></tr>
+                <tr><th scope="row">2026.07 말</th><td>하츠투하츠 'Lemon Tang' 안무에 원곡을 입힌 팬 매시업이 숏폼에서 확산.</td></tr>
+                <tr><th scope="row">2026.09.26</th><td>멜론 TOP100 첫 진입.</td></tr>
+                <tr><th scope="row">2026.09.28</th><td>멜론 TOP100 64위.</td></tr>
+                <tr><th scope="row">2026.09 말</th><td>틱톡 음원 사용 영상 57만 건.</td></tr>
+                <tr><th scope="row">2026.10.17</th><td>베스티 재결합 발표.</td></tr>
+                <tr><th scope="row">2026.10.31</th><td>MBC '쇼! 음악중심' 4인 완전체 복귀 무대.</td></tr>
+                <tr><th scope="row">2026.11.09</th><td>멜론 TOP100 9위 (진입 6주 차).</td></tr>
+                <tr><th scope="row">2026.11.13</th><td>AI 음악 '머무르'의 '꿈꾸던 어른이 되었나요?'가 AI 음악 최초로 멜론 TOP100 1위에 올라 정상 경쟁이 치열해짐.</td></tr>
+                <tr><th scope="row">2026.11.16</th><td>멜론 TOP100 5위 (진입 7주 차).</td></tr>
+                <tr><th scope="row">2026.11.29</th><td>유튜브 뮤직 누적 스트리밍 1억 회 돌파.</td></tr>
+                <tr><th scope="row">2026.11 말</th><td>틱톡 음원 사용 영상 320만 건.</td></tr>
+                <tr><th scope="row">2026.12.02</th><td>tvN '유퀴즈' 출연. 정산서에 마이너스 1억 원이 찍혔다는 이야기 등 그동안의 시간을 전함.</td></tr>
+                <tr><th scope="row">2026.12.03</th><td>음악방송 5주 합산 조회수 5,000만 뷰 돌파. 유튜브 쇼츠 22만 건, 인스타그램 릴스 15만 건.</td></tr>
+                <tr><th scope="row">2026.12.14</th><td>틱톡 음원 사용 영상 390만 건 돌파.</td></tr>
+                <tr><th scope="row">2026.12 중순</th><td>멜론·지니뮤직·벅스 일간 차트 2위. 1위는 AI 음악 '머무르'.</td></tr>
+                <tr><th scope="row">2026.12.19</th><td>현재 신보 작업 진행 중.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h3>차트에서 가장 눈에 띄는 대목은 어디일까요?</h3>
+          <p>속도보다 방향입니다. 9월 26일 진입 뒤 6주 차인 11월 9일에 9위, 7주 차인 11월 16일에 5위로 올라왔고, 12월에는 2위까지 도달했습니다. 중간에 순위가 꺾이는 구간 없이 완만하게 위로 향했습니다.</p>
+
+          <p>12월 들어 1위를 찍지 못한 건 곡의 힘이 모자라서라기보다 정상의 풍경이 유별났기 때문입니다. 10월 13일 A2O LITE 데뷔, 11월 3일 리센느 새 앨범, 11월 13일 AI 음악 '머무르'의 1위에 이어 빅뱅, 플레이브, 아일릿, 전소연 같은 음원 강자의 컴백까지 겹쳤습니다. 그 한가운데에서 2위를 지킨 셈입니다.</p>
+
+          <p>이런 상황을 두고 일부 기사는 '대진운'이라는 표현을 썼습니다. 좋은 곡이 대형 이벤트와 같은 시기에 놓이며 1위를 놓쳤다는 뜻입니다. 반대로 말하면, 그 경쟁이 잠시 숨을 고르는 순간 순위가 한 칸 더 올라갈 여지도 그만큼 남아 있다는 이야기입니다.</p>
+
+          <h2 id="seniors">길을 열어준 두 선배의 시간표는 어땠을까요?</h2>
+          <p class="answer-lead">베스티가 걷는 길은 처음 있는 길이 아닙니다. <strong>EXID의 〈위아래〉와 브레이브걸스의 〈롤린〉이 먼저 이 길을 밝혀 두었습니다.</strong></p>
+
+          <p>2014년 EXID는 활동이 끝난 뒤 올라온 하니의 직캠 영상 하나로 다시 대중의 부름을 받았습니다. 〈위아래〉는 직캠이 퍼진 뒤 약 11주 만에 음원 차트 1위에 닿았고, 이듬해 1월에는 멜론 주간 차트 2주 연속 1위와 월간 1위까지 올랐습니다.</p>
+
+          <p>무대 위 퍼포먼스 하나가 팀의 운명을 바꿀 수 있다는 걸 온몸으로 보여 준 시간이었습니다. 그 뒤로도 EXID는 탄탄한 팀 색깔로 오랫동안 사랑받는 그룹이 됐습니다.</p>
+
+          <p>2021년 브레이브걸스의 〈롤린〉은 더 빠른 기록을 남겼습니다. 유튜브 댓글 모음 영상이 퍼진 뒤 단 15일 만에 멜론 1위에 올랐고, 이후 3개월 연속 월간 1위와 547일 연속 TOP100이라는 긴 기록으로 이어졌습니다.</p>
+
+          <p>해체를 앞두고 있던 팀이 다시 무대에 서서 한 해를 대표하는 따뜻한 이야기를 만들어 냈습니다. 오래 기다린 사람들에게는 그보다 반가운 일이 없었을 겁니다.</p>
+
+          <p>두 곡의 시간표에는 한 가지 공통점이 있습니다. 좋은 노래라는 사실은 시간이 증명해 주지만, 그 노래를 다시 꺼내 드는 계기는 늘 팬이 만들었다는 점입니다. 직캠도, 댓글 모음도, 이번의 안무 매시업도 모두 누군가가 먼저 반응하고 퍼뜨린 결과였습니다.</p>
+
+          <p>그리고 브레이브걸스의 〈롤린〉과 베스티의 〈연애의 조건〉은 모두 용감한형제가 작곡한 곡입니다. 좋은 노래는 시간이 흘러도 결국 알아보는 귀를 만난다는 사실을, 선배와 후배가 나란히 보여 주고 있습니다.</p>
+
+          <h2 id="compare">세 팀의 역주행을 나란히 놓으면 어떤 차이가 보일까요?</h2>
+          <p class="answer-lead">세 팀의 기록을 같은 표에 놓고 보면, <strong>베스티가 선배들의 길을 닮은 부분과 다른 부분이 또렷하게 갈립니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>EXID·브레이브걸스·베스티 역주행 비교 (2026년 12월 19일 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">비교 항목</th>
+                  <th scope="col">EXID 〈위아래〉 (2014)</th>
+                  <th scope="col">브레이브걸스 〈롤린〉 (2021)</th>
+                  <th scope="col">베스티 〈연애의 조건〉 (2026)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">기폭제</th>
+                  <td>하니 직캠 영상</td>
+                  <td>유튜브 댓글 모음 영상</td>
+                  <td>후배 안무에 입힌 팬 매시업 숏폼</td>
+                </tr>
+                <tr>
+                  <th scope="row">1위까지 걸린 시간</th>
+                  <td>약 11주</td>
+                  <td>15일</td>
+                  <td>12월 일간 2위(진입 10~11주 차), 1위는 13~15주 차에 도전</td>
+                </tr>
+                <tr>
+                  <th scope="row">국내 최고 성적</th>
+                  <td>멜론 주간 2주·월간 1위 (2015.01)</td>
+                  <td>멜론 3개월 연속 월간 1위, 547일 연속 TOP100</td>
+                  <td>멜론·지니·벅스 일간 2위 (1위는 AI 음악 '머무르')</td>
+                </tr>
+                <tr>
+                  <th scope="row">해외 성적</th>
+                  <td>국내 무대를 중심으로 사랑받음</td>
+                  <td>국내 무대를 중심으로 사랑받음</td>
+                  <td>써클차트 글로벌 K팝 주간 3주 연속 1위·11월 월간 1위, 미국 빌보드 글로벌 200 3주 연속 진입(최고 145위)</td>
+                </tr>
+                <tr>
+                  <th scope="row">검색 추이 (대한민국)</th>
+                  <td>웹 피크 52 · YouTube 피크 100 (2015.04)</td>
+                  <td>웹 피크 100 · YouTube 피크 74 (2021.03)</td>
+                  <td>웹 28 · YouTube 34 (2026.11), 12월 웹 24·YouTube 31 진행 중</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>표에서 눈에 띄는 건 '1위까지 걸린 시간'보다 그 뒤에 붙은 숫자입니다. 베스티는 틱톡 음원 사용 영상 390만 건, 유튜브 뮤직 누적 스트리밍 1억 회, 음악방송 5주 합산 5,000만 뷰처럼 곡의 체력을 증명하는 지표가 아직도 늘고 있습니다.</p>
+
+          <p>순위가 1위에 닿지 못한 기간에도 곡의 크기는 커지고 있었다는 뜻입니다. 그래서 베스티의 1위 도전은 '아직 못 한 것'이 아니라 '아직 기회가 남아 있는 것'으로 읽는 편이 자연스럽습니다.</p>
+
+          <h2 id="trend">검색 추이는 베스티만의 다른 결을 말해 줄까요?</h2>
+          <p class="answer-lead">같은 역주행이라도 사람들이 어디에서 찾아보는지는 팀마다 달랐습니다. <strong>구글 트렌드와 네이버 데이터랩을 나란히 놓고 보면 베스티의 결이 유독 또렷하게 드러납니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>구글 트렌드 대한민국 검색 지수 비교 (조회별 최댓값=100)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">EXID</th>
+                  <th scope="col">브레이브걸스</th>
+                  <th scope="col">베스티</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">웹 검색 피크 (2004~현재)</th>
+                  <td>52 (2015.01)</td>
+                  <td>100 (2021.03)</td>
+                  <td>28 (2026.11) · 24 (12월 진행 중)</td>
+                </tr>
+                <tr>
+                  <th scope="row">YouTube 검색 피크 (2008~현재)</th>
+                  <td>100 (2015.04, 후속곡 '아예' 시점)</td>
+                  <td>74 (2021.03)</td>
+                  <td>34 (2026.11) · 31 (12월 진행 중)</td>
+                </tr>
+                <tr>
+                  <th scope="row">월별 흐름 (2026)</th>
+                  <td>2014.11 38 → 12 70 → 2015.01 74 → 2015.04 100 (YouTube)</td>
+                  <td>2021.03 피크 (웹 100·YouTube 74)</td>
+                  <td>웹 9월 4 → 10월 6 → 11월 28 → 12월 24 / YouTube 9월 4 → 10월 4 → 11월 34 → 12월 31</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>베스티는 웹 검색 피크(28)보다 YouTube 검색 지수(34)가 더 높습니다. 반면 브레이브걸스는 웹 검색이 100까지 치솟았던 팀입니다. 베스티의 역주행이 뉴스나 커뮤니티를 통해서보다, 무대 영상을 직접 찾아보고 따라 추는 방식으로 퍼지고 있다는 뜻입니다.</p>
+
+          <p>유튜브 검색의 연관 급상승어에는 '다혜 베스티', '베스티 연애의 조건', '직캠'이 나란히 올랐습니다. 멤버와 무대를 함께 찾아보는 검색이 하나로 묶여 움직이고 있습니다.</p>
+
+          <p>월별 흐름을 보면 베스티는 9월 4에서 10월 4로 잠잠하다가 11월에 YouTube 검색이 34로 뛰었고, 12월에는 31로 고점을 유지하고 있습니다. 웹 검색은 9월 4, 10월 6, 11월 28, 12월 24로 움직였습니다. 11월과 12월 모두 YouTube 검색이 웹 검색을 앞섰습니다.</p>
+
+          <p>네이버 데이터랩에서도 11월부터 검색량이 뚜렷하게 솟은 뒤 12월 중순까지 고점을 유지하고 있습니다. 2016년 이후만 조회할 수 있어 EXID가 역주행하던 2014~2015년과는 직접 비교할 수 없지만, 적어도 최근 두 달의 흐름만큼은 식지 않고 있다는 것을 보여 줍니다.</p>
+
+          <p>EXID의 YouTube 검색이 2014년 11월 38에서 12월 70, 2015년 1월 74로 계단식으로 오른 뒤 후속곡 '아예'가 나온 4월에 100을 찍었다는 점도 눈여겨볼 만합니다. 베스티 역시 11월 34에서 12월 31로 꺾이지 않고 고점을 지키고 있어, 1위나 신보라는 다음 계기가 생기면 한 번 더 올라갈 여지가 남아 있습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">구글 트렌드 지수는 어떻게 읽어야 할까요?</p>
+            <p>이 지수는 한 번의 조회 안에서 가장 높았던 달을 100으로 맞춘 상대지수입니다. 웹 검색 조회와 YouTube 검색 조회는 각각 따로 정규화되므로, 28과 34를 절대 검색량으로 비교할 수는 없습니다. 같은 조회 안에서 팀끼리 비교한 값으로 읽어 주세요. 네이버 데이터랩은 2016년 이후만 조회할 수 있어 EXID가 역주행하던 2014~2015년과는 직접 비교할 수 없습니다.</p>
+          </div>
+
+          <figure class="mag-fig">
+            <img src="../images/bestie-stage-03.jpg" width="1280" height="720" decoding="async" alt="MBC 쇼! 음악중심 무대에서 베스티 해령이 마이크를 잡고 환하게 웃고 있는 장면. 왼쪽 아래에 가사 자막이 보인다.">
+            <figcaption>
+              <b>사진=MBC <쇼! 음악중심>(MBCkpop) 공식 유튜브 영상 캡처</b> · 2026년 10월 31일 방송, 무대 후반 해령의 표정.
+            </figcaption>
+          </figure>
+
+          <h2 id="when">그래서 1위 달성 시기는 언제일까요?</h2>
+          <p class="answer-lead">공개된 기록만 놓고 보면 베스티의 1위 도전 창은 <strong>12월 말에서 1월 초, 차트 진입 기준 13~15주 차</strong>에 열려 있습니다.</p>
+
+          <p>근거는 세 가지입니다. 첫째는 속도입니다. 베스티는 9월 26일 TOP100에 진입해 12월 2위까지 10~11주가 걸렸습니다. 11주 만에 1위에 닿은 EXID와 비슷한 속도이고, 2위까지는 오히려 조금 빠릅니다.</p>
+
+          <p>둘째는 대진운입니다. 10월부터 12월까지는 AI 음악 최초의 1위곡과 대형 컴백이 한꺼번에 몰렸습니다. 연말과 연초는 보통 신곡 공백기가 시작되는 시점입니다.</p>
+
+          <p>셋째는 곡의 체력입니다. 틱톡 음원 사용 영상은 12월에도 늘고 있고, 음악방송 무대와 후배 그룹 커버 영상이 계속 새로운 사람을 불러들이고 있습니다.</p>
+
+          <p>9월 26일을 0주 차로 계산하면 13주 차는 12월 26일 전후, 15주 차는 2027년 1월 9일 전후입니다. 이 구간이 첫 번째 기대 창이 됩니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">13~15주 차는 이렇게 계산했습니다</p>
+            <p>멜론 TOP100 진입일인 2026년 9월 26일을 0주 차로 두고 계산했습니다. 13주 뒤는 2026년 12월 26일, 15주 뒤는 2027년 1월 9일입니다. 12월 13일 기준 일간 2위라는 보도를 10~11주 차 도달로 놓으면, 1위까지 남은 거리는 약 2~4주가 됩니다.</p>
+          </div>
+
+          <div class="forecast-grid">
+            <article class="forecast-card">
+              <span class="forecast-tag">기본 시나리오</span>
+              <h3>12월 말~1월 초</h3>
+              <p>대형 컴백이 숨을 고르고 곡의 체력이 유지되면, 진입 13~15주 차에 1위를 터치할 수 있습니다.</p>
+              <span class="forecast-when">진입 13~15주 차</span>
+            </article>
+            <article class="forecast-card">
+              <span class="forecast-tag">빠른 시나리오</span>
+              <h3>12월 중하순</h3>
+              <p>일간 2위가 굳어지고 숏폼과 음악방송의 2차 확산이 붙으면 11~12주 차에도 노려볼 수 있습니다.</p>
+              <span class="forecast-when">진입 11~12주 차</span>
+            </article>
+            <article class="forecast-card">
+              <span class="forecast-tag">늦은 시나리오</span>
+              <h3>신보 발매 시점</h3>
+              <p>대진운이 길어지면 이번 겨울은 넘어갈 수 있습니다. 신보에 쏠린 관심이 원곡으로 돌아오는 때를 기다리게 됩니다.</p>
+              <span class="forecast-when">신보 발매 시점</span>
+            </article>
+          </div>
+
+          <p>물론 날짜를 못 박을 근거는 없습니다. 차트는 매일 다시 계산되고, 예능 출연이나 커버 영상, 신보 발매 같은 변수 하나에 판도가 바뀝니다. 그래서 이 글은 확률을 숫자로 제시하지 않고 조건으로 남겨 둡니다.</p>
+
+          <p class="mag-quote">“날짜를 못 박기보다,<br>조건을 적어 두는 편이 정직합니다.”</p>
+
+          <h2 id="after">1위에 닿은 그다음, 베스티는 어디까지 갈 수 있을까요?</h2>
+          <p class="answer-lead">베스티가 1위를 차지할 경우 그 이후의 여정은 <strong>지금의 숫자만으로도 충분히 기대해 볼 수 있습니다.</strong></p>
+
+          <p>글로벌 지표가 이미 역주행의 범위를 넓혀 두었습니다. 써클차트 글로벌 K팝 차트 3주 연속 주간 1위와 11월 월간 1위, 대만 스포티파이 40일 1위, 중국 QQ뮤직 핫 송즈 1위, 빌보드 재팬 히트시커스 5주 연속 1위, 미국 빌보드 글로벌 200 3주 연속 진입(최고 145위)이 그것입니다.</p>
+
+          <p>과거의 역주행이 주로 국내 차트와 방송 무대를 중심으로 움직였다면, 이번에는 바다 건너 팬덤까지 함께 움직이고 있습니다. 여기에 2014년 곡인 〈땡큐 베리 머치〉까지 유튜브 인기 뮤직비디오 차트에 다시 올라오고, 신보 작업도 진행 중입니다. 한 곡의 반짝 인기가 아니라 팀의 지난 시간 전체가 다시 불려 나오고 있는 모습입니다.</p>
+
+          <p>2차 부스터도 계속 붙었습니다. 12월 2일 tvN '유퀴즈' 출연은 그동안 잘 알려지지 않았던 이야기로 대중의 마음을 움직였고, 투어스가 커버한 무대 영상은 24시간 만에 170만 뷰를 넘어 X에서는 2,700만 회를 돌파했습니다.</p>
+
+          <p>첫 완전체 복귀 무대였던 '쇼! 음악중심' 영상은 본방송과 풀캠을 합쳐 2,000만 뷰를 넘겼고, 5주간 음악방송 영상의 유튜브 합산 조회수는 5,000만 뷰를 돌파했습니다. 무대를 다시 보고 싶은 사람이 그만큼 많았다는 뜻입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">이미 쌓인 글로벌 기록</p>
+            <p>써클차트 글로벌 K팝 주간 3주 연속 1위·11월 월간 1위, 대만 스포티파이 40일 1위, 중국 QQ뮤직 핫 송즈 1위, 빌보드 재팬 히트시커스 5주 연속 1위, 미국 빌보드 글로벌 200 3주 연속 진입(최고 145위).</p>
+          </div>
+
+          <p>여기에 숏폼 확산, 해외 스트리밍, 신보라는 세 갈래 길이 남아 있습니다. 국내 음악방송과 페스티벌 무대를 넘어 아시아 페스티벌이나 해외 무대까지 이어지는 두 번째 전성기를 기대해 봐도 좋을 지점입니다.</p>
+
+          <h2 id="check">이 예측이 빗나가려면 어떤 조건이 필요할까요?</h2>
+          <p class="answer-lead">좋은 전망일수록 반대 조건을 함께 적어 두는 편이 낫습니다. <strong>베스티의 1위와 장기 흥행을 흔들 수 있는 변수는 분명히 있습니다.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">전망을 다시 점검해야 하는 신호</p>
+            <ul>
+              <li><strong>1위 경쟁이 길어지는 경우</strong>: AI 음악 '머무르'가 정상을 지키거나 연말·신년 대형 컴백이 이어지면 13~15주 차 창이 닫힐 수 있습니다.</li>
+              <li><strong>숏폼 열기가 식는 경우</strong>: 틱톡 음원 사용 영상의 증가세가 꺾이면 새로운 사람을 불러들이는 속도가 둔해질 수 있습니다.</li>
+              <li><strong>신보가 관심을 나눠 갖는 경우</strong>: 신보 발매는 호재지만, 원곡에 쏠린 관심이 신곡으로 옮겨 가면 〈연애의 조건〉의 1위 도전은 잠시 멈출 수도 있습니다.</li>
+              <li><strong>지표의 한계</strong>: 구글 트렌드와 네이버 데이터랩은 상대지수이고, 음원 차트는 집계 시간대와 실시간·일간·주간 기준에 따라 순위가 다릅니다.</li>
+            </ul>
+          </div>
+
+          <p>이 가능성들을 줄 세우면 결국 '대진운'과 '곡의 체력'이 만나는 한 점이 1위 터치입니다. 어느 쪽도 확정된 답이 아니기 때문에, 이 글의 결론은 날짜가 아니라 조건으로 남겨 두는 편이 정직합니다.</p>
+
+          <p>그래도 지금 확인되는 숫자만큼은 분명히 따뜻한 방향을 가리키고 있습니다. 13년 전 노래가 다시 사람들의 하루에 들어왔고, 그 노래를 부른 네 사람이 다시 무대에 섰다는 사실만으로도 이번 역주행은 이미 충분히 특별합니다.</p>
+
+          <h2 id="sources">자료와 산출 기준은 무엇인가요?</h2>
+          <p class="answer-lead">이 글에 사용한 공개 자료와 읽는 기준을 밝혀 둡니다. <strong>수치와 해석이 갈릴 때는 원문과 공식 차트를 함께 확인해 주세요.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">이 글에 사용한 공개 자료</p>
+            <ul>
+              <li>구글 트렌드(대한민국, 웹 검색 2004년~현재 / YouTube 검색 2008년~현재), 2026년 12월 19일 조회</li>
+              <li>네이버 데이터랩 검색어 트렌드(2016년~현재), 2026년 12월 19일 조회</li>
+              <li>헤럴드경제, <a href="https://biz.heraldcorp.com/article/10972486" target="_blank" rel="noopener">“뚜뚜루 뚜뚜”에 카리나도 걸렸다…13년 전 베스티 ‘연애의 조건’ 역주행 이유</a> (2026.12.17)</li>
+              <li>더팩트, <a href="https://news.tf.co.kr/read/entertain/2402612.htm" target="_blank" rel="noopener">[TF초점] 베스티, 역주행을 넘어 '글로벌 신드롬'으로</a> (2026.12.18)</li>
+              <li>텐아시아, <a href="https://www.tenasia.co.kr/article/2026113079784" target="_blank" rel="noopener">베스티 연애의 조건 역주행 대박 나더니…유튜브 뮤직 누적 스트리밍 1억회</a> (2026.11.30)</li>
+              <li>뉴시스, <a href="https://www.newsis.com/view/NISX20261116_0003869391" target="_blank" rel="noopener">베스티 '연애의 조건' 역주행 돌풍…멜론 톱5 진입</a> (2026.11.16)</li>
+              <li>스타뉴스, <a href="https://www.starnewskorea.com/music/2026/11/09/2026110909143747066" target="_blank" rel="noopener">베스티 '연애의 조건', 역주행 열풍ing..멜론 차트 9위 기록</a> (2026.11.09)</li>
+              <li>SBS, <a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008772792" target="_blank" rel="noopener">베스티, 해체 8년 만에 무슨 일…'연애의조건' 멜론TOP100 뚫었다</a> (2026.09.28)</li>
+              <li>MBCkpop 공식 유튜브, <a href="https://www.youtube.com/watch?v=o6KvKuSviA0" target="_blank" rel="noopener">BESTie (베스티) - Love Options (연애의 조건) | Show! MusicCore | MBC261031방송</a> (본문 무대 사진 캡처 출처)</li>
+            </ul>
+          </div>
+
+          <p>검색 지수는 조회 조합별 최댓값을 100으로 맞춘 상대지수라 절대 검색량이 아닙니다. 차트 순위는 보도 시점의 값이고, 12월 수치는 진행 중인 값입니다. 1위 달성 시기와 이후 행보는 확인된 사실이 아니라 공개 데이터로 만든 추정입니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>베스티 〈연애의 조건〉은 어떤 곡인가요?</summary>
+              <p>2013년 10월 17일에 발매한 곡입니다. 용감한형제가 작사·작곡을 맡고 별들의 전쟁이 공동 편곡을 맡았습니다. 123 BPM의 경쾌한 디스코 리듬에 이상형의 조건을 능청스럽게 나열하는 가사와 팔과 다리를 시원하게 뻗는 안무가 어울린 곡입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>베스티 역주행을 시작한 건 무엇인가요?</summary>
+              <p>2026년 7월 말, 후배 그룹 하츠투하츠의 'Lemon Tang' 안무 영상에 누리꾼이 〈연애의 조건〉을 입힌 팬 매시업 영상이 시작이었습니다. 이 영상이 숏폼에서 퍼진 뒤 틱톡 음원 사용 영상이 9월 말 57만 건, 12월 14일 390만 건을 넘어섰고, 유튜브 쇼츠 22만 건과 인스타그램 릴스 15만 건도 함께 늘었습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>2026년 12월 셋째 주 지금 순위는 몇 위인가요?</summary>
+              <p>멜론, 지니뮤직, 벅스 등 주요 음원 차트 일간 기준으로 2위입니다. 1위는 AI를 사용해 만든 음악인 머무르의 '꿈꾸던 어른이 되었나요?'입니다. 베스티는 9월 26일 멜론 TOP100에 처음 진입해 11월 9일 9위, 11월 16일 5위를 거쳐 12월에 2위까지 올랐습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>1위 달성 시기는 언제쯤으로 보나요?</summary>
+              <p>공개 데이터를 기준으로 보면 12월 말부터 1월 초 사이, 멜론 TOP100 진입(9월 26일) 기준 13~15주 차가 첫 번째 기대 구간입니다. 2위까지 10~11주가 걸린 속도가 11주 만에 1위에 닿은 EXID 〈위아래〉와 닮아 있고, 연말·연초에는 대형 신곡 공백기가 시작되기 때문입니다. 확정된 예측은 아닙니다.</p>
+            </details>
+            <details class="faq">
+              <summary>EXID·브레이브걸스와 다른 점은 무엇인가요?</summary>
+              <p>두 선배 팀이 국내 차트와 방송 무대를 중심으로 사랑을 받았다면, 베스티는 글로벌 차트와 영상 중심의 흐름이 더해졌습니다. 구글 트렌드 대한민국 기준으로 베스티는 웹 검색(2026년 11월 28)보다 YouTube 검색(34)이 높게 나왔습니다. 대만 스포티파이 40일 1위, QQ뮤직 핫 송즈 1위, 빌보드 재팬 히트시커스 5주 연속 1위, 미국 빌보드 글로벌 200 3주 연속 진입(최고 145위)도 기록했습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>구글 트렌드 숫자는 어떻게 읽어야 하나요?</summary>
+              <p>한 번의 조회 안에서 가장 높았던 달을 100으로 맞춘 상대지수입니다. 웹 검색과 YouTube 검색은 각각 따로 정규화되기 때문에 28과 34를 절대 검색량으로 비교할 수 없습니다. 같은 조회 안에서 팀끼리 비교한 값으로 읽어 주세요. 네이버 데이터랩은 2016년 이후만 조회할 수 있어 EXID가 역주행하던 2014~2015년과는 직접 비교할 수 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>베스티는 신보를 준비하고 있나요?</summary>
+              <p>네. 2026년 12월 보도 기준으로 신보 작업을 진행 중입니다. 정확한 발매 시점은 공식 발표를 확인해야 합니다. 신보가 나오면 〈연애의 조건〉에 쏠린 관심이 신곡으로 옮겨 갈 수도 있고, 반대로 신보 관심이 다시 원곡으로 돌아오는 선순환도 기대해 볼 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 글의 1위 예측은 확정된 답인가요?</summary>
+              <p>아닙니다. 공개된 차트와 검색 추이를 바탕으로 조건과 시나리오를 정리한 추정입니다. 차트는 매일 다시 계산되고, 대형 컴백이나 숏폼 열기의 변화, 신보 발매 시점 같은 변수 하나에 판도가 바뀔 수 있습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>차트와 검색 숫자를 우리 브랜드에 대입해 보고 싶다면?</h3>
+              <p>공개 지표 읽기부터 우리 데이터 분석과 대시보드까지, 숫자를 결정에 연결하는 방법을 함께 정리합니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../solutions.html">
+            <span class="mag-banner-body">
+              <b>데이터를 직접 읽어 보고 싶다면?</b>
+              뜰랩의 실무 진단과 데이터 활용 도구를 무료로 써 볼 수 있습니다. 우리 가게와 포트폴리오의 숫자를 1분 만에 점검해 보세요.
+            </span>
+            <span class="mag-banner-cta">솔루션·무료 도구 보기 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="naver-vibe-shutdown-strategy.html">
+              <div>
+                <span class="chip chip-static">데이터 분석가의 시선</span>
+                <h3>[데이터 분석가의 시선] 네이버 바이브 서비스 종료, 8년 만에 접고 스포티파이 손잡은 이유</h3>
+                <p>플랫폼이 서비스를 접는 순간의 데이터와 전략을 읽었습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="nintendo-holiday-funnel-analysis.html">
+              <div>
+                <span class="chip chip-static">데이터 분석가의 시선</span>
+                <h3>[데이터 분석가의 시선] 롯데하이마트 닌텐도 특가, 진짜 2만 원대 게임은 몇 개일까?</h3>
+                <p>광고 문구와 기획전 가격표 사이의 간격을 퍼널로 풀었습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="koreanair-asiana-mileage-strategy.html">
+              <div>
+                <span class="chip chip-static">데이터 분석가의 시선</span>
+                <h3>[데이터 분석가의 시선] 대한항공 아시아나 마일리지 합병, 왜 1:0.82로 줄었을까?</h3>
+                <p>숫자 하나로 읽는 마일리지 합병의 구조입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="tripcom-ota-bundle-strategy.html">
+              <div>
+                <span class="chip chip-static">데이터 분석가의 시선</span>
+                <h3>[데이터 분석가의 시선] 트립닷컴은 왜 항공권·호텔 같이 예약하라고 할까?</h3>
+                <p>결합 판매가 성립하는 경제학을 데이터로 살펴봤습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../magazine.html">
+              <div>
+                <span class="chip chip-static">매거진</span>
+                <h3>뜰랩(ddlelab) 매거진 전체 아티클 보기</h3>
+                <p>데이터 분석가의 시선, 데이터 분석 멘토링, AI 실전 가이드 세 갈래 글을 모았습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../solutions.html">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>실무 진단 및 데이터 활용 도구</h3>
+                <p>포트폴리오 진단, 소상공인 자가진단, 손익·충성도 계산기까지 무료로 써 보세요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/bestie-love-options-chart-prediction">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>차트와 검색 데이터,<br>우리 브랜드로도 궁금하다면</h2>
+          <p>공개 지표 읽기부터 우리 데이터 분석까지, 숫자를 결정에 연결하는 방법을 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
