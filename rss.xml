@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 20:50:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] 비전공자 데이터 분석 포트폴리오, 서류에서 떨어지는 3가지 치명적 실수</title>
+      <link>https://ddlelab.com/magazine/nonmajor-portfolio-3-mistakes.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/nonmajor-portfolio-3-mistakes.html</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[비전공자 데이터 분석 포트폴리오가 채용 시장에서 냉정한 평가를 받는 이유를 3가지 치명적 실수로 짚었습니다. 판다스 문법·알고리즘을 자랑하는 '코딩 실력 증명서' 구성 대신 비즈니스 문제 해결 스토리를 담고, 타이타닉 생존자 예측·붓꽃 분류 같은 뻔한 공개 예제 대신 관심 산업군·일상 소비 기록·공공데이터 포털 원천 데이터를 직접 발굴하며, "매출이 20% 감소했습니다" 같은 현상 요약에서 멈추지 않고 원인 규명과 실행 가능한 액션 플랜까지 제시하는 법을 정리했습니다. 실수별 비교표, 제출 전 셀프 체크리스트, 복붙 점검 프롬프트 3종, 프로젝트 2~3개 Q&A, FAQ 7개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석가의 시선] 베스티 〈연애의 조건〉 1위 달성 시기 예측 분석, 13년 만의 역주행은 어디까지 갈까?</title>
