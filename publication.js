@@ -28,7 +28,8 @@
  const reportPages={
   "a45aa877-ec67-4c80-a855-35b582010ba4":"/reports/coupang-ssg-gmarket-kurly-market-analysis.html",
   "0fcdd99e-f377-4b11-9d4d-6ba994f82e72":"/reports/disaster-relief-consumption-analysis.html",
-  "8922bf74-5cbf-4de6-856a-11beafbf281b":"/reports/baemin-review-perception-analysis.html"
+  "8922bf74-5cbf-4de6-856a-11beafbf281b":"/reports/baemin-review-perception-analysis.html",
+  "7668bb01-dfdf-4342-9f4b-b463aaae5b73":"/reports/mcmorning-bigdata-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -37,6 +38,7 @@
   if(/쿠팡/.test(title)&&/SSG닷컴/.test(title)&&/마켓컬리/.test(title)&&/시장\s*동향/.test(title))return "/reports/coupang-ssg-gmarket-kurly-market-analysis.html";
   if(/재난지원금/.test(title)&&/소비\s*행태/.test(title))return "/reports/disaster-relief-consumption-analysis.html";
   if(/배달의\s*민족|배달의민족/.test(title)&&/인식\s*변화/.test(title))return "/reports/baemin-review-perception-analysis.html";
+  if(/맥모닝/.test(title)&&/빅데이터|분석/.test(title))return "/reports/mcmorning-bigdata-analysis.html";
   return "";
  }
  function detailHref(item){
