@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] 생성형 AI 시대, 코딩을 안 해도 될까? 데이터 분석 실무 3가지 핵심 역량</title>
+      <link>https://ddlelab.com/magazine/ai-era-data-analysis-3-competencies.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/ai-era-data-analysis-3-competencies.html</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[생성형 AI가 SQL·파이썬 기초 코딩을 대체하는 시대, 데이터 분석 실무에서 남는 3가지 핵심 역량(기획 및 문제 정의, 데이터 검증(Validation), 비즈니스 임팩트)을 원문 그대로 정리했습니다. "이제 데이터 분석가는 코딩을 안 해도 될까?", "비전공자도 AI 툴만으로 데이터 분석을 끝낼 수 있을까?"라는 질문에 현업의 관점으로 답하고, 비전공자 실무 Q&A, 핵심 역량 카드 3개, 비교표 5종, 셀프 체크리스트 9항목, 복붙 프롬프트 3종과 통합본, FAQ 8개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 분석 질문, 왜 데이터로 다 답하려 할까? 현상·구조·원인·의사결정으로 나누는 법</title>
