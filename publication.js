@@ -4,6 +4,7 @@
  const list=document.querySelector(".publication-list");
  if(!write||!panel||!list)return;
  const section=write.dataset.section;
+ const catalog=section!=="magazine";
  const endpoint="https://oovqaagiuezixwkvjdxe.supabase.co";
  const note=list.querySelector(".publication-list-status"),grid=list.querySelector(".da-grid");
  const form=panel.querySelector("form"),status=panel.querySelector("[role=status]");
@@ -96,6 +97,11 @@
   remove.onclick=()=>removeItem(item,remove);
   actions.append(edit,remove);
  }
+ function cardTag(label){
+  const top=element("div",null,"mag-card-top");
+  top.append(element("span",label,"mag-tag"));
+  return top;
+ }
  function renderReports(items){
   reportItems=items;
   if(viewId){
@@ -109,7 +115,7 @@
   for(const item of items){
    if(!/^[0-9a-f-]{36}\.(pdf|csv|xlsx|tsv|json)$/.test(item.file_path||""))continue;
    const href=detailHref(item),url=storageUrl(item);
-   const card=element("article",null,"da-card da-report-card"),actions=element("div",null,"da-actions");
+   const card=element("article",null,"da-card mag-card da-report-card"),actions=element("div",null,"da-actions");
    const title=element("h3",null,"da-report-title"),titleLink=element("a",item.title);
    titleLink.href=href;
    title.append(titleLink);
@@ -119,7 +125,11 @@
    pdf.href=url;pdf.target="_blank";pdf.rel="noopener";
    actions.append(view,pdf);
    adminButtons(actions,item);
-   card.append(title,element("p",summaryOf(item.body),"da-report-preview"),actions);
+   const summary=element("p",null,"mag-card-sum da-report-preview");
+   const summaryLink=element("a",summaryOf(item.body));
+   summaryLink.href=href;
+   if(summaryLink.textContent)summary.append(summaryLink);
+   card.append(cardTag("PDF 보고서"),title,summary,actions);
    children.push(card);
   }
   grid.replaceChildren(...children);
@@ -167,7 +177,7 @@
   if(section==="reports"){renderReports(items);return;}
   const children=[];
   for(const item of items){
-   const card=element("article",null,"da-card"),actions=element("div",null,"da-actions"),link=element("a",null,"btn btn-primary");
+   const card=element("article",null,catalog?"da-card mag-card":"da-card"),actions=element("div",null,"da-actions"),link=element("a",null,"btn btn-primary");
    if(section==="magazine"){
     link.textContent="글 읽기";
     link.href="/issues.html?id="+encodeURIComponent(item.id);
@@ -184,7 +194,18 @@
    }
    actions.append(link);
    adminButtons(actions,item);
-   card.append(element("h3",item.title),element("p",item.body),actions);
+   const title=element("h3",item.title);
+   const summary=element("p",item.body,catalog?"mag-card-sum":null);
+   if(section==="courses"){
+    const titleLink=link.cloneNode();
+    titleLink.removeAttribute("class");
+    titleLink.textContent=item.title;
+    title.replaceChildren(titleLink);
+    card.append(cardTag("유튜브 강의"));
+   }else if(section==="datasets"){
+    card.append(cardTag("실습용 "+item.file_path.split(".").pop().toUpperCase()));
+   }
+   card.append(title,summary,actions);
    children.push(card);
   }
   grid.replaceChildren(...children);

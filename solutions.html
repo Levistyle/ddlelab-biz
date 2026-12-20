@@ -153,60 +153,6 @@
 .sol-page h1,.sol-page h2,.sol-page h3,.sol-page h4{font-family:inherit}
 .sol-page :focus-visible{outline:3px solid #14684a;outline-offset:3px;border-radius:8px}
 
-/* 히어로 */
-.sol-hero{
-  position:relative;
-  overflow:hidden;
-  padding:76px 0 64px;
-  color:var(--sol-cream);
-  background:
-    radial-gradient(760px 420px at 92% -10%, rgba(211,235,187,.16), transparent 62%),
-    radial-gradient(620px 380px at 0% 110%, rgba(20,104,74,.42), transparent 65%),
-    var(--sol-ink);
-}
-.sol-hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(247,245,239,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(247,245,239,.055) 1px, transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(720px 420px at 50% 20%, #000 10%, transparent 78%);
-  mask-image:radial-gradient(720px 420px at 50% 20%, #000 10%, transparent 78%);
-}
-.sol-hero .sol-wrap{position:relative}
-.sol-eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;color:#a9c3b3;margin-bottom:16px}
-.sol-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.2;letter-spacing:-.045em;font-weight:800;color:var(--sol-cream);margin-bottom:18px}
-.sol-hero-lead{max-width:660px;font-size:17.5px;line-height:1.78;color:#d6e4db}
-.sol-hero-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
-.sol-jump{
-  position:relative;
-  display:grid;
-  gap:3px;
-  padding:20px 62px 20px 24px;
-  border-radius:16px;
-  border:1px solid rgba(211,235,187,.32);
-  background:rgba(247,245,239,.07);
-  color:var(--sol-cream);
-  text-decoration:none;
-  transition:background-color .18s, border-color .18s, transform .18s;
-}
-.sol-jump:hover{background:rgba(247,245,239,.13);border-color:var(--sol-lime);transform:translateY(-2px)}
-.sol-jump:focus-visible{outline:3px solid var(--sol-lime);outline-offset:3px}
-.sol-jump-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#a9c3b3}
-.sol-jump strong{font-size:19px;line-height:1.4;letter-spacing:-.02em}
-.sol-jump-desc{font-size:13px;line-height:1.6;color:#bcd2c4}
-.sol-jump-arrow{
-  position:absolute;right:20px;top:50%;transform:translateY(-50%);
-  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-  background:var(--sol-lime);color:var(--sol-ink);font-size:16px;font-weight:800;line-height:1;
-}
-.sol-hero-facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:13px;color:#a9c3b3}
-.sol-hero-facts li{display:flex;align-items:center;gap:7px}
-.sol-hero-facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sol-lime);flex:none}
-
 /* 섹션 공통 */
 .sol-section{padding:76px 0}
 .sol-career{background:var(--sol-cream)}
@@ -338,8 +284,6 @@
   .sol-tools,.sol-guide-grid,.sol-cta-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
-  .sol-hero{padding:54px 0 48px}
-  .sol-hero-jump{grid-template-columns:minmax(0,1fr)}
   .sol-section{padding:54px 0}
   .sol-subgrid{grid-template-columns:minmax(0,1fr)}
   .sol-cta{padding:54px 0 58px}
@@ -349,9 +293,7 @@
   .sol-feature{padding:24px 20px}
   .sol-card,.sol-tool,.sol-guide,.sol-cta-card{padding:22px 20px}
   .sol-btn{width:100%;padding:13px 18px}
-  .sol-hero h1{font-size:31px}
   .sol-feature h3{font-size:24px}
-  .sol-jump{padding:18px 56px 18px 20px}
 }
 </style>
 
@@ -365,6 +307,7 @@
 </script>
 <script src="analytics.js?v=20261213b" defer></script>
 <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/section-intro.css?v=20261221a">
 </head>
 <body>
 <a class="skip-link" href="#top">본문으로 바로가기</a>
@@ -403,8 +346,8 @@
 <main id="top" class="sol-page">
 
   <!-- 히어로 -->
-  <section class="sol-hero mp-hero" aria-labelledby="sol-title">
-    <div class="sol-wrap wrap">
+  <section class="section-intro" aria-labelledby="sol-title">
+    <div class="section-intro-inner wrap">
       <p class="sol-eyebrow da-label">SOLUTIONS</p>
       <h1 id="sol-title">실무 진단 및<br>데이터 활용 도구</h1>
       <p class="sol-hero-lead">포트폴리오 진단부터 가게 손익 계산까지, 지금 필요한 도구를 골라 바로 써 보세요. 회원가입 없이 쓸 수 있고, 입력한 값은 브라우저에서만 계산됩니다.</p>
