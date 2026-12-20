@@ -620,8 +620,8 @@
 
     var warn = "";
     if (s.textOk && miss.length) {
-      warn = '<div class="pf-scan-warn"><p class="pf-scan-warn-title">빠진 섹션 경고</p><ul>' +
-        miss.map(function (m) { return "<li><b>" + escapeHtml(m.label) + "</b> 단어가 문서에서 확인되지 않았습니다. " + escapeHtml(m.crit) + " 항목에서 감점될 수 있습니다.</li>"; }).join("") +
+      warn = '<div class="pf-scan-warn"><p class="pf-scan-warn-title">확인되지 않은 섹션</p><ul>' +
+        miss.map(function (m) { return "<li><b>" + escapeHtml(m.label) + "</b> 단어가 문서에서 확인되지 않았습니다. " + escapeHtml(m.crit) + " 항목의 점수가 낮아질 수 있습니다.</li>"; }).join("") +
         "</ul></div>";
     } else if (!s.textOk) {
       warn = '<div class="pf-scan-warn"><p class="pf-scan-warn-title">텍스트를 거의 읽지 못했습니다</p><ul><li>이미지로 저장된 PDF이거나 글꼴이 텍스트로 추출되지 않는 파일입니다. 슬라이드 이미지(PNG/JPG)를 함께 보내주시면 화면을 보고 진단합니다. 단어 검색 결과는 참고하지 마세요.</li></ul></div>';
