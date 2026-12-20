@@ -6139,3 +6139,96 @@ select.sub-input { color-scheme: dark; }
   .pf-incumbent-list { grid-template-columns: 1fr; }
 }
 .pd-ba-before.is-missing em { font-style: normal; font-weight: 600; }
+
+
+/* =========================================================
+   포트폴리오 진단 최종 반영 (2026-12-20)
+   문서 기준 한 줄 판단 · 오늘 먼저 고칠 1개 · 평가 보류 · 실행 5요소 · 임팩트 분리
+   ========================================================= */
+.pd-verdict { padding-top: 0; }
+.pd-verdict .eyebrow { display: flex; margin-bottom: 10px; }
+.pd-verdict-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  background: var(--accent-soft-2);
+  color: var(--accent-strong);
+}
+.pd-verdict.is-fix .pd-verdict-tag { background: #f2dcd4; color: #7c3823; }
+.pd-verdict.is-revise .pd-verdict-tag { background: #f5efd9; color: #7d6210; }
+.pd-verdict.is-good .pd-verdict-tag { background: var(--accent-soft-2); color: var(--accent-strong); }
+.pd-verdict-line {
+  font-size: clamp(21px, 2.6vw, 28px);
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pd-verdict-note { font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+.pd-first-fix {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: #f6fbf8;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.pd-first-fix .pd-quote { margin-top: 12px; }
+.pd-first-fix .pd-quote, .pd-first-fix .pd-fix { padding: 0 16px; }
+.pd-first-fix .pd-fix { margin-bottom: 12px; }
+.pd-first-fix .pd-ba { border-top: 1px solid var(--line); }
+.pd-top3-h { margin-top: 26px; }
+
+.pd-elements { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 4px; }
+.pd-elements li {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.pd-elements li.is-on { background: var(--accent-soft-2); border-color: #cfe6d8; color: var(--accent-strong); }
+.pd-elements li.is-off { background: #fdf8f5; border-color: #eed6cb; color: #7c3823; }
+
+.pd-check-split { display: grid; gap: 5px; margin: 7px 0 2px; }
+.pd-check-split li { font-size: 12.5px; line-height: 1.62; color: var(--ink-2); overflow-wrap: anywhere; }
+.pd-check-split li b {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--accent-soft-2);
+  color: var(--accent-strong);
+}
+.pd-check-split li.is-missing { color: var(--clay); font-weight: 600; }
+.pd-check-split li.is-missing b { background: #f2dcd4; color: #7c3823; }
+
+.pd-check.is-hold { border-color: var(--line-strong); background: #f6f7f6; }
+.pd-check.is-hold .pd-check-badge { background: var(--surface-2); color: var(--ink-2); white-space: normal; line-height: 1.3; }
+.pd-check.is-hold .pd-check-lens { color: var(--ink-2); }
+
+.result-bars li.is-hold .pf-status.is-hold { background: var(--surface-2); color: var(--ink-2); white-space: normal; text-align: left; line-height: 1.35; }
+.result-bars .bar.is-hold { background: repeating-linear-gradient(90deg, var(--surface-2) 0 8px, transparent 8px 14px); }
+.pd-q-more { margin-top: 14px; }
+.pd-q-empty {
+  font-size: 13.5px;
+  line-height: 1.7;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+@media (max-width: 680px) {
+  .pd-first-fix .pd-quote, .pd-first-fix .pd-fix { padding: 0 14px; }
+}

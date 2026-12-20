@@ -19,29 +19,29 @@
      1. 기준 · 정규식
      --------------------------------------------------------- */
   /* ---------------------------------------------------------
-     현직 데이터 분석가·채용 실무자 관점 기준
+     현직자 관점의 진단 기준을 적용한 자동 평가
      --------------------------------------------------------- */
   var CRITERIA = [
     { no: 1, name: "지원 직무·산업과의 연관성", short: "직무 연관성",
-      lens: "현직자는 첫 장에서 ‘이 사람이 우리 팀 일을 바로 할 수 있나’를 봅니다. 데이터 선택 이유와 산업 맥락이 없으면 흔한 연습 과제처럼 보이기 쉽습니다." },
+      lens: "서류 검토 기준에서는 첫 장에서 ‘이 사람이 우리 팀 일을 바로 할 수 있나’를 봅니다. 데이터 선택 이유와 산업 맥락이 없으면 흔한 연습 과제처럼 보이기 쉽습니다." },
     { no: 2, name: "문제 정의의 명확성", short: "문제 정의",
-      lens: "현직자는 ‘누가, 어떤 회의에서, 무엇을 정하는 분석인가’를 찾습니다. 결정과 KPI에 붙지 않은 문제 정의는 ‘그래서 무엇을 정하는 분석인가’라는 질문에 답하기 어렵습니다." },
+      lens: "서류 검토 기준에서는 ‘누가, 어떤 회의에서, 무엇을 정하는 분석인가’를 찾습니다. 결정과 KPI에 붙지 않은 문제 정의는 ‘그래서 무엇을 정하는 분석인가’라는 질문에 답하기 어렵습니다." },
     { no: 3, name: "지표와 판단 기준의 타당성", short: "지표·기준",
-      lens: "현직자는 숫자를 보기 전에 정의(분자·분모·제외), 기간, 비교 기준(전월·전년·업종 평균·대조군)을 확인합니다. 기준 없는 수치는 주장에 끌려다닙니다." },
+      lens: "서류 검토 기준에서는 숫자를 보기 전에 정의(분자·분모·제외), 기간, 비교 기준(전월·전년·업종 평균·대조군)을 확인합니다. 기준 없는 수치는 주장에 끌려다닙니다." },
     { no: 4, name: "분석 과정의 논리성", short: "분석 논리",
-      lens: "현직자는 문제 → 가설 → 검증 → 결론이 이어지는지, 데이터 출처와 전처리 기준이 재현 가능한지 봅니다." },
+      lens: "서류 검토 기준에서는 문제 → 가설 → 검증 → 결론이 이어지는지, 데이터 출처와 전처리 기준이 재현 가능한지 봅니다." },
     { no: 5, name: "결과 해석의 깊이", short: "결과 해석",
-      lens: "현직자는 사실과 추론, 상관과 인과를 구분했는지 봅니다. 확인되지 않은 원인을 단정하면 면접에서 원인과 근거를 먼저 확인받게 됩니다." },
+      lens: "서류 검토 기준에서는 사실과 추론, 상관과 인과를 구분했는지 봅니다. 확인되지 않은 원인을 단정하면 면접에서 원인과 근거를 먼저 확인받게 됩니다." },
     { no: 6, name: "비즈니스 실행 제안", short: "실행 제안",
-      lens: "현직자는 ‘내일 출근하면 무엇을 할지’가 보이는 제안을 찾습니다. 대상·시점·실행·확인 지표와 비즈니스 임팩트가 숫자로 이어져야 실행입니다." },
+      lens: "서류 검토 기준에서는 ‘내일 출근하면 무엇을 할지’가 보이는 제안을 찾습니다. 대상·시점·실행·확인 지표와 비즈니스 임팩트가 숫자로 이어져야 실행입니다." },
     { no: 7, name: "프로젝트 요약과 핵심 메시지", short: "요약·메시지",
-      lens: "현직자는 3~5분 안에 훑습니다. 첫 장 요약과 결론형 장표 제목이 없으면 뒤의 분석은 읽히지 않습니다." },
+      lens: "서류 검토 기준에서는 첫 장 요약과 결론형 장표 제목이 있는지를 먼저 확인합니다. 제목만 읽어도 결론이 잡히지 않으면 뒤의 분석은 설득력이 약해집니다." },
     { no: 8, name: "본인 기여도와 역량 증명", short: "본인 기여",
-      lens: "현직자는 툴 목록이 아니라 본인이 내린 결정(제외 기준·지표 정의·가설·해석)을 봅니다. 팀 성과만 보이면 평가할 근거가 없습니다." },
+      lens: "서류 검토 기준에서는 툴 목록이 아니라 본인이 내린 결정(제외 기준·지표 정의·가설·해석)을 봅니다. 팀 성과만 보이면 평가할 근거가 없습니다." },
     { no: 9, name: "문서의 가독성과 시각적 전달력", short: "가독성",
-      lens: "현직자는 제목만 읽어도 결론이 보이는지, 차트가 메시지를 뒷받침하는 근거인지 봅니다. 화려함은 점수가 아닙니다." },
+      lens: "서류 검토 기준에서는 제목만 읽어도 결론이 보이는지, 차트가 메시지를 뒷받침하는 근거인지 봅니다. 화려함은 점수가 아닙니다." },
     { no: 10, name: "면접 활용 가능성", short: "면접 활용",
-      lens: "현직 면접관은 문서 안에 선택 이유·한계·가정·검증 근거가 있는지 봅니다. 문서에 없는 답은 말로 메워야 하고, 그만큼 설득력이 약해집니다." }
+      lens: "면접 검토 기준에서는 문서 안에 선택 이유·한계·가정·검증 근거가 있는지 봅니다. 문서에 없는 답은 말로 메워야 하고, 그만큼 설득력이 약해집니다." }
   ];
 
   var RE = {
@@ -107,7 +107,10 @@
     roleDecl: /(지원\s*직무|지원\s*회사|희망\s*직무|목표\s*직무|지원\s*산업|지원\s*분야)/,
     roleLink: /(연결|적합|역량|판단\s*구조|같은\s*판단|옮기|활용|쓰는\s*일|쓰입니다|직결|유사|비슷한\s*일|기여|가져갈|담당(?:자는|자가)?\s*[^.]{0,20}정합니다)/,
     modelCtx: /(모델|예측|분류|학습|머신러닝|회귀|알고리즘|classifier|분류기|성능|검증\s*데이터|테스트\s*데이터|학습\s*데이터|train|test|평가\s*데이터|feature)/i,
-    titleVerb: /(다\.|했다|한다|입니다|습니다|였다|된다|늘었|줄었|낮다|높다|확인|나타났|보였다|정했다|맡았다|없다|발송|목표)/
+    titleVerb: /(다\.|했다|한다|입니다|습니다|였다|된다|늘었|줄었|낮다|높다|확인|나타났|보였다|정했다|맡았다|없다|발송|목표)/,
+    channel: /(앱\s*푸시|푸시\s*알림|푸시|카카오|카톡|알림톡|문자\s*메시지|SMS|이메일|메일|뉴스레터|SNS|인스타그램|인스타|페이스북|유튜브|블로그|커뮤니티|카페|랜딩\s*페이지|랜딩|배너|팝업|위젯|상세\s*페이지|상품\s*페이지|장바구니|체크아웃|결제\s*화면|앱\s*내|앱\s*화면|홈\s*화면|매장|점포|오프라인|전단|포스터|리플릿|DM|다이렉트\s*메일|검색\s*광고|콜센터|쿠폰함|마이페이지|영수증)/i,
+    measured: /(실측|실제\s*(?:성과|결과|수치)|실행\s*후|적용\s*후|도입\s*후|개선\s*후|캠페인\s*후|프로모션\s*후|달성|측정된|확인된\s*성과|효과가\s*나타|개선됐|향상됐)/,
+    expected: /(예상|기대|목표|계획|예정|추정|기대\s*효과|목표로|올리는\s*것을\s*목표|늘리는\s*것을\s*목표|절감할\s*수|증가할\s*것으로|될\s*것으로)/
   };
 
   function reset(re) { return new RegExp(re.source, re.flags.replace(/g/g, "")); }
@@ -270,11 +273,11 @@
      점수: 현직자 관점 체크 신호 + 지적 벌점
      --------------------------------------------------------- */
   function gradeOf(total) {
-    if (total >= 88) return { band: "88~100점", label: "현직자 눈에도 결론과 근거가 바로 잡히는 수준", short: "최상위" };
+    if (total >= 88) return { band: "88~100점", label: "진단 기준에서도 결론과 근거가 바로 잡히는 수준", short: "최상위" };
     if (total >= 76) return { band: "76~87점", label: "강점이 분명하지만 비교 기준·한계 보완이 필요한 수준", short: "강점 분명" };
     if (total >= 62) return { band: "62~75점", label: "기본 구조는 있으나 의사결정·임팩트 연결을 더하면 좋은 수준", short: "기본 구조" };
-    if (total >= 48) return { band: "48~61점", label: "분석 결과는 있으나 현직자 기준 설득력을 더 키워야 하는 수준", short: "설득력 보완" };
-    return { band: "47점 이하", label: "현직자 기준으로 먼저 보완할 부분이 많은 수준", short: "구조 보완" };
+    if (total >= 48) return { band: "48~61점", label: "분석 결과는 있으나 진단 기준에서 설득력을 더 키워야 하는 수준", short: "설득력 보완" };
+    return { band: "47점 이하", label: "진단 기준에서 먼저 보완할 부분이 많은 수준", short: "구조 보완" };
   }
 
   /* 지적(issue)에 따라 항목 점수를 깎아, 점수와 리포트가 어긋나지 않게 합니다. */
@@ -288,6 +291,7 @@
   };
 
   function scoreDoc(doc, issues) {
+    var infoProvided = !!(doc.signals && doc.signals.infoProvided);
     var raw = {};
     var tgt = {};
     (doc.checks || []).forEach(function (c) {
@@ -302,6 +306,10 @@
     });
 
     return CRITERIA.map(function (c) {
+      if (!infoProvided && c.no === 1) {
+        /* 지원 직무·산업·공고를 입력하지 않으면 1번 기준은 평가 보류로 두고 점수에서 제외합니다. */
+        return { no: c.no, name: c.name, short: c.short, p: null, raw: 0, penalty: 0, applied: 0, held: true };
+      }
       var r = tgt[c.no] ? clamp(raw[c.no] / tgt[c.no], 0, 1) : 0;
       /* 충족 비율을 완만한 보상 곡선(1 + 9·r^0.6)으로 반영합니다.
          부분 충족이 0점대로 떨어지지 않아 약한 문서와 중간 문서가 자연스럽게 벌어집니다. */
@@ -438,9 +446,57 @@
     }
     return "";
   }
+  function firstContribSentence(doc) {
+    var best = "", bestScore = 0;
+    for (var i = 0; i < doc.sentences.length; i++) {
+      var s = doc.sentences[i].s;
+      if (!has(/(내가|제가|본인이|직접\s*(?:정의|설계|작성|구축|분석|계산|추출|정리|판단|맡)|담당했|주도했|제안해\s*확정|결정했|맡았|직접\s*세)/, s)) continue;
+      var sc = 1 + (has(/(직접\s*(?:정의|설계|작성|구축|분석|계산|추출|정리|판단|맡)|제외\s*기준|제안해\s*확정|담당|주도|결정했)/, s) ? 2 : 0) + (has(RE.toolPurpose, s) ? 1 : 0);
+      if (sc > bestScore) { best = s; bestScore = sc; }
+    }
+    return best;
+  }
+  function firstChannelSentence(doc) {
+    for (var i = 0; i < doc.sentences.length; i++) {
+      var s = doc.sentences[i].s;
+      if (has(RE.channel, s) && (isActionProposal(s) || has(RE.actionProp, s) || has(RE.timing, s))) return s;
+    }
+    return "";
+  }
+  function firstMeasuredImpact(doc) {
+    for (var i = 0; i < doc.sentences.length; i++) {
+      var s = doc.sentences[i].s;
+      if (has(RE.impactWord, s) && has(RE.num, s) && has(RE.measured, s) && !has(RE.expected, s)) return s;
+    }
+    return "";
+  }
+  function firstExpectedImpact(doc) {
+    var best = "", bestScore = 0;
+    for (var i = 0; i < doc.sentences.length; i++) {
+      var s = doc.sentences[i].s;
+      if (!has(RE.impactWord, s) || !has(RE.num, s) || !has(RE.expected, s)) continue;
+      var sc = 1 + (/(공헌이익|영업이익|매출액|비용|절감|이익|마진|ROAS|ROI|LTV)/.test(s) ? 3 : 1);
+      if (sc > bestScore) { best = s; bestScore = sc; }
+    }
+    return best;
+  }
+  function firstVerifyPlanSentence(doc) {
+    for (var i = 0; i < doc.sentences.length; i++) {
+      var s = doc.sentences[i].s;
+      if (has(RE.kpi, s) && has(RE.timing, s) && has(/(목표|성과\s*지표|확인\s*지표|측정|검정|검증|확인하겠|비교할|비교합니다)/, s)) return s;
+    }
+    for (var j = 0; j < doc.sentences.length; j++) {
+      var s2 = doc.sentences[j].s;
+      if ((has(RE.verify, s2) || has(RE.control, s2)) && (has(RE.kpi, s2) || has(RE.num, s2) || has(RE.timing, s2))) return s2;
+    }
+    for (var k = 0; k < doc.sentences.length; k++) {
+      if (has(RE.verify, doc.sentences[k].s)) return doc.sentences[k].s;
+    }
+    return "";
+  }
 
   /* ---------------------------------------------------------
-     첫 1~2분 전체 구성: 앞부분에서 목적·방법·결과·제안·강점이 잡히는지
+     앞부분 전체 구성: 목적·방법·결과·제안·강점이 잡히는지
      --------------------------------------------------------- */
   function openingOf(doc) {
     var head = (doc.blocks || []).slice(0, 2).map(function (b) { return b.text; }).join(" ");
@@ -570,6 +626,16 @@
     var domainHit = has(RE.domain, t) || datasrcHit;
     var whyHit = whyCnt >= 1;
     var toolListHit = count(RE.tool, t, 99) >= 1;
+    var infoProvided = !!(String(info.roleLabel || "").trim() || String(info.industry || "").trim() || String(info.company || "").trim());
+    var channelSentence = firstChannelSentence(doc);
+    var channelHit = !!channelSentence;
+    var measuredImpactSentence = firstMeasuredImpact(doc);
+    var expectedImpactSentence = firstExpectedImpact(doc);
+    var verifyPlanSentence = firstVerifyPlanSentence(doc);
+    var measuredImpactHit = !!measuredImpactSentence;
+    var expectedImpactHit = !!expectedImpactSentence;
+    var verifyPlanHit = !!(verifyPlanSentence || verifyHit || (kpiHit && (timingHit || controlHit)));
+    var impactScore = measuredImpactHit ? 1.25 : ((expectedImpactHit && verifyPlanHit) ? 1.25 : ((expectedImpactHit || impactWordHit) ? 0.6 : 0));
 
     return {
       t: t, info: info, qCnt: qCnt, baselineCnt: baselineCnt, controlHit: controlHit, prePostHit: prePostHit,
@@ -585,6 +651,10 @@
       decisionDetailHit: decisionDetailHit, reproHit: reproHit, limitHit: limitHit, nextHit: nextHit,
       verifyHit: verifyHit, interviewHit: interviewHit, domainHit: domainHit, toolListHit: toolListHit,
       roleHit: roleWordHit || industryHit || jobMatchHit, roleWordHit: roleWordHit, industryHit: industryHit,
+      infoProvided: infoProvided, channelHit: channelHit, channelSentence: channelSentence,
+      measuredImpactHit: measuredImpactHit, measuredImpactSentence: measuredImpactSentence,
+      expectedImpactHit: expectedImpactHit, expectedImpactSentence: expectedImpactSentence,
+      verifyPlanHit: verifyPlanHit, verifyPlanSentence: verifyPlanSentence, impactScore: impactScore,
       roleLinkHit: roleLinkHit, roleLinkSentence: roleLinkSentence, roleWhyHit: roleWhyHit,
       titleStats: titleStats, titleStyleGot: titleStyleGot, opening: opening, withNum: st.withNum,
       numRatio: st.numRatio, chartOnlyCnt: 0, toolOnlyCnt: 0, causalIssueCnt: 0, corrIssueCnt: 0,
@@ -638,12 +708,13 @@
     add(6, "timing", "실행 시점", 1.0, sig.timingHit);
     add(6, "kpi", "성과 확인 지표", 1.0, sig.kpiHit);
     add(6, "priority", "우선순위", 0.75, sig.priorityHit);
-    add(6, "impact", "비즈니스 임팩트 번역", 1.25, sig.impactHit);
+    add(6, "impact", "비즈니스 임팩트(실측 성과 또는 기대 효과·검증 계획)", 1.25, sig.impactScore);
     add(6, "feasible", "예산·제약 고려", 0.5, sig.feasibleHit);
+    add(6, "channel", "실행 채널·접점", 1.0, sig.channelHit);
     // 7. 프로젝트 요약과 핵심 메시지
     add(7, "summary", "요약·핵심 메시지", 1.0, sig.summaryHit);
     add(7, "length", "분량 적정(2~30구간)", 0.5, doc.blocks.length >= 2 && doc.blocks.length <= 30);
-    add(7, "opening", "첫 1~2분에 목적·방법·결과·제안", 1.5, sig.opening.count >= 4 ? 1.5 : sig.opening.count === 3 ? 0.8 : 0);
+    add(7, "opening", "앞부분에 목적·방법·결과·제안", 1.5, sig.opening.count >= 4 ? 1.5 : sig.opening.count === 3 ? 0.8 : 0);
     add(7, "titleConclusion", "결론형 제목", 1.5, sig.titleConclusion >= 1);
     add(7, "titleCount", "구간 제목", 0.5, sig.titleCnt >= 2);
     add(7, "first", "첫 구간에 요약·수치", 0.5, sig.firstNumSummary);
@@ -673,12 +744,12 @@
   }
 
   /* ---------------------------------------------------------
-     현직자가 가점하는 포인트
+     기준별 가점 신호
      --------------------------------------------------------- */
   var POSITIVE_DEFS = [
     { id: "decision", label: "의사결정·KPI 연결", crit: 2,
       re: /(정하기\s*위해|판단하기\s*위해|우선순위를?\s*정|의사결정을?\s*돕|결정을?\s*돕|정해야\s*하는)/,
-      comment: "현직자는 ‘누가 무엇을 정하는 분석인가’를 먼저 봅니다. 이 문서는 그 질문에 답하고 있습니다." },
+      comment: "서류 검토 기준에서는 ‘누가 무엇을 정하는 분석인가’를 먼저 봅니다. 이 문서는 그 질문에 답하고 있습니다." },
     { id: "baseline", label: "비교 기준·대조군", crit: 3,
       re: /(대비|전년|전월|업종\s*평균|업계\s*평균|대조군|비교군|베이스라인|상위\s*\d|하위\s*\d)/,
       comment: "숫자에 기준이 붙어 있어 좋은지 나쁜지 문서 안에서 판단할 수 있습니다." },
@@ -687,7 +758,7 @@
       comment: "같은 ‘재구매율’도 정의가 다르면 숫자가 달라집니다. 면접 방어의 핵심입니다." },
     { id: "datasrc", label: "데이터 출처·기간·규모", crit: 4,
       re: /(20\d\d|주문\s*로그|결제\s*로그|자사몰|공공데이터|포털|설문|크롤링|건|명)/,
-      comment: "현직자는 숫자를 보기 전에 무엇을 언제 몇 건으로 봤는지 확인합니다." },
+      comment: "서류 검토 기준에서는 숫자를 보기 전에 무엇을 언제 몇 건으로 봤는지 확인합니다." },
     { id: "infer", label: "사실과 추론 구분", crit: 5,
       re: /(추정|가설|확인\s*필요|가능성|상관관계|것으로\s*보|검증이\s*필요|단정할\s*수)/,
       comment: "확인된 사실과 추정을 나눠 쓴 문서는 면접에서 신뢰를 얻습니다." },
@@ -696,22 +767,22 @@
       comment: "가설을 세우고 어떻게 검증했는지가 보이면 분석가의 사고가 드러납니다." },
     { id: "action", label: "실행 제안(대상·시점·지표)", crit: 6,
       re: /(우선순위|발송합니다|발송한다|도입|전환|적용|캠페인|프로모션|실행합니다|진행합니다)/,
-      comment: "현직자는 ‘내일 출근하면 무엇을 할지’가 보이는 제안을 찾습니다." },
+      comment: "서류 검토 기준에서는 ‘내일 출근하면 무엇을 할지’가 보이는 제안을 찾습니다." },
     { id: "impact", label: "비즈니스 임팩트 번역", crit: 6,
       re: /(공헌이익|영업이익|비용|절감|전환율|재구매율|유지율|객단가|ROAS|ROI|단축|매출액|매출\s*증가|매출\s*감소)/i,
       comment: "결과가 매출·비용·전환·유지 중 무엇을 바꾸는지 숫자로 이어졌습니다." },
     { id: "limit", label: "한계·다음 단계", crit: 10,
       re: /(한계|제약|통제하지|통제\s*못|교란|계절성|가정|전제)/,
-      comment: "한계를 먼저 말하는 지원자는 현직 면접에서 가장 신뢰를 얻습니다." },
+      comment: "한계를 먼저 말하는 지원자는 면접 검토 기준에서 신뢰 신호가 됩니다." },
     { id: "contrib", label: "본인이 내린 결정", crit: 8,
       re: /(제가|내가|직접\s*(?:정의|설계|작성|구축|분석|계산|추출|만들|정리|판단|맡)|제안해\s*확정|담당했|주도했)/,
       comment: "툴 목록이 아니라 판단 지점이 보여 기여도를 평가할 수 있습니다." },
     { id: "title", label: "결론형 장표 제목", crit: 7,
       re: RE.titleVerb,
-      comment: "제목만 읽어도 결론이 보이면 3~5분 훑기에서 살아남습니다." },
+      comment: "제목만 읽어도 결론이 보이면 서류 검토 기준에서 메시지가 그대로 전달됩니다." },
     { id: "nontutorial", label: "도메인·실무 데이터", crit: 1,
       re: /(자사몰|주문\s*로그|결제|리뷰|상권|공공데이터|포털|크롤링|설문|API|앱\s*로그)/i,
-      comment: "뻔한 공개 예제가 아닌 실무 데이터를 다뤄 현직자의 눈에 차별화됩니다." }
+      comment: "뻔한 공개 예제가 아닌 실무 데이터를 다뤄 서류 검토 기준에서 차별 신호가 됩니다." }
   ];
 
   function buildPositives(doc) {
@@ -745,7 +816,7 @@
   }
 
   /* ---------------------------------------------------------
-     지적 만들기: 근거·현직자 시선·실무 설득력·Before→After
+     지적 만들기: 근거·진단 기준·실무 설득력·Before→After
      --------------------------------------------------------- */
   var RULE = {
     nobase: { label: "비교 기준이 없는 수치", crit: 3, weight: 6, tone: "weak" },
@@ -772,7 +843,7 @@
     nocontrib: { label: "본인 판단·기여 빠짐", crit: 8, weight: 6, tone: "absence" },
     nolimit: { label: "한계·다음 단계 빠짐", crit: 10, weight: 5, tone: "absence" },
     nosummary: { label: "요약 장 빠짐", crit: 7, weight: 4, tone: "absence" },
-    weakopening: { label: "첫 1~2분 요약 빠짐", crit: 7, weight: 4, tone: "absence" },
+    weakopening: { label: "앞부분 요약 빠짐", crit: 7, weight: 4, tone: "absence" },
     jobsignal: { label: "지원 직무 연결 빠짐", crit: 1, weight: 4, tone: "absence" }
   };
   var TONE_LABEL = { deduct: "보완 포인트", weak: "약점", absence: "빠진 항목" };
@@ -831,23 +902,23 @@
 
     if (has(RE.tutorial, f.lower) && has(/(데이터|분석|예측|분류|모델|머신러닝|프로젝트|csv|데이터셋|생존|학습)/i, f.lower) && !has(RE.tutorialGuard, f.lower)) {
       out.push(mkIssue("tutorial", block, q,
-        "타이타닉·붓꽃·와인·당뇨·보스턴 집값처럼 누구나 한 번씩 거쳐 간 공개 예제는 현직자가 서류에서 여러 번 본 데이터입니다. 지원 직무와의 연결 이유가 없으면 다른 지원자와 차별화되기 어렵습니다. (" + detail + ")",
+        "타이타닉·붓꽃·와인·당뇨·보스턴 집값처럼 누구나 한 번씩 거쳐 간 공개 예제는 서류 검토에서 반복해서 보게 되는 데이터입니다. 지원 직무와의 연결 이유가 없으면 다른 지원자와 차별화되기 어렵습니다. (" + detail + ")",
         "같은 분석을 지원 산업의 원천 데이터(자사몰 주문 로그, 공공데이터 포털 원본, 상권 데이터 등)로 다시 돌리고, 왜 그 데이터를 골랐는지 첫 장에 한 문장 넣으세요.",
         "‘타이타닉 데이터를 분석했다’ 대신 ‘지원 직무와 같은 [이커머스 첫 구매 이탈] 문제를 [자사몰 주문 로그 3개월 12만 건]으로 분석했다. 공개 예제가 아니라 정제되지 않은 원천 데이터를 직접 정리했다는 점이 차별점입니다.’",
-        "현직자는 같은 데이터를 반복해서 봅니다. 데이터 선택 이유가 없으면 분석 실력보다 연습 과제로 인식되기 쉽습니다."));
+        "서류 검토 기준에서는 같은 데이터가 반복되는지부터 확인합니다. 데이터 선택 이유가 없으면 분석 실력보다 연습 과제로 인식되기 쉽습니다."));
     }
 
     var methodish = !f.pct && /(수집|추출|크롤링|불러|전처리|정제|집계|결측|이상치|형태소|사용했|분석했|로\s*분석)/.test(f.lower);
 
     if (!ctx.baselineOk && f.num && f.pct && !f.base && !f.period && !f.control) {
       out.push(mkIssue("nobase", block, q,
-        "비율(%)만 있고 무엇과 비교한 값인지, 어느 기간인지가 없습니다. 현직자는 이 숫자를 보고 ‘높은 편인가?’를 먼저 묻게 됩니다. (" + detail + ")",
+        "비율(%)만 있고 무엇과 비교한 값인지, 어느 기간인지가 없습니다. 서류 검토 기준에서는 이 숫자를 보고 ‘높은 편인가?’라는 질문을 먼저 하게 됩니다. (" + detail + ")",
         "같은 문장 끝에 비교 대상(전월·전년 동월·업종 평균·상위 20%·대조군)과 분석 기간을 붙이세요. 그 기준을 고른 이유도 한 줄 붙이면 면접 방어가 됩니다.",
         stripEnd(q) + ". 동일 업종 평균 [00%] 대비 [±00%p]이고, 기간은 [20XX.XX~20XX.XX], 제외 기준은 [반품·테스트 주문]입니다.",
         "비교 기준이 없는 수치는 성과의 크기를 판단하기 어렵습니다."));
     } else if (!ctx.baselineOk && !methodish && f.num && !f.base && !f.cause && !f.control) {
       out.push(mkIssue("nobase", block, q,
-        "숫자만 있고 비교 기준이 없습니다. 현직자는 이 수치를 보고 ‘우리 회사 기준으로 큰가?’를 판단하기 어려워 근거로 삼기 어렵습니다. (" + detail + ")",
+        "숫자만 있고 비교 기준이 없습니다. 서류 검토 기준에서는 이 수치를 보고 ‘우리 회사 기준으로 큰가?’를 판단하기 어려워 근거로 삼기 어렵습니다. (" + detail + ")",
         "전월·전년 동월·업종 평균·상위 20%·대조군 중 하나를 골라 같은 문장에 붙이고, 기간과 제외 조건을 각주로 남기세요.",
         stripEnd(q) + ". 비교 기준은 [전월 대비/업종 평균], 기간은 [20XX.XX~20XX.XX]이며 [반품·테스트 주문]은 제외했습니다.",
         "기준 없는 숫자는 면접에서 ‘그래서 큰 편인가요?’라는 질문으로 이어지기 쉽습니다."));
@@ -858,14 +929,14 @@
         "수치를 제시했지만 그 숫자가 무엇을 의미하는지, 왜 그렇게 나왔는지가 없습니다. 결과 수치만 나열되면 의미와 우선순위를 판단하기 어렵습니다. (" + detail + ")",
         "결과마다 ‘사실 → 의미 → 원인 가설 → 확인할 데이터’ 네 줄로 다시 쓰세요. 확인되지 않은 원인은 가설로 남깁니다.",
         stripEnd(q) + ". 매출 기여는 큰데 객단가가 전체 평균보다 [00%] 낮아 마진 기여는 작습니다. 낮은 원인은 [가설]로 보며, [프로모션 반응] 데이터로 확인이 필요합니다.",
-        "현직자는 수치 다음에 ‘그래서 무엇이 달라지나’를 찾습니다. 의미 없는 수치는 판단 근거가 되지 못합니다."));
+        "서류 검토 기준에서는 수치 다음에 ‘그래서 무엇이 달라지나’를 찾습니다. 의미 없는 수치는 판단 근거가 되지 못합니다."));
     }
 
     var concreteAction = f.num && (has(RE.timing, f.lower) || has(RE.kpi, f.lower) || has(RE.impactWord, f.lower));
     var priorityLine = /(우선순위|순위|단계|계획|일정)/.test(f.lower) || f.len < 22;
     if (!priorityLine && !has(RE.contrib, f.lower) && isActionProposal(f.lower) && !concreteAction && !(has(RE.timing, f.lower) && has(RE.kpi, f.lower))) {
       out.push(mkIssue("vagueaction", block, q,
-        "실행 제안이 있지만 대상·시점·확인 지표가 없어 어느 회사에나 붙일 수 있는 문장입니다. 현직자는 ‘내일 출근하면 뭘 할지’가 보이는 제안을 찾습니다. (" + detail + ")",
+        "실행 제안이 있지만 대상·시점·확인 지표가 없어 어느 회사에나 붙일 수 있는 문장입니다. 서류 검토 기준에서는 ‘내일 출근하면 뭘 할지’가 보이는 제안을 찾습니다. (" + detail + ")",
         "모든 제안을 ‘누구를 대상으로 / 언제 / 무엇을 / 어떤 지표로 확인’ 네 칸으로 다시 쓰세요. 네 칸이 다 차야 실행 제안으로 볼 수 있습니다.",
         "대상은 [30일 안에 재구매하지 않은 고객 1,200명], 실행은 [이번 달 두 번째 구매 쿠폰 발송], 확인 지표는 [4주 뒤 재구매율 32%→38%]입니다. 우선순위는 [쿠폰 → 앱 푸시] 순입니다.",
         "‘강화한다’만으로는 실행 계획을 판단하기 어렵습니다. 대상·시점·지표가 있는 문장을 실행 제안으로 봅니다."));
@@ -876,7 +947,7 @@
       var v = vagueHit[0];
       var model = VAGUE_MODEL[v] || "[조건을 붙인 집단·수치]";
       out.push(mkIssue("vague", block, q,
-        "‘" + v + "’ 같은 표현은 판단을 대신해 주지 않습니다. 현직자는 이 단어에서 바로 ‘구체적으로 얼마인가요?’를 묻습니다. (" + detail + ")",
+        "‘" + v + "’ 같은 표현은 판단을 대신해 주지 않습니다. 서류 검토 기준에서는 이 단어에서 바로 ‘구체적으로 얼마인가요?’라는 질문이 나옵니다. (" + detail + ")",
         "모호한 말을 조건과 수치로 바꾸세요. 사람이면 조건·규모, 효과면 지표·변화량, 계획이면 대상·시점입니다.",
         "‘" + v + "’ → " + model + ". 예: “" + v + " 고객” 대신 “" + model + "을 대상으로 봤습니다.”",
         "‘다양한’, ‘많은’ 같은 표현은 규모를 가늠하기 어렵게 합니다."));
@@ -884,10 +955,10 @@
 
     if (has(RE.feeling, f.lower) && !f.num) {
       out.push(mkIssue("feeling", block, q,
-        "느낀 점·배운 점은 지원자의 태도를 보여주지만 현직 평가의 점수는 되지 않습니다. 이 문장이 차지한 자리는 판단 근거로 바꾸는 편이 이득입니다. (" + detail + ")",
+        "느낀 점·배운 점은 지원자의 태도를 보여주지만 진단 점수의 근거는 되지 않습니다. 이 문장이 차지한 자리는 판단 근거로 바꾸는 편이 이득입니다. (" + detail + ")",
         "감상은 한 줄로 줄이고, 같은 자리에 ‘무엇을 결정했고 결과가 어떻게 달라졌는지’를 넣으세요.",
         "“" + short(stripEnd(q), 40) + "” 대신 → “[지표]가 [수치]만큼 달라졌고, 원인은 [00]으로 판단했습니다. 다음에는 [00]을 먼저 확인하겠습니다.”",
-        "현직자는 감상 문장을 넘기고 본인이 내린 결정을 찾습니다."));
+        "서류 검토 기준에서는 감상 문장을 넘기고 본인이 내린 결정을 찾습니다."));
     }
 
     if (has(RE.tool, f.lower) && !has(RE.contrib, f.lower) && !has(RE.toolPurpose, f.lower)) {
@@ -903,12 +974,12 @@
         "확인하지 않은 원인을 인과로 단정했습니다. 면접에서 ‘상관인가요, 인과인가요?’라는 질문을 먼저 받게 되는 지점입니다. (" + detail + ")",
         "인과로 단정하지 말고 ‘상관은 확인, 인과는 가설’로 나눠 쓰세요. 확인에 필요한 데이터를 한 줄 붙이면 오히려 강해집니다.",
         stripEnd(q) + ". 다만 이는 상관관계로 확인된 내용이고, 인과로 보려면 [00 지표]를 [00 기간]으로 비교하거나 대조군 실험으로 확인해야 합니다.",
-        "현직 면접관은 ‘그게 인과인가요, 상관인가요?’를 바로 묻습니다. ‘상관으로 확인, 인과는 가설’로 나눠 쓰면 오히려 신뢰를 줍니다."));
+        "면접 검토 기준에서는 ‘그게 인과인가요, 상관인가요?’를 바로 확인합니다. ‘상관으로 확인, 인과는 가설’로 나눠 쓰면 오히려 신뢰를 줍니다."));
     }
 
     if (has(RE.corrWord, f.lower) && has(RE.corrClaim, f.lower) && !has(RE.corrGuard, f.lower)) {
       out.push(mkIssue("corrclaim", block, q,
-        "상관관계를 인과나 예측으로 이어 붙였습니다. 현직자는 상관계수 하나로 원인을 말하면 과잉 해석으로 봅니다. (" + detail + ")",
+        "상관관계를 인과나 예측으로 이어 붙였습니다. 서류 검토 기준에서는 상관계수 하나로 원인을 말하면 과잉 해석으로 봅니다. (" + detail + ")",
         "‘상관이 관찰됐다 → 원인 후보는 A·B다 → 어느 쪽인지는 [실험·추가 데이터]로 확인한다’ 순서로 다시 쓰세요.",
         stripEnd(q) + ". 이 결과는 상관관계이며, 원인으로 보려면 [통제 변수]를 배제한 [대조군 실험]이 필요합니다.",
         "상관을 인과로 바꿔 말하면 통제 변수를 고려했는지 먼저 확인받게 됩니다."));
@@ -916,23 +987,23 @@
 
     if (has(RE.statWord, f.lower) && !has(RE.statGuard, f.lower)) {
       out.push(mkIssue("statclaim", block, q,
-        "검정 근거 없이 ‘유의미’라고 썼습니다. 현직자는 p값·표본 수·검정 방법을 바로 확인합니다. (" + detail + ")",
+        "검정 근거 없이 ‘유의미’라고 썼습니다. 서류 검토 기준에서는 p값·표본 수·검정 방법을 바로 확인합니다. (" + detail + ")",
         "‘유의미’ 대신 검정 방법, p값, 표본 수, 효과 크기를 숫자로 적으세요. 검정하지 않았다면 ‘차이가 관찰됐다’로만 쓰세요.",
         stripEnd(q) + ". [발송군 14,600명·대조군 14,600명], 4주 뒤 [재구매율 38.1% vs 21.4%], 두 비율 차이 검정 p=[0.00], 95% 신뢰구간 [00~00]%p였습니다.",
-        "현직자는 ‘유의미’라는 단어보다 숫자로 된 검정 결과를 믿습니다."));
+        "서류 검토 기준에서는 ‘유의미’라는 단어보다 숫자로 된 검정 결과를 근거로 봅니다."));
     }
 
     if (has(RE.chart, f.lower) && !f.num && !has(RE.cause, f.lower)) {
       out.push(mkIssue("chartonly", block, q,
-        "차트를 언급했지만 그 차트에서 무엇을 결론지었는지가 없습니다. 현직자에게 차트가 장식으로 읽히는 지점입니다. (" + detail + ")",
+        "차트를 언급했지만 그 차트에서 무엇을 결론지었는지가 없습니다. 서류 검토 기준에서 차트가 장식으로 읽히는 지점입니다. (" + detail + ")",
         "차트 제목을 결론 문장으로 바꾸고, 차트는 그 결론의 근거로만 남기세요.",
         "‘[지표]는 [수치]로 [비교 대상]보다 [±00]이다’라는 한 문장을 차트 제목으로 올리고, 차트는 아래에 근거로 둡니다.",
-        "결론이 없는 차트는 현직자 기억에 남지 않습니다."));
+        "결론이 없는 차트는 서류 검토 기준에서 남는 메시지가 없습니다."));
     }
 
     if (has(RE.boiler, f.lower) && !has(/(목표|제안|실행)/, f.lower) && !has(RE.boilerGuard, f.lower) && !f.num) {
       out.push(mkIssue("boilerplate", block, q,
-        "‘인사이트를 도출’, ‘추가 분석이 필요’ 같은 문장은 분석 내용이 아니라 보고서 상투구입니다. 현직자는 이 문장을 내용이 아닌 상투구로 인식합니다. (" + detail + ")",
+        "‘인사이트를 도출’, ‘추가 분석이 필요’ 같은 문장은 분석 내용이 아니라 보고서 상투구입니다. 서류 검토 기준에서는 이 문장을 내용이 아닌 상투구로 인식합니다. (" + detail + ")",
         "상투구를 지우고, 그 자리에 확인된 사실 한 문장과 다음에 확인할 데이터 한 문장을 넣으세요.",
         "‘인사이트를 도출했다’ 대신 → ‘30일 재구매율은 24.8%로 업종 평균 31.0%보다 6.2%p 낮았고, 다음 단계로 30일 미재구매 고객의 리뷰 텍스트 12,000건을 분석합니다.’",
         "상투구는 실질 내용이 드러나지 않는다는 신호로 읽힙니다."));
@@ -940,7 +1011,7 @@
 
     if (f.len > 130) {
       out.push(mkIssue("longsent", block, short(q, 90),
-        "한 문장에 결론·근거·해석이 섞여 있습니다(" + f.len + "자). 현직자는 3~5분 훑기에서 다시 읽지 않습니다. (" + detail + ")",
+        "한 문장에 결론·근거·해석이 섞여 있습니다(" + f.len + "자). 서류 검토 기준에서는 긴 문장을 다시 읽지 않습니다. (" + detail + ")",
         "결론 → 근거 수치 → 해석·제안 세 문장으로 나누세요. 한 문장에는 한 메시지만 남깁니다.",
         "[결론 한 문장]. 근거는 [수치]([기간], [비교 기준])입니다. 그래서 [대상]에게 [실행]을 [시점]에 적용하고 [지표]로 확인합니다.",
         "긴 문장은 결론이 어디 있는지 숨깁니다."));
@@ -954,10 +1025,10 @@
     if (!ck || ck.kind !== "label") return null;
     var title = ck.text;
     return mkIssue("titleonly", block, "‘" + title + "’",
-      "장표 제목이 항목명입니다. 현직자는 첫 1~2분 동안 제목만 훑으며 결론을 찾습니다. 제목이 결론을 말하지 않으면 이 장의 메시지를 찾기 어렵습니다.",
+      "장표 제목이 항목명입니다. 서류 검토 기준에서는 제목에서 먼저 결론을 찾습니다. 제목이 결론을 말하지 않으면 이 장의 메시지를 찾기 어렵습니다.",
       "제목을 결론 한 문장으로 바꾸세요. ‘무엇을 분석했다’가 아니라 ‘무엇을 확인했다’입니다.",
       "‘" + title + "’ → " + titleExampleOf(title),
-      "제목만 읽어도 결론이 잡히면 3~5분 훑기에서 메시지가 그대로 전달됩니다.");
+      "제목만 읽어도 결론이 잡히면 서류 검토 기준에서 메시지가 그대로 전달됩니다.");
   }
 
   function firstRealSentence(doc) {
@@ -1030,33 +1101,33 @@
 
     if (!has(RE.problem, t) && questions.length < 1) {
       docIssues.push(mkIssue("noproblem", null, short(first, 70),
-        "문서 어디에도 ‘무엇을 판단하려는 분석인지’를 밝힌 문장이 없습니다. 현직자는 이 문서를 읽으며 ‘그래서 무엇을 정하는 분석인가’를 찾게 됩니다.",
+        "문서 어디에도 ‘무엇을 판단하려는 분석인지’를 밝힌 문장이 없습니다. 서류 검토 기준에서는 이 문서에서 ‘그래서 무엇을 정하는 분석인가’를 찾게 됩니다.",
         "첫 장에 누가·어떤 회의에서·어떤 KPI를 정하려는지 한 문장을 넣고, 검증 가능한 질문 2~3개를 붙이세요.",
         "이 문서는 [지원 직무의 누가]가 [어떤 회의]에서 [무엇을 결정]할 때 쓰는 분석입니다. 확인할 질문은 ① [질문1] ② [질문2] ③ [질문3]입니다.",
-        "현직자는 첫 장에서 ‘누가 무엇을 정하는 분석인가’를 찾습니다. 그 문장이 없으면 뒤의 분석은 판단 근거가 되지 못합니다."));
+        "서류 검토 기준에서는 첫 장에서 ‘누가 무엇을 정하는 분석인가’를 찾습니다. 그 문장이 없으면 뒤의 분석은 판단 근거가 되지 못합니다."));
     }
 
     var rateHits = count(RE.rate, t, 9);
     if (rateHits >= 3 && !has(RE.metricDef, t) && !has(/(분자|분모|계산식|산식|정의\s*[:=]|정의합니다|정의했|나누어|나눈)/, t)) {
       var rateSent = (doc.sentences.filter(function (s) { return has(RE.rate, s.s); })[0] || {}).s || first;
       docIssues.push(mkIssue("nometricdef", null, short(rateSent, 70),
-        "비율·지표를 여러 번 쓰셨지만 분자·분모·기간·제외 조건이 문서에 없습니다. 같은 ‘재구매율’도 정의가 다르면 숫자가 달라지고, 현직 면접관의 첫 질문에서 방어할 근거가 없습니다.",
+        "비율·지표를 여러 번 쓰셨지만 분자·분모·기간·제외 조건이 문서에 없습니다. 같은 ‘재구매율’도 정의가 다르면 숫자가 달라지고, 면접 검토 기준의 첫 질문에서 방어할 근거가 없습니다.",
         "핵심 지표마다 계산식 한 줄, 기간, 제외 조건을 표 각주에 적으세요. 세 줄이면 문서의 신뢰도가 달라집니다.",
         stripEnd(short(rateSent, 60)) + ". 정의: [분자] ÷ [분모], 기간 [최근 12개월], 제외 [반품·테스트 주문·중복 계정].",
-        "현직자는 숫자보다 정의를 먼저 확인합니다. 정의가 없는 지표는 면접에서 되돌아옵니다."));
+        "서류 검토 기준에서는 숫자보다 정의를 먼저 확인합니다. 정의가 없는 지표는 면접에서 되돌아옵니다."));
     }
 
     if (sig.withNum >= 2 && !sig.periodHit && !sig.sampleHit) {
       docIssues.push(mkIssue("nodatasrc", null, short(first, 70),
-        "수치는 있는데 분석 기간·데이터 규모·출처가 없습니다. 현직자는 숫자를 보기 전에 ‘무엇을 언제 몇 건으로 봤는가’를 확인합니다.",
+        "수치는 있는데 분석 기간·데이터 규모·출처가 없습니다. 서류 검토 기준에서는 숫자를 보기 전에 ‘무엇을 언제 몇 건으로 봤는가’를 확인합니다.",
         "첫 장이나 데이터 장표에 「출처 · 기간 · 규모(건/명) · 제외 조건」을 한 줄로 넣으세요. 데이터 표본이 작으면 작다고 적는 편이 신뢰를 줍니다.",
         "데이터: [자사몰 주문 로그], [2026.01~2026.09], [총 1,248,000건], 제외 [반품·취소·테스트 주문·중복 계정]. 분석 대상은 [첫 구매 고객 84,200명]입니다.",
-        "현직자는 출처와 기간을 먼저 봅니다. 기간·규모가 없는 수치는 검증할 수 없는 주장으로 남습니다."));
+        "서류 검토 기준에서는 출처와 기간을 먼저 봅니다. 기간·규모가 없는 수치는 검증할 수 없는 주장으로 남습니다."));
     }
 
     if (sig.withNum >= 2 && sig.baselineCnt === 0 && !sig.prePostHit && !sig.controlHit) {
       docIssues.push(mkIssue("nocontrol", null, short(first, 70),
-        "문서 전체에 비교 기준(전월·전년·업종 평균·대조군·베이스라인)이 하나도 없습니다. 현직자는 기준 없는 수치를 결과가 아니라 현황으로만 읽습니다.",
+        "문서 전체에 비교 기준(전월·전년·업종 평균·대조군·베이스라인)이 하나도 없습니다. 서류 검토 기준에서는 기준 없는 수치를 결과가 아니라 현황으로만 읽습니다.",
         "핵심 수치마다 비교 대상을 하나씩 붙이세요. 외부 기준이 없으면 내부 과거 기간이나 대조군을 기준으로 삼고, 그 이유를 한 줄 적습니다.",
         "예: ‘재구매율 24.8%(전년 동기 26.4% 대비 1.6%p 하락, 업종 평균 31.0%)’, ‘쿠폰 발송군 38.1% vs 미발송 대조군 21.4%’.",
         "비교 기준이 없으면 좋은 성과도 우연과 구분해 보여 주기 어렵습니다."));
@@ -1064,26 +1135,26 @@
 
     if (!sig.actionHit) {
       docIssues.push(mkIssue("noaction", null, short(last, 70),
-        "분석 결과는 있는데 ‘그래서 무엇을 할 것인가’가 문서에 없습니다. 현직자에게 실행 제안은 분석 실력만큼 무게가 있습니다.",
+        "분석 결과는 있는데 ‘그래서 무엇을 할 것인가’가 문서에 없습니다. 서류 검토 기준에서 실행 제안은 분석 실력만큼 비중이 큽니다.",
         "마지막 장에 실행 제안 2~3개를 넣고, 각각 대상·시점·채널·확인 지표를 붙이세요.",
         "대상 [30일 안에 재구매하지 않은 고객 1,200명]에게 [이번 달] [두 번째 구매 쿠폰]을 발송하고, [4주 뒤 재구매율 32%→38%]로 확인합니다. 우선순위는 ① [쿠폰] ② [앱 푸시]입니다.",
-        "현직자는 ‘내일 출근하면 무엇을 할지’가 보이는 지원자를 찾습니다. 실행 제안이 없으면 분석이 보고서 요약으로 끝나기 쉽습니다."));
+        "서류 검토 기준에서는 ‘내일 출근하면 무엇을 할지’가 보이는 지원자를 찾습니다. 실행 제안이 없으면 분석이 보고서 요약으로 끝나기 쉽습니다."));
     }
 
     if (!sig.impactHit && !(sig.impactWordHit && sig.withNum >= 2) && sig.withNum >= 2 && sig.actionHit) {
       docIssues.push(mkIssue("noimpact", null, short(first, 70),
-        "결과 수치는 있지만 매출·비용·전환·유지 같은 비즈니스 변화로 번역된 숫자가 없습니다. 현직자는 ‘그래서 돈·고객·비용이 어떻게 달라지나’를 묻습니다.",
+        "결과 수치는 있지만 매출·비용·전환·유지 같은 비즈니스 변화로 번역된 숫자가 없습니다. 서류 검토 기준에서는 ‘그래서 돈·고객·비용이 어떻게 달라지나’를 확인합니다.",
         "핵심 결과마다 ‘이 변화가 어떤 KPI를 얼마나 움직이는가’를 한 문장으로 붙이세요. 추정이면 계산 가정과 함께 추정이라고 밝히세요.",
         "예: ‘30일 재구매율 24.8%→30.0%(+5.2%p)면 첫 구매 고객 63,300명 기준 추가 재구매 3,300명, 예상 공헌이익 증가 [4,300만 원]입니다.’",
-        "분석 결과가 비즈니스 수치로 번역되지 않으면 현직자에게는 ‘그래서 무엇이 달라지나’가 남습니다."));
+        "분석 결과가 비즈니스 수치로 번역되지 않으면 서류 검토 기준에서는 ‘그래서 무엇이 달라지나’가 남습니다."));
     }
 
     if (sig.hasModelMetric && !sig.modelGuardHit) {
       docIssues.push(mkIssue("nobaselinemodel", null, short(firstSentenceBy(doc, RE.modelMetric) || first, 70),
-        "모델 성능 지표가 있지만 기준선 모델·클래스 불균형·정밀도·재현율 같은 판단 근거가 없습니다. 현직자는 정확도 숫자 하나로 모델을 평가하지 않습니다.",
+        "모델 성능 지표가 있지만 기준선 모델·클래스 불균형·정밀도·재현율 같은 판단 근거가 없습니다. 서류 검토 기준에서는 정확도 숫자 하나로 모델을 평가하지 않습니다.",
         "비교한 기준선 모델(다수 클래스 예측, 로지스틱 회귀 등)과 정밀도·재현율·혼동 행렬, 오분류 비용을 함께 적으세요.",
         "예: ‘랜덤포레스트 정확도 82%는 다수 클래스 예측 기준선 61%보다 21%p 높지만, 이탈 고객 재현율은 48%에 그쳐 [오분류 비용]을 고려하면 [임계값 조정]이 필요합니다.’",
-        "현직자는 정확도 하나가 아니라 기준선 대비 개선폭과 오분류 비용을 봅니다."));
+        "서류 검토 기준에서는 정확도 하나가 아니라 기준선 대비 개선폭과 오분류 비용을 봅니다."));
     }
 
     if (!has(RE.contrib, t)) {
@@ -1091,32 +1162,32 @@
         "문서에 ‘내가 무엇을 결정했는지’가 한 번도 나오지 않습니다. 팀 성과로만 보이면 지원자의 판단을 평가할 근거가 부족합니다.",
         "전처리·기준 설정·해석 중 최소 두 곳에 본인이 내린 결정과 이유를 문장으로 남기세요.",
         "3개월 주문 로그 [120만 건]에서 [코호트 기준]을 직접 정의(SQL)했고, [반품·중복 계정] 제외 기준을 팀에 제안해 확정했습니다. 그 결과 재구매율이 기존 집계보다 [6%p] 낮게 측정되는 것을 확인했습니다.",
-        "현직자는 툴이 아니라 본인이 내린 결정을 봅니다. 결정이 없으면 기여도를 채점할 수 없습니다."));
+        "서류 검토 기준에서는 툴이 아니라 본인이 내린 결정을 봅니다. 결정이 없으면 기여도를 채점할 수 없습니다."));
     }
 
     if (!sig.limitHit) {
       docIssues.push(mkIssue("nolimit", null, short(last, 70),
-        "한계와 다음 단계가 없습니다. 현직 면접관은 ‘이 분석의 한계는 무엇인가요?’를 거의 반드시 묻고, 문서에 답이 없으면 그 자리에서 처음 생각하는 답을 들어야 합니다.",
+        "한계와 다음 단계가 없습니다. 면접 검토 기준에서는 ‘이 분석의 한계는 무엇인가요?’를 거의 반드시 확인하고, 문서에 답이 없으면 면접에서 처음 생각하는 답을 말하게 됩니다.",
         "마지막 장에 ‘한계 / 다음 단계’ 두 줄을 넣으세요. 한계는 데이터·기간·방법에서 찾으면 됩니다.",
         "한계: [3개월] 데이터로 [계절성]을 통제하지 못했습니다. 다음 단계: [전년 동월] 데이터를 확보해 계절 조정 후 재분석하고, [코호트 기준]을 [00]으로 바꿔 확인하겠습니다.",
-        "한계를 먼저 말하는 지원자를 현직 면접관은 신뢰합니다. 한계가 없는 분석은 자기 검증이 빠진 분석으로 보입니다."));
+        "한계를 먼저 말하는 지원자는 면접 검토 기준에서 신뢰 신호가 됩니다. 한계가 없는 분석은 자기 검증이 빠진 분석으로 보입니다."));
     }
 
     if (doc.blocks.length >= 3 && !sig.summaryHit && !(sig.opening && sig.opening.count >= 4)) {
       var missParts = (sig.opening && sig.opening.missing && sig.opening.missing.length) ? sig.opening.missing.join(", ") : "목적·방법·결과·제안·강점";
       docIssues.push(mkIssue("weakopening", null, "",
-        "문서 앞부분(첫 1~2분)에서 지원자의 강점과 목적·방법·핵심 결과·제안이 바로 잡히지 않습니다. 문서에서 확인할 수 없음: " + missParts + ".",
+        "문서 앞부분에서 지원자의 강점과 목적·방법·핵심 결과·제안이 바로 잡히지 않습니다. 문서에서 확인할 수 없음: " + missParts + ".",
         "프로젝트 맨 앞 1장에 목적·문제 → 데이터·방법 → 핵심 결과 3개 → 실행 제안 → 강점·기여, 다섯 칸을 한 문장씩 적으세요.",
         "1장 요약: [지원 직무]에서 [무엇을 정]하기 위해 [데이터·기간·규모]로 분석했습니다. 핵심 결과는 [수치 3개]이고, [대상]에게 [실행]을 [시점]에 제안하며 제 강점은 [직접 정의한 기준·판단]입니다.",
-        "현직자는 3~5분 안에 문서를 훑기 때문에 첫 장에서 결론이 잡히지 않으면 뒤의 분석까지 읽히기 어렵습니다."));
+        "서류 검토 기준에서는 첫 장에서 결론이 잡히지 않으면 뒤의 분석까지 읽히기 어렵다고 판단합니다."));
     }
 
-    if (!has(RE.jobMatch, t) && !sig.roleHit) {
+    if (sig.infoProvided && !has(RE.jobMatch, t) && !sig.roleHit) {
       docIssues.push(mkIssue("jobsignal", null, short(first, 70),
-        "지원 직무·산업과 이 프로젝트를 잇는 문장이 없습니다. 현직자는 첫 장에서 ‘우리 일을 바로 할 수 있나’를 먼저 봅니다.",
+        "지원 직무·산업과 이 프로젝트를 잇는 문장이 없습니다. 서류 검토 기준에서는 첫 장에서 ‘우리 일을 바로 할 수 있나’를 먼저 봅니다.",
         "첫 장에 ‘지원 직무에서 반복되는 업무 → 그 업무에서 판단하는 것 → 그래서 이 데이터를 골랐다’ 세 문장을 넣으세요.",
         "이커머스 그로스 직무에서 매주 채널별 신규 고객 획득 비용을 비교하는 일을 한다면, 이 분석은 [채널별 CAC]를 같은 기준으로 비교하는 판단 구조를 보여줍니다.",
-        "현직자는 ‘우리 회사 일을 이 사람이 바로 할 수 있나’를 첫 장에서 확인합니다."));
+        "서류 검토 기준에서는 ‘우리 회사 일을 이 사람이 바로 할 수 있나’를 첫 장에서 확인합니다."));
     }
 
     docIssues.forEach(function (i) {
@@ -1175,7 +1246,7 @@
   /* 지적이 적은 문서는 충족하지 못한 체크 항목을 점검 포인트로 제시합니다. */
   var CHECK_FIX = {
     "1:why": { label: "주제 선택 이유", crit: 1,
-      why: "이 프로젝트·데이터를 고른 이유가 문서에서 확인되지 않습니다. 현직자는 ‘왜 이 데이터인가’로 직무 연결을 봅니다.",
+      why: "이 프로젝트·데이터를 고른 이유가 문서에서 확인되지 않습니다. 서류 검토 기준에서는 ‘왜 이 데이터인가’로 직무 연결을 봅니다.",
       fix: "첫 장에 지원 직무·공고의 어떤 업무와 연결되는지 한 문장을 넣으세요.",
       after: "지원 직무에서 반복되는 [업무]를 판단하기 위해 [자사몰 주문 로그 3개월 12만 건]을 골랐습니다. 배경은 [공고·현업에서 본 문제]입니다." },
     "1:role": { label: "지원 직무·산업 연결", crit: 1,
@@ -1190,8 +1261,12 @@
       why: "비교 기준은 있지만 왜 그 기준을 골랐는지가 문서에서 확인되지 않습니다.",
       fix: "기준 옆에 ‘왜 이 기준인가’를 한 줄 붙이세요.",
       after: "업종 평균 31.0%를 기준으로 삼은 이유는 같은 기간·같은 업태 매장의 공개 평균이 비교 가능한 유일한 외부 기준이었기 때문입니다." },
+    "6:channel": { label: "실행 채널·접점", crit: 6,
+      why: "실행 제안은 있지만 어디서(앱 푸시·문자·이메일·매장 등 어떤 접점으로) 실행하는지가 문서에서 확인되지 않습니다.",
+      fix: "실행 문장에 채널을 한 칸 더하세요. ‘대상 · 시점 · 실행 · 채널 · 확인 지표’ 다섯 칸이 모이면 실행안이 됩니다.",
+      after: "[생활용품 첫 구매 고객 29,200명]에게 [이번 달 둘째 주] [앱 푸시와 알림톡으로 5,000원 쿠폰]을 보내고, [4주 뒤 재구매율]로 확인합니다." },
     "7:first": { label: "첫 구간 요약·수치", crit: 7,
-      why: "첫 구간에 핵심 수치나 요약이 없어, 제목만 훑는 현직자가 결론을 잡기 어렵습니다.",
+      why: "첫 구간에 핵심 수치나 요약이 없어, 제목만 읽는 서류 검토 기준에서 결론이 잡히지 않습니다.",
       fix: "첫 장 첫 문장에 핵심 결론과 수치를 넣으세요.",
       after: "30일 재구매율은 24.8%로 업종 평균 31.0%보다 6.2%p 낮습니다." },
     "10:why": { label: "선택 이유(면접 대비)", crit: 10,
@@ -1206,8 +1281,10 @@
   function buildTopFixes(doc, docIssues, allIssues) {
     var pool = [];
     var seen = {};
+    var infoProvided = !!(doc.signals && doc.signals.infoProvided);
     function consider(i, src) {
       if (!i) return;
+      if (!infoProvided && i.crit === 1) return;
       var key = i.rule + "|" + (i.block != null ? i.block : "doc") + "|" + short(i.quote || "", 24);
       if (seen[key]) return;
       seen[key] = true;
@@ -1236,17 +1313,18 @@
         var key = c.crit + ":" + c.id;
         var cf = CHECK_FIX[key];
         if (!cf) return;
+        if (!infoProvided && cf.crit === 1) return;
         if (usedRules["cf:" + key]) return;
         usedRules["cf:" + key] = true;
         picked.push({ rule: key, label: cf.label, crit: cf.crit, tone: "absence", toneLabel: TONE_LABEL.absence, quote: "", before: "", after: cf.after, why: cf.why, fix: cf.fix, lens: CRITERIA[cf.crit - 1].lens, fromCheck: true });
       });
     }
-    if (picked.length < 3) genericRewrites(doc, 3 - picked.length).forEach(function (g) { picked.push(g); });
+    /* 근거가 확인된 항목만 제시합니다. 3개를 채우려고 만들어 낸 예시로 빈칸을 채우지 않습니다. */
     return picked.slice(0, 3);
   }
 
   /* ---------------------------------------------------------
-     현직자 1차 훑기 8가지
+     기준별 근거: 1차 훑기 9가지 (본인 기여 포함)
      --------------------------------------------------------- */
   function buildViewpoints(doc) {
     var s = doc.signals || {};
@@ -1267,7 +1345,7 @@
       title: "문제 정의가 KPI·의사결정으로 이어지는가",
       status: p1 >= 2 ? "pass" : p1 >= 1 || s.problemHit ? "partial" : "fail",
       comment: p1 >= 2
-        ? "‘누가 무엇을 정하는 분석인가’와 어떤 KPI에 걸리는지가 보입니다. 현직자는 첫 장에서 이 연결을 찾습니다."
+        ? "‘누가 무엇을 정하는 분석인가’와 어떤 KPI에 걸리는지가 보입니다. 서류 검토 기준에서는 첫 장에서 이 연결을 찾습니다."
         : p1 === 1
           ? "문제는 보이지만 어떤 의사결정·KPI로 이어지는지가 약합니다. ‘이 분석으로 누가 무엇을 정하는가’를 첫 장에 붙이세요."
           : "분석 목적이 ‘인사이트 도출’ 수준입니다. 어떤 결정을 돕는 분석인지 한 문장을 더하면 좋습니다.",
@@ -1281,7 +1359,7 @@
       title: "비교 기준(베이스라인·대조군·전후)이 있는가",
       status: (b >= 2 || s.controlHit) ? "pass" : (b === 1 || s.prePostHit) ? "partial" : "fail",
       comment: (b >= 2 || s.controlHit)
-        ? "숫자가 좋은지 나쁜지 판단할 비교 기준이 문서 안에 있습니다. 현직자는 이 기준으로 성과의 크기를 가늠합니다."
+        ? "숫자가 좋은지 나쁜지 판단할 비교 기준이 문서 안에 있습니다. 서류 검토 기준에서는 이 기준으로 성과의 크기를 가늠합니다."
         : (b === 1 || s.prePostHit)
           ? "비교 기준이 일부만 있습니다. 핵심 수치마다 기준을 붙이면 면접에서 근거가 분명해집니다."
           : "비교 기준이 없는 수치는 성과의 크기를 판단하기 어렵습니다. 전월·전년·업종 평균·대조군 중 하나를 붙이세요.",
@@ -1297,25 +1375,36 @@
       title: "사실과 추론, 상관과 인과를 구분했는가",
       status: st3,
       comment: st3 === "pass"
-        ? "확인된 사실과 추정을 나눠 쓴 문서는 현직 면접에서 신뢰를 얻습니다."
+        ? "확인된 사실과 추정을 나눠 쓴 문서는 면접 검토 기준에서 신뢰를 얻습니다."
         : st3 === "partial"
-          ? "일부 수치가 원인으로 단정됐거나 추론 구분이 약합니다. 현직 면접관은 ‘인과인가요, 상관인가요?’를 바로 묻습니다."
+          ? "일부 수치가 원인으로 단정됐거나 추론 구분이 약합니다. 면접 검토 기준에서는 ‘인과인가요, 상관인가요?’를 바로 확인합니다."
           : "원인을 단정했는데 이를 뒷받침할 검증이 문서에 없습니다. 상관인지 인과인지 구분해 적으면 좋습니다.",
       evidence: firstQuote(["causal", "corrclaim"]) || firstSentenceBy(doc, RE.inferWord) || ""
     });
 
-    // 4. 실행 제안
-    var ac = (s.actionHit ? 1 : 0) + (s.targetHit ? 1 : 0) + (s.timingHit ? 1 : 0) + (s.kpiHit ? 1 : 0);
-    var st4 = ac >= 4 ? "pass" : ac >= 2 ? "partial" : "fail";
+    // 4. 실행 제안: 대상·시점·실행·확인 지표 + 채널(어디서/어떤 접점으로)
+    var ac = (s.actionHit ? 1 : 0) + (s.targetHit ? 1 : 0) + (s.timingHit ? 1 : 0) + (s.kpiHit ? 1 : 0) + (s.channelHit ? 1 : 0);
+    var st4 = ac >= 5 ? "pass" : ac >= 2 ? "partial" : "fail";
+    var acMissing = [];
+    if (!s.actionHit) acMissing.push("실행");
+    if (!s.targetHit) acMissing.push("대상");
+    if (!s.timingHit) acMissing.push("시점");
+    if (!s.kpiHit) acMissing.push("확인 지표");
+    if (!s.channelHit) acMissing.push("채널(어디서/어떤 접점으로)");
     out.push({
-      id: "action", short: "실행 4요소",
-      title: "누가 무엇을 언제, 어떤 지표로 확인하는가",
+      id: "action", short: "실행 5요소",
+      title: "누가 무엇을 언제, 어디서(채널), 어떤 지표로 확인하는가",
       status: st4,
       comment: st4 === "pass"
-        ? "대상·시점·실행·확인 지표가 한 쌍으로 있습니다. 현직자가 ‘내일 출근하면 할 일’로 읽습니다."
+        ? "대상·시점·실행·채널·확인 지표 다섯 요소가 한 쌍으로 있습니다. ‘내일 출근하면 할 일’로 읽히는 실행안입니다."
         : st4 === "partial"
-          ? "제안은 있지만 대상·시점·확인 지표 중 빠진 칸이 있습니다. 네 칸을 다 채우면 실행 제안이 됩니다."
-          : "‘노력해야 합니다’ 수준의 제안은 실행 계획으로 보기 어렵습니다.",
+          ? "제안은 있지만 실행안 5요소(대상·시점·실행·확인 지표·채널) 중 빠진 칸이 있습니다: " + acMissing.join(", ") + ". 다섯 칸을 다 채우면 실행안이 됩니다."
+          : "‘노력해야 합니다’ 수준의 제안은 실행 계획으로 보기 어렵습니다. 대상·시점·실행·채널·확인 지표 다섯 칸으로 다시 쓰세요.",
+      elements: [
+        { label: "대상", on: !!s.targetHit }, { label: "시점", on: !!s.timingHit },
+        { label: "실행", on: !!s.actionHit }, { label: "확인 지표", on: !!s.kpiHit },
+        { label: "채널", on: !!s.channelHit }
+      ],
       evidence: (function () {
         for (var ai = 0; ai < doc.sentences.length; ai++) {
           var as = doc.sentences[ai].s;
@@ -1325,18 +1414,26 @@
       })()
     });
 
-    // 5. 비즈니스 임팩트
-    var st5 = s.impactHit ? "pass" : (s.impactWordHit || s.kpiHit ? "partial" : "fail");
+    // 5. 비즈니스 임팩트: 실측 성과(실행 후 확인된 수치)와 기대 효과(예상 효과 + 검증 계획) 분리
+    var mi = !!s.measuredImpactHit, ex = !!s.expectedImpactHit, vplan = !!s.verifyPlanHit;
+    var st5 = mi ? "pass" : (ex && vplan) ? "pass" : (ex || s.impactWordHit || s.kpiHit) ? "partial" : "fail";
     out.push({
       id: "impact", short: "임팩트",
-      title: "결과가 비즈니스 임팩트로 번역됐는가",
+      title: "결과가 비즈니스 임팩트로 번역됐는가 (실측 성과와 기대 효과 분리)",
       status: st5,
       comment: st5 === "pass"
-        ? "분석 결과가 매출·비용·전환·유지 같은 비즈니스 숫자로 이어져 있습니다. 현직자는 이 번역을 가장 무겁게 봅니다."
+        ? (mi ? "실행 후 확인된 실측 성과가 비즈니스 숫자로 제시되어 있습니다. 서류 검토 기준에서 가장 무겁게 보는 번역입니다."
+              : "아직 실행 전이라 실측 성과는 없지만, 예상 효과와 검증 계획이 함께 제시되어 있습니다. 기대 효과와 검증 방법을 구분해 볼 수 있습니다.")
         : st5 === "partial"
-          ? "비즈니스 용어는 있지만 숫자로 연결된 임팩트가 약합니다. ‘이 변화가 어떤 KPI를 얼마나 움직이는가’를 붙이세요."
+          ? (ex ? "예상 효과는 있지만 성과를 어떻게 확인할지(검증 계획)가 약합니다. ‘무엇을 언제 어떤 지표로 확인하는가’를 붙이세요."
+                : "비즈니스 용어는 있지만 실측 성과나 기대 효과가 숫자와 검증 계획으로 이어지지 않았습니다. ‘이 변화가 어떤 KPI를 얼마나 움직이는가’를 붙이세요.")
           : "분석 결과가 비즈니스 수치로 연결되지 않아 ‘그래서 무엇이 달라지나’에 답하기 어렵습니다.",
-      evidence: bestImpactSentence(doc) || firstSentenceWithBoth(doc, RE.kpi, RE.num) || ""
+      split: [
+        { label: "실측 성과", text: s.measuredImpactSentence || "확인할 수 없음 (실행 후 확인된 실측 수치 없음)", missing: !mi },
+        { label: "기대 효과", text: s.expectedImpactSentence || "확인할 수 없음 (예상 효과 문장 없음)", missing: !ex },
+        { label: "검증 계획", text: s.verifyPlanSentence || "확인할 수 없음 (성과 확인 지표·시점 문장 없음)", missing: !s.verifyPlanSentence }
+      ],
+      evidence: s.measuredImpactSentence || s.expectedImpactSentence || bestImpactSentence(doc) || firstSentenceWithBoth(doc, RE.kpi, RE.num) || ""
     });
 
     // 6. 한계·가정·검증
@@ -1346,14 +1443,47 @@
       title: "한계·가정·검증 근거를 밝혔는가",
       status: st6,
       comment: st6 === "pass"
-        ? "한계와 다음 검증까지 문서에 있습니다. 한계를 먼저 말할 수 있는 지원자는 현직 면접에서 가장 신뢰를 얻습니다."
+        ? "한계와 다음 검증까지 문서에 있습니다. 한계를 먼저 말할 수 있는 지원자는 면접 검토 기준에서 가장 신뢰를 얻습니다."
         : st6 === "partial"
           ? "한계나 검증 언급은 있지만 다음 단계로 이어지지 않았습니다. ‘그래서 다음에 무엇을 확인할 것인가’를 붙이세요."
           : "한계가 없는 분석은 자기 검증이 빠진 것으로 보입니다. 한계와 다음 단계를 한 줄씩 적어 보세요.",
       evidence: firstLimitSentence(doc) || firstSentenceBy(doc, RE.verify) || ""
     });
 
-    // 7. DOT 1. 직무·산업 적합성
+    // 6.5 본인 기여 (팀 성과와 내가 판단·수행한 범위) 독립 항목
+    var contribSent = firstContribSentence(doc);
+    var strongContrib = someSentence(doc, function (x) {
+      return has(/(내가|제가|본인이|직접\s*(?:정의|설계|작성|구축|분석|계산|추출|정리|판단|맡)|담당했|주도했|제안해\s*확정|결정했|맡았|직접\s*세)/, x);
+    });
+    var hasOwn = !!(s.decisionDetailHit || strongContrib || s.teamRoleHit);
+    var teamMention = has(RE.team, s.t);
+    var cStatus;
+    if (s.decisionDetailHit) cStatus = "pass";
+    else if (hasOwn) cStatus = "partial";
+    else cStatus = "fail";
+    out.push({
+      id: "contribution", short: "본인 기여",
+      title: "본인 기여 (팀 성과와 내가 판단·수행한 범위)",
+      status: cStatus,
+      comment: cStatus === "pass"
+        ? "본인이 판단·수행한 범위(제외 기준·지표 정의·가설·대조군 설계 등)가 문서에 적혀 있고, " + (teamMention ? "팀 성과와 본인 판단이 구분됩니다." : "본인이 내린 결정이 드러납니다.")
+        : cStatus === "partial"
+          ? (hasOwn ? "본인 기여 문장은 있지만 팀 성과와 본인 판단의 범위가 충분히 구분되지 않습니다. ‘팀이 한 일’과 ‘내가 정한 기준·수행한 범위’를 나눠 쓰세요."
+                   : "팀 안에서 맡은 역할만 보이고 본인이 내린 결정·판단은 문서에서 확인되지 않습니다. 제외 기준·지표 정의·가설 중 하나를 ‘내가 정했다’로 쓰세요.")
+          : "본인이 판단·수행한 범위를 밝힌 문장이 문서에서 확인되지 않습니다. 팀 성과만 보이면 기여도를 평가할 근거가 없습니다.",
+      evidence: contribSent || ""
+    });
+
+    // 7. DOT 1. 직무·산업 적합성 (지원 정보 미입력 시 평가 보류)
+    if (!s.infoProvided) {
+      out.push({
+        id: "roleFit", short: "직무 적합성",
+        title: "왜 이 프로젝트를 골랐고, 지원 직무·산업에 어떤 역량을 가져가는가",
+        status: "hold",
+        comment: "평가 보류 (지원 직무·산업 미입력): 지원 직무·산업을 입력하지 않아 이 항목은 평가하지 않았습니다. ‘지원 정보 넣기’에 희망 직무·산업을 입력하고 다시 진단하면 정상 평가합니다.",
+        evidence: ""
+      });
+    } else {
     var rfStatus = (s.roleLinkHit && (s.roleWordHit || s.industryHit || s.jobMatchHit || s.roleHit)) ? "pass"
       : (s.roleLinkHit || s.roleHit || s.industryHit) ? "partial" : "fail";
     var rfEvidence = s.roleLinkSentence || firstSentenceBy(doc, RE.roleDecl) || firstSentenceBy(doc, RE.jobMatch) || "";
@@ -1362,14 +1492,15 @@
       title: "왜 이 프로젝트를 골랐고, 지원 직무·산업에 어떤 역량을 가져가는가",
       status: rfStatus,
       comment: rfStatus === "pass"
-        ? "지원 직무·산업과 이 프로젝트를 잇는 문장이 있고, 그 업무에 가져갈 역량까지 보입니다. 현직자는 첫 장에서 이 연결을 먼저 봅니다."
+        ? "지원 직무·산업과 이 프로젝트를 잇는 문장이 있고, 그 업무에 가져갈 역량까지 보입니다. 서류 검토 기준에서는 첫 장에서 이 연결을 먼저 봅니다."
         : rfStatus === "partial"
           ? "직무·산업 단어는 보이지만 ‘그래서 이 프로젝트에서 어떤 역량을 가져가는가’를 한 문장으로 잇지 못했습니다. ‘지원 직무의 이런 업무를 이 분석에서 이렇게 보여준다’를 첫 장에 붙이세요."
           : "지원 직무·산업과 프로젝트를 잇는 문장이 문서에서 확인되지 않습니다. 첫 장에 ‘지원 직무의 어떤 일을 이 분석으로 보여주는가’를 한 문장 넣으세요.",
       evidence: rfEvidence
     });
+    }
 
-    // 8. DOT 9·10. 첫 1~2분 전체 구성 + 장표 전달력
+    // 8. DOT 9·10. 앞부분 전체 구성 + 장표 전달력
     var op = s.opening || { count: 0, missing: [] };
     var ts = s.titleStats || { heading: 0, conclusion: 0, label: 0 };
     var otStatus = (op.count >= 4 && ts.heading >= 1 && ts.label === 0 && ts.conclusion >= 1) ? "pass"
@@ -1385,23 +1516,23 @@
     var otComment = otStatus === "pass"
       ? "앞부분에서 목적·방법·핵심 결과·제안이 잡히고, 장표 제목도 결론을 말하고 있습니다. 제목만 이어 읽어도 분석 흐름이 따라옵니다."
       : otStatus === "partial"
-        ? "첫 1~2분 구성이나 장표 제목 중 한쪽이 약합니다. 앞부분에 빠진 항목: " + ((op.missing && op.missing.length) ? op.missing.join(", ") : "없음") + ". 항목명 제목이 있다면 결론 한 문장으로 바꿔 보세요."
+        ? "앞부분 구성이나 장표 제목 중 한쪽이 약합니다. 앞부분에 빠진 항목: " + ((op.missing && op.missing.length) ? op.missing.join(", ") : "없음") + ". 항목명 제목이 있다면 결론 한 문장으로 바꿔 보세요."
         : "첫 장에서 강점·목적·방법·결과·제안이 잡히지 않고, 장표 제목도 항목명에 가깝습니다. 빠진 항목: " + ((op.missing && op.missing.length) ? op.missing.join(", ") : "확인 필요") + ".";
     out.push({
       id: "openingTitles", short: "첫 장·제목",
-      title: "첫 1~2분에 강점·목적·방법·결과·제안이 잡히고, 제목만 읽어도 결론이 따라오는가",
+      title: "앞부분에 강점·목적·방법·결과·제안이 잡히고, 제목만 읽어도 결론이 따라오는가",
       status: otStatus,
       comment: otComment,
       evidence: otEvidence
     });
 
-    var label = { pass: "통과", partial: "보완 필요", fail: "누락" };
+    var label = { pass: "통과", partial: "보완 필요", fail: "누락", hold: "평가 보류" };
     out.forEach(function (v) { v.statusLabel = label[v.status]; });
     return out;
   }
 
   /* ---------------------------------------------------------
-     면접 압박 질문: 현직 면접관 스타일 + 꼬리질문
+     면접 압박 질문: 면접 검토 기준 스타일 + 꼬리질문
      --------------------------------------------------------- */
   function buildQuestions(doc) {
     var map = {};
@@ -1411,45 +1542,50 @@
     var t = doc.text.toLowerCase();
     var qs = [];
 
+    /* 문서에 실제로 적힌 근거 문장(evidence)이 없는 질문은 만들지 않습니다. */
     function add(text, intent, points, evidence, followups, kind) {
+      evidence = String(evidence || "").replace(/\s+/g, " ").trim();
+      if (!evidence) return;
+      if (qs.some(function (q) { return q.text === text; })) return;
       qs.push({
         text: text,
         intent: intent,
         points: points || [],
-        evidence: evidence || "",
-        followups: followups || [],
+        evidence: evidence,
+        followups: (followups || []).slice(0, 1),
         kind: kind || "허점 파고들기"
       });
     }
-    function dupQ(text) {
-      return qs.some(function (q) { return q.text === text; });
+    function quoteOf(a, b) {
+      if (a && a.quote) return a.quote;
+      if (b && b.quote) return b.quote;
+      return "";
     }
 
     if (map.tutorial) {
       add("‘" + short(map.tutorial.quote, 28) + "’. 이 공개 예제를 고른 이유가 있나요? 지원 직무 데이터로 같은 분석을 한다면 무엇을 먼저 바꾸시겠습니까?",
-        "현직자는 같은 공개 예제를 수십 번 봤습니다. 데이터 선택 기준과 직무 연결을 봅니다.",
+        "서류 검토 기준에서는 같은 공개 예제가 반복되는지부터 확인합니다. 데이터 선택 기준과 직무 연결을 봅니다.",
         ["튜토리얼 대신 지원 산업 데이터를 고른 이유", "같은 분석을 실데이터로 옮길 때 바뀌는 전처리·기준", "원천 데이터를 직접 다뤄 본 경험"],
         map.tutorial.quote,
-        ["지원 회사 데이터가 있다면 어떤 테이블부터 보겠습니까?", "정제되지 않은 원천 데이터를 다뤄 본 경험은?", "이 예제에서 배운 것을 실무에 어떻게 옮기겠습니까?"],
+        ["지원 회사 데이터가 있다면 어떤 테이블부터 보겠습니까?", "정제되지 않은 원천 데이터를 다뤄 본 경험은?"],
         "선택 근거");
     }
 
     if (map.nobase || map.nocontrol) {
       var nb = map.nobase || map.nocontrol;
-      add("‘" + short(nb.quote || "핵심 수치", 24) + "’. 이 수치가 높은지 낮은지 판단할 기준은 무엇이었나요? 업종 평균이나 전년 대비는 확인해 보셨습니까?",
-        "숫자를 읽고 판단까지 갔는지 봅니다. 기준 없는 수치는 면접에서 먼저 질문을 받게 됩니다.",
+      add("‘" + short(quoteOf(map.nobase, map.nocontrol) || "핵심 수치", 24) + "’. 이 수치가 높은지 낮은지 판단할 기준은 무엇이었나요? 업종 평균이나 전년 대비는 확인해 보셨습니까?",
+        "숫자를 읽고 판단까지 갔는지 봅니다. 기준 없는 수치는 면접에서 먼저 확인 질문을 받게 됩니다.",
         ["비교 집단(전월·전년 동월·업종 평균·상위 20%·대조군)과 그 기준을 고른 이유", "분석 기간과 제외 조건(반품·중복 계정·테스트 주문)", "기준이 없을 때의 대안(내부 과거 데이터로 기준 만들기)"],
-        nb.quote,
-        ["그 기준을 고른 이유는 무엇입니까?", "업종 평균을 구할 수 없었다면 무엇과 비교하셨겠습니까?", "기간이나 제외 조건을 바꾸면 결론이 달라집니까?"]);
+        quoteOf(map.nobase, map.nocontrol),
+        ["그 기준을 고른 이유는 무엇입니까?", "업종 평균을 구할 수 없었다면 무엇과 비교하셨겠습니까?"]);
     }
 
     if (map.causal || map.corrclaim) {
-      var cc = map.causal || map.corrclaim;
-      add("‘" + short(cc.quote, 26) + "’. 이건 상관관계인가요, 인과관계인가요? 인과라고 보는 근거가 있다면 무엇입니까?",
-        "상관을 인과로 바꿔 말하지 않는지 봅니다. 현직 면접관이 가장 자주 던지는 확인 질문입니다.",
+      add("‘" + short(quoteOf(map.causal, map.corrclaim), 26) + "’. 이건 상관관계인가요, 인과관계인가요? 인과라고 보는 근거가 있다면 무엇입니까?",
+        "상관을 인과로 바꿔 말하지 않는지 봅니다. 면접 검토 기준에서 가장 자주 다루는 확인 질문입니다.",
         ["상관과 인과를 구분한 설명", "통제한 변수와 배제하지 못한 교란 변수", "인과를 확인할 실험·추가 데이터"],
-        cc.quote,
-        ["역방향 가능성(예: 결과가 원인일 가능성)은 배제했습니까?", "통제하지 못한 교란 변수는 무엇입니까?", "인과를 확인하려면 어떤 실험이나 데이터가 더 필요합니까?"]);
+        quoteOf(map.causal, map.corrclaim),
+        ["역방향 가능성(예: 결과가 원인일 가능성)은 배제했습니까?", "통제하지 못한 교란 변수는 무엇입니까?"]);
     }
 
     if (map.statclaim) {
@@ -1457,7 +1593,7 @@
         "통계 용어를 습관적으로 쓰는지, 검정 결과를 이해하는지 봅니다.",
         ["검정 방법과 유의수준", "p값·효과 크기·신뢰구간", "표본 수와 검정 전제(독립성·정규성)"],
         map.statclaim.quote,
-        ["효과 크기와 신뢰구간은 얼마입니까?", "표본을 바꾸면 결론이 유지됩니까?", "검정 전제가 깨지면 어떤 대안 검정을 쓰겠습니까?"],
+        ["효과 크기와 신뢰구간은 얼마입니까?", "표본을 바꾸면 결론이 유지됩니까?"],
         "검증 근거");
     }
 
@@ -1466,16 +1602,16 @@
         "지표 정의를 본인이 세웠는지 봅니다. 남이 만든 대시보드를 읽은 사람과 직접 정의한 사람이 여기서 갈립니다.",
         ["분자·분모 정의와 계산식", "기간·제외 조건·중복 처리", "정의를 바꾸면 결론이 달라지는지 검증한 결과"],
         map.nometricdef.quote,
-        ["정의를 바꾸면 결론이 달라집니까?", "이 정의를 고른 이유는 무엇입니까?", "다른 팀이 쓰는 같은 이름의 지표와 정의가 같습니까?"],
+        ["정의를 바꾸면 결론이 달라집니까?", "이 정의를 고른 이유는 무엇입니까?"],
         "지표 정의");
     }
 
     if (map.toolonly || map.nocontrib) {
       add("툴은 나열되어 있는데, 이 판단 중 본인이 결정한 것은 무엇입니까?",
-        "기여도와 판단의 깊이를 봅니다. 툴 나열로 답하면 점수가 되지 않습니다.",
+        "기여도와 판단의 깊이를 봅니다. 툴 나열로 답하면 기여도를 확인하기 어렵습니다.",
         ["본인이 정한 기준·제외 조건·지표 정의 2가지", "팀에서 의견이 갈렸던 지점과 설득 과정", "본인 판단이 결과를 어떻게 바꿨는지"],
-        map.nocontrib ? map.nocontrib.quote : (map.toolonly ? map.toolonly.quote : ""),
-        ["본인이 정한 제외 기준이나 가설은 무엇이었습니까?", "SQL·Python으로 직접 짠 부분은 어디까지입니까?", "그 기준을 바꾸면 수치가 어떻게 변합니까?"],
+        quoteOf(map.toolonly, map.nocontrib),
+        ["본인이 정한 제외 기준이나 가설은 무엇이었습니까?", "SQL·Python으로 직접 짠 부분은 어디까지입니까?"],
         "본인 기여");
     }
 
@@ -1483,26 +1619,26 @@
       add("그래서 다음 주 월요일에 무엇을 하시겠습니까? 예산이 없다면요?",
         "실행 제안이 현실적인지 봅니다. ‘마케팅 강화’처럼 답하면 구체성을 더 확인하게 됩니다.",
         ["대상 세그먼트와 규모(명/건)", "채널·시점·실행 내용", "성과 확인 지표와 측정 시점(예: 4주 뒤 재구매율)"],
-        map.vagueaction ? map.vagueaction.quote : (map.noaction ? map.noaction.quote : ""),
-        ["대상 고객 규모는 몇 명입니까?", "어떤 채널과 문구로 실행합니까?", "효과가 없으면 언제, 무엇을 보고 중단하시겠습니까?"],
+        quoteOf(map.vagueaction, map.noaction),
+        ["대상 고객 규모는 몇 명입니까?", "어떤 채널과 문구로 실행합니까?"],
         "실행 가능성");
     }
 
     if (map.noimpact) {
       add("이 결과가 매출·비용·전환율 중 무엇을 얼마나 바꿉니까? 숫자로 계산해 보셨나요?",
-        "분석 결과를 비즈니스 언어로 번역할 수 있는지 봅니다. 현직자는 여기서 지원자의 실무 감각을 판단합니다.",
+        "분석 결과를 비즈니스 언어로 번역할 수 있는지 봅니다. 서류 검토 기준에서는 여기서 지원자의 실무 감각을 확인합니다.",
         ["영향을 받는 KPI와 변화량", "계산에 쓴 가정과 근거", "임팩트가 가장 큰 세그먼트"],
         map.noimpact.quote,
-        ["그 금액은 어떻게 계산했습니까?", "가장 먼저 실행할 하나만 고른다면 무엇입니까?", "측정하지 못한 효과는 무엇입니까?"],
+        ["그 금액은 어떻게 계산했습니까?", "가장 먼저 실행할 하나만 고른다면 무엇입니까?"],
         "비즈니스 임팩트");
     }
 
     if (map.nolimit) {
       add("이 분석의 가장 큰 한계는 무엇이고, 데이터가 하나 더 있었다면 무엇을 보시겠습니까?",
-        "자기 분석의 경계를 아는지 봅니다. 한계를 먼저 말하는 지원자는 현직 면접에서 신뢰를 얻습니다.",
+        "자기 분석의 경계를 아는지 봅니다. 한계를 먼저 말하는 지원자는 면접 검토 기준에서 신뢰 신호가 됩니다.",
         ["통제하지 못한 요인(기간·계절성·표본)", "결론이 뒤집힐 조건", "다음 분석으로 이어지는 한 단계"],
         map.nolimit.quote,
-        ["결론이 뒤집힐 조건은 무엇입니까?", "가정 중 가장 자신 없는 것은 무엇입니까?", "다음 분석으로 이어지는 한 단계는 무엇입니까?"],
+        ["결론이 뒤집힐 조건은 무엇입니까?", "다음 분석으로 이어지는 한 단계는 무엇입니까?"],
         "한계·자기 검증");
     }
 
@@ -1511,7 +1647,7 @@
         "데이터를 정확히 이해하고 다뤘는지 봅니다. 출처와 기간을 모르는 지원자는 실무에서 분석을 신뢰받지 못합니다.",
         ["데이터 출처와 수집 기간", "전체 건수와 분석 대상 표본", "제외·결측 처리 기준"],
         map.nodatasrc.quote,
-        ["표본이 전체를 대표합니까?", "결측·이상치는 어떻게 처리했습니까?", "같은 기간 데이터를 다시 뽑으면 같은 결과가 나옵니까?"],
+        ["표본이 전체를 대표합니까?", "결측·이상치는 어떻게 처리했습니까?"],
         "데이터 이해");
     }
 
@@ -1519,8 +1655,8 @@
       add("정확도(AUC) 숫자가 좋아 보이는데, 기준선 모델 대비 얼마나 좋은가요? 클래스 불균형은 어떻게 처리했습니까?",
         "모델 성능을 절대 숫자로만 보지 않는지, 기준선과 오분류 비용을 이해하는지 봅니다.",
         ["비교한 기준선 모델과 개선폭", "정밀도·재현율과 클래스 불균형 처리", "오분류 비용이 큰 방향과 임계값 선택"],
-        firstSentenceBy(doc, RE.modelMetric) || "",
-        ["왜 그 모델을 골랐습니까?", "정밀도와 재현율은 각각 얼마입니까?", "오분류 비용이 큰 쪽은 어디입니까?"],
+        firstSentenceBy(doc, RE.modelMetric) || map.nobaselinemodel.quote,
+        ["왜 그 모델을 골랐습니까?", "정밀도와 재현율은 각각 얼마입니까?"],
         "모델 판단");
     }
 
@@ -1528,100 +1664,88 @@
       add("이 프로젝트를 왜 시작하셨고, 어떤 회의에서 어떤 결정을 돕는 분석이었나요?",
         "분석이 업무·의사결정과 연결되는지 봅니다. 포트폴리오가 결과물 모음으로 읽히는 지원자에게 가장 먼저 나오는 질문입니다.",
         ["의사결정 주체·상황(누가, 어떤 회의에서)", "검증 가능한 질문 2~3개", "지원 직무에서 같은 판단을 어디에 쓰는지"],
-        map.noproblem ? map.noproblem.quote : (map.jobsignal ? map.jobsignal.quote : ""),
-        ["그 결정을 지금 내려야 하는 이유는 무엇입니까?", "지원 직무에서 같은 판단을 어디에 씁니까?", "이 데이터로 답할 수 없는 질문은 무엇입니까?"],
+        quoteOf(map.noproblem, map.jobsignal),
+        ["그 결정을 지금 내려야 하는 이유는 무엇입니까?", "지원 직무에서 같은 판단을 어디에 씁니까?"],
         "문제 정의");
     }
 
-    if ((map.nosummary || map.titleonly) && qs.length < 4) {
+    if (map.nosummary || map.titleonly) {
       add("첫 장과 장표 제목만 읽고 이 프로젝트의 결론을 말할 수 있습니까? 이 장표의 제목을 결론 한 문장으로 바꾸면 무엇입니까?",
-        "3~5분 훑기에서 결론이 잡히는 문서인지 봅니다. 현직자는 제목만 읽고 읽을지를 결정합니다.",
+        "빠른 서류 검토에서 결론이 잡히는 문서인지 봅니다. 서류 검토 기준에서는 제목에서 먼저 결론을 찾습니다.",
         ["첫 장 요약의 핵심 결론 3줄", "장표 제목을 결론 문장으로 바꾼 예", "가장 중요한 발견 하나"],
-        map.titleonly ? map.titleonly.quote : (map.nosummary ? map.nosummary.quote : ""),
-        ["채용 담당자가 30초 안에 봐야 할 세 문장은 무엇입니까?", "가장 중요한 발견 하나만 남긴다면 무엇입니까?", "이 장을 빼면 어떤 논리가 끊깁니까?"],
+        quoteOf(map.titleonly, map.nosummary),
+        ["서류 검토 기준에서 가장 먼저 봐야 할 세 문장은 무엇입니까?", "가장 중요한 발견 하나만 남긴다면 무엇입니까?"],
         "요약·메시지");
     }
 
-    /* 문서에 나온 기법에 붙는 질문 */
-    if (qs.length < 5 && /(a\/b|ab\s*테스트|실험군|대조군|홀드아웃)/i.test(t)) {
+    /* 문서에 실제로 적힌 기법·근거 문장에 붙는 질문 (근거 문장이 있을 때만) */
+    if (/(a\/b|ab\s*테스트|실험군|대조군|홀드아웃)/i.test(t)) {
       add("실험 기간과 표본 크기는 어떻게 정했나요? 중간에 결과를 보고 중단하지 않은 이유는요?",
         "실험 설계를 이해하고 있는지 봅니다. 표본 크기를 감으로 정한 지원자는 여기서 갈립니다.",
         ["최소 표본 크기 계산 근거", "실험 기간과 외부 요인 통제", "중간 확인 금지와 판정 기준"],
-        firstSentenceBy(doc, /(a\/b|실험|대조군|표본)/i) || "",
-        ["최소 검출 효과는 얼마로 잡았습니까?", "실험 기간에 행사나 계절성은 없었습니까?", "결과가 목표에 못 미치면 다음 수는 무엇입니까?"],
+        firstSentenceBy(doc, /(a\/b|실험|대조군|표본)/i),
+        ["최소 검출 효과는 얼마로 잡았습니까?", "실험 기간에 행사나 계절성은 없었습니까?"],
         "실험 설계");
-    } else if (qs.length < 5 && /(회귀|랜덤포레스트|xgboost|lightgbm|머신러닝|모델링|정확도|auc|f1)/i.test(t)) {
+    }
+    if (/(회귀|랜덤포레스트|xgboost|lightgbm|머신러닝|모델링|정확도|auc|f1)/i.test(t)) {
       add("왜 그 모델을 골랐고, 성능 지표로 그것을 고른 이유는 무엇인가요?",
         "모델 선택이 문제 정의와 맞는지 봅니다.",
         ["비교한 대안 모델과 기준선(baseline)", "지표 선택 이유(불균형·비용)", "실무에서 그 성능이 충분한 근거"],
-        firstSentenceBy(doc, /(회귀|랜덤포레스트|xgboost|lightgbm|머신러닝|모델링|정확도|auc|f1)/i) || "",
-        ["다른 모델과 성능을 비교한 표가 있습니까?", "이 모델을 실무에 배포하면 어떤 비용·속도 문제가 있습니까?", "설명 가능성이 필요한 업무라면 어떻게 대응하시겠습니까?"],
+        firstSentenceBy(doc, /(회귀|랜덤포레스트|xgboost|lightgbm|머신러닝|모델링|정확도|auc|f1)/i),
+        ["다른 모델과 성능을 비교한 표가 있습니까?", "이 모델을 실무에 배포하면 어떤 비용·속도 문제가 있습니까?"],
         "모델 선택");
-    } else if (qs.length < 5 && /(코호트|리텐션|유지율|재구매)/.test(t)) {
+    }
+    if (/(코호트|리텐션|유지율|재구매)/.test(t)) {
       add("코호트 기준일은 왜 그렇게 잡았나요? 기준을 바꾸면 결론이 달라지나요?",
         "지표 설계의 민감도를 이해하는지 봅니다.",
         ["코호트 기준과 기간 설정 이유", "기준 변경 시 수치 변화", "의사결정에 미치는 영향"],
-        firstSentenceBy(doc, /(코호트|리텐션|유지율|재구매)/) || "",
-        ["30일 대신 60일로 잡으면 재구매율은 어떻게 바뀝니까?", "첫 구매 기준과 가입 기준 중 왜 그것을 골랐습니까?", "코호트 나이가 다른 집단을 비교할 때는 어떻게 보정합니까?"],
+        firstSentenceBy(doc, /코호트/) || firstSentenceBy(doc, /(리텐션|유지율|재구매)/),
+        ["30일 대신 60일로 잡으면 재구매율은 어떻게 바뀝니까?", "첫 구매 기준과 가입 기준 중 왜 그것을 골랐습니까?"],
         "지표 설계");
     }
 
-    /* 여유가 있으면 현직자 관점의 대안·한계 질문으로 5개 채움 */
-    var fillers = [
-      {
-        text: "이 분석에서 내린 판단 중 가장 자신 있는 것과 가장 자신 없는 것을 하나씩 말씀해 주세요. 그 이유도 함께요.",
-        intent: "자기 분석을 메타인지하는지 봅니다. 현직자는 강점보다 약점을 정확히 아는 지원자를 신뢰합니다.",
-        points: ["가장 자신 있는 판단과 근거 수치", "가장 자신 없는 판단과 그 이유", "그 불확실성을 줄이려는 다음 확인"],
-        followups: ["가장 자신 없는 부분을 지금 바로 보완한다면 무엇을 먼저 하시겠습니까?", "면접관이 그 약점을 반대로 물으면 어떻게 답하시겠습니까?", "그 판단을 팀원이 반대하면 어떻게 설득하시겠습니까?"],
-        kind: "메타 판단"
-      },
-      {
-        text: "같은 문제를 다른 방법으로 풀었다면 무엇이었을까요? 왜 이 방법을 골랐습니까?",
-        intent: "대안을 비교하고 방법을 선택한 근거가 있는지 봅니다.",
-        points: ["비교한 대안 분석 방법", "이 방법을 고른 기준(기간·비용·정확도)", "버린 대안의 약점"],
-        followups: ["그 대안과 결과가 달라지면 무엇을 믿으시겠습니까?", "시간이 절반이었다면 어떤 방법을 쓰겠습니까?", "모델·분석 기법이 아니라 문제 정의를 바꾼다면 어떻게 바꾸시겠습니까?"],
-        kind: "대안·선택 근거"
-      },
-      {
-        text: "이 분석을 우리 팀에서 내일 바로 쓴다면 어디까지 그대로 쓸 수 있고, 무엇을 다시 해야 합니까?",
-        intent: "실무 적용 한계를 스스로 아는지 봅니다. 분석이 회사 데이터·조직 제약에서 어떻게 달라지는지가 핵심입니다.",
-        points: ["그대로 쓸 수 있는 부분과 다시 해야 할 부분", "회사 데이터 스키마·권한에서 달라질 지점", "재현·자동화 방법"],
-        followups: ["우리 회사 데이터의 기준일이 다르면 수치가 어떻게 바뀝니까?", "권한 때문에 받을 수 없는 데이터는 어떻게 대신 보겠습니까?", "분석을 자동화해 매주 돌리려면 무엇이 필요합니까?"],
-        kind: "실무 적용 한계"
-      },
-      {
-        text: "이 결과에 반대하는 사람이 있다면 어떤 반론을 하겠습니까? 그 반론에 어떻게 답하시겠습니까?",
-        intent: "반대 해석과 교란 요인을 생각했는지 봅니다.",
-        points: ["가장 강한 반론 하나", "반론을 확인할 데이터", "그래도 결론이 유지되는 조건"],
-        followups: ["그 반론이 맞다면 제안은 어떻게 바뀝니까?", "어떤 결과가 나오면 자신의 결론을 버리시겠습니까?", "반론을 확인할 가장 싼 방법은 무엇입니까?"],
-        kind: "반론·교란 요인"
-      },
-      {
-        text: "예산이 절반이라면 제안 중 무엇을 먼저 하고, 무엇을 포기하시겠습니까?",
-        intent: "우선순위와 실무 판단을 봅니다. 현직자는 제안의 순서와 포기 기준을 봅니다.",
-        points: ["1순위 실행과 그 이유", "포기할 제안과 조건", "효과를 가장 싸게 확인하는 방법"],
-        followups: ["가장 적은 비용으로 확인할 수 있는 선행 지표는 무엇입니까?", "우선순위를 가르는 기준은 무엇입니까?", "포기한 제안을 다시 꺼낼 조건은 무엇입니까?"],
-        kind: "우선순위·제약"
-      },
-      {
-        text: "이 프로젝트에서 숫자 하나만 기억하게 하려면 어떤 숫자를 고르시겠습니까? 그 숫자가 나온 정의와 한계도 함께 설명해 주세요.",
-        intent: "핵심 지표를 고르고 방어할 수 있는지 봅니다.",
-        points: ["대표 숫자 하나", "그 숫자의 정의·기간·비교 기준", "그 숫자가 가지는 한계"],
-        followups: ["그 숫자를 반대할 사람의 질문 첫 마디는 무엇일까요?", "그 숫자로 무엇을 결정할 수 있습니까?", "다른 팀이 같은 숫자를 다르게 계산하면 어떻게 맞추시겠습니까?"],
-        kind: "핵심 지표 방어"
-      }
-    ];
-    var fi = 0;
-    while (qs.length < 5 && fi < fillers.length) {
-      var f = fillers[fi++];
-      add(f.text, f.intent, f.points, "", f.followups, f.kind);
-    }
+    /* 문서에 근거 문장이 있는 나머지 핵심 질문 (최대 8개까지, 기본 화면에는 앞 3개만 노출) */
+    var limitS = firstLimitSentence(doc);
+    add("‘" + short(limitS, 30) + "’. 이 한계가 결론을 얼마나 약하게 만드나요? 어떤 데이터를 더 확보하면 통제할 수 있습니까?",
+      "자기 분석의 경계를 아는지 봅니다. 서류 검토 기준에서는 한계와 보완 계획이 함께 있는지 확인합니다.",
+      ["통제하지 못한 요인(기간·계절성·표본)", "결론이 뒤집힐 조건", "다음 분석으로 이어지는 한 단계"],
+      limitS,
+      ["결론이 뒤집힐 조건은 무엇입니까?", "가정 중 가장 자신 없는 것은 무엇입니까?"],
+      "한계·자기 검증");
 
-    /* 질문은 5개, 꼬리질문은 질문당 핵심 1개만 남깁니다(총 10개). */
-    return qs.slice(0, 5).map(function (q) {
-      q.followups = (q.followups || []).slice(0, 1);
-      return q;
-    });
+    var contribS = firstContribSentence(doc);
+    add("‘" + short(contribS, 30) + "’. 이 판단을 팀이 반대하거나 다른 기준을 택했다면 결과는 어떻게 달라집니까?",
+      "본인이 내린 판단의 근거와 영향을 확인합니다. 팀 성과와 본인 기여가 구분되는지 봅니다.",
+      ["본인이 정한 기준·제외 조건·지표 정의", "기준을 바꿨을 때 달라지는 수치", "팀에서 의견이 갈렸던 지점과 설득 과정"],
+      contribS,
+      ["본인이 정한 제외 기준이나 가설은 무엇이었습니까?", "그 기준을 바꾸면 수치가 어떻게 변합니까?"],
+      "본인 기여·판단");
+
+    var baseS = firstBaselineSentence(doc);
+    add("‘" + short(baseS, 30) + "’. 이 기준을 고른 이유는 무엇이고, 전월·업종 평균 등 다른 기준으로 바꾸면 결론이 달라집니까?",
+      "비교 기준을 이해하고 선택한 근거가 있는지 봅니다.",
+      ["비교 집단과 그 기준을 고른 이유", "기준을 바꿨을 때 달라지는 해석", "외부 기준이 없을 때의 대안"],
+      baseS,
+      ["그 기준을 고른 이유는 무엇입니까?", "기준을 바꾸면 결론이 달라집니까?"],
+      "비교 기준");
+
+    var defS = firstSentenceBy(doc, RE.metricDef) || firstSentenceBy(doc, /(분자|분모|계산식|산식|나눈다|나눈)/);
+    add("‘" + short(defS, 30) + "’. 분자·분모나 제외 기준을 바꾸면 결론은 어떻게 달라집니까?",
+      "지표 정의를 본인이 세웠는지, 정의 변화에 대한 민감도를 아는지 봅니다.",
+      ["분자·분모 정의와 계산식", "기간·제외 조건·중복 처리", "정의를 바꾸면 결론이 달라지는지 검증한 결과"],
+      defS,
+      ["정의를 바꾸면 결론이 달라집니까?", "이 정의를 고른 이유는 무엇입니까?"],
+      "지표 정의");
+
+    var impS = firstExpectedImpact(doc) || firstMeasuredImpact(doc) || bestImpactSentence(doc);
+    add("‘" + short(impS, 30) + "’. 이 임팩트 수치는 어떤 가정으로 계산했고, 가정이 틀리면 얼마나 달라집니까?",
+      "분석 결과를 비즈니스 언어로 번역하고 계산 가정을 설명할 수 있는지 확인합니다.",
+      ["영향을 받는 KPI와 변화량", "계산에 쓴 가정과 근거", "임팩트가 가장 큰 세그먼트"],
+      impS,
+      ["그 금액은 어떻게 계산했습니까?", "가장 먼저 실행할 하나만 고른다면 무엇입니까?"],
+      "비즈니스 임팩트");
+
+    return qs.slice(0, 8);
   }
 
   /* ---------------------------------------------------------
@@ -1639,13 +1763,13 @@
     var platformTips = {
       "notion.site": "노션은 ‘웹에 게시(Publish)’ 상태여야 다른 사람이 열 수 있습니다. 공유 → 웹에 게시 → 링크 복사로 만든 주소를 쓰세요. 표·토글로 접어 둔 내용은 화면에서 복사해 이 도구에 붙여넣으면 본문까지 진단합니다.",
       "notion.so": "노션 페이지는 공개 설정이 ‘웹에 게시’여야 열립니다. 링크 권한을 확인하고, 접힌 토글 안의 내용은 복사해 붙여넣어 주세요.",
-      "github.io": "README 첫 화면에 결론 3줄(무엇을 확인했고, 어떻게 확인했고, 그래서 무엇을 제안하는지)을 넣으세요. 노트북 파일만 있으면 채용 담당자는 열지 않습니다.",
+      "github.io": "README 첫 화면에 결론 3줄(무엇을 확인했고, 어떻게 확인했고, 그래서 무엇을 제안하는지)을 넣으세요. 노트북 파일만 있으면 서류 검토에서도 열지 않습니다.",
       "github.com": "저장소 첫 화면의 README가 곧 표지입니다. 실행 방법보다 결론과 지표를 먼저 쓰세요.",
       "brunch.co.kr": "브런치 글은 모바일에서 열어 첫 화면에 결론이 보이는지 확인하세요. 이미지 안에만 있는 표는 검색도 복사도 되지 않습니다.",
       "tistory.com": "티스토리는 모바일 스킨에서 표가 잘리는 경우가 많습니다. 지원용으로는 PDF 한 장을 함께 두는 편이 안전합니다.",
       "velog.io": "벨로그는 코드 중심으로 읽힙니다. 글 첫머리에 문제 정의와 결론을 먼저 두세요.",
       "figma.com": "피그마는 ‘보기(view)’ 권한으로 공유해야 열립니다. 발표 순서대로 프레임을 정렬하고, 첫 프레임에 요약을 두세요.",
-      "docs.google.com": "구글 문서·시트는 ‘링크가 있는 모든 사용자 보기’가 아니면 채용 담당자가 열 수 없습니다. 권한을 확인하거나 PDF로 내려 업로드하세요.",
+      "docs.google.com": "구글 문서·시트는 ‘링크가 있는 모든 사용자 보기’가 아니면 서류 검토에서도 열 수 없습니다. 권한을 확인하거나 PDF로 내려 업로드하세요.",
       "drive.google.com": "드라이브 링크는 권한 요청 화면이 뜨면 열리지 않는 것과 같습니다. PDF로 내려받아 이 화면에 업로드하면 본문까지 진단합니다.",
       "canva.com": "캔바는 ‘보기’ 링크로 공유하고, PDF로 내려 업로드하면 문장 단위 진단까지 됩니다."
     };
@@ -1653,7 +1777,7 @@
       if (host === k || host.slice(-(k.length + 1)) === "." + k) { platform = k; tips.push(platformTips[k]); }
     });
     if (!platform) {
-      tips.push("직접 만든 페이지라면 로그인 없이 열리는지 시크릿 창에서 확인하세요. 열리지 않으면 채용 담당자에게도 열리지 않습니다.");
+      tips.push("직접 만든 페이지라면 로그인 없이 열리는지 시크릿 창에서 확인하세요. 열리지 않으면 서류 검토에서도 열리지 않습니다.");
     }
 
     items.push({ ok: url.protocol === "https:", label: "https 주소", note: url.protocol === "https:" ? "보안 연결 주소입니다." : "http 주소는 브라우저가 경고를 띄울 수 있습니다. https로 바꿔 주세요." });
@@ -1662,7 +1786,7 @@
     items.push({
       ok: pathDepth <= 3,
       label: "주소 길이·깊이",
-      note: pathDepth <= 3 ? "짧은 주소라 공유와 기억에 불리하지 않습니다." : "주소가 깊습니다. 채용 담당자가 열었을 때 첫 화면이 어디인지 헷갈릴 수 있으니 첫 페이지 주소를 쓰세요."
+      note: pathDepth <= 3 ? "짧은 주소라 공유와 기억에 불리하지 않습니다." : "주소가 깊습니다. 읽는 사람이 열었을 때 첫 화면이 어디인지 헷갈릴 수 있으니 첫 페이지 주소를 쓰세요."
     });
 
     var noise = [];
@@ -1723,7 +1847,14 @@
     doc.top3 = buildTopFixes(doc, res.docIssues, res.allIssues);
     doc.positives = buildPositives(doc);
     doc.scored = scoreDoc(doc, res.docIssues.concat(res.allIssues || []));
-    doc.total = doc.scored.reduce(function (a, c) { return a + c.p; }, 0);
+    var infoProvided = !!(doc.signals && doc.signals.infoProvided);
+    if (infoProvided) {
+      doc.total = doc.scored.reduce(function (a, c) { return a + c.p; }, 0);
+    } else {
+      /* 1번 기준(평가 보류)을 제외한 나머지 9개 기준을 100점으로 환산합니다. */
+      var sum9 = doc.scored.reduce(function (a, c) { return a + (c.held ? 0 : c.p); }, 0);
+      doc.total = clamp(Math.round(sum9 * 100 / 90), 0, 100);
+    }
     doc.grade = gradeOf(doc.total);
     doc.viewpoints = buildViewpoints(doc);
     doc.questions = buildQuestions(doc);
@@ -1814,12 +1945,13 @@
         '</div>' +
 
         '<details class="pd-extra">' +
-          '<summary>지원 정보 넣기 <span class="pd-opt">(선택 · 면접 질문이 내 직무에 맞게 바뀝니다)</span></summary>' +
+          '<summary>지원 정보 넣기 <span class="pd-opt">(선택 · 입력하면 직무 적합성을 정상 평가하고 면접 질문이 내 직무에 맞게 바뀝니다)</span></summary>' +
           '<div class="pd-extra-body">' +
             '<div class="pd-row3">' +
               '<label class="pd-field"><span class="pd-label">희망 직무</span><input type="text" class="pd-input" data-pd-role placeholder="예: 데이터 분석가, 그로스 마케터"></label>' +
               '<label class="pd-field"><span class="pd-label">희망 산업</span><input type="text" class="pd-input" data-pd-industry placeholder="예: 이커머스, 금융"></label>' +
               '<label class="pd-field"><span class="pd-label">경력 구분</span><input type="text" class="pd-input" data-pd-career placeholder="예: 신입, 경력 3년"></label>' +
+              '<label class="pd-field"><span class="pd-label">지원 공고·회사</span><input type="text" class="pd-input" data-pd-company placeholder="예: OO커머스 데이터분석가 공고"></label>' +
             '</div>' +
           '</div>' +
         '</details>' +
@@ -1942,7 +2074,8 @@
       var info = {
         roleLabel: (form.querySelector("[data-pd-role]").value || "").trim(),
         industry: (form.querySelector("[data-pd-industry]").value || "").trim(),
-        career: (form.querySelector("[data-pd-career]").value || "").trim()
+        career: (form.querySelector("[data-pd-career]").value || "").trim(),
+        company: ((form.querySelector("[data-pd-company]") || {}).value || "").trim()
       };
       var text = (textEl.value || "").trim();
       var linkText = linkTextEl ? (linkTextEl.value || "").trim() : "";
@@ -1978,7 +2111,7 @@
       goBtn.disabled = true;
       goBtn.textContent = "진단하는 중…";
       out.hidden = false;
-      out.innerHTML = '<div class="result-card pd-analyzing"><p class="pd-analyzing-title">현직자 기준으로 페이지와 문장을 확인하고 있습니다</p>' +
+      out.innerHTML = '<div class="result-card pd-analyzing"><p class="pd-analyzing-title">진단 기준으로 페이지와 문장을 확인하고 있습니다</p>' +
         '<p class="pd-analyzing-desc">문제→KPI 연결 · 비교 기준 · 사실과 추론 구분 · 실행 제안 · 비즈니스 임팩트 · 한계를 순서대로 봅니다.</p>' +
         '<div class="analyzing-dots" aria-hidden="true"><span></span><span></span><span></span></div></div>';
       out.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2154,35 +2287,57 @@
     var ringClass = total >= 80 ? "is-high" : total >= 55 ? "is-mid" : "is-low";
     var st = doc.stats;
     var info = doc.info || {};
+    var infoProvided = !!(doc.signals && doc.signals.infoProvided);
     var infoLine = [info.roleLabel, info.career, info.industry].filter(Boolean).join(" · ") || "지원 정보 미입력";
+    var qv = quickVerdict(doc);
 
+    /* 상세 점수 막대 (지원 정보 미입력 시 1번 기준은 평가 보류) */
     var bars = doc.scored.map(function (c) {
+      if (c.held) {
+        return '<li class="is-hold"><div class="result-bar-head"><span>' + c.no + ". " + esc(c.name) + ' <em class="pf-status is-hold">평가 보류 (지원 직무·산업 미입력)</em></span><em>— / 10</em></div>' +
+          '<div class="bar is-hold"><i style="width:0%"></i></div></li>';
+      }
       var cls = c.p >= 8 ? "is-good" : c.p >= 6 ? "is-mid" : "is-low";
       return '<li><div class="result-bar-head"><span>' + c.no + ". " + esc(c.name) + ' <em class="pf-status ' + cls + '">' + c.p + "</em></span><em>" + c.p + " / 10</em></div>" +
         '<div class="bar"><i style="width:' + c.p * 10 + '%"></i></div></li>';
     }).join("");
 
-    /* 현직자 1차 훑기 8가지 */
+    /* 기준별 근거: 1차 훑기 9가지 (본인 기여·실행 5요소·임팩트 분리 포함) */
     var checksHtml = (doc.viewpoints || []).map(function (v) {
+      var badge = v.status === "hold" ? "평가 보류" : v.statusLabel;
+      var evHtml = "";
+      if (v.status !== "hold") {
+        evHtml = v.evidence
+          ? '<p class="pd-check-ev"><b>문서에서</b>“' + esc(short(v.evidence, 110)) + '”</p>'
+          : '<p class="pd-check-ev is-missing"><b>문서에서</b>확인할 수 없음 (이 내용을 담은 문장을 찾지 못했습니다)</p>';
+      }
+      var extra = "";
+      if (v.elements && v.elements.length) {
+        extra += '<ul class="pd-elements">' + v.elements.map(function (el) {
+          return '<li class="' + (el.on ? "is-on" : "is-off") + '">' + esc(el.label) + ' ' + (el.on ? "확인" : "빠짐") + '</li>';
+        }).join("") + '</ul>';
+      }
+      if (v.split && v.split.length) {
+        extra += '<ul class="pd-check-split">' + v.split.map(function (sp) {
+          return '<li class="' + (sp.missing ? "is-missing" : "is-found") + '"><b>' + esc(sp.label) + '</b>' + esc(short(sp.text, 150)) + '</li>';
+        }).join("") + '</ul>';
+      }
       return '<li class="pd-check is-' + v.status + '">' +
-        '<span class="pd-check-badge">' + esc(v.statusLabel) + "</span>" +
+        '<span class="pd-check-badge">' + esc(badge) + "</span>" +
         '<div class="pd-check-body">' +
           '<p class="pd-check-title">' + esc(v.title) + "</p>" +
-          '<p class="pd-check-lens">' + esc(v.comment) + "</p>" +
-          (v.evidence
-            ? '<p class="pd-check-ev"><b>문서에서</b>“' + esc(short(v.evidence, 110)) + '”</p>'
-            : '<p class="pd-check-ev is-missing"><b>문서에서</b>확인할 수 없음 (이 내용을 담은 문장을 찾지 못했습니다)</p>') +
+          '<p class="pd-check-lens">' + esc(v.comment) + "</p>" + extra + evHtml +
         "</div></li>";
     }).join("");
 
-    /* 현직자가 가점한 지점 */
+    /* 기준별 가점 신호 */
     var posList = (doc.positives || []).slice(0, 6);
     var posHtml = posList.length ? posList.map(function (p) {
       return '<li class="pd-plus"><b>' + esc(p.label) + "</b><span>" + esc(p.comment) + "</span>" +
         (p.evidence ? '<em>“' + esc(short(p.evidence, 90)) + '”</em>' : "") + "</li>";
-    }).join("") : '<li class="pd-none">현직자가 가점할 만한 신호를 찾지 못했습니다. 먼저 비교 기준·지표 정의·실행 제안 중 하나를 넣어 보세요.</li>';
+    }).join("") : '<li class="pd-none">가점 신호로 볼 만한 근거를 찾지 못했습니다. 먼저 비교 기준·지표 정의·실행 제안 중 하나를 넣어 보세요.</li>';
 
-    /* 현직자 눈에 띄는 보완 포인트 */
+    /* 우선 보완 신호 */
     var deductMap = {};
     (doc.docIssues || []).concat(doc.allIssues || []).forEach(function (i) {
       if ((i.tone === "deduct" || i.tone === "weak") && !deductMap[i.rule]) deductMap[i.rule] = i;
@@ -2191,10 +2346,42 @@
       .sort(function (a, b) { return b.weight - a.weight; }).slice(0, 5);
     var deductHtml = deductList.length ? deductList.map(function (i) {
       return '<li><b>' + esc(i.label) + "</b><span>" + esc(short(i.quote || i.lens, 86)) + "</span></li>";
-    }).join("") : '<li class="pd-none">뚜렷한 보완 포인트는 찾지 못했습니다.</li>';
+    }).join("") : '<li class="pd-none">뚜렷한 보완 신호는 찾지 못했습니다.</li>';
 
-    /* 제출 전 수정 Top 3 */
-    var top3Cards = (doc.top3 || []).map(function (i, n) {
+    /* 문서 전체 지적 (문서 전체 지적 더 보기에 먼저 정의) */
+    var docCards = doc.docIssues.map(function (i) {
+      return '<article class="pd-card">' +
+        '<div class="pd-card-head"><span class="pd-badge">기준 ' + i.crit + " · " + esc(CRITERIA[i.crit - 1].short) + '</span><span class="pd-flag is-' + i.tone + '">' + esc(i.toneLabel) + '</span><span class="pd-card-title">' + esc(i.label) + "</span></div>" +
+        (i.quote ? '<p class="pd-quote"><b>문서에서</b>“' + esc(i.quote) + "”</p>" : '<p class="pd-quote is-absence"><b>문서에서</b><em>이 내용을 담은 문장이 없습니다</em></p>') +
+        '<p class="pd-lens"><b>진단 기준</b>' + esc(i.lens) + "</p>" +
+        '<p class="pd-why"><b>왜 약한가</b>' + esc(i.why) + "</p>" +
+        '<p class="pd-fix"><b>실무 설득력 높이기</b>' + esc(i.fix) + "</p>" +
+        "</article>";
+    }).join("");
+    var docMore = doc.docIssues.length
+      ? '<details class="pd-more"><summary>문서 전체 지적 더 보기 (' + doc.docIssues.length + '개)</summary><div class="pd-cards">' + docCards + '</div></details>'
+      : "";
+
+    /* 오늘 먼저 고칠 1개 + 우선 수정 Top 3 (근거 있는 항목만 최대 3개) */
+    var top3 = doc.top3 || [];
+    var top1 = top3[0];
+    var top1Html;
+    if (top1) {
+      var critShort1 = (top1.crit && CRITERIA[top1.crit - 1]) ? CRITERIA[top1.crit - 1].short : "";
+      top1Html = '<div class="pd-first-fix">' +
+        '<div class="pd-top-head"><span class="pd-top-no">1</span>' +
+          (critShort1 ? '<span class="pd-badge">기준 ' + top1.crit + " · " + esc(critShort1) + '</span>' : "") +
+          '<span class="pd-top-label">' + esc(top1.label) + '</span></div>' +
+        '<p class="pd-quote">' + (top1.before
+            ? '<b>문서에서</b>“' + esc(short(top1.before, 120)) + '”'
+            : '<b>문서에서</b><em>확인할 수 없음 (이 내용을 담은 문장이 없습니다)</em>') + '</p>' +
+        '<p class="pd-fix"><b>오늘 이렇게 바꾸세요</b>' + esc(top1.fix) + '</p>' +
+        '<div class="pd-ba"><p class="pd-ba-after"><span>고친 예시</span>“' + esc(short(top1.after, 300)) + '”</p></div>' +
+      '</div>';
+    } else {
+      top1Html = '<p class="pd-none">지금은 먼저 고칠 지점이 두드러지지 않습니다. 아래 기준별 근거를 유지하고 면접 질문으로 답을 점검하세요.</p>';
+    }
+    var top3Cards = top3.map(function (i, n) {
       var critShort = (i.crit && CRITERIA[i.crit - 1]) ? CRITERIA[i.crit - 1].short : "";
       return '<article class="pd-top">' +
         '<div class="pd-top-head"><span class="pd-top-no">' + (n + 1) + '</span>' +
@@ -2208,7 +2395,7 @@
         '<div class="pd-ba"><p class="pd-ba-after"><span>고친 예시</span>“' + esc(short(i.after, 300)) + '”</p></div>' +
         '</article>';
     }).join("");
-    var top3Html = top3Cards || '<p class="pd-none">지금은 먼저 고칠 지점이 두드러지지 않습니다. 아래 장표 제목과 1차 훑기를 유지하고 면접 질문으로 답을 점검하세요.</p>';
+    var top3Html = top3Cards || '<p class="pd-none">근거가 확인된 우선 수정 항목이 없습니다.</p>';
 
     /* 장표 제목 진단 */
     var ta = doc.titleAudit || [];
@@ -2231,14 +2418,14 @@
 
     /* 확인 범위 */
     var scopeBlock = '<div class="pd-block pd-scope">' +
-      '<h3 class="pd-h3">글자로 확인한 범위와 확인할 수 없는 항목</h3>' +
+      '<h3 class="pd-h3">확인 범위 <span class="pd-h3-sub">글자로 확인한 범위와 확인할 수 없는 항목</span></h3>' +
       '<p class="pd-block-desc">이 진단은 붙여넣은 글자에서 확인할 수 있는 것만 판정합니다. 문서에 없는 내용은 지어내지 않고 ‘확인할 수 없음’으로 둡니다.</p>' +
       '<div class="pd-scope-grid">' +
         '<div class="pd-scope-box is-yes"><h4>글자로 확인한 항목</h4><ul>' +
           '<li>문제 정의·의사결정·KPI 연결</li><li>지표 정의·분석 기간·비교 기준·표본 규모</li>' +
           '<li>데이터 출처·전처리 기준, 사실과 추론·상관과 인과 구분</li>' +
-          '<li>실행 제안(대상·시점·실행·확인 지표), 비즈니스 임팩트, 한계·다음 단계</li>' +
-          '<li>본인 기여, 장표 제목의 결론 포함 여부, 첫 장 요약 구성, 직무·산업 연결</li>' +
+          '<li>실행안 5요소(대상·시점·실행·확인 지표·채널), 비즈니스 임팩트(실측 성과·기대 효과·검증 계획), 한계·다음 단계</li>' +
+          '<li>본인 기여(팀 성과와 내가 판단·수행한 범위), 장표 제목의 결론 포함 여부, 앞부분 요약 구성, 직무·산업 연결</li>' +
         '</ul></div>' +
         '<div class="pd-scope-box is-no"><h4>확인할 수 없음 (직접 확인)</h4><ul>' +
           '<li>여백·글꼴·정렬·색상 일관성, 내용 밀도와 시각적 위계</li>' +
@@ -2249,23 +2436,7 @@
         '</ul></div>' +
       '</div></div>';
 
-    /* 문서 전체 지적은 접어 둡니다 */
-    var docMore = doc.docIssues.length
-      ? '<details class="pd-more"><summary>문서 전체 지적 더 보기 (' + doc.docIssues.length + '개)</summary><div class="pd-cards">' + docCards + '</div></details>'
-      : '';
-
-    /* 문서 전체 지적 */
-    var docCards = doc.docIssues.map(function (i) {
-      return '<article class="pd-card">' +
-        '<div class="pd-card-head"><span class="pd-badge">기준 ' + i.crit + " · " + esc(CRITERIA[i.crit - 1].short) + '</span><span class="pd-flag is-' + i.tone + '">' + esc(i.toneLabel) + '</span><span class="pd-card-title">' + esc(i.label) + "</span></div>" +
-        (i.quote ? '<p class="pd-quote"><b>문서에서</b>“' + esc(i.quote) + "”</p>" : '<p class="pd-quote is-absence"><b>문서에서</b><em>이 내용을 담은 문장이 없습니다</em></p>') +
-        '<p class="pd-lens"><b>현직자 시선</b>' + esc(i.lens) + "</p>" +
-        '<p class="pd-why"><b>왜 약한가</b>' + esc(i.why) + "</p>" +
-        '<p class="pd-fix"><b>실무 설득력 높이기</b>' + esc(i.fix) + "</p>" +
-        "</article>";
-    }).join("");
-
-    /* 페이지·구간별 */
+    /* 페이지·구간별 근거 리포트 */
     var shownBlocks = doc.blocks.slice(0, 24);
     var pageCards = shownBlocks.map(function (b) {
       var list = (doc.blockIssues[b.index] || []);
@@ -2279,7 +2450,7 @@
         flags = '<li class="is-ok"><b>지적 없음</b>이 구간에서 글자로 확인된 지적은 없습니다. 차트·표·여백 같은 시각적 전달력은 확인할 수 없음(직접 확인 필요)입니다.</li>';
       }
       var plus = (doc.blockPositives && doc.blockPositives[b.index]) || [];
-      var plusHtml = plus.length ? '<p class="pd-page-plus"><b>현직자 가점</b>' + plus.map(esc).join(" · ") + "</p>" : "";
+      var plusHtml = plus.length ? '<p class="pd-page-plus"><b>가점 신호</b>' + plus.map(esc).join(" · ") + "</p>" : "";
       return '<article class="pd-page">' +
         '<header class="pd-page-head"><span class="pd-page-no">' + (b.page ? "p." + b.page : "구간 " + (b.index + 1)) + "</span>" +
         '<h4>“' + esc(short(b.title || "제목 없음", 34)) + '”</h4>' +
@@ -2288,24 +2459,8 @@
         '<ul class="pd-flags">' + flags + "</ul>" +
         "</article>";
     }).join("");
-
-    /* Before → After */
-    var rewrites = doc.rewrites.slice();
-    if (rewrites.length < 3) rewrites = rewrites.concat(genericRewrites(doc, 3 - rewrites.length));
-    var rwCards = rewrites.slice(0, 6).map(function (i) {
-      return '<article class="pd-rw">' +
-        '<div class="pd-rw-head"><span class="pd-badge">기준 ' + i.crit + " · " + esc(CRITERIA[i.crit - 1].short) + "</span>" +
-        '<span class="pd-rw-label">' + esc(i.label) + "</span></div>" +
-        '<div class="pd-ba">' +
-          (i.before
-            ? '<p class="pd-ba-before"><span>Before</span>“' + esc(short(i.before, 150)) + "”</p>"
-            : '<p class="pd-ba-before is-missing"><span>Before</span><em>문서에 이 내용을 담은 문장이 없습니다</em></p>') +
-          '<p class="pd-ba-after"><span>After</span>“' + esc(short(i.after, 260)) + "”</p>" +
-        "</div></article>";
-    }).join("");
-
     var top3Rules = {};
-    (doc.top3 || []).forEach(function (i) { top3Rules[i.rule] = true; });
+    top3.forEach(function (i) { top3Rules[i.rule] = true; });
     var moreRewrites = (doc.rewrites || []).filter(function (i) { return !top3Rules[i.rule]; });
     var rwMore = moreRewrites.length
       ? '<details class="pd-more"><summary>Before → After 예시 더 보기 (' + moreRewrites.length + '개)</summary><div class="pd-rws">' +
@@ -2322,17 +2477,28 @@
         }).join("") + "</div></details>"
       : "";
 
-    /* 면접 질문 */
-    var qCards = doc.questions.map(function (q, i) {
+    /* 면접 질문: 문서 근거가 있는 핵심 질문 최대 3개 + 꼬리질문 0~1개, 나머지는 접기 */
+    var allQs = doc.questions || [];
+    var coreQs = allQs.slice(0, 3);
+    var extraQs = allQs.slice(3);
+    function qCard(q, n) {
       return '<article class="pd-q">' +
-        '<div class="pd-q-head"><p class="pd-q-no">압박 질문 ' + (i + 1) + '</p><span class="pd-q-kind">' + esc(q.kind || "허점 파고들기") + "</span></div>" +
+        '<div class="pd-q-head"><p class="pd-q-no">핵심 질문 ' + (n + 1) + '</p><span class="pd-q-kind">' + esc(q.kind || "허점 파고들기") + "</span></div>" +
         "<h4>" + esc(q.text) + "</h4>" +
-        '<p class="pd-q-intent"><b>현직 면접관의 출제 의도</b>' + esc(q.intent) + "</p>" +
-        '<ul class="pd-q-points">' + q.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
-        (q.evidence ? '<p class="pd-q-ev"><b>문서 근거</b>“' + esc(short(q.evidence, 90)) + "”</p>" : "") +
-        (q.followups && q.followups.length ? '<div class="pd-q-follow"><b>핵심 꼬리질문</b><ul>' + q.followups.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" : "") +
+        '<p class="pd-q-intent"><b>면접 검토 기준의 출제 의도</b>' + esc(q.intent) + "</p>" +
+        '<ul class="pd-q-points">' + (q.points || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+        (q.evidence ? '<p class="pd-q-ev"><b>문서 근거</b>“' + esc(short(q.evidence, 90)) + '”</p>' : "") +
+        (q.followups && q.followups.length ? '<div class="pd-q-follow"><b>꼬리질문</b><ul>' + q.followups.slice(0, 1).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" : "") +
         "</article>";
-    }).join("");
+    }
+    var qCoreHtml = coreQs.length ? '<div class="pd-qs">' + coreQs.map(function (q, i) { return qCard(q, i); }).join("") + "</div>" : "";
+    var qExtraHtml = extraQs.length
+      ? '<details class="pd-more pd-q-more"><summary>추가 연습 질문 펼쳐 보기 (' + extraQs.length + '개)</summary><div class="pd-qs">' +
+        extraQs.map(function (q, i) { return qCard(q, i + coreQs.length); }).join("") + "</div></details>"
+      : "";
+    var qBody = coreQs.length
+      ? qCoreHtml + qExtraHtml
+      : '<p class="pd-none pd-q-empty">문서에서 구체적 근거 문장을 찾지 못해 문서 기반 핵심 질문은 생성하지 않았습니다.</p>';
 
     var linkBlock = "";
     if (doc.link && doc.link.ok) {
@@ -2346,66 +2512,85 @@
     }
 
     return '<div class="result-card pd-result-card">' +
-      '<div class="result-head">' +
-        '<div class="result-score">' +
-          '<div class="score-ring ' + ringClass + '">' +
-            '<svg viewBox="0 0 160 160" role="img" aria-label="진단 점수 ' + total + '점">' +
-              '<circle cx="80" cy="80" r="68" fill="none" stroke="#eaf0ec" stroke-width="12"/>' +
-              '<circle class="ring-fg" cx="80" cy="80" r="68" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 80 80)"/>' +
-            "</svg>" +
-            '<div class="score-value"><strong>' + total + "</strong><span>/ 100</span></div>" +
-          "</div>" +
-          '<span class="result-badge">' + esc(grade.band) + "</span>" +
-        "</div>" +
-        '<div class="result-summary">' +
-          '<p class="eyebrow">현직자 관점 즉시 진단 · 글자로 확인 가능한 범위</p>' +
-          "<h2>지금 문서는 현직자 기준 <em>" + total + "점</em> 수준입니다</h2>" +
-          '<p class="pf-grade">' + esc(grade.label) + "</p>" +
-          '<p class="result-desc">' + esc(verdictOf(doc)) + "</p>" +
-          '<ul class="result-bars">' + bars + "</ul>" +
-        "</div>" +
-      "</div>" +
 
-      '<div class="pd-meta">' +
-        '<span>본문 ' + doc.text.replace(/\s/g, "").length.toLocaleString() + "자</span>" +
-        '<span>' + (doc.pages > 1 ? doc.pages + "페이지" : "1개 문서") + " · " + st.blocks + "구간</span>" +
-        '<span>문장 ' + st.sentences + "개 · 수치 문장 " + Math.round(st.numRatio * 100) + "%</span>" +
-        '<span>진단 기준: ' + esc(infoLine) + "</span>" +
-        '<button type="button" class="pd-copy" data-pd-copy>결과 요약 복사</button>' +
-      "</div>" +
+      /* 1. 문서 기준 한 줄 판단 (점수 아님) */
+      '<div class="pd-block pd-verdict is-' + qv.tone + '">' +
+        '<p class="eyebrow">현직자 관점의 진단 기준을 적용한 자동 평가 · 글자로 확인 가능한 범위</p>' +
+        '<p class="pd-verdict-tag">' + esc(qv.tag) + '</p>' +
+        '<h2 class="pd-verdict-line">' + esc(qv.line) + '</h2>' +
+        '<p class="pd-verdict-note">실제 서류 평가나 채용 결과를 예측하는 것이 아니라, 문서에 적힌 글자를 진단 기준에 비추어 자동으로 정리한 판단입니다. 점수와 세부 평가는 아래 ‘상세 점수’에 있습니다.</p>' +
+      '</div>' +
 
-      '<div class="pd-block pd-incumbent">' +
-        '<h3 class="pd-h3">현직자 1차 훑기 <span class="pd-h3-sub">서류 평가자·실무 면접관이 처음 1~2분에 확인하는 8가지</span></h3>' +
-        '<p class="pd-block-desc">점수보다 먼저, 현직 데이터 분석가와 채용 담당자가 이 문서를 훑을 때 어디에서 확인하고 어디에 신뢰를 얻는지 정리했습니다. 통과·보완 필요·누락과 근거 문장을 함께 보고, 문서에 없는 내용은 ‘확인할 수 없음’으로 표시했습니다.</p>' +
-        '<ul class="pd-checks">' + checksHtml + "</ul>" +
-        '<div class="pd-plus-grid">' +
-          '<div class="pd-plus-box is-plus"><h4>현직자가 가점한 지점</h4><ul class="pd-plus-list">' + posHtml + "</ul></div>" +
-          '<div class="pd-plus-box is-minus"><h4>현직자 눈에 띄는 보완 포인트</h4><ul class="pd-minus-list">' + deductHtml + "</ul></div>" +
-        "</div>" +
-      "</div>" +
-
+      /* 2. 오늘 먼저 고칠 1개와 우선 수정 Top 3 */
       '<div class="pd-block pd-top3">' +
-        '<h3 class="pd-h3">제출 전 수정 Top 3 <span class="pd-h3-sub">우선순위 3개만</span></h3>' +
-        '<p class="pd-block-desc">문서 전체에서 먼저 손댈 3곳만 골랐습니다. [ ] 안은 지원자 데이터로 채우는 자리입니다. 나머지 세부 지적은 아래 장표 제목 진단과 페이지·구간별 근거 리포트에서 확인하세요.</p>' +
-        '<div class="pd-tops">' + top3Html + "</div>" +
+        '<h3 class="pd-h3">오늘 먼저 고칠 1개 <span class="pd-h3-sub">가장 먼저 손볼 한 가지</span></h3>' +
+        top1Html +
+        '<h3 class="pd-h3 pd-top3-h">우선 수정 Top 3 <span class="pd-h3-sub">근거가 확인된 항목만 최대 3개</span></h3>' +
+        '<p class="pd-block-desc">문서에서 확인된 지적과 빠진 항목 중 우선순위가 높은 것만 골랐습니다. 근거가 있는 항목만 담기 때문에 3개보다 적을 수 있습니다. [ ] 안은 지원자 데이터로 채우는 자리입니다. 나머지 세부 지적은 아래 ‘문서 전체 지적 더 보기’와 장표·페이지별 리포트에서 확인하세요.</p>' +
+        '<div class="pd-tops">' + top3Html + '</div>' +
         docMore +
-      "</div>" +
+      '</div>' +
+
+      /* 3. 기준별 근거 + 장표별·페이지별 리포트 */
+      '<div class="pd-block pd-incumbent">' +
+        '<h3 class="pd-h3">기준별 근거 <span class="pd-h3-sub">1차 훑기 9가지 · 본인 기여 포함</span></h3>' +
+        '<p class="pd-block-desc">점수보다 먼저, 현직자 관점의 진단 기준을 적용한 자동 평가가 문서에서 확인한 근거입니다. ① 문제→KPI ② 비교 기준 ③ 사실·추론 ④ 실행안 5요소(대상·시점·실행·확인 지표·채널) ⑤ 비즈니스 임팩트(실측 성과·기대 효과·검증 계획) ⑥ 한계·검증 ⑦ 본인 기여(팀 성과와 내가 판단·수행한 범위) ⑧ 직무 적합성(지원 정보 미입력 시 평가 보류) ⑨ 앞부분 구성·장표 제목 순으로 정리했습니다. 통과·보완 필요·누락과 근거 문장을 함께 보고, 문서에 없는 내용은 ‘확인할 수 없음’으로 표시했습니다.</p>' +
+        '<ul class="pd-checks">' + checksHtml + '</ul>' +
+        '<div class="pd-plus-grid">' +
+          '<div class="pd-plus-box is-plus"><h4>기준별 가점 신호</h4><ul class="pd-plus-list">' + posHtml + '</ul></div>' +
+          '<div class="pd-plus-box is-minus"><h4>우선 보완 신호</h4><ul class="pd-minus-list">' + deductHtml + '</ul></div>' +
+        '</div>' +
+      '</div>' +
 
       taBlock +
-
       scopeBlock +
 
-      '<div class="pd-block">' +
-        '<h3 class="pd-h3">페이지·구간별 근거 리포트</h3>' +
-        '<p class="pd-block-desc">어느 구간의 어느 문장이 왜 약한지, 현직자 눈에는 어떻게 읽히는지와 고친 예시입니다. 인용된 문장을 그대로 찾아 고치면 됩니다. 문장 근거가 없는 항목은 확인할 수 없음으로 표시했습니다.</p>' +
+      '<div class="pd-block pd-pages-block">' +
+        '<h3 class="pd-h3">장표·페이지별 근거 리포트</h3>' +
+        '<p class="pd-block-desc">어느 구간의 어느 문장이 왜 약한지, 진단 기준에서는 어떻게 읽히는지와 고친 예시입니다. 인용된 문장을 그대로 찾아 고치면 됩니다. 문장 근거가 없는 항목은 확인할 수 없음으로 표시했습니다.</p>' +
         '<div class="pd-pages">' + pageCards + (doc.blocks.length > shownBlocks.length ? '<p class="pd-note">문서가 길어 앞 ' + shownBlocks.length + '개 구간까지만 표시했습니다. 나머지는 같은 기준으로 직접 확인해 보세요.</p>' : "") + "</div>" +
         rwMore +
       "</div>" +
 
-      '<div class="pd-block">' +
-        '<h3 class="pd-h3">이 문서로 나올 면접 압박 질문 ' + doc.questions.length + "개 <span class=\"pd-h3-sub\">질문당 핵심 꼬리질문 1개</span></h3>" +
-        '<p class="pd-block-desc">문서에 적힌 수치·지표·기법과 이 문서의 구체적 허점을 파고드는 현직 면접관 스타일 질문입니다. 답변 포인트와 핵심 꼬리질문 1개씩만 붙여 부담을 줄였습니다.</p>' +
-        '<div class="pd-qs">' + qCards + "</div>" +
+      /* 4. 상세 점수 */
+      '<div class="pd-block pd-score-detail">' +
+        '<h3 class="pd-h3">상세 점수 <span class="pd-h3-sub">10개 기준 · 글자로 확인 가능한 범위</span></h3>' +
+        (infoProvided
+          ? '<p class="pd-block-desc">진단 기준마다 충족 비율과 지적을 반영한 참고 점수입니다. 실제 서류 평가나 채용 결과가 아닙니다.</p>'
+          : '<p class="pd-block-desc">지원 직무·산업을 입력하지 않아 ‘1. 지원 직무·산업과의 연관성’은 평가 보류로 두고, 나머지 9개 기준을 100점으로 환산했습니다. ‘지원 정보 넣기’에 희망 직무·산업을 입력하고 다시 진단하면 1번 기준까지 정상 평가합니다.</p>') +
+        '<div class="result-head">' +
+          '<div class="result-score">' +
+            '<div class="score-ring ' + ringClass + '">' +
+              '<svg viewBox="0 0 160 160" role="img" aria-label="진단 점수 ' + total + '점">' +
+                '<circle cx="80" cy="80" r="68" fill="none" stroke="#eaf0ec" stroke-width="12"/>' +
+                '<circle class="ring-fg" cx="80" cy="80" r="68" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 80 80)"/>' +
+              "</svg>" +
+              '<div class="score-value"><strong>' + total + "</strong><span>/ 100</span></div>" +
+            "</div>" +
+            '<span class="result-badge">' + esc(grade.band) + "</span>" +
+          "</div>" +
+          '<div class="result-summary">' +
+            '<p class="eyebrow">상세 점수 · 진단 기준 적용 결과</p>' +
+            "<h2>지금 문서는 진단 기준 <em>" + total + "점</em> 수준입니다</h2>" +
+            '<p class="pf-grade">' + esc(grade.label) + "</p>" +
+            '<p class="result-desc">' + esc(verdictOf(doc)) + "</p>" +
+            '<ul class="result-bars">' + bars + "</ul>" +
+          "</div>" +
+        "</div>" +
+        '<div class="pd-meta">' +
+          '<span>본문 ' + doc.text.replace(/\s/g, "").length.toLocaleString() + "자</span>" +
+          '<span>' + (doc.pages > 1 ? doc.pages + "페이지" : "1개 문서") + " · " + st.blocks + "구간</span>" +
+          '<span>문장 ' + st.sentences + "개 · 수치 문장 " + Math.round(st.numRatio * 100) + "%</span>" +
+          '<span>진단 기준: ' + esc(infoLine) + "</span>" +
+          '<button type="button" class="pd-copy" data-pd-copy>결과 요약 복사</button>' +
+        "</div>" +
+      "</div>" +
+
+      /* 5. 면접 질문 */
+      '<div class="pd-block pd-questions-block">' +
+        '<h3 class="pd-h3">면접 질문 <span class="pd-h3-sub">문서 근거가 있는 핵심 질문 ' + coreQs.length + '개 · 질문당 꼬리질문 0~1개</span></h3>' +
+        '<p class="pd-block-desc">문서에 실제로 적힌 문장을 근거로 만든 질문만 담았습니다. 근거가 없는 질문은 개수를 채우려고 만들지 않습니다. 기본 화면에는 핵심 질문을 최대 3개, 나머지는 ‘추가 연습 질문 펼쳐 보기’에 접어 두었습니다.</p>' +
+        qBody +
       "</div>" +
 
       linkBlock +
@@ -2429,31 +2614,85 @@
     var items = link && link.ok ? link.items : [];
     var tips = link && link.ok ? link.tips : [];
     var role = (doc.info && doc.info.roleLabel) || "지원 직무";
-    var qs = [
-      { text: "이 링크를 처음 연 사람이 30초 안에 무엇을 알 수 있습니까?", intent: "첫 화면의 정보 구조를 스스로 점검하게 합니다.", points: ["첫 화면에 결론 3줄이 있는지", "프로젝트 수와 지원 직무 연결", "읽는 데 걸리는 시간(3~5분)"], followups: ["첫 화면에서 가장 먼저 보이는 숫자는 무엇입니까?", "프로젝트가 3개라면 어느 것을 먼저 보여주시겠습니까?", "채용 담당자가 30초 뒤 기억할 한 문장은 무엇입니까?"], evidence: "" },
-      { text: "링크를 연 채용 담당자가 “이 사람이 " + role + " 일을 바로 할 수 있나?”를 어디서 확인합니까?", intent: "직무 연결 문장의 위치를 확인합니다.", points: ["첫 장의 직무 연결 문장", "사용 데이터와 지표", "실행 제안의 구체성"], followups: ["지원 직무에서 반복되는 업무가 첫 장에 보입니까?", "이 프로젝트가 아니라 다른 프로젝트를 먼저 보여줘야 한다면 왜입니까?", "실무에서 그대로 쓸 수 있는 부분은 어디입니까?"], evidence: "" },
-      { text: "이 링크에서 가장 약한 장표는 무엇이고, 왜 약합니까?", intent: "자기 문서를 비판적으로 읽는지 봅니다.", points: ["지적할 장표 1개와 이유", "어떤 기준을 못 채웠는지", "어떻게 바꿀지"], followups: ["그 장표의 제목을 결론 문장으로 바꾸면 무엇입니까?", "그 장표를 빼면 어떤 논리가 끊깁니까?", "그 장표를 5분 안에 고친다면 어디부터 손대시겠습니까?"], evidence: "" },
-      { text: "링크가 열리지 않으면 무엇을 대신 보내시겠습니까?", intent: "제출 환경을 점검합니다.", points: ["PDF 사본 준비", "권한 없는 사람도 열리는지 확인", "모바일 화면 확인"], followups: ["PDF로 내렸을 때 표나 차트가 깨지지 않았습니까?", "모바일 화면에서 첫 장 요약이 한눈에 들어옵니까?", "권한 요청 화면이 뜨면 무엇을 먼저 고치시겠습니까?"], evidence: "" }
-    ];
+    var LINK_Q = {
+      "https 주소": {
+        text: "주소가 https가 아닙니다. http 주소를 그대로 제출하면 어떤 문제가 생길 수 있고, 어떻게 바꾸시겠습니까?",
+        intent: "링크 점검에서 http 주소가 확인됐습니다. 제출 환경을 점검하게 합니다.",
+        points: ["브라우저 경고가 뜰 때 지원자가 받는 인상", "https로 옮길 때 확인할 것", "제출 전 시크릿 창에서 확인하는 방법"],
+        followups: ["https로 바꿀 수 없다면 어떤 대안을 함께 보내시겠습니까?"]
+      },
+      "주소 길이·깊이": {
+        text: "주소가 깊습니다. 처음 연 사람이 첫 화면을 바로 알 수 있게 하려면 어떤 주소를 보내야 합니까?",
+        intent: "링크 점검에서 주소가 깊다는 결과가 확인됐습니다. 첫 화면 전달을 점검합니다.",
+        points: ["첫 페이지 주소를 따로 만들기", "짧은 공유 주소 사용", "시크릿 창에서 첫 화면 확인"],
+        followups: ["첫 화면에서 세 줄 안에 보여야 하는 내용은 무엇입니까?"]
+      },
+      "추적 파라미터": {
+        text: "주소에 추적 파라미터가 남아 있습니다. 지우면 무엇이 달라지고, 원래 파라미터는 어디에 적어 두면 좋습니까?",
+        intent: "링크 점검에서 추적 파라미터가 확인됐습니다. 제출용 주소 정리를 점검합니다.",
+        points: ["제출용 주소에서 파라미터 지우기", "통계용 파라미터는 따로 기록", "복사했을 때 주소 길이"],
+        followups: ["지원용 링크와 통계용 링크를 어떻게 나눠 관리하시겠습니까?"]
+      },
+      "단축 주소": {
+        text: "단축 주소는 어디로 연결되는지 보이지 않습니다. 원래 주소로 바꾸면 어떤 점이 좋아집니까?",
+        intent: "링크 점검에서 단축 주소가 확인됐습니다. 링크 신뢰도를 점검합니다.",
+        points: ["원래 주소 표시", "연결 대상 확인", "문서·PDF에는 짧은 안내와 함께"],
+        followups: ["단축 주소를 꼭 써야 한다면 옆에 어떤 안내를 붙이시겠습니까?"]
+      },
+      "개인정보 의심": {
+        text: "주소에 전화번호로 보이는 숫자가 있습니다. 지원용 링크에서 연락처를 어떻게 처리하시겠습니까?",
+        intent: "링크 점검에서 개인정보로 보이는 숫자가 확인됐습니다. 지원용 주소에서 개인정보를 덜어내게 합니다.",
+        points: ["주소에서 연락처 제거", "연락처는 지원서 본문에만 기재", "공개 링크에 남은 개인정보 점검"],
+        followups: ["같은 링크에 다른 개인정보가 더 있는지 어떻게 확인하시겠습니까?"]
+      }
+    };
+    var warnItems = items.filter(function (it) { return !it.ok; });
+    var lqs = [];
+    warnItems.forEach(function (it) {
+      var tpl = LINK_Q[it.label] || {
+        text: "링크 점검에서 ‘" + it.label + "’ 항목이 주의로 나왔습니다. 이 항목을 지금 고치면 지원자에게 어떤 점이 달라집니까?",
+        intent: "링크 점검에서 확인된 구체적 근거를 바탕으로 제출 환경을 점검합니다.",
+        points: ["점검 결과가 나온 이유", "고쳤을 때 달라지는 점", "제출 전 최종 확인 방법"],
+        followups: ["언제, 어떤 방법으로 다시 확인하겠습니까?"]
+      };
+      lqs.push({
+        text: tpl.text, intent: tpl.intent, points: tpl.points, followups: (tpl.followups || []).slice(0, 1),
+        evidence: it.label + " · " + it.note, kind: "링크 점검"
+      });
+    });
+    var coreQs = lqs.slice(0, 3);
+    var extraQs = lqs.slice(3);
+    function lqCard(q, i) {
+      return '<article class="pd-q"><div class="pd-q-head"><p class="pd-q-no">핵심 질문 ' + (i + 1) + '</p><span class="pd-q-kind">링크 점검</span></div><h4>' + esc(q.text) + "</h4>" +
+        '<p class="pd-q-intent"><b>면접 검토 기준의 출제 의도</b>' + esc(q.intent) + "</p>" +
+        '<ul class="pd-q-points">' + q.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+        '<p class="pd-q-ev"><b>점검 근거</b>“' + esc(q.evidence) + "”</p>" +
+        (q.followups.length ? '<div class="pd-q-follow"><b>꼬리질문</b><ul>' + q.followups.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>" : "") +
+        "</article>";
+    }
+    var qCoreHtml = coreQs.length ? '<div class="pd-qs">' + coreQs.map(function (q, i) { return lqCard(q, i); }).join("") + "</div>" : "";
+    var qExtraHtml = extraQs.length
+      ? '<details class="pd-more pd-q-more"><summary>추가 연습 질문 펼쳐 보기 (' + extraQs.length + '개)</summary><div class="pd-qs">' + extraQs.map(function (q, i) { return lqCard(q, i + coreQs.length); }).join("") + "</div></details>"
+      : "";
+    var qHtml = coreQs.length
+      ? qCoreHtml + qExtraHtml
+      : '<p class="pd-none pd-q-empty">문서에서 구체적 근거 문장을 찾지 못해 문서 기반 핵심 질문은 생성하지 않았습니다.</p>';
+
     var list = items.map(function (it) {
       return '<li class="' + (it.ok ? "is-ok" : "is-warn") + '"><b>' + (it.ok ? "확인" : "주의") + "</b>" + esc(it.label) + " · " + esc(it.note) + "</li>";
-    }).join("");
-    var qhtml = qs.map(function (q, i) {
-      return '<article class="pd-q"><div class="pd-q-head"><p class="pd-q-no">압박 질문 ' + (i + 1) + '</p><span class="pd-q-kind">링크 점검</span></div><h4>' + esc(q.text) + "</h4>" +
-        '<p class="pd-q-intent"><b>현직 면접관의 출제 의도</b>' + esc(q.intent) + "</p>" +
-        '<ul class="pd-q-points">' + q.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
-        '<div class="pd-q-follow"><b>핵심 꼬리질문</b><ul>' + q.followups.slice(0, 1).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div></article>";
     }).join("");
 
     return '<div class="result-card pd-result-card">' +
       '<div class="pd-linkhead">' +
-        '<p class="eyebrow">링크 점검 결과</p>' +
+        '<p class="eyebrow">링크 점검 결과 · 현직자 관점의 진단 기준을 적용한 자동 평가</p>' +
         "<h2>링크로는 문서 안의 글을 읽을 수 없습니다</h2>" +
-        "<p>브라우저 보안 정책(CORS) 때문에 다른 사이트의 본문을 이 도구가 직접 가져올 수 없습니다. 대신 주소 구조·공개 설정·플랫폼별 함정을 점검했습니다. <b>본문을 붙여넣거나 PDF를 올리면</b> 점수·페이지별 지적·고친 문장·면접 질문까지 바로 나옵니다.</p>" +
+        "<p>브라우저 보안 정책(CORS) 때문에 다른 사이트의 본문을 이 도구가 직접 가져올 수 없습니다. 대신 주소 구조·공개 설정·플랫폼별 함정을 점검했습니다. <b>본문을 붙여넣거나 PDF를 올리면</b> 기준별 근거·고친 문장·면접 질문까지 바로 나옵니다.</p>" +
       "</div>" +
       '<div class="pd-block"><h3 class="pd-h3">링크 점검</h3><ul class="pd-link-list">' + (list || '<li>점검할 주소가 없습니다.</li>') + "</ul>" +
       tips.map(function (t) { return '<p class="pd-tip">' + esc(t) + "</p>"; }).join("") + "</div>" +
-      '<div class="pd-block"><h3 class="pd-h3">링크만 보고 지금 확인할 질문</h3><div class="pd-qs">' + qhtml + "</div></div>" +
+      '<div class="pd-block pd-questions-block"><h3 class="pd-h3">링크 점검에서 확인된 근거로 만든 질문 <span class="pd-h3-sub">주의 항목 기준 · 최대 3개 노출</span></h3>' +
+        '<p class="pd-block-desc">주의로 나온 점검 항목을 근거로 만든 질문만 담았습니다. 주의 항목이 없으면 질문을 지어내지 않습니다.</p>' +
+        qHtml + "</div>" +
       '<div class="pd-free"><p class="pd-free-tag">다음 한 단계</p><h3>본문을 붙여넣으면 문서 진단이 바로 나옵니다</h3>' +
         "<p>노션 페이지는 본문을 전체 선택해 복사하면 됩니다. PPT·PDF는 PDF로 내려 아래 ‘PDF 업로드’에 올리면 페이지별로 짚어 드립니다.</p>" +
         '<div class="pd-free-actions"><a class="btn btn-primary" href="#pd-top">본문 붙여넣으러 가기</a><a class="btn btn-ghost" href="#pf-comments">의견 남기기</a></div></div>' +
@@ -2483,6 +2722,26 @@
     return out.slice(0, n);
   }
 
+  /* 문서 상태 기반 한 줄 판단. 점수·채용 결과 예측 표현을 쓰지 않습니다. */
+  function quickVerdict(doc) {
+    var vp = (doc.viewpoints || []).filter(function (v) { return v.status !== "hold"; });
+    var fails = vp.filter(function (v) { return v.status === "fail"; }).length;
+    var partials = vp.filter(function (v) { return v.status === "partial"; }).length;
+    var top = (doc.top3 || [])[0];
+    var topLabel = top ? "‘" + top.label + "’" : "";
+    if (fails >= 4 || doc.total < 45) {
+      return { tag: "제출 전 수정 권장", tone: "fix",
+        line: "문서 기준으로 먼저 고칠 곳이 " + (fails + partials) + "곳 확인됩니다." + (topLabel ? " 오늘은 " + topLabel + "부터 손보세요." : "") };
+    }
+    if (fails >= 1 || partials >= 2) {
+      var part = fails && partials ? ("빠진 항목 " + fails + "곳과 보완할 항목 " + partials + "곳") : (fails ? ("빠진 항목 " + fails + "곳") : ("보완할 항목 " + partials + "곳"));
+      return { tag: "제출 전 보완 권장", tone: "revise",
+        line: "문서 기준으로 " + part + "이 확인됩니다." + (topLabel ? " 오늘은 " + topLabel + "부터 손보세요." : "") };
+    }
+    return { tag: "제출 준비 양호", tone: "good",
+      line: "문서 기준으로 핵심 항목이 대체로 갖춰져 있습니다." + (topLabel ? " 남은 보완은 " + topLabel + "입니다." : " 남은 일은 면접 질문으로 답을 점검하는 것입니다.") };
+  }
+
   function verdictOf(doc) {
     var vp = doc.viewpoints || [];
     var fail = null, partial = null, pass = [];
@@ -2493,9 +2752,9 @@
     });
     var pos = (doc.positives || [])[0];
     var first = fail || partial;
-    if (first && pos) return "현직자 눈에 먼저 걸리는 곳은 ‘" + first.short + "’이고, 가점할 지점은 ‘" + pos.label + "’입니다. 아래 1차 훑기와 페이지별 근거를 순서대로 확인하세요.";
-    if (first) return "현직자 눈에 먼저 걸리는 곳은 ‘" + first.short + "’입니다. 아래 1차 훑기에서 근거 문장과 고치는 법을 확인하세요.";
-    if (pos) return "현직자 1차 훑기 8가지를 모두 통과했습니다. 가장 강한 가점 지점은 ‘" + pos.label + "’입니다. 남은 일은 면접 꼬리질문에 문서 근거로 답하는 것입니다.";
+    if (first && pos) return "우선 보완 신호는 ‘" + first.short + "’이고, 기준별 가점 신호는 ‘" + pos.label + "’입니다. 아래 기준별 근거와 장표·페이지별 리포트를 순서대로 확인하세요.";
+    if (first) return "우선 보완 신호는 ‘" + first.short + "’입니다. 아래 기준별 근거에서 근거 문장과 고치는 법을 확인하세요.";
+    if (pos) return "1차 훑기 9가지를 모두 통과했습니다. 가장 강한 가점 신호는 ‘" + pos.label + "’입니다. 남은 일은 면접 질문에 문서 근거로 답하는 것입니다.";
     return "문장 단위로 큰 문제는 찾지 못했습니다. 남은 일은 제목을 결론으로 바꾸고 면접 질문에 답을 준비하는 것입니다.";
   }
 
@@ -2578,27 +2837,40 @@
 
   function summaryText(doc) {
     var lines = [];
-    lines.push("[뜰랩 · 현직자 관점 포트폴리오 즉시 진단]");
-    lines.push("점수: " + doc.total + "/100 (" + doc.grade.label + ")");
+    var qv = quickVerdict(doc);
+    var infoProvided = !!(doc.signals && doc.signals.infoProvided);
+    lines.push("[뜰랩 · 데이터 분석 포트폴리오 즉시 진단]");
+    lines.push("문서 기준 한 줄 판단: " + qv.tag + " - " + qv.line);
     lines.push("");
-    lines.push("■ 현직자 1차 훑기 8가지");
+    lines.push("■ 오늘 먼저 고칠 1개");
+    if ((doc.top3 || [])[0]) {
+      var t1 = doc.top3[0];
+      lines.push("1. " + t1.label + " : " + t1.fix);
+      lines.push("   예시: " + t1.after);
+    } else {
+      lines.push("먼저 고칠 지점이 두드러지지 않습니다.");
+    }
+    lines.push("");
+    lines.push("■ 우선 수정 Top " + (doc.top3 || []).length);
+    (doc.top3 || []).forEach(function (i, n) {
+      lines.push((n + 1) + ". " + i.label + " : " + i.fix);
+    });
+    lines.push("");
+    lines.push("■ 기준별 근거 (1차 훑기 9가지)");
     (doc.viewpoints || []).forEach(function (v, n) {
       lines.push((n + 1) + ". " + v.title + " : " + v.statusLabel);
     });
     lines.push("");
-    lines.push("■ 현직자가 가점한 지점");
+    lines.push("■ 기준별 가점 신호");
     (doc.positives || []).slice(0, 6).forEach(function (p, n) {
       lines.push((n + 1) + ". " + p.label + (p.evidence ? " : “" + short(p.evidence, 80) + "”" : ""));
     });
     lines.push("");
-    lines.push("■ 제출 전 수정 Top 3");
-    (doc.top3 || []).forEach(function (i, n) {
-      lines.push((n + 1) + ". " + i.label + " : " + i.fix);
-      lines.push("   예시: " + i.after);
+    lines.push("■ 상세 점수" + (infoProvided ? "" : " (지원 정보 미입력: 1번 기준 평가 보류, 나머지 9개 기준 100점 환산)"));
+    lines.push("점수: " + doc.total + "/100 (" + doc.grade.label + ")");
+    doc.scored.forEach(function (c) {
+      lines.push(c.no + ". " + c.name + " : " + (c.held ? "평가 보류 (지원 직무·산업 미입력)" : c.p + "/10"));
     });
-    lines.push("");
-    lines.push("■ 항목별 점수");
-    doc.scored.forEach(function (c) { lines.push(c.no + ". " + c.name + " : " + c.p + "/10"); });
     lines.push("");
     lines.push("■ 고친 문장 예시");
     doc.rewrites.slice(0, 3).forEach(function (i, n) {
@@ -2607,11 +2879,12 @@
       lines.push("   After : " + i.after);
     });
     lines.push("");
-    lines.push("■ 면접 압박 질문과 핵심 꼬리질문");
-    doc.questions.forEach(function (q, n) {
+    lines.push("■ 면접 질문 (문서 근거가 있는 핵심 질문)");
+    (doc.questions || []).slice(0, 3).forEach(function (q, n) {
       lines.push((n + 1) + ". " + q.text);
       (q.followups || []).forEach(function (f) { lines.push("   ↳ " + f); });
     });
+    if ((doc.questions || []).length > 3) lines.push("… 추가 연습 질문 " + (doc.questions.length - 3) + "개는 결과 화면에서 ‘추가 연습 질문 펼쳐 보기’에서 볼 수 있습니다.");
     lines.push("");
     lines.push("진단: https://ddlelab.com/portfolio.html");
     return lines.join("\n");
