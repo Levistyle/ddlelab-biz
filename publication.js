@@ -29,7 +29,8 @@
   "a45aa877-ec67-4c80-a855-35b582010ba4":"/reports/coupang-ssg-gmarket-kurly-market-analysis.html",
   "0fcdd99e-f377-4b11-9d4d-6ba994f82e72":"/reports/disaster-relief-consumption-analysis.html",
   "8922bf74-5cbf-4de6-856a-11beafbf281b":"/reports/baemin-review-perception-analysis.html",
-  "7668bb01-dfdf-4342-9f4b-b463aaae5b73":"/reports/mcmorning-bigdata-analysis.html"
+  "7668bb01-dfdf-4342-9f4b-b463aaae5b73":"/reports/mcmorning-bigdata-analysis.html",
+  "915d6309-8a36-4a4c-9870-bd118f4cc15b":"/reports/shopping-encyclopedia-trend-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -39,6 +40,7 @@
   if(/재난지원금/.test(title)&&/소비\s*행태/.test(title))return "/reports/disaster-relief-consumption-analysis.html";
   if(/배달의\s*민족|배달의민족/.test(title)&&/인식\s*변화/.test(title))return "/reports/baemin-review-perception-analysis.html";
   if(/맥모닝/.test(title)&&/빅데이터|분석/.test(title))return "/reports/mcmorning-bigdata-analysis.html";
+  if(/쇼핑백과/.test(title)&&/2021|코로나|온라인쇼핑/.test(title))return "/reports/shopping-encyclopedia-trend-analysis.html";
   return "";
  }
  function detailHref(item){
