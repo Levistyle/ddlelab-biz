@@ -2271,6 +2271,35 @@
   /* =========================================================
      결과 화면
      ========================================================= */
+  /* 진단 결과 화면에서 질문 서비스로 이어지는 연결 블록
+     최종 노출안: ② 1회 이메일 피드백 대표 카드 먼저, ① 질문 20개 보조 카드 뒤,
+     ③은 카드 없이 '현업 실무 질문은 질문 서비스 페이지에서' 텍스트 링크만 */
+  function questionServiceBlock() {
+    return '<div class="pd-next" id="pd-question-services">' +
+      '<p class="pd-next-tag">진단 다음 단계 · 질문 서비스</p>' +
+      '<h3>진단 결과를 바탕으로 더 깊이 묻고 싶다면</h3>' +
+      '<p>무료 진단은 여기까지입니다. 진단 결과와 포트폴리오를 사람이 직접 읽고 정리해 드리는 질문 서비스를 오픈특가로 운영하고 있습니다.</p>' +
+      '<div class="pd-next-cards">' +
+        '<a class="pd-next-card is-main" href="/questions.html#product-feedback">' +
+          '<span class="pd-next-badge">대표</span>' +
+          '<b>포트폴리오 + 진단 결과 첨부 1회 이메일 피드백</b>' +
+          '<span class="pd-next-price">19,800원</span>' +
+          '<span class="pd-next-desc">오늘 먼저 고칠 1개, 우선 수정 Top 3, 고친 문장 예시, 1주 실행 순서를 한 번의 이메일로</span>' +
+        '</a>' +
+        '<a class="pd-next-card" href="/questions.html#product-questions">' +
+          '<b>포트폴리오 기반 면접 질문 20개 + 답변 가이드</b>' +
+          '<span class="pd-next-price">9,900원</span>' +
+          '<span class="pd-next-desc">문서의 문장과 수치를 근거로 질문 20개와 질문별 답변 가이드</span>' +
+        '</a>' +
+      '</div>' +
+      '<p class="pd-next-more"><a href="/questions.html">현업 실무 질문은 질문 서비스 페이지에서 <span aria-hidden="true">→</span></a></p>' +
+      '<div class="pd-next-actions">' +
+        '<a class="btn btn-primary" href="/questions.html#apply">질문 서비스 신청 접수</a>' +
+      '</div>' +
+      '<p class="pd-next-note">오픈특가 가격입니다. 신청 접수로 가능 여부·범위·납기 날짜를 확인해 드리고, 확정되면 결제 링크를 안내드립니다. 결제 확인 후 영업일 2일 내 이메일로 전달합니다. 무료 진단은 전 기능 무료이며, 질문 서비스는 진단과 별개의 선택 상품입니다.</p>' +
+    '</div>';
+  }
+
   function renderResult(doc, body) {
     if (!doc.hasText) return renderLinkOnly(doc);
     if (!doc.blocks.length) {
@@ -2600,12 +2629,14 @@
       '<div class="pd-free">' +
         '<p class="pd-free-tag">전부 무료</p>' +
         "<h3>점수부터 면접 질문까지, 잠금 없이 다 열어 두었습니다</h3>" +
-        "<p>이 진단은 유입과 반응을 먼저 모으는 단계라 유료 상품이 없습니다. 대신 <b>써 보신 소감(좋은 점, 아쉬운 점, 더 있었으면 하는 기능)</b>을 아래 댓글로 남겨 주세요. 실제 의견을 반영해 개선하고 있습니다.</p>" +
+        "<p>이 진단은 전 기능 무료이고 잠금이 없습니다. 대신 <b>써 보신 소감(좋은 점, 아쉬운 점, 더 있었으면 하는 기능)</b>을 아래 댓글로 남겨 주세요. 실제 의견을 반영해 개선하고 있습니다.</p>" +
         '<div class="pd-free-actions">' +
           '<a class="btn btn-primary" href="#pf-comments">댓글로 소감 남기기</a>' +
           '<a class="btn btn-ghost" href="#pd-top">다른 문서로 다시 진단</a>' +
         "</div>" +
       "</div>" +
+
+      questionServiceBlock() +
     "</div>";
   }
 
@@ -2696,6 +2727,8 @@
       '<div class="pd-free"><p class="pd-free-tag">다음 한 단계</p><h3>본문을 붙여넣으면 문서 진단이 바로 나옵니다</h3>' +
         "<p>노션 페이지는 본문을 전체 선택해 복사하면 됩니다. PPT·PDF는 PDF로 내려 아래 ‘PDF 업로드’에 올리면 페이지별로 짚어 드립니다.</p>" +
         '<div class="pd-free-actions"><a class="btn btn-primary" href="#pd-top">본문 붙여넣으러 가기</a><a class="btn btn-ghost" href="#pf-comments">의견 남기기</a></div></div>' +
+
+      questionServiceBlock() +
       "</div>";
   }
 
