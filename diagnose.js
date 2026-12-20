@@ -2294,7 +2294,7 @@
     /* 상세 점수 막대 (지원 정보 미입력 시 1번 기준은 평가 보류) */
     var bars = doc.scored.map(function (c) {
       if (c.held) {
-        return '<li class="is-hold"><div class="result-bar-head"><span>' + c.no + ". " + esc(c.name) + ' <em class="pf-status is-hold">평가 보류 (지원 직무·산업 미입력)</em></span><em>— / 10</em></div>' +
+        return '<li class="is-hold"><div class="result-bar-head"><span>' + c.no + ". " + esc(c.name) + ' <em class="pf-status is-hold">평가 보류 (지원 직무·산업 미입력)</em></span><em>제외 / 10</em></div>' +
           '<div class="bar is-hold"><i style="width:0%"></i></div></li>';
       }
       var cls = c.p >= 8 ? "is-good" : c.p >= 6 ? "is-mid" : "is-low";
