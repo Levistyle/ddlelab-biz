@@ -1,0 +1,158 @@
+/* Shared layout for the public landing and menu pages. */
+.public-site {
+  --page-width: 1060px;
+  --page-gutter: 24px;
+  --page-space: clamp(38px, 6vw, 68px);
+  --page-card-radius: 16px;
+  --page-card-gap: 18px;
+  --page-paper: #fff;
+  --page-tint: #f6f8f6;
+  --page-line: #dbe5de;
+  --page-ink: #142822;
+  --page-muted: #42574d;
+  --page-link: #14684a;
+}
+
+.public-site .site-header .header-inner,
+.public-site .site-footer .wrap,
+.public-site main > section > :is(.wrap, .da-wrap, .dl-wrap, .sol-wrap):not(.wrap-narrow),
+.public-site .store-notice-inner {
+  width: min(var(--page-width), 100% - 2 * var(--page-gutter));
+}
+.public-site .site-header .header-inner {
+  width: min(1160px, 100% - 2 * var(--page-gutter));
+}
+.public-site main > :is(.da-section, .sol-section, .store-section, .mag-list-section, .dl-request, .da-end, .mag-subscribe, .sol-cta, .store-cta) {
+  padding-block: var(--page-space);
+}
+.public-site main > :is(.da-section, .sol-section, .store-section, .mag-list-section) {
+  background: var(--page-paper);
+}
+.public-site main > :is(.da-section:nth-of-type(even), .catalog-section, .sol-store, .store-section-tint, .mag-list-section) {
+  background: var(--page-tint);
+}
+.public-site main > :is(.publication-panel, .publication-detail) { scroll-margin-block-start: 96px; }
+.public-site main :is(section, h2, article)[id] { scroll-margin-block-start: 96px; }
+
+.public-site :is(.da-section, .sol-sec-head, .store-head, .mag-list-head, .mag-tagcloud-head, .dl-request-copy) h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+.public-site :is(.da-section, .dl-request-copy) h2 { margin-bottom: 18px; }
+.public-site .mag-tagcloud-head h2 { font-size: clamp(20px, 2.2vw, 24px); }
+.public-site .mag-list-head { flex-wrap: wrap; }
+.public-site .da-section p,
+.public-site :is(.da-card, .mag-card) p { color: var(--page-muted); }
+
+.public-site :is(.da-grid, .da-values, .mag-grid, .store-grid, .sol-tools, .sol-subgrid, .sol-guide-grid) {
+  gap: var(--page-card-gap);
+}
+.public-site :is(.da-card, .mag-card, .sol-card, .sol-tool, .sol-guide, .store-card, .dl-request-form) {
+  min-width: 0;
+  border-radius: var(--page-card-radius);
+  border-color: var(--page-line);
+}
+.public-site :is(.da-card, .mag-card, .sol-card, .sol-tool, .sol-guide, .store-card) h3 {
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.45;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.public-site :is(.da-card, .mag-card) { padding: clamp(18px, 2.4vw, 24px); }
+.public-site .da-card .btn-primary { color: #fff; }
+.public-site :is(.da-card .btn, .store-card .btn, .sol-btn, .sol-jump) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.public-site .sol-tool .sol-more::after { border-radius: var(--page-card-radius); }
+.public-site .sol-btn-primary { background-color: var(--page-link); color: #fff; }
+.public-site .sol-btn-primary:hover { background-color: var(--accent-strong); }
+
+.public-site .site-header :is(.site-nav, .nav-mobile-panel) a[aria-current="page"] {
+  color: var(--page-link);
+  background: #e7f2ec;
+  font-weight: 800;
+}
+.public-site :is(a, button, summary, input, textarea, select):focus-visible {
+  outline: 3px solid #14684a;
+  outline-offset: 3px;
+}
+.public-site :is(.section-intro, .site-footer, .da-end, .mag-subscribe, .sol-cta, .store-cta) :is(a, button, summary, input, textarea, select):focus-visible {
+  outline-color: #d3ebbb;
+}
+.public-site .skip-link:focus-visible {
+  z-index: 10000;
+  background: var(--page-ink);
+  color: #fff;
+}
+.public-site .home-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+.public-site .home-section-heading h2 { margin: 0; }
+.public-site .home-section-heading a { color: var(--page-link); font-weight: 700; }
+.public-site .home-intro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.public-site .home-intro-actions .btn-outline { color: #f7f5ef; border-color: #a9c3b3; }
+.public-site .home-intro-actions .btn-outline:hover { background: rgba(255, 255, 255, .12); }
+.public-site .site-next { border-top: 1px solid var(--page-line); }
+.public-site .site-next-card { display: block; color: var(--page-ink); text-decoration: none; }
+.public-site .site-next-card:hover { border-color: var(--page-link); }
+.public-site .site-next-card:hover h3, .public-site .site-next-card:focus-visible h3 {
+  color: var(--page-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.public-site .site-next-card p { margin-bottom: 0; }
+
+.public-footer .footer-inner {
+  display: grid;
+  grid-template-columns: minmax(180px, .9fr) minmax(220px, 1.4fr) minmax(145px, .8fr);
+  gap: 24px 36px;
+}
+.public-footer a.footer-brand { text-decoration: none; }
+.public-footer .footer-name, .public-footer .footer-desc { display: block; }
+.public-footer .footer-nav h2, .public-footer .footer-related h2 {
+  color: #e6efe9;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.public-footer .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.public-footer .footer-nav:nth-child(3) .footer-links { grid-template-columns: minmax(0, 1fr); }
+.public-footer .footer-links a { color: #bbc9c1; display: block; padding: 6px 0; }
+.public-footer .footer-links a:hover, .public-footer .footer-links a[aria-current="page"] {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.public-footer .footer-related { grid-column: 1 / -1; }
+.public-footer .footer-related .footer-links { display: flex; flex-wrap: wrap; }
+.public-footer .footer-desc, .public-footer .footer-bottom { color: #bbc9c1; }
+
+@media (max-width: 800px) {
+  .public-site { --page-gutter: 18px; }
+  .public-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-footer .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .public-site .site-header .header-cta { display: none; }
+  .public-site .site-header .ddle-account { margin-left: auto; }
+  .public-site :is(.nav-toggle, .ddle-account, .nav-mobile-panel a) { min-height: 44px; }
+  .public-site .nav-mobile-panel a { display: flex; align-items: center; }
+  .public-footer .footer-nav .footer-links { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site :is(.da-card, .mag-card, .sol-card, .sol-tool, .store-card, .sol-jump) { transition: none; }
+}
+
+/* Keep small text readable on the shared light surfaces. */
+.public-site :is(.brand-sub, .mag-list-head .mag-count, .sol-tool-no, .store-head .section-desc, .dl-request-copy .dl-req-note) {
+  color: var(--page-muted);
+}

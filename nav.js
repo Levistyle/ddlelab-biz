@@ -14,7 +14,9 @@
     if (panel.hasAttribute("open") && !panel.contains(e.target)) close();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") close();
+    if (e.key !== "Escape" || !panel.open) return;
+    if (panel.contains(document.activeElement)) panel.querySelector("summary")?.focus();
+    close();
   });
   window.addEventListener("hashchange", close);
 })();
@@ -56,7 +58,7 @@ document.querySelectorAll('header a[href="/magazine.html"], header a[href="magaz
   const css=document.createElement("link");
   css.rel="stylesheet";css.href="/content-edit.css?v=20261219a";document.head.append(css);
   const script=document.createElement("script");
-  script.src="/content-edit.js?v=20261219a";document.head.append(script);
+  script.src="/content-edit.js?v=20261221a";document.head.append(script);
 })();
 
 document.querySelectorAll(".site-header .header-inner").forEach(row=>{
@@ -66,8 +68,12 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
 });
 
 (function () {
-  const menu=[["/about.html","소개"],["/magazine.html","뜰랩매거진"],["/solutions.html","솔루션"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
+  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","솔루션"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
   const path=location.pathname;
+  const section=path.startsWith("/magazine/")||path==="/issues.html"?"/magazine.html"
+    :path.startsWith("/reports/case-")?"/data-library.html"
+    :path.startsWith("/reports/")?"/free-reports.html"
+    :path.startsWith("/guides/")?"/solutions.html":"";
   for(const row of document.querySelectorAll(".site-header .header-inner")){
     const desktop=row.querySelector(".site-nav");
     const mobile=row.querySelector(".nav-mobile-panel");
@@ -79,6 +85,7 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
         link.href=href;
         link.textContent=label;
         if(path===href)link.setAttribute("aria-current","page");
+        else if(section===href)link.setAttribute("aria-current","location");
         panel.append(link);
       }
     }
@@ -89,6 +96,7 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
 (function () {
   const boxes=document.querySelectorAll(".site-footer .footer-links");
   for(const box of boxes){
+    if(box.closest(".public-footer"))continue;
     if(box.querySelector('a[href="/store.html"]'))continue;
     const link=document.createElement("a");
     link.href="/store.html";

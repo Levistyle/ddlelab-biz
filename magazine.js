@@ -171,7 +171,6 @@
         btn.style.fontSize = size + "px";
         btn.setAttribute("data-tag", t.label);
         btn.setAttribute("aria-pressed", "false");
-        btn.setAttribute("aria-label", "#" + t.label + " 글 " + t.count + "편");
         btn.appendChild(document.createTextNode("#" + t.label));
         var cnt = document.createElement("span");
         cnt.className = "tagcloud-count";

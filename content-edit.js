@@ -134,7 +134,7 @@ if(issueId){
 const main=document.querySelector("main");
 if(!main)return;
 const titleNode=main.querySelector("h1");
-const blocks=about?main.querySelectorAll("h1,h2,h3,p,li"):heroPage?main.querySelectorAll(".mag-hero h1,.mag-hero .mag-lead,.mp-hero h1,.mp-hero > .wrap > p:not(.da-label),.page-hero h1,.page-hero .lead"):main.querySelectorAll(".page-hero h1,.page-hero .lead,#article h2,#article h3,#article h4,#article p,#article li,#article blockquote,#article th,#article td,#article figcaption");
+const blocks=about?main.querySelectorAll("h1,h2,h3,p,li"):heroPage?main.querySelectorAll(".section-intro h1,.section-intro .sol-hero-lead,.mag-hero h1,.mag-hero .mag-lead,.mp-hero h1,.mp-hero > .wrap > p:not(.da-label),.page-hero h1,.page-hero .lead"):main.querySelectorAll(".page-hero h1,.page-hero .lead,#article h2,#article h3,#article h4,#article p,#article li,#article blockquote,#article th,#article td,#article figcaption");
 const fields=[];
 const visited=new Set();
 for(const block of blocks){
