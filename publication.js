@@ -30,7 +30,8 @@
   "0fcdd99e-f377-4b11-9d4d-6ba994f82e72":"/reports/disaster-relief-consumption-analysis.html",
   "8922bf74-5cbf-4de6-856a-11beafbf281b":"/reports/baemin-review-perception-analysis.html",
   "7668bb01-dfdf-4342-9f4b-b463aaae5b73":"/reports/mcmorning-bigdata-analysis.html",
-  "915d6309-8a36-4a4c-9870-bd118f4cc15b":"/reports/shopping-encyclopedia-trend-analysis.html"
+  "915d6309-8a36-4a4c-9870-bd118f4cc15b":"/reports/shopping-encyclopedia-trend-analysis.html",
+  "58a3bdee-8650-4177-9c8b-1073c917e69a":"/reports/korea-credit-card-market-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -41,6 +42,7 @@
   if(/배달의\s*민족|배달의민족/.test(title)&&/인식\s*변화/.test(title))return "/reports/baemin-review-perception-analysis.html";
   if(/맥모닝/.test(title)&&/빅데이터|분석/.test(title))return "/reports/mcmorning-bigdata-analysis.html";
   if(/쇼핑백과/.test(title)&&/2021|코로나|온라인쇼핑/.test(title))return "/reports/shopping-encyclopedia-trend-analysis.html";
+  if(/신용카드/.test(title)&&/시장\s*현황|카드사|이용금액/.test(title))return "/reports/korea-credit-card-market-analysis.html";
   return "";
  }
  function detailHref(item){
