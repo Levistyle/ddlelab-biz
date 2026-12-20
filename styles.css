@@ -5877,8 +5877,10 @@ select.sub-input { color-scheme: dark; }
   .store-card h3 { font-size: 18px; }
 }
 
-/* 뜰랩스토어 · 전자책 2종 오픈 특가 (2026-12-19) */
+/* 뜰랩스토어 · 전자책 3종 오픈 특가 (2026-12-20) */
 .store-grid.store-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.store-grid.store-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.store-grid.store-grid-3 .store-card { padding: 24px 20px 20px; }
 .store-was { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .store-was s { text-decoration: line-through; text-decoration-color: #b4532e; text-decoration-thickness: 1.5px; }
 .store-price-badge { background: #b4532e; color: #fff; }
@@ -5899,6 +5901,7 @@ select.sub-input { color-scheme: dark; }
 .store-mini-banner .store-alt-link { white-space: nowrap; }
 @media (max-width: 1080px) {
   .store-grid.store-grid-2 { grid-template-columns: 1fr; max-width: 720px; }
+  .store-grid.store-grid-3 { grid-template-columns: 1fr; max-width: 720px; }
 }
 @media (max-width: 520px) {
   .store-was { flex-basis: 100%; }
