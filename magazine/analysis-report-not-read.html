@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 분석 보고서, 왜 읽히지 않을까? | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="데이터 분석 보고서가 읽히지 않는 이유를 분석 기법에서 시작한 이야기 순서, 목적과 질문의 흐름, 클러스터링·회귀분석을 이유와 함께 소개하는 법, 통계적 결과와 업무 해석 사이의 거리를 좁히는 법으로 짚었습니다. 셀프 체크리스트와 복붙 프롬프트 3종, FAQ를 담았습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/analysis-report-not-read.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261219a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 데이터 분석 보고서, 왜 읽히지 않을까? 기법보다 질문이 먼저다">
+  <meta property="og:description" content="분석 기법에서 시작한 이야기 순서, 목적과 질문의 흐름, 클러스터링·회귀분석을 이유와 함께 소개하는 법, 통계적 결과와 업무 해석 사이의 거리를 좁히는 법. 셀프 체크리스트와 복붙 프롬프트 3종.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/analysis-report-not-read.html">
+  <meta property="og:image" content="https://ddlelab.com/images/analysis-report-not-read-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[데이터 분석 멘토링] 데이터 분석 보고서, 왜 읽히지 않을까? 기법보다 질문이 먼저다 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta property="article:section" content="실무 · 보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 데이터 분석 보고서, 왜 읽히지 않을까? 기법보다 질문이 먼저다">
+  <meta name="twitter:description" content="분석 기법에서 시작한 이야기 순서, 목적과 질문의 흐름, 클러스터링·회귀분석을 이유와 함께 소개하는 법, 통계적 결과와 업무 해석 사이의 거리를 좁히는 법. 셀프 체크리스트와 복붙 프롬프트 3종.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/analysis-report-not-read-og.png">
+  <meta name="twitter:image:alt" content="[데이터 분석 멘토링] 데이터 분석 보고서, 왜 읽히지 않을까? 기법보다 질문이 먼저다 | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/analysis-report-not-read.html#article",
+      "headline": "[데이터 분석 멘토링] 데이터 분석 보고서, 왜 읽히지 않을까? 기법보다 질문이 먼저다",
+      "description": "데이터 분석 보고서가 읽히지 않는 이유를 분석 기법에서 시작한 이야기 순서, 목적과 질문의 흐름, 클러스터링·회귀분석을 이유와 함께 소개하는 법, 통계적 결과와 업무 해석 사이의 거리를 좁히는 법으로 짚었습니다. 셀프 체크리스트와 복붙 프롬프트 3종, FAQ를 담았습니다.",
+      "datePublished": "2026-12-20T11:00:00+09:00",
+      "dateModified": "2026-12-20T11:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "실무 · 보고서",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/analysis-report-not-read.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 보고서",
+        "분석 보고서 작성법",
+        "데이터 분석 커뮤니케이션",
+        "분석 기법",
+        "실행 제안"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/analysis-report-not-read-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "데이터 분석 보고서, 분석 보고서 쓰는 법, 보고서가 읽히지 않는 이유, 분석 기법, 질문 흐름, 클러스터링, 회귀분석, 통계적 유의성, 인과관계, 실행 제안"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 데이터 분석 보고서, 왜 읽히지 않을까? 기법보다 질문이 먼저다",
+          "item": "https://ddlelab.com/magazine/analysis-report-not-read.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "데이터 분석 보고서가 왜 읽히지 않을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "분석한 내용이 적어서가 아니라, 분석 기법에서 시작한 이야기를 순서대로 늘어놓았기 때문입니다. 독자는 분석가가 어떤 기법을 사용했는지보다 지금 왜 이 분석을 하고 있는가, 이 분석을 통해 무엇을 확인하려는가를 먼저 알고 싶어 합니다. 그 질문을 납득하지 못하면 뒤에 나오는 차트와 분석 결과도 서로 연결되지 않습니다. 보고서가 10장이든 100장이든 마찬가지입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 과정을 그대로 목차로 옮기면 왜 읽기 어려워지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 데이터 전처리 ② 탐색적 데이터 분석 ③ 상관분석 ④ 클러스터링 ⑤ 회귀분석 ⑥ 인사이트와 실행 제안처럼 분석 과정을 그대로 옮기면 분석가에게는 익숙한 순서입니다. 하지만 보고서를 처음 읽는 사람은 각 분석이 왜 등장했는지 알기 어렵습니다. 기법은 나열돼 있지만 질문이 이어지지 않아, 마지막에 붙인 인사이트와 실행 제안도 앞의 분석과 따로 노는 문장이 되기 쉽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보고서 첫 문장은 무엇으로 시작해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "분석 기법이 아니라 확인하려는 문제, 즉 무엇을 결정하려는지를 먼저 씁니다. “고객 데이터를 클러스터링했습니다”보다 “최근 신규 가입자는 늘었지만 첫 구매 전환율은 낮아졌습니다. 신규 고객 증가가 실제 매출로 이어지지 않은 원인을 확인하고, 유입 채널과 첫 구매 혜택을 어떻게 조정할지 판단하려고 합니다”처럼 출발하는 편이 낫습니다. 무엇을 분석할지가 아니라 무엇을 결정하려는지가 먼저 나옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 목적이 넓으면 왜 문제가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목적이 넓으면 분석도 옆으로 퍼집니다. “신규 고객을 분석한다”는 목적만으로는 연령과 지역, 성별, 상품, 요일을 끝없이 나누게 되고, 확인할 수 있는 내용은 많아지지만 어느 결과가 의사결정에 필요한지는 더 흐려집니다. “어느 유입 채널에 다음 달 광고비를 더 배분할 것인가”처럼 결정할 일을 먼저 정하면 봐야 할 지표와 비교 기준이 좁혀집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클러스터링이나 회귀분석은 보고서에 언제, 어떻게 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "처음부터 주인공으로 등장하지 않아도 됩니다. 데이터를 보다가 기존 집계만으로 질문에 답하기 어려워진 순간에 나오면 됩니다. “클러스터링을 활용해 고객을 네 집단으로 분류했다”가 아니라 “기존 고객의 재구매 감소가 어떤 행동 조합에서 나타나는지 확인하기 위해 접속·구매·할인·반품 특성이 비슷한 고객을 묶었다”라고 설명하는 겁니다. 기법은 질문에 답하기 위해 선택한 도구입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "통계적으로 유의한 결과를 바로 인과라고 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 통계적으로 관계가 있다는 것과 원인이 확인됐다는 것은 다릅니다. 오류 발생 횟수와 결제금액 감소 사이에 유의한 관계가 나왔다고 해서 “오류 때문에 결제금액이 감소했다”고 쓰면 분석 결과가 보여준 범위를 넘어섭니다. 오류가 늘어난 시기와 결제가 줄어든 시점이 일치하는지, 오류를 경험하지 않은 고객의 결제도 함께 감소했는지, 특정 기기나 버전에만 문제가 있었는지, 같은 기간에 가격이나 프로모션이 바뀌지는 않았는지 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "해석과 실행 제안은 어디까지 구체적으로 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "각 단계에서 확인한 사실이 쌓이면서 범위가 좁아져야 합니다. 특정 판매자와 물류센터를 거친 주문에서 배송 지연과 반품이 함께 증가한 것이 확인됐다면 “고객 만족도를 높여야 한다”고 쓰지 않고, 그 판매자·물류센터의 출고·배송 과정을 점검하고, 배송 지연이 반복된 상품의 예상 도착일 안내를 조정하고, 장기 지연 주문에 선제적으로 알림이나 보상안을 제공한 뒤 취소율·반품률·고객 문의율·30일 재구매율을 비교하는 것까지 연결합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보고서를 쓰기 전에 가장 먼저 할 일은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "먼저 한 문장부터 적어보세요. “이 분석은 무엇을 알기 위한 것인가?” 이 문장에 답하지 못한 상태라면 차트와 결과를 더 붙이기보다, 분석의 출발점부터 다시 정리하는 편이 낫습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .mag-flow--plain li{font-size:15px}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>실무 · 보고서</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 분석 보고서가 읽히는 순서</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 데이터 분석 보고서, 왜 읽히지 않을까?<br>기법보다 질문이 먼저다</h1>
+            <p class="lead">
+              데이터 분석 보고서나 포트폴리오를 만들 때 가장 많은 시간을 쓰는 부분은 대개, 분석 결과를 정리하는 일입니다.
+              차트를 보기 좋게 다듬고, 사용한 분석 기법을 설명합니다.
+              그런데 분석한 내용은 많은데 이상하게 잘 읽히지 않을 때가 있습니다.
+              <strong>열심히 분석하지 않아서가 아니라, 분석 기법에서 시작한 이야기를 순서대로 늘어놓았기 때문입니다.</strong>
+              독자가 처음 질문에서 마지막 제안까지 길을 잃지 않고 따라가도록 보고서를 설계하는 법을 정리했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.20</span>
+              <span>읽는 시간 약 12분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">데이터 분석 보고서가 읽히지 않는 이유는 무엇일까요</a></li>
+              <li><a href="#limits">분석 기법에서 시작된 문서, 왜 읽기 어려울까요</a></li>
+              <li><a href="#purpose">독자가 먼저 알아야 할 분석의 목적은 무엇일까요</a></li>
+              <li><a href="#flow">최초 질문에서 시작되는 분석의 흐름은 어떻게 이어질까요</a></li>
+              <li><a href="#methods">분석 기법은 언제, 어떻게 등장해야 할까요</a></li>
+              <li><a href="#gap">통계적 결과와 업무 해석 사이의 거리는 어떻게 좁힐까요</a></li>
+              <li><a href="#interpretation">분석 과정에서 해석은 어떻게 이어질까요</a></li>
+              <li><a href="#action">확인된 결과에서 실행 제안은 어떻게 이어질까요</a></li>
+              <li><a href="#report">분석 목적에서 실행 제안까지 이어지는 보고서란</a></li>
+              <li><a href="#checklist">내 보고서는 괜찮을까? 셀프 체크리스트</a></li>
+              <li><a href="#prompt">보고서 점검, AI에게 어떻게 물어볼까? 프롬프트 3종</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은</a></li>
+              <li><a href="#sources">원문 안내와 참고 자료</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>읽히지 않는 이유:</strong> 분석 내용이 적어서가 아니라, 분석 기법에서 시작한 이야기를 순서대로 늘어놓았기 때문입니다. 독자는 지금 왜 이 분석을 하고 있는가, 이 분석을 통해 무엇을 확인하려는가를 먼저 알고 싶어 합니다.</li>
+              <li><strong>목적이 먼저:</strong> “고객 데이터를 클러스터링했습니다”가 아니라 무엇을 결정하려는지를 먼저 씁니다. 목적이 분명하면 봐야 할 데이터와 비교 기준이 자연스럽게 좁혀집니다.</li>
+              <li><strong>결과가 다음 질문을 만들게:</strong> 분석 보고서는 완성된 결과만 보여주는 문서가 아닙니다. 처음 질문이 앞의 결과를 보고 어떻게 달라졌는지 보여주고, 분석 기법은 기존 집계만으로 답하기 어려워진 순간에 이유와 함께 등장합니다.</li>
+              <li><strong>통계와 해석, 제안까지 연결:</strong> 통계적으로 관계가 있다는 것과 원인이 확인됐다는 것은 다릅니다. 해석의 범위를 조정한 과정을 남기고, 확인된 결과와 같은 수준의 실행 제안과 측정 지표까지 이어야 합니다.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·핵심 의도는 그대로 살렸고, 요약 카드·비교표·흐름 카드·실행 카드·셀프 체크리스트·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다.</p>
+          </div>
+
+          <h2 id="why">데이터 분석 보고서가 읽히지 않는 이유는 무엇일까요?</h2>
+          <p class="answer-lead">데이터 분석 보고서나 포트폴리오를 만들 때 가장 많은 시간을 쓰는 부분은 대개, <strong>분석 결과를 정리하는 일</strong>입니다.</p>
+
+          <p>차트를 보기 좋게 다듬고, 사용한 분석 기법을 설명합니다. 클러스터링 결과와 회귀분석 표도 넣고, 마지막에는 인사이트와 실행 제안을 붙입니다.</p>
+
+          <p>그런데, 분석한 내용은 많은데 이상하게 잘 읽히지 않을 때가 있습니다.</p>
+
+          <p><strong>열심히 분석하지 않아서가 아니라, 분석 기법에서 시작한 이야기를 순서대로 늘어놓았기 때문입니다.</strong></p>
+
+          <p>독자는 분석가가 어떤 기법을 사용했는지보다 먼저 알고 싶은 것이 있습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">독자가 먼저 알고 싶은 것</p>
+            <ul>
+              <li><strong>지금 왜 이 분석을 하고 있는가.</strong></li>
+              <li><strong>이 분석을 통해 무엇을 확인하려는가.</strong></li>
+            </ul>
+          </div>
+
+          <p>그 질문을 납득하지 못하면 뒤에 나오는 차트와 분석 결과도 서로 연결되지 않습니다. 보고서가 10장이든 100장이든 마찬가지죠.</p>
+
+          <p class="mag-quote">“열심히 분석하지 않아서가 아니라,<br>분석 기법에서 시작한 이야기를 순서대로 늘어놓았기 때문입니다.”</p>
+
+          <h2 id="limits">분석 기법에서 시작된 문서, 왜 읽기 어려울까요?</h2>
+          <p class="answer-lead">분석 과정을 그대로 목차로 옮기면 <strong>기법은 나열되지만 질문이 이어지지 않는 문서</strong>가 되기 쉽습니다.</p>
+
+          <p>분석 과정을 그대로 목차로 옮기면 이런 구성이 자주 나옵니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">분석 과정을 그대로 옮긴 전형적인 목차</p>
+            <p><strong>① 데이터 전처리 ② 탐색적 데이터 분석 ③ 상관분석 ④ 클러스터링 ⑤ 회귀분석 ⑥ 인사이트와 실행 제안</strong></p>
+            <p>분석가에게는 익숙한 순서입니다. 어떤 작업을 했는지도 빠짐없이 보여줍니다.</p>
+          </div>
+
+          <p>하지만 보고서를 처음 읽는 사람은 각 분석이 왜 등장했는지 알기 어렵습니다. (아마 직접 쓴 보고라고 할지라도 시간이 지나면 이걸 왜 분석한거지? 알기 어려울걸요..)</p>
+
+          <p>매출 감소를 확인하기 위해 상관분석을 한 것인지, 고객을 나누기 위해 클러스터링을 한 것인지, 예측이 필요해 회귀분석을 사용한 것인지 목적이 보이지 않기 때문입니다. 기법은 나열돼 있지만 질문이 이어지지 않는 겁니다.</p>
+
+          <p>클러스터링 결과로 고객을 네 집단으로 나눴는데 왜 고객을 나눠야 했는지 설명이 없습니다. 회귀계수가 통계적으로 유의하게 나왔지만, 그 결과가 앞에서 발견한 문제와 어떻게 연결되는지도 잘 보이지 않고요.</p>
+
+          <p>이 상태에서 마지막 장에 인사이트와 실행 제안을 붙이면 앞의 분석과 따로 노는 문장이 나오기 쉽습니다. 실컷 분석해 놓고 막상 실행 제안을 할 때는 지극히 평범해 지는 것이죠.</p>
+
+          <div class="callout">
+            <p class="callout-title">근거가 보이지 않는 실행 제안 문장 예시</p>
+            <ul>
+              <li>“고객별 맞춤 전략이 필요합니다.”</li>
+              <li>“이탈 가능성이 높은 고객을 관리해야 합니다.”</li>
+            </ul>
+            <p>틀린 말은 아니지만, 어떤 결과를 근거로 누구에게 무엇을 해야 하는지는 알기 어렵습니다.</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>분석 기법에서 시작한 보고서와 질문·결정에서 시작한 보고서 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">확인할 것</th>
+                  <th scope="col">분석 기법에서 시작한 보고서</th>
+                  <th scope="col">분석 목적과 질문에서 시작한 보고서</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">목차</th>
+                  <td>① 전처리 ② 탐색적 데이터 분석 ③ 상관분석 ④ 클러스터링 ⑤ 회귀분석 ⑥ 인사이트와 실행 제안</td>
+                  <td>확인하려는 문제와 질문이 먼저, 기법은 필요해진 순간에 등장</td>
+                </tr>
+                <tr>
+                  <th scope="row">기법이 나오는 이유</th>
+                  <td>어떤 작업을 했는지 빠짐없이 보여주려고 나열</td>
+                  <td>기존 집계만으로 질문에 답하기 어려워졌을 때 이유와 함께 등장</td>
+                </tr>
+                <tr>
+                  <th scope="row">독자가 받는 인상</th>
+                  <td>분석 기법을 시연한 자료, 배운 기법을 모두 사용했다는 인상</td>
+                  <td>무엇을 궁금해했고 어떤 판단을 내렸는지가 보임</td>
+                </tr>
+                <tr>
+                  <th scope="row">실행 제안</th>
+                  <td>앞의 분석과 따로 노는 평범한 문장이 되기 쉬움</td>
+                  <td>확인된 결과가 실행 대상과 측정 지표를 정해 줌</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="purpose">독자가 먼저 알아야 할 분석의 목적은 무엇일까요?</h2>
+          <p class="answer-lead">보고서의 시작에는 분석 기법이 아니라 <strong>확인하려는 문제</strong>가 있어야 합니다. 무엇을 분석할지가 아니라 <strong>무엇을 결정하려는지</strong>가 먼저 나옵니다.</p>
+
+          <p>“고객 데이터를 클러스터링했습니다.”</p>
+
+          <p>이렇게 시작하기보다 다음처럼 출발하는 편이 낫습니다.</p>
+
+          <p class="mag-quote">“최근 신규 가입자는 늘었지만 첫 구매 전환율은 낮아졌습니다. 신규 고객 증가가 실제 매출로 이어지지 않은 원인을 확인하고, 유입 채널과 첫 구매 혜택을 어떻게 조정할지 판단하려고 합니다.”</p>
+
+          <p>이 문장이 있으면 뒤에서 확인해야 할 데이터도 자연스럽게 정해집니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">분석 목적이 정해 주는 데이터와 질문 (원문 정리)</p>
+            <ul class="mag-check-list">
+              <li>신규 가입이 언제부터 늘었는지 봐야 합니다.</li>
+              <li>어느 유입 채널에서 증가했는지도 확인해야 하고요.</li>
+              <li>채널별 첫 구매 전환율과 첫 구매금액, 할인 사용률을 비교할 수 있습니다.</li>
+              <li>첫 구매 이후 재구매로 이어졌는지도 살펴봐야 합니다.</li>
+            </ul>
+          </div>
+
+          <p>분석 목적이 분명하면 독자는 각 결과가 왜 필요한지 이해할 수 있습니다.</p>
+
+          <p>반대로 목적이 넓으면 분석도 옆으로 퍼집니다.</p>
+
+          <p>“신규 고객을 분석한다”는 목적만으로는 연령과 지역, 성별, 상품, 요일을 끝없이 나누게 될 수 있습니다. 확인할 수 있는 내용은 많아지지만 어느 결과가 의사결정에 필요한지는 더 흐려지고요.</p>
+
+          <p>“어느 유입 채널에 다음 달 광고비를 더 배분할 것인가”처럼 결정할 일을 먼저 정하면 봐야 할 지표와 비교 기준이 좁혀집니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>목적이 넓은 질문과 결정할 일을 먼저 정한 질문 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">목적이 넓은 질문</th>
+                  <th scope="col">결정할 일을 먼저 정한 질문</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">예시</th>
+                  <td>“신규 고객을 분석한다”</td>
+                  <td>“어느 유입 채널에 다음 달 광고비를 더 배분할 것인가”</td>
+                </tr>
+                <tr>
+                  <th scope="row">분석이 향하는 곳</th>
+                  <td>연령과 지역, 성별, 상품, 요일을 끝없이 나눔</td>
+                  <td>봐야 할 지표와 비교 기준이 좁혀짐</td>
+                </tr>
+                <tr>
+                  <th scope="row">독자가 받는 인상</th>
+                  <td>확인할 내용은 많지만 어느 결과가 의사결정에 필요한지 흐려짐</td>
+                  <td>각 결과가 왜 필요한지 이해함</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="flow">최초 질문에서 시작되는 분석의 흐름은 어떻게 이어질까요?</h2>
+          <p class="answer-lead">분석 보고서는 완성된 결과만 보여주는 문서가 아닙니다. <strong>처음에 어떤 질문을 던졌고, 앞의 결과를 보고 다음 질문이 어떻게 달라졌는지</strong>를 보여줘야 합니다.</p>
+
+          <p>예를 들어 전체 매출이 감소한 상황이라면 다음과 같이 이어갈 수 있습니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>전체 매출 감소</strong><br>먼저 매출 감소가 언제 시작됐는지 확인합니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>고객 수와 고객당 구매금액 비교</strong><br>매출을 구매 고객 수와 고객당 구매금액으로 나눠보니 고객 수보다 구매금액의 감소가 더 컸습니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>기존 고객의 재구매 감소 확인</strong><br>그래서 신규 고객과 기존 고객을 비교합니다. 신규 고객의 구매금액은 크게 달라지지 않았지만 기존 고객의 재구매 빈도가 낮아진 것으로 나타났습니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>감소가 집중된 상품군 탐색</strong><br>기존 고객을 상품군별로 나눠보니 특정 카테고리에서 감소가 집중됐습니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>가격·프로모션·반품 변화 점검</strong><br>해당 상품군의 가격과 프로모션, 반품률을 추가로 확인합니다.</div></li>
+          </ol>
+
+          <p>이 과정에서는 분석 결과가 다음 질문을 만듭니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">분석 결과가 만드는 질문의 연쇄 (원문 정리)</p>
+            <p><strong>전체 매출 감소 → 고객 수와 고객당 구매금액 비교 → 기존 고객의 재구매 감소 확인 → 감소가 집중된 상품군 탐색 → 가격·프로모션·반품 변화 점검</strong></p>
+          </div>
+
+          <p>이 흐름이 보이면 독자는 분석가가 왜 다음 데이터로 넘어갔는지 따라갈 수 있습니다.</p>
+
+          <p>차트를 많이 보여주지 않아도 됩니다. 앞에서 무엇을 확인했고, 그 결과 왜 다음 분석이 필요해졌는지만 분명하면 됩니다.</p>
+
+          <p class="mag-quote">“차트를 많이 보여주지 않아도 됩니다.<br>앞에서 무엇을 확인했고, 그 결과 왜 다음 분석이 필요해졌는지만 분명하면 됩니다.”</p>
+
+          <h2 id="methods">분석 기법은 언제, 어떻게 등장해야 할까요?</h2>
+          <p class="answer-lead">분석 기법은 처음부터 주인공으로 등장하지 않아도 됩니다. <strong>데이터를 보다가 기존 집계만으로 질문에 답하기 어려워진 순간</strong>에 나오면 됩니다.</p>
+
+          <p>예를 들어 기존 고객의 재구매 감소가 특정 연령이나 지역으로 명확하게 나뉘지 않았다고 해보겠습니다. 접속 빈도와 구매 주기, 할인 사용률, 반품률이 복합적으로 달라져 어느 기준으로 고객을 나눠야 할지 애매합니다. 이때 클러스터링을 사용할 수 있습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기법을 소개하는 방식 비교 (원문 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">기법</th>
+                  <th scope="col">기법부터 소개하면</th>
+                  <th scope="col">사용한 이유부터 설명하면</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">클러스터링</th>
+                  <td>“클러스터링을 활용해 고객을 네 집단으로 분류했다”</td>
+                  <td>“기존 고객의 재구매 감소가 어떤 행동 조합에서 나타나는지 확인하기 위해 접속·구매·할인·반품 특성이 비슷한 고객을 묶었다”</td>
+                </tr>
+                <tr>
+                  <th scope="row">회귀분석</th>
+                  <td>독립변수와 종속변수를 소개하는 것으로 시작</td>
+                  <td>“재구매 감소와 함께 움직이는 행동이 여러 개 발견돼 다른 조건을 함께 고려한 상태에서도 관계가 유지되는지 확인했다”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>기법보다 사용한 이유가 먼저 보입니다.</p>
+
+          <p>기법은 질문에 답하기 위해 선택한 도구입니다.</p>
+
+          <p>이 순서가 바뀌면 보고서가 분석 기법을 시연한 자료처럼 보입니다. 포트폴리오에서도 지원자가 무엇을 궁금해했고 어떤 판단을 내렸는지보다, 배운 기법을 모두 사용했다는 인상만 남을 수 있고요.</p>
+
+          <h2 id="gap">통계적 결과와 업무 해석 사이의 거리는 어떻게 좁힐까요?</h2>
+          <p class="answer-lead">분석 결과가 통계적으로 유의하다고 해서 <strong>바로 실행 제안으로 넘어갈 수 있는 것은 아닙니다.</strong></p>
+
+          <p>예를 들어 오류 발생 횟수와 결제금액 감소 사이에 유의한 관계가 나왔다고 해보겠습니다. 여기서 “오류 때문에 결제금액이 감소했다”고 쓰면 분석 결과가 보여준 범위를 넘어섭니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">인과를 단정하기 전에 확인할 것 (원문 정리)</p>
+            <ul class="mag-check-list">
+              <li>오류가 늘어난 시기와 결제가 줄어든 시점이 일치하는지 확인해야 합니다.</li>
+              <li>오류를 경험하지 않은 고객의 결제도 함께 감소했는지 봐야 하고요.</li>
+              <li>특정 기기나 버전에만 문제가 있었는지 살펴봐야 합니다.</li>
+              <li>같은 기간에 가격이나 프로모션이 바뀌지는 않았는지도 살펴봐야 합니다.</li>
+            </ul>
+          </div>
+
+          <p>통계적으로 관계가 있다는 것과 원인이 확인됐다는 것은 다릅니다.</p>
+
+          <p>분석 결과가 애매해졌다면 그 사실도 보고서에 남기는 편이 좋습니다.</p>
+
+          <p class="mag-quote">“오류 경험이 많은 고객에게서 결제 감소 폭이 크게 나타났지만, 업데이트와 프로모션 종료 시점이 겹쳐 오류의 독립적인 영향을 단정하기 어려웠습니다. 이에 오류 미경험 고객을 비교집단으로 추가하고 기기·버전별 차이를 다시 확인했습니다.”</p>
+
+          <p>이 문장에는 분석가가 결과를 그대로 받아들이지 않고 해석의 범위를 조정한 과정이 담겨 있습니다.</p>
+
+          <p>포트폴리오에서 보여줘야 하는 것도 이런 판단입니다. 처음부터 완벽한 분석경로를 만들었다는 인상을 주기보다, 결과를 보고 가설을 바꾸고 비교 기준을 보완한 과정을 보여주는 편이 실제 업무에 더 가깝습니다.</p>
+
+          <h2 id="interpretation">분석 과정에서 해석은 어떻게 자연스럽게 이어질까요?</h2>
+          <p class="answer-lead">해석은 마지막 장에서 갑자기 만들어지는 문장이 아닙니다. <strong>각 단계에서 확인한 사실이 쌓이면서 범위가 좁아져야 합니다.</strong></p>
+
+          <ol class="mag-flow mag-flow--plain">
+            <li><span class="mag-flow-num">01</span><div>전체 매출이 감소했습니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div>그중 기존 고객의 재구매 감소가 컸습니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div>특정 상품군을 구매한 고객에게서 감소가 집중됐습니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div>해당 상품군은 가격 변화보다 반품과 배송 지연이 함께 증가했습니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div>배송 지연은 특정 판매자와 물류센터를 거친 주문에서 두드러졌습니다.</div></li>
+          </ol>
+
+          <p>여기까지 확인했다면 “기존 고객 관리가 필요하다”는 넓은 해석으로 끝낼 이유가 없습니다.</p>
+
+          <p class="mag-quote">“특정 판매자와 물류센터를 거친 주문에서 배송 지연과 반품이 함께 증가했고,<br>이 상품군을 구매한 기존 고객의 재구매 감소 폭도 컸습니다”</p>
+
+          <p>무슨 일이 어디에서 발생했는지 구체적으로 보입니다.</p>
+
+          <p>다만 배송 지연이 재구매 감소의 직접적인 원인이라고 단정하지는 않습니다. 배송 경험을 개선한 집단과 그렇지 않은 집단을 비교하거나 고객 문의와 만족도 데이터를 추가로 확인해야 한다는 한계도 함께 남깁니다.</p>
+
+          <p>이렇게 쓰면 해석이 과장되지 않으면서 다음에 해야 할 일도 보입니다.</p>
+
+          <h2 id="action">확인된 결과에서 실행 제안은 어떻게 이어질까요?</h2>
+          <p class="answer-lead">실행 제안은 <strong>분석 결과와 같은 수준으로 구체적이어야 합니다.</strong> 누구를 대상으로 무엇을 바꾸고, 어떤 지표로 결과를 확인할지까지 연결해야 합니다.</p>
+
+          <p>분석에서 특정 판매자와 물류센터의 문제가 확인됐는데, 실행 제안에서 “고객 만족도를 높여야 한다”고 쓰면 다시 범위가 넓어집니다.</p>
+
+          <p>앞의 분석이라면 다음과 같은 제안이 가능합니다.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>문제 지점 점검</h3>
+              <p>문제가 집중된 판매자와 물류센터의 출고·배송 과정을 점검합니다.</p>
+              <span class="mag-task-role">실행 대상</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>안내 조정과 선제 조치</h3>
+              <p>배송 지연이 반복된 상품은 예상 도착일 안내를 조정하고, 장기 지연 주문에는 선제적으로 알림이나 보상안을 제공합니다.</p>
+              <span class="mag-task-role">실행 내용</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>적용·미적용 비교</h3>
+              <p>조치를 적용한 주문과 적용하지 않은 주문의 취소율, 반품률, 고객 문의율과 30일 재구매율을 비교합니다.</p>
+              <span class="mag-task-role">측정 지표</span>
+            </div>
+          </div>
+
+          <p>분석 결과가 실행 대상을 정하고, 실행 제안이 다시 측정할 지표로 이어집니다.</p>
+
+          <p>이 연결이 있어야 보고서가 결과를 소개하는 문서에서 실제 의사결정을 돕는 문서로 바뀝니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>범위가 넓어진 실행 제안과 분석 결과에 맞춘 실행 제안 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">범위가 넓어진 제안</th>
+                  <th scope="col">분석 결과에 맞춘 제안</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">제안</th>
+                  <td>“고객 만족도를 높여야 한다”</td>
+                  <td>판매자·물류센터 출고·배송 점검, 예상 도착일 안내 조정, 장기 지연 주문 선제 알림·보상안</td>
+                </tr>
+                <tr>
+                  <th scope="row">대상</th>
+                  <td>누구인지 분명하지 않음</td>
+                  <td>문제가 집중된 판매자·물류센터와 배송 지연이 반복된 상품</td>
+                </tr>
+                <tr>
+                  <th scope="row">측정</th>
+                  <td>결과를 어떻게 확인할지 없음</td>
+                  <td>취소율·반품률·고객 문의율·30일 재구매율 비교</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="report">분석 목적에서 실행 제안까지 이어지는 보고서란?</h2>
+          <p class="answer-lead">잘 읽히는 데이터 분석 보고서는 <strong>분석한 내용을 빠짐없이 담은 보고서와 조금 다릅니다.</strong> 분석가가 어떤 순서로 작업했는지를 그대로 옮기기보다, 독자가 문제를 이해하고 결과를 따라갈 수 있는 순서로 다시 구성합니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">분석 목적에서 실행 제안까지 이어지는 순서 (원문 정리)</p>
+            <ul class="mag-check-list">
+              <li>무엇을 알기 위한 분석인지 먼저 밝힙니다.</li>
+              <li>그 목적에 맞춰 어디서부터 데이터를 봤는지 설명합니다.</li>
+              <li>결과를 확인하면서 어떤 기준을 새로 세웠는지 보여줍니다.</li>
+              <li>집계만으로 답하기 어려워졌을 때 분석 기법을 사용한 이유를 덧붙입니다.</li>
+              <li>통계적 결과의 해석이 애매했다면 어떤 비교와 보정을 추가했는지도 남깁니다.</li>
+            </ul>
+          </div>
+
+          <p>이 과정이 정리되면 뒤에 이어지는 해석과 실행 제안을 억지로 만들어낼 필요가 없습니다. 앞에서 확인한 결과가 자연스럽게 다음 문장을 만들어주기 때문입니다.</p>
+
+          <p>분석 기법을 얼마나 많이 사용했는지가 보고서의 완성도를 결정하지는 않습니다.</p>
+
+          <p>독자가 처음 질문에서 마지막 제안까지 길을 잃지 않고 따라갈 수 있는지가 더 오래 남습니다.</p>
+
+          <p>보고서를 작성하기 전에 먼저 한 문장부터 적어보세요.</p>
+
+          <p class="mag-quote">“이 분석은 무엇을 알기 위한 것인가?”</p>
+
+          <p>이 문장에 답하지 못한 상태라면 차트와 결과를 더 붙이기보다, 분석의 출발점부터 다시 정리하는 편이 낫습니다.</p>
+
+          <h2 id="checklist">내 보고서는 독자가 끝까지 따라갈 수 있을까요? 셀프 체크리스트</h2>
+          <p class="answer-lead">원문에서 짚은 기준을 <strong>보고서를 쓰기 전에 스스로 확인할 질문</strong>으로 바꿨습니다. 하나라도 ‘아니오’라면 해당 부분부터 손보는 편이 좋습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">보고서를 쓰기 전 · 목적과 첫 질문</p>
+            <ul class="mag-check-list">
+              <li>“이 분석은 무엇을 알기 위한 것인가?”에 대한 답이 한 문장으로 적혀 있다</li>
+              <li>무엇을 분석할지가 아니라 무엇을 결정하려는지가 먼저 드러난다</li>
+              <li>목적이 넓어 분석이 옆으로 퍼지지 않도록, 결정할 일과 비교 기준을 좁혀 두었다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">질문의 흐름과 분석 기법</p>
+            <ul class="mag-check-list">
+              <li>처음 질문이 앞의 결과를 보고 어떻게 달라졌는지 순서대로 보인다</li>
+              <li>각 분석 기법이 왜 등장했는지, 어떤 질문에 답하려고 선택했는지 먼저 설명했다</li>
+              <li>“클러스터링을 활용해 분류했다”보다 “무엇을 확인하려고 묶었다”가 먼저 읽힌다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">통계적 결과와 해석, 실행 제안</p>
+            <ul class="mag-check-list">
+              <li>통계적으로 관계가 있다는 사실을 곧바로 원인이라고 단정하지 않았다</li>
+              <li>결과가 애매했다면 어떤 비교와 보정을 추가했는지, 무엇을 단정할 수 없는지 남겼다</li>
+              <li>실행 제안이 앞의 분석 결과와 같은 수준으로 구체적이고, 측정할 지표까지 이어진다</li>
+            </ul>
+          </div>
+
+          <h2 id="prompt">보고서 점검, AI에게 어떻게 물어볼까요? 그대로 쓰는 프롬프트 3종</h2>
+          <p class="answer-lead">원문에서 짚은 기준을 <strong>AI에게 그대로 붙여넣어 보고서를 점검하는 프롬프트</strong>로 정리했습니다. 초안을 다듬는 데는 유용하지만, 내가 쓰지 않은 분석 결과나 수치를 지어내지 않도록 주의 문장을 꼭 넣으세요.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>점검 프롬프트 1 · 보고서 목차와 흐름을 질문 중심으로 재구성</h3>
+                <p>보고서 목차와 요약을 붙여넣으면 기법 나열형 구성을 분석 목적과 질문 흐름 중심으로 다시 배열해 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-report-flow">너는 데이터 분석 보고서를 검토하는 선임 분석가야.
+아래는 내가 쓰려는 데이터 분석 보고서의 목차와 요약이야.
+
+[보고서 목차·요약]
+(보고서 목차, 각 장의 핵심 문장, 사용한 분석 기법을 붙여넣으세요)
+
+[해줄 일]
+1. 지금 이 보고서가 '분석 기법과 작업 순서' 중심으로 쓰였는지, '분석 목적과 질문의 흐름' 중심으로 쓰였는지 판단해 줘.
+2. 첫 장에 '무엇을 분석할지'가 아니라 '무엇을 결정하려는지'가 드러나도록 첫 문단을 다시 써 줘.
+3. 독자가 묻는 질문 순서로 목차를 다시 배열해 줘.
+   - 지금 왜 이 분석을 하는가
+   - 이 분석을 통해 무엇을 확인하려는가
+   - 결과를 보고 다음 질문은 어떻게 바뀌었는가
+4. 분석 기법(전처리·탐색적 데이터 분석·상관분석·클러스터링·회귀분석 등)은 '기존 집계만으로 질문에 답하기 어려워진 순간'에 이유와 함께만 남기고, 기법 자랑처럼 보이는 부분은 표시해 줘.
+5. 앞의 분석 결과와 마지막 인사이트·실행 제안이 따로 놀지 않는지 연결 상태를 점검해 줘.
+
+[출력 형식]
+- 문제가 있는 장: 지금 순서 -> 제안 순서 -> 고칠 이유
+- 첫 문단 예시 1개
+- 인사이트와 실행 제안 연결 점검 결과
+
+[주의]
+- 내가 쓰지 않은 분석 결과나 숫자는 지어내지 말고 [내용 입력]으로 표시해 줘.</pre>
+              <div class="prompt-byline">
+                <span>보고서 목차와 요약을 붙여넣고 함께 보내세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-report-flow">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>점검 프롬프트 2 · 분석 목적 한 문장과 첫 문단 다듬기</h3>
+                <p>분석 주제와 계획을 넣으면 “이 분석은 무엇을 알기 위한 것인가?”에 대한 답과 결정 중심의 첫 문단을 만들어 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-report-purpose">아래는 내 데이터 분석 보고서 또는 포트폴리오의 주제와 분석 계획이야.
+
+[주제·분석 계획]
+(분석하려는 문제, 가진 데이터, 떠오르는 질문을 자유롭게 붙여넣으세요)
+
+[해줄 일]
+1. 이 분석이 '무엇을 알기 위한 것인가'를 한 문장으로 써 줘.
+2. 이 분석이 '무엇을 결정하려는지'가 드러나는 보고서 첫 문단으로 다시 써 줘.
+   - 최근에 어떤 변화가 있었는지
+   - 그 원인을 확인하려는 이유
+   - 어떤 결정(예: 유입 채널과 첫 구매 혜택 조정, 다음 달 광고비 배분)을 내리려는지
+3. 목적이 넓어 분석이 옆으로 퍼질 수 있는 표현이 있으면 짚어 줘.
+   - 예: "신규 고객을 분석한다"처럼 확인할 내용만 많아지고 의사결정이 흐려지는 목적
+4. 결정할 일을 먼저 정했을 때 봐야 할 지표와 비교 기준을 3~5개로 좁혀 줘.
+5. 그 목적에 맞춰 어디서부터 데이터를 봐야 하는지 순서대로 정리해 줘.
+
+[주의]
+- 데이터에 없는 수치를 만들지 말고, 확인이 필요한 부분은 [데이터 확인 필요]로 표시해 줘.</pre>
+              <div class="prompt-byline">
+                <span>분석하려는 문제와 가진 데이터를 먼저 적어 넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-report-purpose">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>점검 프롬프트 3 · 통계 결과를 인과로 단정하지 않았는지 점검</h3>
+                <p>유의하게 나온 관계와 해석 문장을 붙여넣으면 인과 단정 위험, 추가로 확인할 질문, 보고서에 남길 한계 문장을 짚어 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-report-cause">너는 데이터 분석 결과를 검토하는 실무 분석가야.
+아래는 내가 작성한 분석 결과와 그 결과를 바탕으로 쓴 해석 문장이야.
+
+[분석 결과와 해석 문장]
+(유의하게 나온 관계, 차트 수치, 해석 문장을 붙여넣으세요)
+
+[해줄 일]
+1. 내 해석 문장이 분석 결과가 보여준 범위를 넘어 '인과'로 단정한 곳이 있는지 표시해 줘.
+   - 예: "오류 때문에 결제금액이 감소했다"
+2. 인과를 단정하기 전에 확인할 질문을 만들어 줘.
+   - 관계가 나타난 시기와 결과가 변한 시점이 일치하는가?
+   - 문제를 겪지 않은 고객에게서도 같은 변화가 나타났는가?
+   - 특정 기기·버전·채널에만 문제가 있었는가?
+   - 같은 기간 가격·프로모션 등 다른 조건이 바뀌지 않았는가?
+3. 결과가 애매한 부분은 '무엇을 확인했고, 무엇을 단정할 수 없으며, 무엇을 추가로 비교했는지'가 남도록 다시 써 줘.
+4. 해석을 '관계의 확인' 수준에서 '업무 해석'으로 옮길 때 빠진 비교집단·추가 지표가 있으면 알려 줘.
+
+[출력 형식]
+- 인과 단정 위험 문장: 원문 -> 고친 문장
+- 추가로 확인할 질문 목록
+- 보고서에 남길 한계 문장 예시 1개
+
+[주의]
+- 내가 제공하지 않은 수치나 원인을 추측해서 채우지 마.</pre>
+              <div class="prompt-byline">
+                <span>분석 결과와 내가 쓴 해석 문장을 그대로 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-report-cause">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>점검 프롬프트 3종 한 번에 복사</h3>
+                <p>위 세 프롬프트를 한 번에 복사해 두고, 보고서를 쓰거나 다듬을 때 하나씩 붙여넣으세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-all-report">[1. 보고서 목차와 흐름을 질문 중심으로 재구성]
+너는 데이터 분석 보고서를 검토하는 선임 분석가야.
+아래는 내가 쓰려는 데이터 분석 보고서의 목차와 요약이야.
+
+[보고서 목차·요약]
+(보고서 목차, 각 장의 핵심 문장, 사용한 분석 기법을 붙여넣으세요)
+
+[해줄 일]
+1. 지금 이 보고서가 '분석 기법과 작업 순서' 중심으로 쓰였는지, '분석 목적과 질문의 흐름' 중심으로 쓰였는지 판단해 줘.
+2. 첫 장에 '무엇을 분석할지'가 아니라 '무엇을 결정하려는지'가 드러나도록 첫 문단을 다시 써 줘.
+3. 독자가 묻는 질문 순서로 목차를 다시 배열해 줘.
+   - 지금 왜 이 분석을 하는가
+   - 이 분석을 통해 무엇을 확인하려는가
+   - 결과를 보고 다음 질문은 어떻게 바뀌었는가
+4. 분석 기법(전처리·탐색적 데이터 분석·상관분석·클러스터링·회귀분석 등)은 '기존 집계만으로 질문에 답하기 어려워진 순간'에 이유와 함께만 남기고, 기법 자랑처럼 보이는 부분은 표시해 줘.
+5. 앞의 분석 결과와 마지막 인사이트·실행 제안이 따로 놀지 않는지 연결 상태를 점검해 줘.
+
+[출력 형식]
+- 문제가 있는 장: 지금 순서 -> 제안 순서 -> 고칠 이유
+- 첫 문단 예시 1개
+- 인사이트와 실행 제안 연결 점검 결과
+
+[주의]
+- 내가 쓰지 않은 분석 결과나 숫자는 지어내지 말고 [내용 입력]으로 표시해 줘.
+
+[2. 분석 목적 한 문장과 첫 문단 다듬기]
+아래는 내 데이터 분석 보고서 또는 포트폴리오의 주제와 분석 계획이야.
+
+[주제·분석 계획]
+(분석하려는 문제, 가진 데이터, 떠오르는 질문을 자유롭게 붙여넣으세요)
+
+[해줄 일]
+1. 이 분석이 '무엇을 알기 위한 것인가'를 한 문장으로 써 줘.
+2. 이 분석이 '무엇을 결정하려는지'가 드러나는 보고서 첫 문단으로 다시 써 줘.
+   - 최근에 어떤 변화가 있었는지
+   - 그 원인을 확인하려는 이유
+   - 어떤 결정(예: 유입 채널과 첫 구매 혜택 조정, 다음 달 광고비 배분)을 내리려는지
+3. 목적이 넓어 분석이 옆으로 퍼질 수 있는 표현이 있으면 짚어 줘.
+   - 예: "신규 고객을 분석한다"처럼 확인할 내용만 많아지고 의사결정이 흐려지는 목적
+4. 결정할 일을 먼저 정했을 때 봐야 할 지표와 비교 기준을 3~5개로 좁혀 줘.
+5. 그 목적에 맞춰 어디서부터 데이터를 봐야 하는지 순서대로 정리해 줘.
+
+[주의]
+- 데이터에 없는 수치를 만들지 말고, 확인이 필요한 부분은 [데이터 확인 필요]로 표시해 줘.
+
+[3. 통계 결과를 인과로 단정하지 않았는지 점검]
+너는 데이터 분석 결과를 검토하는 실무 분석가야.
+아래는 내가 작성한 분석 결과와 그 결과를 바탕으로 쓴 해석 문장이야.
+
+[분석 결과와 해석 문장]
+(유의하게 나온 관계, 차트 수치, 해석 문장을 붙여넣으세요)
+
+[해줄 일]
+1. 내 해석 문장이 분석 결과가 보여준 범위를 넘어 '인과'로 단정한 곳이 있는지 표시해 줘.
+   - 예: "오류 때문에 결제금액이 감소했다"
+2. 인과를 단정하기 전에 확인할 질문을 만들어 줘.
+   - 관계가 나타난 시기와 결과가 변한 시점이 일치하는가?
+   - 문제를 겪지 않은 고객에게서도 같은 변화가 나타났는가?
+   - 특정 기기·버전·채널에만 문제가 있었는가?
+   - 같은 기간 가격·프로모션 등 다른 조건이 바뀌지 않았는가?
+3. 결과가 애매한 부분은 '무엇을 확인했고, 무엇을 단정할 수 없으며, 무엇을 추가로 비교했는지'가 남도록 다시 써 줘.
+4. 해석을 '관계의 확인' 수준에서 '업무 해석'으로 옮길 때 빠진 비교집단·추가 지표가 있으면 알려 줘.
+
+[출력 형식]
+- 인과 단정 위험 문장: 원문 -> 고친 문장
+- 추가로 확인할 질문 목록
+- 보고서에 남길 한계 문장 예시 1개
+
+[주의]
+- 내가 제공하지 않은 수치나 원인을 추측해서 채우지 마.</pre>
+              <div class="prompt-byline">
+                <span>예시 문구는 내 보고서 주제와 상황으로 바꿔 쓰세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-all-report">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 정리한 문장은 초안입니다. 내가 쓰지 않은 분석 결과나 수치가 섞이지 않았는지,
+              해석이 실제 분석 결과와 연결되는지 한 번 더 직접 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">보고서 초안이나 포트폴리오가 기법 나열에 머물러 있는지 점검해 보고 싶다면, <strong>뜰랩의 무료 포트폴리오 진단</strong>과 관련 글을 함께 활용해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형을 항목별로 짚어 주고, 면접 압박 질문 5개까지 받아볼 수 있습니다. 로그인 없이 무료로 사용할 수 있습니다.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="analysis-vs-report-order.html">분석한 순서대로 보고서 쓰면 안 읽히는 이유 (결론부터 쓰는 법)</a>: 민토 피라미드·SCQA로 분석 일지형 목차를 결론 선행형으로 바꾸는 법</li>
+              <li><a href="ai-data-analysis-thinking-process.html">AI에게 분석·보고서를 다 맡기면 왜 안 될까? 생각을 남기는 6단계</a>: 문제 정의부터 결과 설명까지 사람이 먼저 생각할 6단계</li>
+              <li><a href="chatgpt-data-analysis-prompts.html">챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</a>: 데이터 종류별 복붙 프롬프트</li>
+            </ul>
+          </div>
+
+          <h2 id="sources">원문 안내와 참고 자료</h2>
+          <p class="answer-lead">이 글은 2026년 9월 9일 브런치에 올린 원문을 뜰랩 매거진 구성으로 다시 정리한 글입니다. 원문의 본문 내용·문장·핵심 의도는 그대로 유지했습니다.</p>
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>원문: <a href="https://brunch.co.kr/@maven/581" target="_blank" rel="noopener">당신의 데이터 분석 보고서가 읽히지 않는 이유</a></li>
+              <li>원문 마지막에 연결된 영상: <a href="https://youtu.be/nINMLdHCPy4" target="_blank" rel="noopener">youtu.be/nINMLdHCPy4</a></li>
+              <li>뜰랩 매거진: <a href="analysis-vs-report-order.html">분석한 순서대로 보고서 쓰면 안 읽히는 이유 (결론부터 쓰는 법)</a></li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+            </ul>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>데이터 분석 보고서가 왜 읽히지 않을까요?</summary>
+              <p>분석한 내용이 적어서가 아니라, 분석 기법에서 시작한 이야기를 순서대로 늘어놓았기 때문입니다. 독자는 분석가가 어떤 기법을 사용했는지보다 지금 왜 이 분석을 하고 있는가, 이 분석을 통해 무엇을 확인하려는가를 먼저 알고 싶어 합니다. 그 질문을 납득하지 못하면 뒤에 나오는 차트와 분석 결과도 서로 연결되지 않습니다. 보고서가 10장이든 100장이든 마찬가지입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 과정을 그대로 목차로 옮기면 왜 읽기 어려워지나요?</summary>
+              <p>① 데이터 전처리 ② 탐색적 데이터 분석 ③ 상관분석 ④ 클러스터링 ⑤ 회귀분석 ⑥ 인사이트와 실행 제안처럼 분석 과정을 그대로 옮기면 분석가에게는 익숙한 순서입니다. 하지만 보고서를 처음 읽는 사람은 각 분석이 왜 등장했는지 알기 어렵습니다. 기법은 나열돼 있지만 질문이 이어지지 않아, 마지막에 붙인 인사이트와 실행 제안도 앞의 분석과 따로 노는 문장이 되기 쉽습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>보고서 첫 문장은 무엇으로 시작해야 하나요?</summary>
+              <p>분석 기법이 아니라 확인하려는 문제, 즉 무엇을 결정하려는지를 먼저 씁니다. “고객 데이터를 클러스터링했습니다”보다 “최근 신규 가입자는 늘었지만 첫 구매 전환율은 낮아졌습니다. 신규 고객 증가가 실제 매출로 이어지지 않은 원인을 확인하고, 유입 채널과 첫 구매 혜택을 어떻게 조정할지 판단하려고 합니다”처럼 출발하는 편이 낫습니다. 무엇을 분석할지가 아니라 무엇을 결정하려는지가 먼저 나옵니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 목적이 넓으면 왜 문제가 되나요?</summary>
+              <p>목적이 넓으면 분석도 옆으로 퍼집니다. “신규 고객을 분석한다”는 목적만으로는 연령과 지역, 성별, 상품, 요일을 끝없이 나누게 되고, 확인할 수 있는 내용은 많아지지만 어느 결과가 의사결정에 필요한지는 더 흐려집니다. “어느 유입 채널에 다음 달 광고비를 더 배분할 것인가”처럼 결정할 일을 먼저 정하면 봐야 할 지표와 비교 기준이 좁혀집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>클러스터링이나 회귀분석은 보고서에 언제, 어떻게 써야 하나요?</summary>
+              <p>처음부터 주인공으로 등장하지 않아도 됩니다. 데이터를 보다가 기존 집계만으로 질문에 답하기 어려워진 순간에 나오면 됩니다. “클러스터링을 활용해 고객을 네 집단으로 분류했다”가 아니라 “기존 고객의 재구매 감소가 어떤 행동 조합에서 나타나는지 확인하기 위해 접속·구매·할인·반품 특성이 비슷한 고객을 묶었다”라고 설명하는 겁니다. 기법은 질문에 답하기 위해 선택한 도구입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>통계적으로 유의한 결과를 바로 인과라고 써도 되나요?</summary>
+              <p>아닙니다. 통계적으로 관계가 있다는 것과 원인이 확인됐다는 것은 다릅니다. 오류 발생 횟수와 결제금액 감소 사이에 유의한 관계가 나왔다고 해서 “오류 때문에 결제금액이 감소했다”고 쓰면 분석 결과가 보여준 범위를 넘어섭니다. 오류가 늘어난 시기와 결제가 줄어든 시점이 일치하는지, 오류를 경험하지 않은 고객의 결제도 함께 감소했는지, 특정 기기나 버전에만 문제가 있었는지, 같은 기간에 가격이나 프로모션이 바뀌지는 않았는지 확인해야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>해석과 실행 제안은 어디까지 구체적으로 써야 하나요?</summary>
+              <p>각 단계에서 확인한 사실이 쌓이면서 범위가 좁아져야 합니다. 특정 판매자와 물류센터를 거친 주문에서 배송 지연과 반품이 함께 증가한 것이 확인됐다면 “고객 만족도를 높여야 한다”고 쓰지 않고, 그 판매자·물류센터의 출고·배송 과정을 점검하고, 배송 지연이 반복된 상품의 예상 도착일 안내를 조정하고, 장기 지연 주문에 선제적으로 알림이나 보상안을 제공한 뒤 취소율·반품률·고객 문의율·30일 재구매율을 비교하는 것까지 연결합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>보고서를 쓰기 전에 가장 먼저 할 일은 무엇인가요?</summary>
+              <p>먼저 한 문장부터 적어보세요. “이 분석은 무엇을 알기 위한 것인가?” 이 문장에 답하지 못한 상태라면 차트와 결과를 더 붙이기보다, 분석의 출발점부터 다시 정리하는 편이 낫습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>차트와 분석은 많은데 “읽기 어렵다”는 말을 들었다면</h3>
+              <p>보고서 초안이나 포트폴리오 본문을 붙여넣으면 문제 정의·데이터 설계·해석의 균형을 항목별로 확인하고, 가장 약한 곳의 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>이 보고서, 독자가 끝까지 따라갈 수 있을까요?</b>
+              포트폴리오·보고서 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형을 무료로 진단하고, 면접 압박 질문 5개까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D">#데이터분석</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%B3%B4%EA%B3%A0%EC%84%9C%EC%9E%91%EC%84%B1">#보고서작성</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%B3%B4%EA%B3%A0%EC%84%9C">#보고서</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%BB%A4%EB%AE%A4%EB%8B%88%EC%BC%80%EC%9D%B4%EC%85%98">#커뮤니케이션</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4">#포트폴리오</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="analysis-vs-report-order.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 분석한 순서대로 보고서 쓰면 안 읽히는 이유 (결론부터 쓰는 법)</h3>
+                <p>분석은 아래에서 위로, 보고는 위에서 아래로. 민토 피라미드·SCQA로 목차를 바꾸는 법입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="ai-data-analysis-thinking-process.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] AI에게 분석·보고서를 다 맡기면 왜 안 될까? 생각을 남기는 6단계</h3>
+                <p>문제 정의부터 결과 설명까지, 사람이 먼저 생각할 6단계와 복붙 프롬프트.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="chatgpt-data-analysis-prompts.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</h3>
+                <p>비즈니스 질문에서 출발하는 데이터 종류별 프롬프트를 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="portfolio-problem-impact.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</h3>
+                <p>문제 → 접근 → 결과 → 임팩트 4단 구조와 임원 보고 스타일로 바꾸는 법입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="nonmajor-portfolio-3-mistakes.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 비전공자 데이터 분석 포트폴리오, 서류에서 떨어지는 3가지 치명적 실수</h3>
+                <p>툴·코드 자랑, 뻔한 공개 예제, 현상 요약에서 멈춘 분석. 3가지 실수와 대안.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 분석, 포트폴리오로 만들면 어디가 약할까요?</h3>
+                <p>5문항 1분 무료 진단으로 문제 정의·데이터 설계·해석의 균형을 확인하고, 면접 압박 질문 5개까지 받아보세요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/analysis-report-not-read">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>내 포트폴리오, 어디가 약한지<br>같이 짚어 볼까요?</h2>
+          <p>포트폴리오 진단부터 프로젝트 주제 잡기까지, 비전공자 취업 준비를 함께 점검합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
