@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 분석 포트폴리오 A to Z, 26가지 체크리스트 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="무슨 데이터를 쓸지, 차트는 몇 개 넣을지, 프로젝트는 몇 개가 적당한지 막막한 데이터 분석 포트폴리오. 채용 담당자는 문제 발견·분석 기준·해석·실행 제안을 봅니다. Audience부터 Zone of AI까지 A to Z 26가지 기준과 26가지 셀프 체크리스트, 복붙 프롬프트 3종, FAQ 8문항을 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/portfolio-a-to-z-26-checklist.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261219a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트">
+  <meta property="og:description" content="채용 담당자는 무슨 데이터·차트 개수·코드가 아니라 문제 발견·분석 기준·해석·실행 제안을 봅니다. A부터 Z까지 26가지 기준, 26항목 셀프 체크리스트, 복붙 프롬프트 3종, FAQ.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/portfolio-a-to-z-26-checklist.html">
+  <meta property="og:image" content="https://ddlelab.com/images/portfolio-a-to-z-26-checklist-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-21T17:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-21T17:00:00+09:00">
+  <meta property="article:section" content="실무 · 포트폴리오">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트">
+  <meta name="twitter:description" content="채용 담당자는 무슨 데이터·차트 개수·코드가 아니라 문제 발견·분석 기준·해석·실행 제안을 봅니다. A부터 Z까지 26가지 기준, 26항목 셀프 체크리스트, 복붙 프롬프트 3종, FAQ.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/portfolio-a-to-z-26-checklist-og.png">
+  <meta name="twitter:image:alt" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트 | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/portfolio-a-to-z-26-checklist.html#article",
+      "headline": "[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트",
+      "description": "무슨 데이터를 쓸지, 차트는 몇 개 넣을지, 프로젝트는 몇 개가 적당한지 막막한 데이터 분석 포트폴리오. 채용 담당자는 문제 발견·분석 기준·해석·실행 제안을 봅니다. Audience부터 Zone of AI까지 A to Z 26가지 기준과 26가지 셀프 체크리스트, 복붙 프롬프트 3종, FAQ 8문항을 정리했습니다.",
+      "datePublished": "2026-12-21T17:00:00+09:00",
+      "dateModified": "2026-12-21T17:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "실무 · 포트폴리오",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/portfolio-a-to-z-26-checklist.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 포트폴리오",
+        "포트폴리오 체크리스트",
+        "채용 담당자 관점",
+        "문제 정의",
+        "실행 제안",
+        "AI 활용 역량"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/portfolio-a-to-z-26-checklist-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "데이터 분석 포트폴리오, 포트폴리오 체크리스트, 26가지 체크리스트, 데이터 분석 취업, 비전공자 포트폴리오, 문제 정의, 실행 제안, 분석 기준, 설득 문서, 데이터 분석 멘토링"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트",
+          "item": "https://ddlelab.com/magazine/portfolio-a-to-z-26-checklist.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "데이터 분석 포트폴리오에서 채용 담당자가 가장 먼저 보는 것은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기술이나 툴이 아니라, 이 사람이 어떤 문제를 발견했고 왜 그 문제를 분석하려고 했으며 어떤 기준으로 데이터를 봤고 결과를 어떻게 해석했으며 그래서 어떤 실행 제안을 할 수 있는가입니다. 포트폴리오는 데이터 분석 기술을 보여주는 문서가 아니라 나의 사고 과정을 보여주는 설득 문서에 가깝습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 결과와 분석 기준 중 어느 쪽을 더 강조해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 분석 결과를 보여주는 것보다 분석 과정에서의 설계 기준과 분석 기준을 보여주는 것이 100배는 더 중요하다고 강조합니다. 실제 데이터 분석에서도 기준을 세우는 일이 무엇보다 중요하며, 기준이 있어야 왜 그 기준을 썼는지, 왜 그 지표를 봤는지에 대한 면접 질문도 자연스럽게 따라옵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오 프로젝트는 몇 개가 적당하고 어떻게 배치해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문이 강조하는 것은 개수 자체가 아니라 비중입니다. 가장 자신 있는 대표 프로젝트 하나를 1번으로 맨 앞에 배치하고 깊게 설명하고, 프로젝트마다 보여주고 싶은 역량이 달라야 합니다. 모든 프로젝트를 같은 비중으로 다루거나 비슷한 프로젝트를 반복해서 넣으면 모든 프로젝트가 얕은 깊이를 가지게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "흔한 데이터로 프로젝트를 하면 차별화가 안 되지 않을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 절대 그렇지 않습니다. 데이터 분석은 목적이나 배경, 연구자의 판단과 관점에 따라 같은 데이터라도 천차만별의 결과를 보여줄 수 있습니다. 어떤 문제를 제기해서 어떤 가설을 가지고 분석에 임하느냐가 차별의 관건입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오 프로젝트는 어떤 순서로 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개별 프로젝트는 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로 정리합니다. 차트, 코드, 표를 순서 없이 무분별하게 붙여 넣는 것은 피해야 합니다. 문서 전체에서는 나를 소개하는 영역과 분석 프로젝트 영역을 구분하고, 프로젝트 사이의 유기적인 관계가 느껴지게 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문제 정의는 어떻게 써야 구체적으로 보이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘고객 이탈 분석’처럼 넓게 쓰지 말고 ‘첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석’처럼 분석 대상을 구체적으로 좁혀 씁니다. 분석 기법부터 들이미는 것이 아니라 무엇을 확인하고 싶었는가라는 질문과 가설을 먼저 쓰는 것도 독자가 따라오기 쉽게 만듭니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실행 제안이 막막한데 무엇부터 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "거창한 전략보다 실제 반영 가능한 작은 실행 방안을 추천합니다. 대부분의 소비 기업 타깃이 2030대인 경우가 많으니, 어떻게 하면 내가 한 번 더 그 제품과 회사를 쳐다볼지 고민하며 마케팅 실행 방안을 생각해 보세요. 이를 위해 평소 다양한 산업에 대한 언론 기사를 자주 읽어 두는 것이 도움이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI는 데이터 분석 포트폴리오에서 어떻게 보여 줘야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정해진 규칙은 없고, AI를 사용하지 않았다는 것을 어필할 필요도 없습니다. 적극 이용하되 어디에 썼는지가 중요합니다. 병목 구간이나 막히는 구간 자동화, 결과 설득용 마케팅 이미지, 바이브 코딩으로 만든 프로그램, 비전문가의 데이터 분석 역량을 높이는 도구 등이 좋은 예이며, 지원 회사와 산업에 도움이 되면서 내 분석 프로젝트의 연장선에 있는 것이 가장 좋습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .mag-flow--plain li{font-size:15px}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  .mag-letter{margin:28px 0 6px;letter-spacing:-.01em}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>실무 · 포트폴리오</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 채용 담당자가 읽는 A to Z 26가지</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 데이터 분석 포트폴리오, 무엇을 담아야 할까?<br>A부터 Z까지 26가지 체크리스트</h1>
+            <p class="lead">
+              데이터 분석 포트폴리오를 만들 때 많은 분들이 공통적으로 가장 먼저 고민하는 게 있습니다.
+              <strong>무슨 데이터를 써야 하지? 차트는 몇 개 넣어야 하지? Python 코드는 보여줘야 하나? 프로젝트는 몇 개가 적당하지?</strong>
+              그런데 포트폴리오를 보는 채용 담당자의 관점은 다릅니다. 이 사람이 어떤 문제를 발견했고, 왜 그 문제를 분석하려고 했으며, 어떤 기준으로 데이터를 봤고, 결과를 어떻게 해석했으며, 그래서 어떤 실행 제안을 할 수 있는지를 봅니다.
+              오늘은 데이터 분석 포트폴리오를 작성할 때 기억하면 좋은 기준을 A부터 Z까지, 총 26개로 나눠 정리해 봅니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.21</span>
+              <span>읽는 시간 약 14분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#intro">데이터 분석 포트폴리오, 채용 담당자는 무엇을 볼까요?</a></li>
+              <li><a href="#map">A부터 Z까지 26가지 기준, 어떻게 묶어 볼까요?</a></li>
+              <li><a href="#audience">A~E: 채용 담당자가 끝까지 읽게 하려면 무엇이 필요할까요?</a></li>
+              <li><a href="#flow">F~N: 프로젝트가 하나의 이야기로 읽히게 하려면 어떻게 쓸까요?</a></li>
+              <li><a href="#project">O~T: 대표 프로젝트와 장표는 어떻게 다듬어야 할까요?</a></li>
+              <li><a href="#why">U~W: 같은 데이터로도 차별화되는 이유는 무엇일까요?</a></li>
+              <li><a href="#execute">X~Z: 실행 제안과 AI 활용, 프로필까지 어떻게 마무리할까요?</a></li>
+              <li><a href="#checklist">내 포트폴리오는 작품집일까요, 설득 문서일까요? 26가지 셀프 체크리스트</a></li>
+              <li><a href="#prompt">그대로 쓰는 복붙 프롬프트 3종과 통합본</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</a></li>
+              <li><a href="#sources">원문 안내와 참고 자료</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>채용 담당자가 보는 것:</strong> 무슨 데이터를 썼는지, 차트가 몇 개인지, 코드가 있는지가 아니라 어떤 문제를 발견했고 왜 분석하려 했으며 어떤 기준으로 데이터를 봤고 어떻게 해석해 어떤 실행 제안을 할 수 있는지입니다.</li>
+              <li><strong>포트폴리오의 정체:</strong> 기술 자랑이 아니라 나의 사고 과정을 보여주는 설득 문서입니다. 작품집보다 매거진에 가까워야 하고, 시각자료만 봐도 의미가 전달되어야 합니다.</li>
+              <li><strong>가장 많이 강조한 기준:</strong> 분석 결과보다 분석 과정의 설계 기준·분석 기준을 보여주는 것이 100배는 더 중요하고, 모든 판단의 출발은 늘 “왜?”입니다.</li>
+              <li><strong>구성의 뼈대:</strong> 개별 프로젝트는 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로, 가장 자신 있는 대표 프로젝트 하나를 맨 앞에 깊게 배치합니다.</li>
+              <li><strong>마무리의 차별점:</strong> AI 시대에는 실제 반영 가능한 실행안을 내놓는 사람이 우선됩니다. 작은 실행 방안과 AI 활용 지점을 내 분석 프로젝트의 연장선에서 보여 주세요.</li>
+              <li><strong>정리 도구:</strong> A부터 Z까지 26가지 기준 한눈에 보기 표, 26항목 셀프 체크리스트, 복붙 프롬프트 3종과 통합본, FAQ 8문항.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·핵심 의도는 그대로 살렸고, 요약 카드·비교표·단계 카드·26항목 체크리스트·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다.</p>
+          </div>
+
+          <h2 id="intro">데이터 분석 포트폴리오, 채용 담당자는 무엇을 볼까요?</h2>
+          <p class="answer-lead"><strong>채용 담당자는 데이터를 예쁘게 그린 사람이 아니라, 어떤 문제를 발견하고 어떤 기준으로 분석해 어떤 실행 제안까지 갈 수 있는 사람인지를 봅니다.</strong></p>
+
+          <p>데이터 분석 포트폴리오를 만들 때 많은 분들이 공통적으로 가장 먼저 고민하는 게 이런 겁니다.</p>
+
+          <p>무슨 데이터를 써야 하지? 차트는 몇 개 넣어야 하지? Python 코드는 보여줘야 하나? 프로젝트는 몇 개가 적당하지?</p>
+
+          <p>그런데 포트폴리오를 보는 사람(채용 담당자)의 입장에서 봐도 그런게 중요할까요? 아닙니다. 채용 담당자의 관점은 이렇게 다릅니다.</p>
+
+          <p class="mag-quote">“이 사람이 어떤 문제를 발견했는가? 왜 그 문제를 분석하려고 했는가? 어떤 기준으로 데이터를 봤는가? 결과를 어떻게 해석했는가? 그래서 어떤 실행 제안을 할 수 있는가?”</p>
+
+          <p><strong>나의 사고 과정을 보여주는 설득 문서에 가깝습니다.</strong></p>
+
+          <p>그래서 오늘은 데이터 분석 포트폴리오를 작성할 때 기억하면 좋은 기준을 A부터 Z까지, 총 26개로 나눠 정리해봤습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>내가 먼저 고민하는 것과 채용 담당자가 실제로 보는 것</caption>
+              <thead>
+                <tr>
+                  <th scope="col">지원자가 먼저 고민하는 것</th>
+                  <th scope="col">채용 담당자가 실제로 보는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">무슨 데이터를 써야 하지?</th>
+                  <td>이 사람이 어떤 문제를 발견했는가?</td>
+                </tr>
+                <tr>
+                  <th scope="row">차트는 몇 개 넣어야 하지?</th>
+                  <td>왜 그 문제를 분석하려고 했는가?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Python 코드는 보여줘야 하나?</th>
+                  <td>어떤 기준으로 데이터를 봤는가?</td>
+                </tr>
+                <tr>
+                  <th scope="row">프로젝트는 몇 개가 적당하지?</th>
+                  <td>결과를 어떻게 해석했고, 그래서 어떤 실행 제안을 할 수 있는가?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">좋은 포트폴리오는 기술을 많이 보여주는 문서가 아닙니다</p>
+            <p>좋은 포트폴리오는 내가 어떤 문제를 발견했고, 어떤 기준으로 분석했으며, 그 결과를 어떻게 해석하고 실행으로 연결할 수 있는지를 보여주는 문서입니다. 채용 담당자가 보고 싶은 것도 결국 이 부분입니다.</p>
+          </div>
+
+          <h2 id="map">A부터 Z까지 26가지 기준, 어떻게 묶어 볼까요?</h2>
+          <p class="answer-lead">원문에서 A부터 Z까지 26개로 나눈 기준을 <strong>다섯 묶음</strong>으로 나눠 보면, 포트폴리오를 고칠 순서가 보입니다.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>A~E · 읽는 사람과 맥락</h3>
+              <p>누가 읽는 문서인지(Audience), 회사와 산업 맥락(Business Context), 분석 기준(Criteria), 도메인 이해(Domain Understanding), 감성 포인트(Emotional Hook)까지 다섯 가지입니다.</p>
+              <span class="mag-task-role">첫인상과 관점</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>F~N · 흐름과 이야기</h3>
+              <p>흐름(Flow), 목표(Goal), 가설(Hypothesis), 인사이트(Insight), 직무 적합성(Job Fit), 핵심 메시지(Key Message), 논리(Logic), 매거진형 구성(Magazine), 서사(Narrative) 아홉 가지입니다.</p>
+              <span class="mag-task-role">문서 전체의 뼈대</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>O~T · 장표와 시선</h3>
+              <p>대표 프로젝트 하나(One Main Project), 문제 정의(Problem Definition), 질문 받을 지점(Question Point), 가독성(Readability), Selling Point, 제목(Title) 여섯 가지입니다.</p>
+              <span class="mag-task-role">한 장 한 장의 완성도</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>U~W · 차별성과 이유</h3>
+              <p>차별성(Uniqueness), 시각화(Visualization), 그리고 모든 기준을 꿰는 “왜?”(Why) 세 가지입니다.</p>
+              <span class="mag-task-role">같은 데이터로 다르게 보이기</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">05</span>
+              <h3>X~Z · 마무리와 AI</h3>
+              <p>실행 제안(“X” Plan), 프로필과 나의 가치(Your Value), AI 활용 역량(Zone of AI) 세 가지입니다.</p>
+              <span class="mag-task-role">채용 담당자가 끝까지 보는 곳</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">26</span>
+              <h3>26가지 한눈에 보기</h3>
+              <p>아래 표에서 26개 기준의 원문 핵심과 내 포트폴리오에서 확인할 점을 한 줄씩 정리했습니다. 뒤에서 원문을 그대로 다시 풀어 봅니다.</p>
+              <span class="mag-task-role">체크리스트로 바로 이동</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>데이터 분석 포트폴리오 A to Z 26가지 기준 한눈에 보기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">기준</th>
+                  <th scope="col">원문에서 짚은 핵심</th>
+                  <th scope="col">내 포트폴리오에서 확인할 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">A. Audience</th><td>채용 담당자가 읽어야 하는 문서, 비전문가도 직관적이고 쉽게, 충분한 설명</td><td>이해를 떠넘기지 않았는가</td></tr>
+                <tr><th scope="row">B. Business Context</th><td>회사와 산업의 맥락 안에서 필요한 데이터를 선별해 의미를 찾는 역량</td><td>실제 업무의 어떤 판단에 쓰는 분석인가</td></tr>
+                <tr><th scope="row">C. Criteria</th><td>분석 결과보다 분석 과정의 설계 기준·분석 기준이 100배 더 중요</td><td>왜 이 기준을 세웠는가</td></tr>
+                <tr><th scope="row">D. Domain Understanding</th><td>지원 산업에서 실제로 중요하게 보는 데이터와 지표를 반영</td><td>범용 포트폴리오로 끝나지 않았는가</td></tr>
+                <tr><th scope="row">E. Emotional Hook</th><td>왜 이 문제에 관심을 가졌는지 보여주는 “온도”</td><td>딱딱한 부분과 말랑말랑한 부분이 섞였는가</td></tr>
+                <tr><th scope="row">F. Flow</th><td>나를 소개하는 영역과 프로젝트 영역 구분, 개별 프로젝트는 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안</td><td>차트·코드·표를 순서 없이 붙여 넣지 않았는가</td></tr>
+                <tr><th scope="row">G. Goal</th><td>프로젝트마다 보여주고 싶은 역량이 달라야 함</td><td>비슷한 분석 프로젝트를 반복하지 않았는가</td></tr>
+                <tr><th scope="row">H. Hypothesis</th><td>분석 기법보다 “무엇을 확인하고 싶었는가”를 먼저</td><td>질문과 가설이 분석 기법보다 앞에 있는가</td></tr>
+                <tr><th scope="row">I. Insight</th><td>데이터 해석과 비즈니스 의미의 결합, 인사이트는 내가 주는 것이 아니라 상대가 받는 것</td><td>지원 산업의 독자가 받아들일 내용인가</td></tr>
+                <tr><th scope="row">J. Job Fit</th><td>모집 공고의 요구 역량과 프로젝트 내용을 연결</td><td>꼭 들어가고 싶은 회사의 공고를 연결했는가</td></tr>
+                <tr><th scope="row">K. Key Message</th><td>발견한 것, 어떻게 읽히는지, 당장 반영 가능한 액션을 하나의 메시지로</td><td>프로젝트마다 한 문장 핵심 메시지가 있는가</td></tr>
+                <tr><th scope="row">L. Logic</th><td>결과보다 논리가 먼저. 문제 정의·지표 선택·분석 기준·해석·실행 제안이 하나의 논리로</td><td>Word에 기승전결을 먼저 적어 봤는가</td></tr>
+                <tr><th scope="row">M. Magazine</th><td>포트폴리오는 작품집보다 매거진에 가까워야. 시각자료만 봐도 의미가 전달</td><td>시각자료 각각이 의미를 담고 있는가</td></tr>
+                <tr><th scope="row">N. Narrative</th><td>왜 이 주제를 선택했고 어떤 과정을 거쳐 결론에 도달했는지 이야기</td><td>문제를 푸는 과정이 하나의 이야기로 담겼는가</td></tr>
+                <tr><th scope="row">O. One Main Project</th><td>가장 자신 있는 프로젝트를 1번 맨 앞에 깊게. 같은 비중이면 모두 얕아짐</td><td>대표 프로젝트가 맨 앞에서 깊게 다뤄지는가</td></tr>
+                <tr><th scope="row">P. Problem Definition</th><td>분석 대상을 구체적으로 좁히기. “고객 이탈 분석”보다 “첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석”</td><td>문제 정의가 구체적인 한 문장으로 좁혀지는가</td></tr>
+                <tr><th scope="row">Q. Question Point</th><td>면접 질문을 의도적으로 곳곳에 배치. 모호하게 숨기지 말고 기준을 제시</td><td>왜 그 기준·지표를 봤는지 궁금하게 만드는가</td></tr>
+                <tr><th scope="row">R. Readability</th><td>한 줄의 길이를 맞춰 한 줄이 한 내용으로 읽히게, 쉬운 표현, 여백</td><td>빼곡하지 않고 읽히는가</td></tr>
+                <tr><th scope="row">S. Selling Point</th><td>페이지마다 하나씩 팔고 싶은 요소. 5장이면 5개의 Selling Point</td><td>장표마다 팔고 싶은 포인트가 하나씩 있는가</td></tr>
+                <tr><th scope="row">T. Title</th><td>장표 최상단 타이틀 자리에 Selling Point를 읽히기 쉽게</td><td>타이틀만 읽어도 흐름이 보이는가</td></tr>
+                <tr><th scope="row">U. Uniqueness</th><td>흔한 데이터여도 목적·배경·판단·관점에 따라 결과가 다름. 문제 제기와 가설이 차별의 관건</td><td>데이터가 흔하다는 이유로 주제를 접지 않았는가</td></tr>
+                <tr><th scope="row">V. Visualization</th><td>시각화 자체의 설명력. 코딩 화면 캡처라면 무엇을 봐야 하는지</td><td>넣은 시각자료의 존재 이유를 답할 수 있는가</td></tr>
+                <tr><th scope="row">W. Why</th><td>가장 중요한 질문은 늘 “왜?”. 왜 이 데이터·기준·기법·결론인지</td><td>매 순간 “왜?”에 답할 수 있는가</td></tr>
+                <tr><th scope="row">X. “X” Plan</th><td>거창한 전략보다 작은 실행 방안. 산업 이해는 언론 기사부터</td><td>2030 타깃의 관점에서 실제 반영 가능한 실행안인가</td></tr>
+                <tr><th scope="row">Y. Your Value</th><td>앞 단에 장점·역량을 정리한 프로필 페이지, 연락처·이메일</td><td>포트폴리오 첫머리에 나의 가치가 정리되어 있는가</td></tr>
+                <tr><th scope="row">Z. Zone of AI</th><td>AI를 적극 이용하되 어디에 썼는지. 지원 회사·산업과 내 분석 프로젝트의 연장선</td><td>AI 활용이 내 분석 프로젝트와 이어지는가</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="audience">A~E: 채용 담당자가 끝까지 읽게 하려면 무엇이 필요할까요?</h2>
+          <p class="answer-lead">채용 담당자의 시선(<strong>Audience</strong>)에서 출발해 비즈니스 맥락(B), 분석 기준(C), 도메인 이해(D), 감성 포인트(E)까지 다섯 가지가 문서의 첫인상을 만듭니다.</p>
+
+          <h3 class="mag-letter">A. Audience (읽는 사람, 채용 담당자를 고려해야)</h3>
+          <p>포트폴리오는 내가 보고 싶은 문서가 아니라, 채용 담당자가 읽어야 하는 문서입니다.</p>
+          <p>어려운 전문 용어만 나열하는 것보다 비전문가가 보더라도 직관적이고 쉽게 읽혀야 합니다.</p>
+          <p>그리고 무엇보다 충분한 설명이 필요합니다. 이해를 떠넘기지 마세요.</p>
+          <div class="callout">
+            <p class="callout-title">A. Audience, 스스로 묻는 질문</p>
+            <p>“이 문장을 이력서와 다른 직무의 독자가 읽어도 이해할 수 있는가?” 전문 용어를 다 빼라는 뜻이 아니라, 용어를 쓴 만큼 설명을 붙였는지가 기준입니다.</p>
+          </div>
+
+          <h3 class="mag-letter">B. Business Context (비즈니스 맥락에 맞는 분석하기)</h3>
+          <p>좋은 분석은 회사와 산업의 맥락 안에서 이해되어야 합니다.</p>
+          <p>회사는 여러분의 데이터 분석 기술을 보려는 것이 아닙니다. 비즈니스 환경에서 필요한 데이터를 선별하고, 분석해 의미를 찾는 역량을 보고 싶은 겁니다.</p>
+
+          <h3 class="mag-letter">C. Criteria (분석 과정에서의 판단 기준)</h3>
+          <p>제가 정말 강조하는 게, 포트폴리오에서는 분석 결과를 보여주는 것보다 분석 과정에서의 설계 기준! 분석 기준!을 보여주는 게 100배는 더 중요합니다.</p>
+          <p>그리고 실제로도 데이터 분석에서는 기준을 세우는 게 무엇보다 중요합니다.</p>
+          <div class="callout">
+            <p class="callout-title">C. Criteria, 결과보다 과정의 기준을 보여 주는 문장</p>
+            <p>“이 기준은 왜 이렇게 세웠는가”를 포트폴리오에 적어 두면, 채용 담당자와 면접관이 그 기준을 두고 질문할 수 있습니다. 결과 표보다 기준을 정한 이유가 앞에 있어야 합니다.</p>
+          </div>
+
+          <h3 class="mag-letter">D. Domain Understanding (산업에 대한 최소한의 이해)</h3>
+          <p>'도메인 지식'이라는 말을 많이 하는데, 취준생 입장에서는 "지식" 만큼은 아니더라도 "최소한의 이해"는 있어야 포트폴리오가 선명해집니다.</p>
+          <p>지원하는 산업에서 실제로 중요하게 보는 데이터와 지표를 반영하는 것이 베스트입니다.</p>
+          <p>반대로, 모든 회사에 똑같이 제출할 수 있는 범용 포트폴리오를 만들고 싶겠지만.. 솔직히 추천하지는 못하겠습니다.</p>
+
+          <h3 class="mag-letter">E. Emotional Hook (읽고 싶게 만드는 감성 포인트)</h3>
+          <p>Emotion, 즉 "감정"이라는 단어를 쓰니 포트폴리오, 그것도 데이터 분석 포트폴리오에서는 좀 뜬금없어 보이죠? ㅋ 네 단순히 느끼기에도 이질적인 단어라 선택했습니다.</p>
+          <p>데이터 분석 포트폴리오에서 Emotion은 “감동적인 이야기”가 아니라, 이 사람이 왜 이 문제에 관심을 가졌는지 보여주는 "온도"에 가깝습니다.</p>
+          <p>포트폴리오가 너무 딱딱하면 끝까지 읽기 어렵습니다. 아무리 전문가라 해도 말이죠. 그리고 개발 영역, 데이터 분석 영역 등 기술직의 포트폴리오는 딱딱해지기 쉽습니다. 더욱이 요즘은 기술만 보는 시기가 아닙니다. 문제제기 역량, 비즈니스 관점, 해석 역량, 커뮤니케이션 역량.. 저는 이런 부분들을 소위 "말랑말랑한 부분"이라고 표현하는데, 딱딱한 부분과 말랑말랑한 부분이 잘 섞여 있게 만들어야 읽기 쉬워집니다.</p>
+          <p>말랑말랑한 Emotional Hook은 디자인을 통해 표현할 수도 있고, 데이터 분석을 하는 배경이나 목적, 문제 제기, 관점, 해석 등을 통해 그리고 인사이트나 실행 전략 및 전술을 설명할 때도 표현할 수 있습니다.</p>
+          <div class="callout">
+            <p class="callout-title">E. Emotional Hook, 지켜야 할 것</p>
+            <p>내가 왜 이 문제에 관심을 가졌는지, 어떤 지점을 개선하고 싶었는지가 자연스럽게 담기도록 합니다.</p>
+          </div>
+          <div class="callout">
+            <p class="callout-title">E. Emotional Hook, 피해야 할 것</p>
+            <p>숫자, 코드, 차트만 있고 작성자의 문제의식이 보이지 않는 문서를 만들지 않습니다.</p>
+          </div>
+
+          <h2 id="flow">F~N: 프로젝트가 하나의 이야기로 읽히게 하려면 어떻게 쓸까요?</h2>
+          <p class="answer-lead">흐름(F), 목표(G), 가설(H), 인사이트(I), 직무 적합성(J), 핵심 메시지(K), 논리(L), 매거진형 구성(M), 서사(N)는 문서 전체와 개별 프로젝트를 하나의 이야기로 묶는 기준입니다.</p>
+
+          <h3 class="mag-letter">F. Flow (흐름)</h3>
+          <p>좋은 포트폴리오는 흐름이 있습니다.</p>
+          <p>문서의 전체 흐름에서는 나를 소개하는 영역과 분석 프로젝트의 영역이 구분되어야 하고 분석 프로젝트들 간에도 "모종의 유기적인 관계"가 느껴지게 작성되어야 합니다.</p>
+          <p>(어렵죠? 모호하죠? ^^;; 네, 이 부분은 비밀로 남겨두겠습니다. ㅋㅋ)</p>
+          <p>개별 프로젝트는 최대한 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로 정리되어야 하며 차트, 코드, 표를 순서 없이 무분별하게 붙여 넣는 건 절대!! 피해야 합니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>문제 정의</strong><br>어떤 문제를 왜 확인하려 하는지 구체적인 한 문장으로 좁힙니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>데이터 설명</strong><br>어떤 데이터를 왜 골랐고, 무엇을 볼 수 있는 데이터인지 설명합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>분석 과정</strong><br>지표 선택과 분석 기준, 가설을 확인한 과정을 논리 순서대로 보여 줍니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>인사이트</strong><br>데이터를 어떻게 해석했고, 그것이 비즈니스 관점에서 어떤 의미인지 적습니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>실행 제안</strong><br>당장 반영 가능한 작은 실행 방안으로 연결합니다.</div></li>
+          </ol>
+
+          <h3 class="mag-letter">G. Goal (목표)</h3>
+          <p>프로젝트마다 보여주고 싶은 역량이 달라야 합니다.</p>
+          <p>각 프로젝트가 무엇을 증명하는지 정해야 하고, 비슷한 분석 프로젝트를 여러 개 반복해서 넣는 건 피해야 합니다.</p>
+          <p>그리고 목적 없는 분석, 보여주는 의도가 없는 분석은 방향을 잃기 마련입니다..</p>
+
+          <h3 class="mag-letter">H. Hypothesis (가설)</h3>
+          <p>분석 질문이나 가설이 있으면 보는 사람이 따라오기 쉬워집니다.</p>
+          <p>반드시 분석 기법부터 들이미는 것이 아니라, “무엇을 확인하고 싶었는가”를 먼저 써야 합니다.</p>
+
+          <h3 class="mag-letter">I. Insight (인사이트)</h3>
+          <p>문서에서 인사이트는 작성자가 데이터를 어떻게 해석했는지와 그래서 그게 비즈니스 관점에서 어떤 의미를 갖는지가 결합되어 나타나야 합니다.</p>
+          <p>그리고 인사이트는 내가 "주는" 것이 아니라 상대방이 "받는" 것입니다. 금융 회사에서 이커머스 산업 기준의 인사이트가 눈에 들어 올까요? 네, 그래서 인사이트는 듣는 상대방의 비즈니스 배경이 갖춰져 있어야 겨우 들립니다. 그러니 내가 지원하는 산업과 맞닿은 프로젝트라야 겨우 인사이트가 들릴 수 있습니다.</p>
+
+          <h3 class="mag-letter">J. Job Fit (직무 적합성)</h3>
+          <p>포트폴리오는 지원 직무와 연결되어 작성되어야 합니다. 그래서 당연히 모집 공고의 요구 역량과 프로젝트 내용을 연결하는 작업이 필요합니다.</p>
+          <p>물론, 취업을 위해서는 여러 곳에 지원해야 하는데 그때마다 모두 다른 포트폴리오를 작성하는 건 힘들겠죠. 어쩔 수 없이 범용 포트폴리오는 만들어 두더라도, 꼭 들어가고 싶은 회사라면 조금 더 공들여 만들어야 합니다.</p>
+          <p>꼭 들어가고 싶은 회사가 없다면? 산업도 없다면? 안됩니다... 구체적으로 잡아야 메시지가 선명해 집니다.</p>
+
+          <h3 class="mag-letter">K. Key Message (핵심 메시지)</h3>
+          <p>데이터 분석 프로젝트 마다 관통되는 핵심 메시지가 있어야 합니다.</p>
+          <p>분석 결과보다 과정에서의 분석 기준이 백 배는 더 중요하다고 했지만 그렇다고 분석 결과가 중요하지 않다는 얘기는 아니겠지요. 그래서 발견한 것이 무엇이고, 그게 어떻게 읽히며, 당장 반영 가능한 액션은 무엇이 있는지를 하나의 메시지로 설명할 수 있어야 합니다.</p>
+
+          <h3 class="mag-letter">L. Logic (분석 논리)</h3>
+          <p>데이터 분석 포트폴리오는 결과보다 "논리"가 먼저 보여야 합니다.</p>
+          <p>반복해서 말하지만 분석 기법 하나를 정교하게 포커스해서 정리하는 건 분석을 논리적으로 전개하는데 그리 큰 도움이 되지 않습니다.</p>
+          <p>PPT 5장으로 논리를 펼쳐 나가기 어렵다면, Word에 쭉 적어 보세요. 친구에게 얘기하듯이 기승전결을 얘기할 수 있는지 스스로 점검해 보세요. 그리고 나서 PPT에 옮겨도 늦지 않습니다.</p>
+          <p>문제 정의, 지표 선택, 분석 기준, 해석, 실행 제안이 하나의 논리로 이어지게 만들어 보세요.</p>
+          <p>차트는 많은데 왜 이 분석을 했는지 설명되지 않는 문서는 피해야 합니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">L. Logic, 논리가 이어지는지 확인하는 다섯 칸</p>
+            <p>문제 정의 → 지표 선택 → 분석 기준 → 해석 → 실행 제안. 다섯 칸 중 하나라도 비어 있으면, 차트가 아무리 많아도 “왜 이 분석을 했는지” 설명되지 않는 문서가 됩니다.</p>
+          </div>
+
+          <h3 class="mag-letter">M. Magazine (매거진형 구성)</h3>
+          <p>저는, "포트폴리오는 작품집보다 매거진에 가까워야 한다!"는 말을 많이 합니다.</p>
+          <p>제 오래된 지론인데요. 이는 비단 포트폴리오 뿐만 아니라 모든 보고서에 해당되는 얘기입니다. 글자가 많아도 읽히는 글들은 따로 있습니다. 분석 과정이 하나의 흐름으로 연결되고 단 몇 개의 시각자료 뿐이더라도 각각이 의미를 담고 있어야 합니다.</p>
+          <p>그리고 가장 중요한 건 그 의미를 나만 알고 있는 게 아니라, 아무 내용도 읽지 않고 시각자료만 보더라도 직관적으로 의미가 전달되어야 합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>작품집형 포트폴리오와 매거진형 포트폴리오</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">작품집형</th>
+                  <th scope="col">매거진형</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">중심</th>
+                  <td>결과물, 차트, 코드를 모아 놓은 문서</td>
+                  <td>분석 과정이 하나의 흐름으로 연결된 문서</td>
+                </tr>
+                <tr>
+                  <th scope="row">시각자료</th>
+                  <td>개수에 치우치거나 순서 없이 붙여 놓음</td>
+                  <td>단 몇 개라도 각각이 의미를 담고 있음</td>
+                </tr>
+                <tr>
+                  <th scope="row">의미 전달</th>
+                  <td>작성자만 알고 있는 의미</td>
+                  <td>아무 내용도 읽지 않고 시각자료만 봐도 의미가 전달됨</td>
+                </tr>
+                <tr>
+                  <th scope="row">읽는 사람</th>
+                  <td>제출하는 내가 보고 싶은 문서</td>
+                  <td>채용 담당자가 읽어야 하는 문서</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h3 class="mag-letter">N. Narrative (서사)</h3>
+          <p>좋은 포트폴리오에는 이야기가 있습니다. 왜 이 주제를 선택했고, 어떤 과정을 거쳐 결론에 도달했는지 보여줘야 합니다.</p>
+          <p>PPT 5장을 모두 분석 기법의 과정을 나열하는데 쓴다면 그 문서가 얼마나 지루할까요?</p>
+          <p>데이터 분석은 결국 어떤 문제를 해결하기 위해 고군분투하는 과정입니다. 숫자가 중요한 것이 아니고, 기법이 중요한 것이 아닙니다. 그 안에 문제를 푸는 과정이 고스란히 담겨 있어야 하며 하나의 이야기가 되어야 합니다.</p>
+
+          <h2 id="project">O~T: 대표 프로젝트와 장표는 어떻게 다듬어야 할까요?</h2>
+          <p class="answer-lead">대표 프로젝트 하나(O), 문제 정의(P), 질문 받을 지점(Q), 가독성(R), 장표마다의 Selling Point(S), 제목(T)은 한 장 한 장의 완성도를 결정합니다.</p>
+
+          <h3 class="mag-letter">O. One Main Project (대표 프로젝트 하나는 강렬하게!)</h3>
+          <p>대표 프로젝트 하나는 강하게 보여줘야 합니다.</p>
+          <p>가장 자신 있는 프로젝트를 1번으로 가장 앞에 배치하고 깊게 설명하세요.</p>
+          <p>모든 프로젝트를 같은 비중으로 다루면 모든 프로젝트가 얕은 깊이를 가지게 됩니다.</p>
+
+          <h3 class="mag-letter">P. Problem Definition (문제 정의)</h3>
+          <p>문제 정의는 분석 대상을 구체적으로 좁히는 과정입니다.</p>
+          <p>예를 들어, “고객 이탈 분석”이라는 말보다 “첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석”처럼 써야 비로소 문제 정의처럼 보입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>문제 정의를 구체적으로 좁히는 문장 예시</caption>
+              <thead>
+                <tr>
+                  <th scope="col">넓은 주제</th>
+                  <th scope="col">분석 대상을 좁힌 문제 정의</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">고객 이탈 분석</th>
+                  <td>첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석</td>
+                </tr>
+                <tr>
+                  <th scope="row">신규 고객 분석</th>
+                  <td>가입 후 첫 7일 안에 첫 구매를 하지 않은 고객의 재방문 신호 분석</td>
+                </tr>
+                <tr>
+                  <th scope="row">상품 판매 분석</th>
+                  <td>장바구니에 담았지만 결제하지 않은 상품군의 공통점 분석</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">아래 두 줄 예시는 원문의 첫 번째 예시와 같은 방식으로 뜰랩이 덧붙인 예시입니다.</p>
+
+          <h3 class="mag-letter">Q. Question Point (질문 받을 지점)</h3>
+          <p>좋은 포트폴리오는 면접 질문을 의도적으로 곳곳에 배치합니다.</p>
+          <p>포트폴리오(등 서류)가 통과되었다는 얘기가 무엇인가요? 면접에서 보고싶다는 의미입니다. 면접에서 보고 싶은 문서는 무엇일까요? 할 말이 있고 듣고 싶은 게 있는 문서입니다. 즉, 질문이 있다는 것이죠.</p>
+          <p>질문 받기를 두려워서 일부러 모호하게 쓰는 짓은 하지 마세요. 왜 그 기준을 썼는지, 왜 그 지표를 봤는지 기준을 제시해서, 왜 그렇게 봤는지 궁금하게 만드세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">Q. Question Point, 모호하게 쓰지 않기</p>
+            <p>일부러 애매하게 쓰면 질문이 줄어드는 대신, 나의 판단이 보이지 않게 됩니다. 기준과 지표를 분명하게 제시하고 “왜 이렇게 봤는지”를 궁금하게 만드는 편이 면접에서 훨씬 유리합니다.</p>
+          </div>
+
+          <h3 class="mag-letter">R. Readability (가독성)</h3>
+          <p>문서의 가독성을 높이는 방법은 여러가지가 있습니다.</p>
+          <p>문서 디자인을 통해 깔끔한 인상을 줄 수도 있고, 설명 내용을 작성할 때 한 줄의 길이를 적정하게 맞출수도 있습니다. 적정한 길이에서 줄바꿈을 해서 한 줄이 한 내용으로 읽히게 하는 것이죠.</p>
+          <p>전문 용어 대신 쉬운 표현으로 대체하는 것도 놓치지 말아야 하는 부분입니다.</p>
+          <p>그리고 문서를 만들 때 너무 빼곡하게 채우지 마세요. 여백은 문서를 더욱 깔끔하게 만들어 줍니다.</p>
+
+          <h3 class="mag-letter">S. Selling Point (가장 팔고 싶은 건 무엇인가?)</h3>
+          <p>앞서 분석 프로젝트에서 관통되는 핵심 메시지가 중요하다는 얘기를 다뤘지만 페이지마다 하나씩 팔고 싶은 요소(Selling Point)가 있어야 합니다.</p>
+          <p>5장의 PPT가 있으면 5개의 Selling Point가 있어야 한다는 것이죠.</p>
+          <p>그리고 그 포인트는 분석 기준이 될 수도 있고, 설계가 될 수 있고, 관점이 될 수도 있고 분석 기법을 적용한 뒤 도출되는 결과가 될 수도 있습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">S. Selling Point가 될 수 있는 것</p>
+            <ul class="mag-check-list">
+              <li>분석 기준</li>
+              <li>분석 설계</li>
+              <li>바라보는 관점</li>
+              <li>분석 기법을 적용한 뒤 도출되는 결과</li>
+            </ul>
+          </div>
+
+          <h3 class="mag-letter">T. Title (제목)</h3>
+          <p>바로 위에서 페이지마다 Selling Point가 있어야 한다는 얘기를 했는데 만든 장표마다 최상단 타이틀 자리에는 그 내용을 적으세요.</p>
+          <p>물론 읽히기 쉽게 작성하는 게 포인트입니다.</p>
+
+          <h2 id="why">U~W: 같은 데이터로도 차별화되는 이유는 무엇일까요?</h2>
+          <p class="answer-lead">데이터가 흔하다는 걱정(U), 시각화(V), 그리고 모든 기준을 꿰는 <strong>“왜?”(W)</strong>는 포트폴리오의 차별성을 만듭니다.</p>
+
+          <h3 class="mag-letter">U. Uniqueness (차별성)</h3>
+          <p>프로젝트로 사용할 데이터를 고를 때 사람들이 이미 많이 사용한 데이터라면 차별화가 안 되지 않을까? 고민하는 분들이 많더라고요. 아닙니다. 절대 그렇지 않습니다.</p>
+          <p>만약 그 논리라면 같은 데이터를 가진 회사는 늘 같은 분석을 하게요?</p>
+          <p>데이터 분석은 데이터 분석 목적이나 배경, 그리고 연구자의 판단과 관점에 따라 같은 데이터라도 천차 만별의 결과를 보여줄 수 있습니다. 그건 걱정하지 마세요.</p>
+          <p>다만, 어떤 문제를 제기해서 어떤 가설을 가지고 분석에 임하느냐가 차별의 관건입니다.</p>
+
+          <h3 class="mag-letter">V. Visualization (시각화)</h3>
+          <p>시각화는 물론 문서의 가독성을 높여주기도 하고, 예쁜 디자인을 보여주는 역할도 있으며 더불어 내가 그 분석을 할 줄 안다는 역량을 전달해주기도 합니다.</p>
+          <p>하지만 가장 기본은 내가 넣은 시각화가 그 자체로 설명력을 가지고 있는지를 판단해 봐야 합니다.</p>
+          <p>코딩 화면을 그대로 캡쳐해서 넣은 이유가 있나요? 거기서 어떤 내용을 봐야 하죠?</p>
+          <p>그런 사소한 질문에 대답하지 못하는 시각 자료는 의미가 없습니다~</p>
+
+          <h3 class="mag-letter">W. Why (왜)</h3>
+          <p>포트폴리오에서 가장 중요한 질문은 늘 “왜?”입니다.</p>
+          <p>어쩌면 이 내용은 지금까지 얘기한 모든 내용을 집약한 질문이기도 합니다만 이 부분은 반드시 기억해서 데이터를 분석하고 그걸 정리하는 매 순간마다 항상 유념해 두시기를 바랍니다.</p>
+          <p>왜 이 데이터인지, 왜 이 기준인지, 왜 이 기법인지, 왜 이 결론인지..</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>포트폴리오에서 매 순간 던져야 할 “왜?” 네 가지</caption>
+              <thead>
+                <tr>
+                  <th scope="col">질문</th>
+                  <th scope="col">독자가 묻는 말</th>
+                  <th scope="col">포트폴리오에 남겨야 하는 답</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">왜 이 데이터인지</th>
+                  <td>이 데이터로 무엇을 확인할 수 있나</td>
+                  <td>데이터를 고른 기준과 한계</td>
+                </tr>
+                <tr>
+                  <th scope="row">왜 이 기준인지</th>
+                  <td>기준을 왜 이렇게 세웠나</td>
+                  <td>분석 과정의 설계 기준, 분석 기준</td>
+                </tr>
+                <tr>
+                  <th scope="row">왜 이 기법인지</th>
+                  <td>다른 방법이 아니라 이 기법이어야 했나</td>
+                  <td>질문과 가설에 기법을 맞춘 이유</td>
+                </tr>
+                <tr>
+                  <th scope="row">왜 이 결론인지</th>
+                  <td>데이터에서 어떻게 이 해석이 나왔나</td>
+                  <td>해석과 비즈니스 의미, 실행 제안까지의 연결</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="execute">X~Z: 실행 제안과 AI 활용, 프로필까지 어떻게 마무리할까요?</h2>
+          <p class="answer-lead">실행 제안(“X” Plan), 프로필과 나의 가치(Your Value), AI 활용 역량(Zone of AI)은 지원자가 가장 어려워하면서도 채용 담당자가 끝까지 보고 싶어 하는 마무리 기준입니다.</p>
+
+          <h3 class="mag-letter">X. "X" Plan (실행 제안)</h3>
+          <p>여기서 "X"는 아무 의미 없습니다. 이야기는 실행 제안, 액션 제안에 대한 부분인데요.</p>
+          <p>취준생 입장에서는 아마 이 부분이 가장 모호하고 난해하며 어려운 부분일 것이라 X로 잡았습니다. 분석 결과를 실행 제안으로 연결시키는 부분은 절대 쉬운 부분이 아닙니다. 학생 입장에서는 이 부분에 대한 경험이 전무하기 때문이지요. 하지만 매우 중요한 부분입니다.</p>
+          <p>특히 AI 시대에는 데이터 분석 기술만 가진 사람보다 도출된 결과를 비즈니스에 해결 가능한 언어로 바꾸고 실제 반영 가능한 실행안을 내놓는 사람들을 더 우선하는 경향이 있습니다. 이를 위해서는 해당 산업이나 기업에 대한 이해가 물론, 당연히 선행되어야 하겠지요.</p>
+          <p>그래서 저는 다양한 산업에 대한 공부를 조금씩이라도 해두시라는 말씀을 드리고 싶습니다. 다른 거 없습니다. 언론 기사를 자주 보세요~</p>
+          <p>어쨌든 그 부분이 어느 정도 되었다는 전제로 이야기하자면, 실행 제안을 할 때 거창한 전략을 내놓는 건 채용 담당자가 보기에 모호하거나 현실성 없는 얘기로 들릴 수 있습니다. 그래서 저는 작은 실행 방안을 추천드립니다.</p>
+          <p>대부분의 소비 기업의 타겟은 여러분일 경우가 많습니다. 2030대요. 그러니 어떻게 하면 내가 한 번 더 그 제품과 회사를 쳐다 볼 수 있을지에 대해 고민 후 마케팅 실행 방안을 생각해 보세요.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>거창한 전략보다 작은 실행 방안을 추천하는 이유</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">거창한 전략</th>
+                  <th scope="col">작은 실행 방안</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">채용 담당자가 듣기에</th>
+                  <td>모호하거나 현실성 없는 얘기로 들리기 쉬움</td>
+                  <td>실제 반영 가능한 실행안으로 들림</td>
+                </tr>
+                <tr>
+                  <th scope="row">출발점</th>
+                  <td>회사 전체를 바꾸는 큰 구상</td>
+                  <td>내가 한 번 더 그 제품과 회사를 쳐다볼지 고민</td>
+                </tr>
+                <tr>
+                  <th scope="row">준비 방법</th>
+                  <td>산업·기업 이해가 없으면 공허해짐</td>
+                  <td>다양한 산업의 언론 기사를 자주 읽으며 이해를 쌓음</td>
+                </tr>
+                <tr>
+                  <th scope="row">타깃 관점</th>
+                  <td>불분명</td>
+                  <td>대부분의 소비 기업 타겟인 2030대의 관점에서 마케팅 실행 방안을 생각</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h3 class="mag-letter">Y. Your Value (당신의 가치는 무엇인가요?)</h3>
+          <p>분석 역량도 중요하지만, 여러분에게 어떤 장점과 특징이 있는지 포트폴리오 앞 단에 한 장 정도로 프로필과 역량을 정리하는 페이지를 넣으세요.</p>
+          <p>물론 이력서와 자기소개서에 이미 있는 내용이지만, 그건 다른 파일이잖아요. 포트폴리오가 매력적일 때 한 번 더 여러분에 대해 상기할 수 있도록 정리된 내용을 넣으세요.</p>
+          <p>여기에 연락처와 이메일 주소 등도 함께 넣으세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">Y. Your Value, 앞 단 프로필 페이지에 담을 것</p>
+            <ul class="mag-check-list">
+              <li>나의 장점과 특징</li>
+              <li>나의 역량을 한눈에 정리한 내용</li>
+              <li>연락처와 이메일 주소</li>
+            </ul>
+          </div>
+
+          <h3 class="mag-letter">Z. Zone of AI (AI 활용 역량)</h3>
+          <p>마지막으로 얘기해야 할 건, AI 활용 역량입니다. 데이터 분석 포트폴리오에서 AI를 얼마나 감각적으로 잘 다루는지를 보여주는 역량인데요.</p>
+          <p>여기에 정해진 규칙은 없습니다. 다만, 데이터 분석 과정에 AI를 사용하지 않았다는 것을 어필할 필요는 없다고 생각됩니다. 적극 이용하되 어디에 썼는지가 중요하겠죠.</p>
+          <p>데이터 분석 과정의 병목 구간, 막히는 구간, 어려운 부분을 자동화 할 수도 있고, 데이터 분석 결과를 설득할 때 마케팅에 사용될 이미지 한 장을 만들 수도 있습니다.</p>
+          <p>그리고 AI를 활용해서 바이브 코딩으로 다양한 프로그램을 만들고 구동해 봤다든가, 비전문가들이 데이터 분석 역량을 높이는데 활용 가능한 프로그램을 만들었다는 것도 좋겠죠.</p>
+          <p>하지만 베스트는 아마도, 내가 지원하는 회사와 산업에 도움이 될만한 것이어야 하고 내가 한 분석 프로젝트와 연장선에 있는 것이 좋지 않을까 싶습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>Zone of AI에서 보여 줄 수 있는 AI 활용 지점</caption>
+              <thead>
+                <tr>
+                  <th scope="col">활용 지점</th>
+                  <th scope="col">포트폴리오에서 보여 줄 내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">병목·막힌 구간 자동화</th>
+                  <td>데이터 분석 과정의 병목 구간, 막히는 구간, 어려운 부분을 자동화한 사례</td>
+                </tr>
+                <tr>
+                  <th scope="row">설득용 이미지</th>
+                  <td>데이터 분석 결과를 설득할 때 마케팅에 사용될 이미지 한 장 생성</td>
+                </tr>
+                <tr>
+                  <th scope="row">바이브 코딩</th>
+                  <td>AI를 활용해 다양한 프로그램을 만들고 구동해 본 경험</td>
+                </tr>
+                <tr>
+                  <th scope="row">비전문가용 도구</th>
+                  <td>비전문가들이 데이터 분석 역량을 높이는 데 활용 가능한 프로그램</td>
+                </tr>
+                <tr>
+                  <th scope="row">베스트 기준</th>
+                  <td>지원하는 회사와 산업에 도움이 되면서, 내가 한 분석 프로젝트와 연장선에 있는 것</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <h2 id="checklist">내 포트폴리오는 작품집일까요, 설득 문서일까요? 26가지 셀프 체크리스트</h2>
+          <p class="answer-lead">원문의 A부터 Z까지 26가지 기준을 그대로 <strong>체크 항목</strong>으로 바꿨습니다. 하나라도 ‘아니오’라면 그 항목부터 손보면 됩니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">A~E · 읽는 사람과 맥락 (5항목)</p>
+            <ul class="mag-check-list">
+              <li><strong>A. Audience</strong> 채용 담당자가 읽을 문서라는 관점에서, 전문 용어 없이도 직관적으로 읽히고 충분한 설명이 있다</li>
+              <li><strong>B. Business Context</strong> 회사와 산업의 맥락 안에서 필요한 데이터를 선별하고 의미를 찾은 분석이다</li>
+              <li><strong>C. Criteria</strong> 분석 결과보다 분석 과정의 설계 기준·분석 기준이 더 잘 보인다</li>
+              <li><strong>D. Domain Understanding</strong> 지원 산업에서 실제로 중요하게 보는 데이터와 지표를 반영했다. 범용 포트폴리오로 끝내지 않았다</li>
+              <li><strong>E. Emotional Hook</strong> 왜 이 문제에 관심을 가졌는지, 어떤 지점을 개선하고 싶었는지가 자연스럽게 담겨 있고, 숫자·코드·차트만 있고 문제의식이 보이지 않지는 않다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">F~N · 흐름과 이야기 (9항목)</p>
+            <ul class="mag-check-list">
+              <li><strong>F. Flow</strong> 개별 프로젝트가 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로 정리되어 있고, 차트·코드·표를 순서 없이 붙여 넣지 않았다</li>
+              <li><strong>G. Goal</strong> 프로젝트마다 보여주고 싶은 역량이 다르고, 비슷한 분석 프로젝트를 반복하지 않았다</li>
+              <li><strong>H. Hypothesis</strong> 분석 기법보다 “무엇을 확인하고 싶었는가”라는 질문과 가설을 먼저 썼다</li>
+              <li><strong>I. Insight</strong> 인사이트가 작성자의 해석과 비즈니스 의미를 함께 담고, 지원 산업의 독자가 받아들일 내용이다</li>
+              <li><strong>J. Job Fit</strong> 모집 공고의 요구 역량과 프로젝트 내용을 연결했다</li>
+              <li><strong>K. Key Message</strong> 프로젝트마다 발견한 것, 어떻게 읽히는지, 당장 반영 가능한 액션을 하나의 메시지로 설명할 수 있다</li>
+              <li><strong>L. Logic</strong> 문제 정의, 지표 선택, 분석 기준, 해석, 실행 제안이 하나의 논리로 이어진다. 왜 이 분석을 했는지 설명되지 않는 차트만 쌓지 않았다</li>
+              <li><strong>M. Magazine</strong> 글자만 많지 않고, 아무 내용도 읽지 않고 시각자료만 봐도 의미가 전달되는 매거진형 구성이다</li>
+              <li><strong>N. Narrative</strong> 왜 이 주제를 선택했고 어떤 과정을 거쳐 결론에 도달했는지가 하나의 이야기로 담겨 있다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">O~T · 대표 프로젝트와 장표 (6항목)</p>
+            <ul class="mag-check-list">
+              <li><strong>O. One Main Project</strong> 가장 자신 있는 대표 프로젝트를 1번 맨 앞에 배치하고 깊게 설명했다</li>
+              <li><strong>P. Problem Definition</strong> “고객 이탈 분석”처럼 넓게 쓰지 않고, 분석 대상을 구체적으로 좁혀 문제 정의를 썼다</li>
+              <li><strong>Q. Question Point</strong> 면접 질문을 받을 지점을 의도적으로 곳곳에 배치했다. 모호하게 숨기지 않고 기준을 제시해 궁금하게 만들었다</li>
+              <li><strong>R. Readability</strong> 한 줄이 한 내용으로 읽히게 줄바꿈했고, 쉬운 표현과 여백을 살렸다</li>
+              <li><strong>S. Selling Point</strong> 페이지마다 팔고 싶은 요소가 하나씩 있다</li>
+              <li><strong>T. Title</strong> 장표마다 최상단 타이틀 자리에 그 페이지의 Selling Point를 읽히기 쉽게 적었다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">U~W · 차별성과 이유 (3항목)</p>
+            <ul class="mag-check-list">
+              <li><strong>U. Uniqueness</strong> 많이 쓰인 데이터인지 걱정하기보다, 어떤 문제를 제기하고 어떤 가설로 분석에 임했는지를 차별점으로 보여 줬다</li>
+              <li><strong>V. Visualization</strong> 넣은 시각화가 그 자체로 설명력을 가지고 있고, 코딩 화면 캡처라면 무엇을 봐야 하는지 답할 수 있다</li>
+              <li><strong>W. Why</strong> 왜 이 데이터인지, 왜 이 기준인지, 왜 이 기법인지, 왜 이 결론인지에 매 순간 답할 수 있다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">X~Z · 실행 제안과 AI (3항목)</p>
+            <ul class="mag-check-list">
+              <li><strong>X. “X” Plan</strong> 거창한 전략 대신 실제 반영 가능한 작은 실행 방안을 제안했다. 2030 타깃의 관점에서 생각해 봤다</li>
+              <li><strong>Y. Your Value</strong> 앞 단에 장점·특징·역량을 정리한 프로필 페이지와 연락처·이메일이 있다</li>
+              <li><strong>Z. Zone of AI</strong> AI를 적극 이용하되 어디에 썼는지 보여 줬고, 지원 회사·산업과 내 분석 프로젝트의 연장선에 있다</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">원문 마무리, 작품집인지 설득 문서인지</p>
+            <p>좋은 포트폴리오는 기술을 많이 보여주는 문서가 아닙니다. 좋은 포트폴리오는 내가 어떤 문제를 발견했고, 어떤 기준으로 분석했으며, 그 결과를 어떻게 해석하고 실행으로 연결할 수 있는지를 보여주는 문서입니다. 채용 담당자가 보고 싶은 것도 결국 이 부분입니다.</p>
+          </div>
+
+          <p>혹시 지금 포트폴리오를 만들고 있다면 위의 기준들을 가지고 차근 차근 살펴 보세요~</p>
+          <p>내 포트폴리오는 작품집에 가까울까? 아니면 읽히는 설득 문서에 가까울까? 이 질문에 대한 대답이 정리되면, 수정해야 할 방향도 조금씩 보이기 시작합니다.</p>
+
+          <h2 id="prompt">그대로 쓰는 복붙 프롬프트 3종과 통합본</h2>
+          <p class="answer-lead">내 포트폴리오 초안을 넣으면 <strong>A to Z 26가지 기준</strong>으로 점검해 주는 프롬프트입니다. AI가 짚은 내용은 초안이니 내 경험과 맞는지 직접 확인하세요.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>포트폴리오 프롬프트 1 · A to Z 26가지 기준으로 전체 진단</h3>
+                <p>포트폴리오 텍스트를 넣으면 26가지 기준별 판정과 근거 문장, 먼저 고칠 3가지를 정리해 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-atoz-audit">너는 데이터 분석 채용 담당자 10년 차야. 아래 내 데이터 분석 포트폴리오 텍스트를 A부터 Z까지 26가지 기준으로 점검해 줘.
+
+[내 포트폴리오 텍스트]
+(여기에 붙여넣기)
+
+[점검 기준]
+A Audience: 채용 담당자가 읽을 문서로 충분히 쉽고 설명이 있는가
+B Business Context: 회사와 산업 맥락 안에서 데이터를 선별하고 의미를 찾았는가
+C Criteria: 분석 결과보다 분석 과정의 설계 기준·분석 기준이 보이는가
+D Domain Understanding: 지원 산업에서 중요하게 보는 데이터와 지표를 반영했는가
+E Emotional Hook: 왜 이 문제에 관심을 가졌고 어떤 지점을 개선하고 싶었는지가 담겼는가
+F Flow: 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서인가
+G Goal: 프로젝트마다 보여주는 역량이 다르고 반복되는 프로젝트는 없는가
+H Hypothesis: 분석 기법보다 질문과 가설이 먼저 나오는가
+I Insight: 해석과 비즈니스 의미가 결합되어 지원 산업의 독자가 받아들일 내용인가
+J Job Fit: 모집 공고의 요구 역량과 프로젝트가 연결되는가
+K Key Message: 프로젝트마다 관통하는 핵심 메시지가 하나로 설명되는가
+L Logic: 문제 정의·지표 선택·분석 기준·해석·실행 제안이 하나의 논리로 이어지는가
+M Magazine: 시각자료만 봐도 의미가 전달되는 매거진형 구성인가
+N Narrative: 왜 이 주제를 선택했고 어떤 과정을 거쳐 결론에 닿았는지 이야기가 있는가
+O One Main Project: 가장 자신 있는 프로젝트가 1번 맨 앞에서 깊게 다뤄지는가
+P Problem Definition: 분석 대상이 구체적으로 좁혀져 있는가
+Q Question Point: 면접 질문을 받을 지점이 의도적으로 배치되어 있는가
+R Readability: 한 줄 한 내용, 쉬운 표현, 여백이 살아 있는가
+S Selling Point: 페이지마다 팔고 싶은 요소가 하나씩 있는가
+T Title: 장표 최상단 타이틀에 그 페이지의 Selling Point가 읽히게 적혀 있는가
+U Uniqueness: 흔한 데이터라도 문제 제기와 가설로 차별점을 보여 주는가
+V Visualization: 넣은 시각화가 스스로 설명력을 가지는가
+W Why: 왜 이 데이터·기준·기법·결론인지 설명할 수 있는가
+X X Plan: 실제 반영 가능한 작은 실행 방안으로 연결했는가
+Y Your Value: 앞 단에 장점·역량 프로필과 연락처·이메일이 있는가
+Z Zone of AI: AI를 적재적소에 쓰고 어디에 썼는지 보여 주는가
+
+[해줄 일]
+1. 기준마다 통과 / 보완 필요 / 근거 없음 중 하나로 판정해 줘.
+2. 보완 필요 항목은 내 포트폴리오에서 찾은 실제 문장을 근거로 짚고, 어떻게 고칠지 한 줄로 제안해 줘.
+3. 가장 먼저 고칠 3가지를 골라 줘.
+4. 내가 쓰지 않은 수치나 경험은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 기준별 판정 표: 알파벳 | 기준 | 판정 | 근거 문장 | 고칠 점
+- 오늘 먼저 고칠 3가지:
+- 확인 필요:</pre>
+              <div class="prompt-byline">
+                <span>내 포트폴리오 텍스트를 붙여넣고 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-atoz-audit">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>포트폴리오 프롬프트 2 · 프로젝트 하나를 문제 정의부터 실행 제안까지 다시 구성</h3>
+                <p>프로젝트 메모를 넣으면 문제 정의를 좁히고, 가설과 “왜”를 살펴 장표 5장과 작은 실행 방안까지 다시 써 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-project-flow">너는 데이터 분석 포트폴리오를 코칭하는 멘토야. 아래 내 프로젝트 하나의 메모를 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로 다시 정리해 줘.
+
+[프로젝트 메모]
+- 주제:
+- 데이터:
+- 분석한 내용:
+- 결과로 발견한 것:
+- 지원하려는 회사와 직무:
+
+[해줄 일]
+1. 문제 정의를 "고객 이탈 분석" 같은 넓은 말이 아니라 분석 대상을 구체적으로 좁힌 한 문장으로 다듬어 줘.
+   예: 첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석
+2. 분석 기법을 앞세우지 말고 "무엇을 확인하고 싶었는가"(가설)를 먼저 쓰게 해 줘.
+3. 각 단계에서 왜 이 데이터인지, 왜 이 기준인지, 왜 이 기법인지, 왜 이 결론인지가 드러나게 다듬어 줘.
+4. 장표 5장으로 만든다면 페이지마다 Selling Point 하나와 읽히는 제목을 붙여 줘.
+5. 실행 제안은 거창한 전략이 아니라 실제 반영 가능한 작은 실행 방안으로 2개 제안해 줘.
+6. 내가 적지 않은 수치나 경험은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 다듬은 문제 정의: 한 문장
+- 가설:
+- 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안: 단계별 2~3문장
+- 장표 5장 제목과 Selling Point:
+- 작은 실행 방안 2개:
+- 확인 필요:</pre>
+              <div class="prompt-byline">
+                <span>프로젝트 메모와 지원 회사·직무를 적어 넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-project-flow">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>포트폴리오 프롬프트 3 · 질문 받을 지점과 AI 활용 지점 점검</h3>
+                <p>면접관이 궁금해할 질문 10개와 AI 활용 지점 3가지, 작은 실행 방안을 뽑아 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-question-ai">너는 데이터 분석 면접관이야. 아래 내 포트폴리오 요약을 읽고, 면접에서 실제로 나올 질문과 내가 점검해야 할 지점을 뽑아 줘.
+
+[포트폴리오 요약]
+(프로젝트별 문제 정의·데이터·분석 기준·결과·실행 제안)
+
+[지원 직무와 산업]
+(예: 이커머스 데이터 분석 / 마케팅)
+
+[해줄 일]
+1. 면접관이 궁금해할 질문을 10개 만들어 줘. 각 질문 뒤에 내가 어떤 기준·지표를 제시했으면 좋았을지도 적어 줘.
+2. 내 포트폴리오에서 지나치게 모호하게 쓴 부분을 찾아, 왜 그렇게 봤는지 궁금하게 만들 문장으로 바꿔 줘.
+3. 이 프로젝트의 연장선에서 AI 활용 역량을 보여 줄 수 있는 지점 3가지를 제안해 줘.
+   예: 병목 구간 자동화, 결과 설득용 이미지, 바이브 코딩으로 만든 보조 프로그램
+4. 분석 결과를 지원 회사·산업에 도움이 되는 작은 실행 방안으로 연결해 줘.
+5. 내가 적지 않은 수치나 사실은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 면접 질문 10개 (질문 | 내가 준비할 기준·지표):
+- 모호한 문장 → 바꾼 문장:
+- AI 활용 지점 3가지:
+- 작은 실행 방안:
+- 확인 필요:</pre>
+              <div class="prompt-byline">
+                <span>포트폴리오 요약과 지원 직무·산업을 적으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-question-ai">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>포트폴리오 프롬프트 3종 한 번에 복사</h3>
+                <p>위 세 프롬프트를 한 번에 복사해 두고, 전체 진단·프로젝트 재구성·질문 점검 순서로 하나씩 붙여넣으세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-all-portfolio-atoz">[1. A to Z 26가지 기준으로 전체 진단]
+너는 데이터 분석 채용 담당자 10년 차야. 아래 내 데이터 분석 포트폴리오 텍스트를 A부터 Z까지 26가지 기준으로 점검해 줘.
+
+[내 포트폴리오 텍스트]
+(여기에 붙여넣기)
+
+[점검 기준]
+A Audience: 채용 담당자가 읽을 문서로 충분히 쉽고 설명이 있는가
+B Business Context: 회사와 산업 맥락 안에서 데이터를 선별하고 의미를 찾았는가
+C Criteria: 분석 결과보다 분석 과정의 설계 기준·분석 기준이 보이는가
+D Domain Understanding: 지원 산업에서 중요하게 보는 데이터와 지표를 반영했는가
+E Emotional Hook: 왜 이 문제에 관심을 가졌고 어떤 지점을 개선하고 싶었는지가 담겼는가
+F Flow: 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서인가
+G Goal: 프로젝트마다 보여주는 역량이 다르고 반복되는 프로젝트는 없는가
+H Hypothesis: 분석 기법보다 질문과 가설이 먼저 나오는가
+I Insight: 해석과 비즈니스 의미가 결합되어 지원 산업의 독자가 받아들일 내용인가
+J Job Fit: 모집 공고의 요구 역량과 프로젝트가 연결되는가
+K Key Message: 프로젝트마다 관통하는 핵심 메시지가 하나로 설명되는가
+L Logic: 문제 정의·지표 선택·분석 기준·해석·실행 제안이 하나의 논리로 이어지는가
+M Magazine: 시각자료만 봐도 의미가 전달되는 매거진형 구성인가
+N Narrative: 왜 이 주제를 선택했고 어떤 과정을 거쳐 결론에 닿았는지 이야기가 있는가
+O One Main Project: 가장 자신 있는 프로젝트가 1번 맨 앞에서 깊게 다뤄지는가
+P Problem Definition: 분석 대상이 구체적으로 좁혀져 있는가
+Q Question Point: 면접 질문을 받을 지점이 의도적으로 배치되어 있는가
+R Readability: 한 줄 한 내용, 쉬운 표현, 여백이 살아 있는가
+S Selling Point: 페이지마다 팔고 싶은 요소가 하나씩 있는가
+T Title: 장표 최상단 타이틀에 그 페이지의 Selling Point가 읽히게 적혀 있는가
+U Uniqueness: 흔한 데이터라도 문제 제기와 가설로 차별점을 보여 주는가
+V Visualization: 넣은 시각화가 스스로 설명력을 가지는가
+W Why: 왜 이 데이터·기준·기법·결론인지 설명할 수 있는가
+X X Plan: 실제 반영 가능한 작은 실행 방안으로 연결했는가
+Y Your Value: 앞 단에 장점·역량 프로필과 연락처·이메일이 있는가
+Z Zone of AI: AI를 적재적소에 쓰고 어디에 썼는지 보여 주는가
+
+[해줄 일]
+1. 기준마다 통과 / 보완 필요 / 근거 없음 중 하나로 판정해 줘.
+2. 보완 필요 항목은 내 포트폴리오에서 찾은 실제 문장을 근거로 짚고, 어떻게 고칠지 한 줄로 제안해 줘.
+3. 가장 먼저 고칠 3가지를 골라 줘.
+4. 내가 쓰지 않은 수치나 경험은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 기준별 판정 표: 알파벳 | 기준 | 판정 | 근거 문장 | 고칠 점
+- 오늘 먼저 고칠 3가지:
+- 확인 필요:
+
+[2. 프로젝트 하나를 문제 정의부터 실행 제안까지 다시 구성]
+너는 데이터 분석 포트폴리오를 코칭하는 멘토야. 아래 내 프로젝트 하나의 메모를 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로 다시 정리해 줘.
+
+[프로젝트 메모]
+- 주제:
+- 데이터:
+- 분석한 내용:
+- 결과로 발견한 것:
+- 지원하려는 회사와 직무:
+
+[해줄 일]
+1. 문제 정의를 "고객 이탈 분석" 같은 넓은 말이 아니라 분석 대상을 구체적으로 좁힌 한 문장으로 다듬어 줘.
+   예: 첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석
+2. 분석 기법을 앞세우지 말고 "무엇을 확인하고 싶었는가"(가설)를 먼저 쓰게 해 줘.
+3. 각 단계에서 왜 이 데이터인지, 왜 이 기준인지, 왜 이 기법인지, 왜 이 결론인지가 드러나게 다듬어 줘.
+4. 장표 5장으로 만든다면 페이지마다 Selling Point 하나와 읽히는 제목을 붙여 줘.
+5. 실행 제안은 거창한 전략이 아니라 실제 반영 가능한 작은 실행 방안으로 2개 제안해 줘.
+6. 내가 적지 않은 수치나 경험은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 다듬은 문제 정의: 한 문장
+- 가설:
+- 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안: 단계별 2~3문장
+- 장표 5장 제목과 Selling Point:
+- 작은 실행 방안 2개:
+- 확인 필요:
+
+[3. 질문 받을 지점과 AI 활용 지점 점검]
+너는 데이터 분석 면접관이야. 아래 내 포트폴리오 요약을 읽고, 면접에서 실제로 나올 질문과 내가 점검해야 할 지점을 뽑아 줘.
+
+[포트폴리오 요약]
+(프로젝트별 문제 정의·데이터·분석 기준·결과·실행 제안)
+
+[지원 직무와 산업]
+(예: 이커머스 데이터 분석 / 마케팅)
+
+[해줄 일]
+1. 면접관이 궁금해할 질문을 10개 만들어 줘. 각 질문 뒤에 내가 어떤 기준·지표를 제시했으면 좋았을지도 적어 줘.
+2. 내 포트폴리오에서 지나치게 모호하게 쓴 부분을 찾아, 왜 그렇게 봤는지 궁금하게 만들 문장으로 바꿔 줘.
+3. 이 프로젝트의 연장선에서 AI 활용 역량을 보여 줄 수 있는 지점 3가지를 제안해 줘.
+   예: 병목 구간 자동화, 결과 설득용 이미지, 바이브 코딩으로 만든 보조 프로그램
+4. 분석 결과를 지원 회사·산업에 도움이 되는 작은 실행 방안으로 연결해 줘.
+5. 내가 적지 않은 수치나 사실은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 면접 질문 10개 (질문 | 내가 준비할 기준·지표):
+- 모호한 문장 → 바꾼 문장:
+- AI 활용 지점 3가지:
+- 작은 실행 방안:
+- 확인 필요:</pre>
+              <div class="prompt-byline">
+                <span>예시 문구는 내 상황과 경험으로 바꿔 쓰세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-all-portfolio-atoz">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 정리한 문장은 초안입니다. 내 실제 경험과 숫자에 맞는지, “왜?”에 대한 답이 포트폴리오 안에 직접 적혀 있는지 한 번 더 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">A부터 Z까지 26가지 기준은 결국 <strong>뜰랩의 무료 포트폴리오 진단</strong>이 문서에서 살펴보는 항목과 맞닿아 있습니다. 내 포트폴리오의 문제 정의·분석 기준·실행 제안을 직접 점검해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 짚어 주고, 장표 제목 진단과 면접 질문까지 받아볼 수 있습니다. 로그인 없이 무료로 사용할 수 있습니다.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 질문 서비스 3종</p>
+            <p>포트폴리오를 두고 1:1로 더 묻고 싶다면, 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오·진단 결과 기반 이메일 피드백, 데이터 분석 실무 질문 심층 대답을 받아볼 수 있습니다.</p>
+            <p><a href="../questions.html">뜰랩 질문 서비스 살펴보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩스토어</p>
+            <p>포트폴리오 준비에 바로 쓰는 전자책과 부록 자료를 뜰랩스토어에서 확인할 수 있습니다. 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오와 진단 결과를 첨부한 1회 이메일 피드백도 함께 살펴보세요.</p>
+            <p><a href="../store.html">뜰랩스토어 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 회원전용 무료 배포 자료 안내</p>
+            <p>데이터 분석 포트폴리오 강의와 비전공 직장인을 위한 실무 가이드북, 전자책 안내는 네이버 카페 뜰랩에서 무료로 확인하실 수 있습니다.</p>
+            <p><a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">무료 가이드북 다운로드 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="nonmajor-portfolio-3-mistakes.html">비전공자 데이터 분석 포트폴리오, 서류에서 떨어지는 3가지 치명적 실수</a>: 툴·코드 자랑, 뻔한 공개 예제, 현상 요약에서 끝난 분석을 고치는 법</li>
+              <li><a href="portfolio-problem-impact.html">데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a>: 문제 → 접근 → 결과 → 임팩트 4단 구조로 프로젝트를 다시 쓰는 법</li>
+              <li><a href="portfolio-3-criteria.html">차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a>: 포트폴리오를 평가하는 현직자 관점의 세 가지 기준</li>
+              <li><a href="ecommerce-portfolio-analysis-topics.html">이커머스 데이터 분석 포트폴리오, 왜 다 똑같아 보일까?</a>: 산업 맥락과 도메인 이해를 포트폴리오에 담는 법</li>
+            </ul>
+          </div>
+
+          <h2 id="sources">원문 안내와 참고 자료</h2>
+          <p class="answer-lead">이 글은 2026년 7월 8일 브런치에 올린 원문을 뜰랩 매거진 구성으로 다시 정리한 글입니다. 원문의 본문 내용·문장·핵심 의도는 그대로 유지했습니다.</p>
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>원문: <a href="https://brunch.co.kr/@maven/535" target="_blank" rel="noopener">데이터 분석 포트폴리오, A to Z (26가지 체크리스트)</a></li>
+              <li>뜰랩 매거진: <a href="nonmajor-portfolio-3-mistakes.html">비전공자 데이터 분석 포트폴리오, 서류에서 떨어지는 3가지 치명적 실수</a></li>
+              <li>뜰랩 매거진: <a href="portfolio-problem-impact.html">데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a></li>
+              <li>뜰랩 매거진: <a href="portfolio-3-criteria.html">차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a></li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+              <li>뜰랩 질문 서비스: <a href="../questions.html">questions.html</a></li>
+              <li>뜰랩스토어: <a href="../store.html">store.html</a></li>
+              <li>뜰랩 카페 무료 자료: <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">cafe.naver.com/ddlelab</a></li>
+            </ul>
+          </div>
+          <p>원문 말미에는 네이버 카페 "뜰랩"에서 다양한 데이터 분석 이야기와 데이터 분석 포트폴리오 강의를 진행하고 있다는 안내, 그리고 카카오톡 오픈채팅에 참여해 고민도 나누고 수다를 떨라는 안내가 함께 실려 있었습니다. 함께 이야기 나누고 싶다면 아래 문의 채널을 이용해 주세요.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>데이터 분석 포트폴리오에서 채용 담당자가 가장 먼저 보는 것은 무엇인가요?</summary>
+              <p>기술이나 툴이 아니라, 이 사람이 어떤 문제를 발견했고 왜 그 문제를 분석하려고 했으며 어떤 기준으로 데이터를 봤고 결과를 어떻게 해석했으며 그래서 어떤 실행 제안을 할 수 있는가입니다. 포트폴리오는 데이터 분석 기술을 보여주는 문서가 아니라 나의 사고 과정을 보여주는 설득 문서에 가깝습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 결과와 분석 기준 중 어느 쪽을 더 강조해야 하나요?</summary>
+              <p>원문은 분석 결과를 보여주는 것보다 분석 과정에서의 설계 기준과 분석 기준을 보여주는 것이 100배는 더 중요하다고 강조합니다. 실제 데이터 분석에서도 기준을 세우는 일이 무엇보다 중요하며, 기준이 있어야 왜 그 기준을 썼는지, 왜 그 지표를 봤는지에 대한 면접 질문도 자연스럽게 따라옵니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오 프로젝트는 몇 개가 적당하고 어떻게 배치해야 하나요?</summary>
+              <p>원문이 강조하는 것은 개수 자체가 아니라 비중입니다. 가장 자신 있는 대표 프로젝트 하나를 1번으로 맨 앞에 배치하고 깊게 설명하고, 프로젝트마다 보여주고 싶은 역량이 달라야 합니다. 모든 프로젝트를 같은 비중으로 다루거나 비슷한 프로젝트를 반복해서 넣으면 모든 프로젝트가 얕은 깊이를 가지게 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>흔한 데이터로 프로젝트를 하면 차별화가 안 되지 않을까요?</summary>
+              <p>아닙니다. 절대 그렇지 않습니다. 데이터 분석은 목적이나 배경, 연구자의 판단과 관점에 따라 같은 데이터라도 천차만별의 결과를 보여줄 수 있습니다. 어떤 문제를 제기해서 어떤 가설을 가지고 분석에 임하느냐가 차별의 관건입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오 프로젝트는 어떤 순서로 써야 하나요?</summary>
+              <p>개별 프로젝트는 문제 정의 → 데이터 설명 → 분석 과정 → 인사이트 → 실행 제안 순서로 정리합니다. 차트, 코드, 표를 순서 없이 무분별하게 붙여 넣는 것은 피해야 합니다. 문서 전체에서는 나를 소개하는 영역과 분석 프로젝트 영역을 구분하고, 프로젝트 사이의 유기적인 관계가 느껴지게 씁니다.</p>
+            </details>
+            <details class="faq">
+              <summary>문제 정의는 어떻게 써야 구체적으로 보이나요?</summary>
+              <p>‘고객 이탈 분석’처럼 넓게 쓰지 말고 ‘첫 구매 후 14일 내 재방문 여부를 기준으로 초기 이탈 신호 분석’처럼 분석 대상을 구체적으로 좁혀 씁니다. 분석 기법부터 들이미는 것이 아니라 무엇을 확인하고 싶었는가라는 질문과 가설을 먼저 쓰는 것도 독자가 따라오기 쉽게 만듭니다.</p>
+            </details>
+            <details class="faq">
+              <summary>실행 제안이 막막한데 무엇부터 해야 하나요?</summary>
+              <p>거창한 전략보다 실제 반영 가능한 작은 실행 방안을 추천합니다. 대부분의 소비 기업 타깃이 2030대인 경우가 많으니, 어떻게 하면 내가 한 번 더 그 제품과 회사를 쳐다볼지 고민하며 마케팅 실행 방안을 생각해 보세요. 이를 위해 평소 다양한 산업에 대한 언론 기사를 자주 읽어 두는 것이 도움이 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI는 데이터 분석 포트폴리오에서 어떻게 보여 줘야 하나요?</summary>
+              <p>정해진 규칙은 없고, AI를 사용하지 않았다는 것을 어필할 필요도 없습니다. 적극 이용하되 어디에 썼는지가 중요합니다. 병목 구간이나 막히는 구간 자동화, 결과 설득용 마케팅 이미지, 바이브 코딩으로 만든 프로그램, 비전문가의 데이터 분석 역량을 높이는 도구 등이 좋은 예이며, 지원 회사와 산업에 도움이 되면서 내 분석 프로젝트의 연장선에 있는 것이 가장 좋습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>내 포트폴리오가 채용 담당자에게 읽히는 설득 문서인지, 무료로 점검해 보세요</h3>
+              <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 확인하고, 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>A부터 Z까지 26가지 기준, 내 포트폴리오는 어디부터 고칠까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형과 실행 제안을 무료로 진단하고, 면접 압박 질문까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D">#데이터분석</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4">#포트폴리오</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%B7%A8%EC%97%85%EC%A4%80%EB%B9%84">#취업준비</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%B9%84%EC%A0%84%EA%B3%B5%EC%9E%90">#비전공자</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%AC%B8%EC%A0%9C%EC%A0%95%EC%9D%98">#문제정의</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="nonmajor-portfolio-3-mistakes.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 비전공자 데이터 분석 포트폴리오, 서류에서 떨어지는 3가지 치명적 실수</h3>
+                <p>툴·코드 자랑, 뻔한 공개 예제, 현상 요약에서 끝난 분석. 3가지 실수와 대안, 셀프 체크리스트입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="portfolio-problem-impact.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</h3>
+                <p>모든 프로젝트를 문제 → 접근 → 결과 → 임팩트 4단 구조로 정리하고, 설득용 시각화·임원 보고 스타일까지 다룹니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 포트폴리오, 26가지 기준으로 미리 점검해 보세요</h3>
+                <p>본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 장표 제목·면접 질문까지 무료로 진단합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/portfolio-a-to-z-26-checklist">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>내 포트폴리오, 어디가 약한지<br>같이 짚어 볼까요?</h2>
+          <p>포트폴리오 진단부터 프로젝트 주제 잡기까지, 비전공자 취업 준비를 함께 점검합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
