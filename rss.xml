@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 20:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] 데이터 분석 보고서는 AI 말고 직접 써보세요! 보고서가 분석을 깊게 만드는 이유</title>
+      <link>https://ddlelab.com/magazine/analysis-report-write-it-yourself.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/analysis-report-write-it-yourself.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[데이터 분석은 AI를 활용해도 되지만 분석 보고서만큼은 직접 작성해 보라고 권하는 이유를 정리했습니다. 데이터 분석을 배우는 과정에서 가장 중요하게 길러야 할 능력은 코딩이나 통계 기법만이 아니라 데이터를 통해 문제를 이해하고 해석하는 '생각하는 힘'이고, 이 능력은 분석 결과를 정리하고 보고서로 작성하는 과정에서 상당 부분 길러집니다. 기술은 문제를 해결하기 위한 수단이지 분석 자체의 목적이 아니며, 분석 결과를 얻는 것과 이해하는 것은 다릅니다. 보고서 10장을 쓰려고 수십 개의 결과를 검토하며 중요하지 않은 것을 거르고 결과 사이의 관계를 연결하는 과정에서 분석이 깊어집니다. AI가 제안한 결론은 근거·원인·수익성 영향의 세 가지 질문으로 검증하고, 핵심 논리와 결론은 먼저 직접 쓴 뒤 AI에게 논리 비약·누락·전달력 검토를 맡기는 순서를 제안합니다. 포트폴리오에서는 기술 목록보다 문제 발견과 해석의 관점을 보여줘야 하고, 보고서 마지막에는 기존 판단·새 전략·추가 확인을 남겨야 합니다. 비교표 6종, 분석이 깊어지는 5단계, AI 보고서 검토 3원칙 카드, 10항목 셀프 체크리스트, 복붙 프롬프트 3종과 통합본, 무료 포트폴리오 진단·질문 서비스·뜰랩스토어 안내, FAQ 8문항을 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석가의 시선] 이삭토스트 알바 영상 4,186만 뷰, 매출 +27%는 어디서 왔을까?</title>
