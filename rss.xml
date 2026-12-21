@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 20:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석가의 시선] 이삭토스트 알바 영상 4,186만 뷰, 매출 +27%는 어디서 왔을까?</title>
+      <link>https://ddlelab.com/magazine/isaac-toast-viral-video-discount-breakeven.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/isaac-toast-viral-video-discount-breakeven.html</guid>
+      <pubDate>Mon, 21 Dec 2026 20:00:00 +0900</pubDate>
+      <category>데이터 분석가의 시선</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[이삭토스트에서 4년째 일한 알바생의 1인칭 조리 영상 '이삭토스트 1인칭 알바생 시점'이 1편 2,651만 회·3편 누적 4,186만 회를 넘기며 12월 첫째 주 본사 일평균 매출을 전월 대비 약 27% 끌어올렸습니다. 모방 영상 약 4배 확산, 본사 격려금 500만 원과 '일당백 상', 가맹점 7,000만 원 상당 홍삼 세트까지 영상이 만든 숫자를 정리하고, DART 감사보고서 기준 본사 매출 608.8억 원·영업이익 67.8억 원(영업이익률 11.1%, 식자재 공급 95.2%)과 광고선전비 2024년 5.7%(약 32억 원)→2025년 3.8%(약 23억 원), 공정위 광고·판촉비 약 46.3억 원을 짚었습니다. 가맹점 898개·점포당 연매출 약 2억 4,500만 원·폐점률 4.4~4.6%(분식 15.2~17.9%)·평당 매출 2,055만 원(분식 중앙값보다 38% 높음)·차액가맹금 월 197만 원(9.57%)으로 점포 체력을 균형 있게 분석하고, 조기 재료 소진을 '행복한 병목'으로 읽은 뒤 피크타임 메뉴 압축·임시 추가 배차·재방문 락인·본사 전처리 확대 전략과 할인율별(5·10·15·20%) 손익분기 주문 증가율 표(매장 공헌이익률 50% vs 배달앱 25%)를 담았습니다. FAQ 9문항과 자료 출처를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A to Z 26가지 체크리스트</title>
