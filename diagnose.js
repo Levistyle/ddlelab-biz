@@ -2288,15 +2288,15 @@
         '</a>' +
         '<a class="pd-next-card" href="/questions.html#product-questions">' +
           '<b>포트폴리오 기반 면접 질문 20개 + 답변 가이드</b>' +
-          '<span class="pd-next-price">9,900원</span>' +
+          '<span class="pd-next-price">9,900원 · 바로 결제</span>' +
           '<span class="pd-next-desc">문서의 문장과 수치를 근거로 질문 20개와 질문별 답변 가이드</span>' +
         '</a>' +
       '</div>' +
       '<p class="pd-next-more"><a href="/questions.html">현업 실무 질문은 질문 서비스 페이지에서 <span aria-hidden="true">→</span></a></p>' +
       '<div class="pd-next-actions">' +
-        '<a class="btn btn-primary" href="/questions.html#apply">질문 서비스 신청 접수</a>' +
+        '<a class="btn btn-primary" href="/questions.html#apply">질문 서비스 신청·결제 안내</a>' +
       '</div>' +
-      '<p class="pd-next-note">오픈특가 가격입니다. 신청 접수로 가능 여부·범위·납기 날짜를 확인해 드리고, 확정되면 결제 링크를 안내드립니다. 결제 확인 후 영업일 2일 내 이메일로 전달합니다. 무료 진단은 전 기능 무료이며, 질문 서비스는 진단과 별개의 선택 상품입니다.</p>' +
+      '<p class="pd-next-note">오픈특가 가격입니다. ① 질문 20개는 래피드에서 바로 결제한 뒤 자료를 접수하고, ② 1회 이메일 피드백은 신청 접수로 가능 여부·범위·납기 날짜를 확인해 드린 뒤 확정 시 결제 링크를 안내합니다. 결제 확인 후 영업일 2일 내 이메일로 전달합니다. 무료 진단은 전 기능 무료이며, 질문 서비스는 진단과 별개의 선택 상품입니다.</p>' +
     '</div>';
   }
 
