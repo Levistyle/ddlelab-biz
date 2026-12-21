@@ -33,7 +33,8 @@
   "7668bb01-dfdf-4342-9f4b-b463aaae5b73":"/reports/mcmorning-bigdata-analysis.html",
   "915d6309-8a36-4a4c-9870-bd118f4cc15b":"/reports/shopping-encyclopedia-trend-analysis.html",
   "58a3bdee-8650-4177-9c8b-1073c917e69a":"/reports/korea-credit-card-market-analysis.html",
-  "115db108-e0ab-4574-b111-f1650995c82c":"/reports/seolhwasoo-shopping-live-comment-analysis.html"
+  "115db108-e0ab-4574-b111-f1650995c82c":"/reports/seolhwasoo-shopping-live-comment-analysis.html",
+  "25ee4445-23be-4c80-b628-d70e46c90be2":"/reports/chuseok-trend-bigdata-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -46,6 +47,7 @@
   if(/쇼핑백과/.test(title)&&/2021|코로나|온라인쇼핑/.test(title))return "/reports/shopping-encyclopedia-trend-analysis.html";
   if(/신용카드/.test(title)&&/시장\s*현황|카드사|이용금액/.test(title))return "/reports/korea-credit-card-market-analysis.html";
   if(/설화수|쇼핑라이브/.test(title)&&/댓글\s*분석|라이브쇼핑/.test(title))return "/reports/seolhwasoo-shopping-live-comment-analysis.html";
+  if(/추석/.test(title)&&/트렌드|언급량/.test(title))return "/reports/chuseok-trend-bigdata-analysis.html";
   return "";
  }
  function detailHref(item){
