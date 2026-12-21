@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석가의 시선] 미용실 예약·재방문·객단가 점검, 30분이면 되나?</title>
+      <link>https://ddlelab.com/guides/beauty-service-retention-guide.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/guides/beauty-service-retention-guide.html</guid>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0900</pubDate>
+      <category>소상공인 실무</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[미용실·네일·피부관리 샵의 예약과 재방문을 방문당 매출·시술 시간 가동률·재방문율(30·60·90일) 세 축으로 점검하는 순서를 가상의 헤어·네일 샵 '고운결' 예시로 정리했습니다. 매출이 늘어도 방문이 줄고 가동률과 재방문율이 내려가는 구간을 표로 읽는 법, 신규·재방문 고객의 방문당 매출과 시술 믹스 비교표, 사전 취소·당일 취소·노쇼율을 시술 길이별로 나눠 보는 표, 리마인드 시점 기준표(예약 직후·3일 전·하루 전·당일 아침·방문 다음 날), 예약·리뷰 데이터로 본 Before→After 6행, 복붙용 AI 점검 프롬프트, FAQ 6개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 생성형 AI 시대, 코딩을 안 해도 될까? 데이터 분석 실무 3가지 핵심 역량</title>
