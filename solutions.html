@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>솔루션 | 실무 진단 및 데이터 활용 도구 · 뜰랩(ddlelab)</title>
-<meta name="description" content="데이터 분석 포트폴리오 무료 진단부터 소상공인 5문항 자가진단, 배달앱 손익 계산기 4종, 브랜드 충성도·5A 퍼널 계산기까지. 회원가입 없이 바로 쓰는 무료 진단과 계산기를 한 곳에 정리했습니다.">
+<meta name="description" content="데이터 분석 포트폴리오 무료 진단부터 소상공인 5문항 자가진단, 배달앱 손익 계산기 4종, 브랜드 충성도·5A 퍼널 계산기, 실무 사례 100 Quiz까지. 무료로 바로 써 보는 진단·계산기·퀴즈를 한 곳에 정리했습니다.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#143d2b">
 <link rel="canonical" href="https://ddlelab.com/solutions.html">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="뜰랩(ddlelab)">
 <meta property="og:title" content="솔루션 | 실무 진단 및 데이터 활용 도구 · 뜰랩(ddlelab)">
-<meta property="og:description" content="포트폴리오 무료 진단, 소상공인 5문항 자가진단, 배달앱 손익 계산기 4종, 브랜드 충성도·5A 퍼널 계산기까지. 취준생과 소상공인이 바로 쓰는 무료 진단·계산기 모음.">
+<meta property="og:description" content="포트폴리오 무료 진단, 소상공인 5문항 자가진단, 배달앱 손익 계산기 4종, 브랜드 충성도·5A 퍼널 계산기, 실무 사례 100 Quiz까지. 취준생과 소상공인이 바로 쓰는 무료 진단·계산기·퀴즈 모음.">
 <meta property="og:url" content="https://ddlelab.com/solutions.html">
 <meta property="og:image" content="https://ddlelab.com/images/solutions-og.png">
 <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="솔루션 | 실무 진단 및 데이터 활용 도구 · 뜰랩(ddlelab)">
-<meta name="twitter:description" content="포트폴리오 무료 진단, 소상공인 5문항 자가진단, 배달앱 손익 계산기 4종, 브랜드 충성도·5A 퍼널 계산기까지. 회원가입 없이 무료로 쓰는 진단·계산기 모음.">
+<meta name="twitter:description" content="포트폴리오 무료 진단, 소상공인 5문항 자가진단, 배달앱 손익 계산기 4종, 브랜드 충성도·5A 퍼널 계산기, 실무 사례 100 Quiz까지. 무료로 쓰는 진단·계산기·퀴즈 모음.">
 <meta name="twitter:image" content="https://ddlelab.com/images/solutions-og.png">
 <meta name="twitter:image:alt" content="실무 진단 및 데이터 활용 도구 | 뜰랩(ddlelab) 솔루션">
 
@@ -60,14 +60,14 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-22",
       "publisher": { "@id": "https://ddlelab.com/#organization" }
     },
     {
       "@type": "ItemList",
       "@id": "https://ddlelab.com/solutions.html#tools-list",
       "name": "뜰랩(ddlelab) 무료 진단 및 데이터 활용 도구",
-      "numberOfItems": 5,
+      "numberOfItems": 6,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -98,6 +98,12 @@
           "position": 5,
           "name": "리뷰 의도 분석(베타)",
           "url": "https://ddlelab.com/magazine/chatgpt-ads-context-hints-strategy.html#review-intent-beta"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "실무 사례 100 Quiz",
+          "url": "https://ddlelab.com/quiz.html"
         }
       ]
     },
@@ -209,7 +215,7 @@
 .sol-preview-note{font-size:11.5px;line-height:1.55;color:#8fb09f;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
 
 /* 트랙 1 보조 카드 */
-.sol-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.sol-subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
 .sol-card{
   display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;
   background:var(--sol-paper);border:1px solid var(--sol-line);border-radius:20px;padding:26px 26px 24px;
@@ -281,7 +287,7 @@
 @media(max-width:980px){
   .sol-feature{grid-template-columns:minmax(0,1fr);gap:26px;padding:30px 28px}
   .sol-preview{max-width:440px}
-  .sol-tools,.sol-guide-grid,.sol-cta-grid{grid-template-columns:minmax(0,1fr)}
+  .sol-subgrid,.sol-tools,.sol-guide-grid,.sol-cta-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   .sol-section{padding:54px 0}
@@ -410,6 +416,12 @@
           <h3>할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
           <p>6월 프로모션으로 매출은 17.9% 늘었지만 60일 재구매율은 24.3%에서 14.1%로 떨어졌습니다. 14쪽 보고서 PDF와 3,000행 연습용 CSV, 5단계 AI 분석 프롬프트로 같은 순서를 직접 따라 해 보세요.</p>
           <span class="sol-more">이커머스 분석 사례 1호 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="sol-card" href="/quiz.html">
+          <span class="sol-tag">무료 퀴즈 · 100사례 × 질문 300개</span>
+          <h3>실무 사례 100 Quiz</h3>
+          <p>실제 기업·기관 100사례를 놓고 어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내렸는지 골라 보는 퀴즈입니다. 사례마다 질문 3개·전체 300개 질문, 선택지 6점과 한 줄 이유 4점 채점, 심화 해설까지 무료로 봅니다. 매일 2개씩 50일이면 100사례를 완주합니다.</p>
+          <span class="sol-more">실무 사례 100 Quiz 풀어보기 <span aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
@@ -549,7 +561,7 @@
   <div class="wrap footer-bottom"><p>자가진단 결과는 참고 자료이며 채용 결과나 매출·성과를 보장하지 않습니다. 진단·계산기 입력값은 서버로 보내지 않습니다. 댓글의 닉네임과 내용은 댓글 표시를 위해 저장합니다.</p><p>© 2026 뜰랩(ddlelab)</p></div>
 </footer>
 
-<script src="/nav.js?v=20261222a" defer></script>
+<script src="/nav.js?v=20261222b" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
 <!-- End Cloudflare Web Analytics -->
