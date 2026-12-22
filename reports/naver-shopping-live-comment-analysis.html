@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="네이버 쇼핑라이브 방송 755개를 모니터링해 53개 방송의 댓글을 분석한 47쪽 무료 보고서입니다. 시청자 수·댓글 수·댓글 참여자 수 세 기준으로 라이프·푸드·패션 3개 카테고리를 골라 댓글 원문을 정보탐색형·구매 후기형·소통형으로 나누고, 진행 방식에 따른 댓글 참여도 차이와 댓글 데이터의 한계를 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF)">
+  <meta property="og:description" content="방송 755개→53개, 시청자 수·댓글 수·댓글 참여자 수 3기준, 댓글 원문 3유형(정보탐색형·구매 후기형·소통형), 총 댓글 최다 방송 306개. 2023년 5월 기준 47쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/naver-shopping-live-comment-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF)">
+  <meta name="twitter:description" content="방송 755개→53개, 시청자 수·댓글 수·댓글 참여자 수 3기준, 댓글 원문 3유형(정보탐색형·구매 후기형·소통형), 총 댓글 최다 방송 306개. 2023년 5월 기준 47쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/naver-shopping-live-comment-analysis-og.png">
+  <meta name="twitter:image:alt" content="네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html#report",
+      "headline": "네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "네이버 쇼핑 라이브 소비자 댓글 분석 가이드",
+      "description": "2023년 5월 16일~22일 네이버 쇼핑라이브 방송 755개를 모니터링해 53개 방송의 댓글을 수집하고, 시청자 수·댓글 수·댓글 참여자 수 세 기준으로 라이프·푸드·패션 3개 카테고리를 선정해 댓글 원문을 정보탐색형·구매 후기형·소통형 3유형으로 정리한 47쪽 무료 데이터 분석 보고서입니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-22T10:00:00+09:00",
+      "dateModified": "2026-12-22T10:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "네이버 쇼핑라이브",
+        "라이브커머스",
+        "쇼핑라이브 댓글",
+        "댓글 분석",
+        "텍스트 분석",
+        "라이브커머스 시장",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/naver-shopping-live-comment-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_네이버_쇼핑라이브_댓글_활용_방법.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/040df49a-342c-41cc-86a4-b06c09246d83.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "3.57MB"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "네이버 쇼핑 라이브 소비자 댓글 분석 가이드",
+          "item": "https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/naver-shopping-live-comment-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 47쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 기간 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2023년 5월 16일부터 22일까지 일주일 동안 네이버 쇼핑라이브 방송을 1시간 간격 10개 시간대(9:30~18:30)로 모니터링해 최초 755개 방송을 수집하고, 시간대·카테고리별 시청자 수 상위 1위 방송 53개를 골라 댓글을 분석했습니다. 수집 기준 표에는 '오전 9시부터 오후 7시'로, 수집 규모 슬라이드에는 '9:30~18:30'로 적혀 있어 상세 페이지는 실제 수집 표(9시 30분~6시 30분, 10개 시간대)에 맞췄습니다. 2023년 7월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "댓글을 분석할 때 어떤 카테고리를 골랐나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "라이프·푸드·패션 3개 카테고리입니다. 시청자 수·총 댓글 수·댓글 참여자 수 세 기준의 상위 카테고리 결과와 일주일간 카테고리별 방송 횟수(푸드 140회·패션 140회·뷰티 126회·라이프 124회·키즈 94회·취미/레저 76회·테크 55회·문화생활 4회·여행/체험 3회)를 함께 보고 푸드·패션·라이프를 골랐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다시보기로 모은 댓글은 전체 댓글과 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "다시보기에서 수집할 수 있는 댓글은 네이버 내부 정책에 따라 방송당 300개 정도로 잘려 있었습니다. 보고서는 전체 댓글을 분석하려면 실시간 방송 시점에 동시 수집해야 한다고 적고 있습니다. 그래서 이 보고서의 댓글 수치는 방송당 300개 내외 범위 안에서 해석해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>네이버 쇼핑 라이브 소비자 댓글 분석 가이드</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 네이버 쇼핑라이브 댓글 분석</p>
+            <h1><span class="mag-series">[무료보고서]</span> 네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나?</h1>
+            <p class="lead">
+              2023년 5월 16일부터 22일까지 일주일 동안 네이버 쇼핑라이브 방송 <strong>755개</strong>를 모니터링해,
+              시간대별 시청자 수가 가장 많은 방송 <strong>53개</strong>를 골라 댓글을 분석한 47쪽 보고서입니다.
+              시청자 수·총 댓글 수·댓글 참여자 수 <strong>세 가지 기준</strong>으로 라이프·푸드·패션 3개 카테고리를 정하고,
+              댓글 원문을 <strong>정보탐색형·구매 후기형·소통형</strong> 3가지 유형으로 나눴습니다.
+              진행 방식에 따른 댓글 참여도 차이와 댓글 데이터의 한계까지 담았습니다. PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/040df49a-342c-41cc-86a4-b06c09246d83.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (47쪽 · 3.57MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.22</span>
+              <span>PDF 47쪽 · 3.57MB</span>
+              <span>2023년 5월 16~22일 일주일 모니터링 · 방송 755개 → 53개</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#collect">라이브커머스 댓글은 어떻게 모았나?</a></li>
+              <li><a href="#criteria">세 기준은 각각 무엇을 1위로 골랐나?</a></li>
+              <li><a href="#comments">댓글은 시청자 수에 비례했나?</a></li>
+              <li><a href="#types">댓글 원문은 어떻게 유형화했나?</a></li>
+              <li><a href="#compare">진행 방식에 따라 참여도는 어떻게 달랐나?</a></li>
+              <li><a href="#limits">댓글 데이터의 한계</a></li>
+              <li><a href="#toc">47쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2023년 5월 16일부터 22일까지 일주일 동안 네이버 쇼핑라이브 방송을 모니터링해 수집한 데이터를 정리한 PDF 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>방송 755개를 모니터링해 53개 방송을 골랐습니다.</strong> 2023년 5월 16일~22일 일주일 동안 9개 카테고리·10개 시간대(9:30~18:30)로 방송을 확인했고, 각 시간대에서 시청자 수가 가장 많은 방송을 선별했습니다. 데이터는 파이썬 수집 코드(Crawling code)로 모았습니다.</li>
+              <li><strong>세 기준 모두에서 푸드가 상위권이었고, 기준마다 1위 카테고리가 달랐습니다.</strong> 시청자 수 기준 1위는 푸드, 총 댓글 수 기준 1위는 뷰티, 댓글 참여자 수 기준 1위는 패션·푸드입니다. 댓글 참여자 수 기준에서는 시청자 수가 대체로 1만 명 이하인 패션이 새로 올라왔습니다. 방송 시간대는 오전 11시 30분과 오후 6시 30분에 시청자·댓글이 가장 많이 몰렸습니다.</li>
+              <li><strong>댓글 수는 시청자 수·시간대·제품군과 반드시 비례하지 않았습니다.</strong> 시청자 수 10만 명 이상이면서 댓글이 200개 이상 달린 경우는 53개 방송 가운데 5개뿐이었고, 시청자 수가 1만 명 미만이면서 댓글이 100개 이상인 방송도 있었습니다. 일주일·3개 카테고리·53개 방송이라는 표본 범위 안에서 확인한 결과입니다.</li>
+              <li><strong>댓글 원문은 정보탐색형·구매 후기형·소통형 3가지로 나눴습니다.</strong> 푸름웰니스 마스크 방송 댓글을 유형화한 결과, 구매 목적의 질문(정보탐색형), 구매 인증과 다른 시청자 질문에 대한 대답(구매 후기형), 쇼호스트·관리자와의 친근한 대화(소통형)가 함께 나타났습니다.</li>
+              <li><strong>진행 방식에 따라 댓글 참여도가 달라졌습니다.</strong> 푸드 카테고리에서 쇼호스트가 댓글로 소통한 방송은 시청자 4,000명에 댓글 181개, 7,600명에 댓글 238개가 달린 반면, 제품 설명 중심의 홈쇼핑형 방송은 시청자 15만 명에 댓글 120개였습니다. 패션 '메리제이' 방송은 관리자 댓글 0개, 쇼호스트와의 소통만으로 한 방송에 545개 댓글이 달렸습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2023년 5월 16~22일 네이버 쇼핑라이브 모니터링 기준이며, 현재 시점의 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="collect">라이브커머스 댓글은 어떻게 모았고, 어떤 기준으로 카테고리를 골랐나요?</h2>
+          <p class="answer-lead">2023년 5월 16일부터 22일까지 일주일 동안 네이버 쇼핑라이브 방송 <strong>755개</strong>를 모니터링해, 시간대와 카테고리별로 시청자 수가 가장 많은 방송 <strong>53개</strong>를 골랐습니다. 그 가운데 라이프·푸드·패션 3개 카테고리의 인기 방송을 대상으로 댓글 원문을 분석했습니다.</p>
+
+          <p>보고서는 먼저 라이브커머스 시장의 크기를 짚습니다. 2023년 라이브 커머스 시장은 8조 원~10조 원 규모로 성장할 것으로 전망했고, 소비자 10명 중 6명은 라이브 커머스를 이용한 경험이 있으며, 여러 플랫폼 가운데 <strong>네이버 쇼핑라이브 이용 경험률이 84.1%로 1위</strong>라고 적었습니다(출처: 서울시). 플랫폼별 이용 경험률은 네이버 쇼핑라이브 84.1%, 카카오 쇼핑라이브 54.6%, 쿠팡라이브 47.6%, 티몬(TVON) 31.7%, VOGO 18.7%, 그립(GRIP) 18.1%, 소스라이브 12.4% 순입니다.</p>
+
+          <p>댓글을 모으는 방식은 크게 두 가지입니다. 방송 중에 실시간으로 올라오는 댓글을 수집하는 방식은 관리자가 방송 중 소비자 반응을 확인하는 데 유용하고, 특히 댓글을 읽지 못할 만큼 참여가 많을 때 필요합니다. 다시보기를 통해 당시 올라온 댓글을 수집하는 방식은 이미 지나간 방송의 댓글 내용을 확인할 때 씁니다. 이 보고서는 다시보기 방식으로 댓글을 모았는데, 다시보기에서 수집 가능한 댓글 수는 네이버 내부 정책에 따라 <strong>방송당 300개 정도로 잘려 있었습니다</strong>. 보고서는 전체 댓글을 분석하려면 실시간 방송 시점에 동시 수집해야 한다고 적고 있습니다.</p>
+
+          <p>수집 기준은 3가지입니다. 브랜드명·상품명·대분류 같은 브랜드 정보, 방송 시작 후 30~40분 동안의 시청자 수(오전 9시부터 오후 7시까지 1시간 간격 수집, 라이브 방송은 대체로 정시에 시작해 1~2시간 진행), 그리고 총 댓글 수·댓글 참여 시청자 수·시청자 댓글 수·관리자 댓글 수 같은 댓글 정보입니다. 수집 표에는 '오전 9시부터 오후 7시까지'로 적혀 있지만, 실제 수집 규모 슬라이드와 표는 9시 30분부터 6시 30분까지 10개 시간대로 되어 있어 이 페이지는 실제 수집 표를 따랐습니다. 수집 코드는 파이썬(Python)으로 작성했습니다.</p>
+
+          <p>수집한 방송은 라이프, 푸드, 패션, 키즈, 뷰티, 취미/레저, 테크, 문화생활, 여행/체험 9개 카테고리에서 각 시간대 시청자 수 상위 1위 방송을 고른 것입니다. 여기에 다른 관점을 하나 더했습니다. 일주일 동안 카테고리별 방송 횟수를 세어 보니 <strong>푸드 140회, 패션 140회, 뷰티 126회, 라이프 124회, 키즈 94회, 취미/레저 76회, 테크 55회, 문화생활 4회, 여행/체험 3회</strong>였습니다. 보고서는 뷰티와 패션이 비슷하고, 푸드·패션과는 이질적인 범주인 라이프를 더해 <strong>푸드·패션·라이프</strong>를 최종 분석 카테고리로 정했다고 적었습니다.</p>
+
+          <h2 id="criteria">시청자 수·댓글 수·댓글 참여자 수 기준은 각각 무엇을 1위로 골랐나요?</h2>
+          <p class="answer-lead">세 기준 모두 <strong>오전 11시 30분</strong>과 <strong>오후 6시 30분</strong>에 방송이 몰렸지만, 1위 카테고리는 달랐습니다. 시청자 수 기준은 <strong>푸드</strong>(최다 31만 명), 총 댓글 수 기준은 <strong>뷰티</strong>(최다 300개), 댓글 참여자 수 기준은 <strong>패션·푸드</strong>가 1위였습니다.</p>
+
+          <p>시청자 수 기준으로는 11시 30분 시간대에서 16개, 6시 30분 시간대에서 11개 방송이 해당 시간대 최다를 기록했습니다. 시청자 수가 가장 많았던 방송은 일주일 동안 카테고리별 상위 1위 방송 53개 가운데 푸드 방송이 여러 개 올라왔고, 가장 많은 시청자를 기록한 카테고리도 푸드(31만 명)였습니다. 총 댓글 수 기준에서도 11시 30분과 6시 30분대가 인기였고, 댓글 수가 가장 많은 카테고리는 뷰티로 300개를 기록한 방송이 여럿이었습니다.</p>
+
+          <p>댓글 참여자 수 기준에서는 오후 4시 30분 이후 방송의 참여도가 더 활발한 경향이 나타났고, 가장 많은 댓글 참여자 수를 기록한 카테고리는 <strong>패션과 푸드</strong>였습니다. 이전 두 기준에서는 주목받지 못했던 패션 카테고리가 새로 등장한 것입니다. 시청자 수가 다른 카테고리보다 적어도(대체로 1만 명 이하) 댓글 참여 인원, 즉 시청자 대비 댓글 참여율이 높았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>세 가지 분석 기준별 결과 비교 (PDF 13~16쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">기준</th>
+                  <th scope="col">집중 시간대</th>
+                  <th scope="col">1위 카테고리</th>
+                  <th scope="col">특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">시청자 수</th><td>오전 11:30 (16개), 오후 6:30 (11개)</td><td>푸드 (최다 31만 명)</td><td>푸드 방송이 53개 가운데 다수. 상위 방송 시청자 수 20만~31만 명</td></tr>
+                <tr><th scope="row">총 댓글 수</th><td>오전 11:30 (13개), 오후 6:30 (13개)</td><td>뷰티 (최다 300개)</td><td>뷰티·라이프·푸드 방송 댓글 수 289~306개. 패션은 300개 1건</td></tr>
+                <tr><th scope="row">댓글 참여자 수</th><td>오전 11:30 (12개), 오후 6:30 (9개)</td><td>패션·푸드</td><td>오후 4:30 이후 활발. 패션이 새로 등장, 시청자 대비 참여율 높음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>기준별 집중 시간대의 괄호 안 숫자는 해당 시간대가 가장 많은 방송을 기록한 횟수입니다(각 기준 53개 방송 합산). 표의 수치는 보고서 13·14·15쪽 막대그래프와 7개 방송 표를 그대로 옮긴 것입니다.</p>
+
+          <p>보고서 19쪽은 각 기준에서 최상위에 있던 방송 4개를 따로 정리합니다. 시청자 수 최다 방송은 푸드 11시 30분 '제로가이드' 구강유산균 방송(31만 명, 총 댓글 118개), 총 댓글 수 최다 방송은 푸드 1시 30분 '푸름웰니스' 다이어트 보조제 방송(28만 명, 총 댓글 306개), 댓글 참여자 수 최다 방송은 키즈 11시 30분 '팸퍼스공식몰' 기저귀 방송(8.1만 명, 총 댓글 261개, 참여 129명, 연예인 '제이쓴' 출연)입니다. 연예인 출연 방송을 제외하면 푸드 2시 30분 '2시 팔도유람' 생새우 방송이 댓글 참여자 수 143명(총 댓글 238개)으로 가장 많았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기준별 상위 방송 콘텐츠 (PDF 19쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">카테고리·시간</th>
+                  <th scope="col">브랜드 · 상품명</th>
+                  <th scope="col">대분류</th>
+                  <th scope="col">시청자 수</th>
+                  <th scope="col">총 댓글 수</th>
+                  <th scope="col">댓글 참여자 수</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">시청자 수 최다</th><td>푸드 · 11시 30분</td><td>제로가이드 · 구강유산균</td><td>영양제</td><td>31만 명</td><td>118개</td><td>41명</td></tr>
+                <tr><th scope="row">총 댓글 수 최다</th><td>푸드 · 1시 30분</td><td>푸름웰니스 · 다이어트 보조제</td><td>다이어트 제품</td><td>28만 명</td><td>306개</td><td>18명</td></tr>
+                <tr><th scope="row">댓글 참여자 수 최다</th><td>키즈 · 11시 30분</td><td>팸퍼스공식몰 · 기저귀 (제이쓴 출연)</td><td>유아용품</td><td>8.1만 명</td><td>261개</td><td>129명</td></tr>
+                <tr><th scope="row">참여자 수 최다 (연예인 출연 제외)</th><td>푸드 · 2시 30분</td><td>2시 팔도유람 · 생새우</td><td>육류/해산물</td><td>7.6천 명</td><td>238개</td><td>143명</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="comments">댓글이 많은 방송은 시청자 수가 많아서였을까요?</h2>
+          <p class="answer-lead">아니었습니다. 보고서는 시청자 수와 댓글 수의 관계를 보려고 라이프 카테고리의 7일치 시간대별 데이터를 차트로 다시 그렸습니다. 결과를 요약하면 <strong>댓글 수는 시청자 수나 방송 시간대, 제품군과 별도로 움직이는 경우가 꽤 많았습니다</strong>.</p>
+
+          <p>라이프 카테고리에서는 주말을 제외하면 전반적으로 100개 이상의 댓글이 달렸고, 시간대별 차이는 크지 않았습니다. 기준을 200개 이상으로 좁혀 봐도 별다른 특징이 없었습니다. 시청자 수 10만 명 이상인 시간대는 주로 12시 30분 이전 오전에 몰렸고, 시청자 수가 많은 경우 댓글 수 역시 대체로 100건 이상인 경우가 많았지만 시청자 수가 적은 경우에도 댓글 수가 많은 사례가 더러 있었습니다. 보고서는 <strong>시청자 수 10만 명 이상이면서 댓글이 200개 이상 달린 경우는 53개 방송 가운데 단 5개</strong>에 불과했다고 적었습니다.</p>
+
+          <p>반대 경우도 있었습니다. 시청자 수가 1만 명 미만이면서 댓글이 100개 이상 달린 방송도 있었는데, 가전제품·주방용품·마스크·생활용품·세탁용품처럼 시청자 수는 적지만 소비 집중도가 높은 경우가 해당했습니다. 다만 이런 경우도 시간대나 상품 종류에 따른 뚜렷한 차이는 미미했습니다.</p>
+
+          <p>같은 패턴은 푸드와 패션에서도 반복됐습니다. 푸드 카테고리에서는 영양제와 다이어트 제품에 대한 관심이 돋보였지만 관심이 높다고 댓글이 많이 달리지는 않았습니다. 패션 카테고리에서는 다른 카테고리와 달리 동일 브랜드(쏘우·모노타임·오조이 등)가 꾸준히 상위에 노출됐지만, 댓글 수는 별개의 문제였습니다. 보고서는 9개 카테고리 가운데 3개 카테고리, 일주일이라는 짧은 기간을 수집한 결과라는 한계를 전제하면서, 댓글 수를 늘리는 다른 요건이 있을 것이라고 보고 댓글 원문 분석으로 넘어갑니다.</p>
+
+          <h2 id="types">쇼핑라이브 댓글 원문은 어떻게 유형화했나요?</h2>
+          <p class="answer-lead">라이프 카테고리에서 방송 횟수가 가장 많았던 <strong>푸름웰니스</strong>의 KF94 마스크 판매 방송 댓글을 원문으로 살펴 <strong>정보탐색형·구매 후기형·소통형</strong> 3가지로 나눴습니다. 해당 기간 라이프 카테고리에서 마스크 상품 방송은 7회로 가장 많았습니다.</p>
+
+          <p>댓글 원문을 워드클라우드로 만들었더니 라이트핏, 에코브리즈 같은 제품명을 언급하는 내용이 가장 많았고, 대형·중형·소형 같은 크기 언급도 적지 않았습니다. 쇼호스트의 이름인 '현정'이라는 키워드까지 댓글에 등장했습니다. 보고서는 이 댓글들을 다음 세 유형으로 묶습니다.</p>
+
+          <ol>
+            <li><strong>정보탐색형 댓글</strong> — 구매를 목적으로 제품에 대해 적극적으로 질문하며 쇼호스트와 관리자와 소통하려는 유형입니다. "디럭스 중형, 에코데일리 중형 중 얇은 게 뭐죠?", "00님, 라이트핏 중형 추천 드립니다!"처럼 마스크 사이즈·색상·착용감을 실시간으로 질문하고, 상대적으로 구매 가능성이 가장 높은 집단으로 분류했습니다.</li>
+            <li><strong>구매 후기형 댓글</strong> — 구매를 적극적으로 인증하거나 다른 시청자의 질문에도 대신 대답하는 유형입니다. "라이트핏 코랄2 블랙1 베이지1 중형 샀어요 ㅎ", "라이트핏보다 디럭스 안감이 저는 더 좋아요"처럼 구매를 완료하고도 방송을 떠나지 않고 대화를 이어가거나, "00님, 감사합니다~!" 같은 인사를 남기기도 합니다.</li>
+            <li><strong>소통형 댓글</strong> — 제품 구매 여부와 상관없이 PD(관리자)와 쇼호스트와 친근하게 대화하는 유형입니다. "저번에도 한 번 오시지 않으셨나요? 기억이..", "현정님, 오늘 좀 피곤해 보이셔요…", "성규님, 오랜만에 보니까 진행이 완전 차분해 지셨어요!"처럼 방송 자체를 시청하고 소통하려는 목적이 드러나며, 같은 콘텐츠를 여러 번 챙겨 보며 비교하기도 합니다.</li>
+          </ol>
+
+          <p>보고서는 쇼핑 라이브 방송의 소비자 댓글이 제품을 구매하기 위한 목적 외에도 방송 그 자체를 시청하고 소통하기 위한 목적을 갖는다고 정리합니다. 제품 설명·라이브 방송이라는 측면에서는 홈쇼핑과 유사하지만, 시청자가 쇼핑과 무관한 일상적 내용까지 댓글로 남긴다는 점에서는 유튜브 방송과 유사하게 느껴질 정도라고 적었습니다.</p>
+
+          <p>관리자도 상황에 따라 친근하게 반응했습니다. 소비자의 문의에는 "00님, 에코브리즈 중형은 중소형 사이즈입니다"처럼 실시간으로 답했고, 구매 인증에는 "00님 구매 감사합니다 ^^"로 응했으며, 제품과 상관없는 "감기 정말 조심이요ㅠㅠ" 같은 댓글에도 "저희도 어제 강원도 갔다 왔는데, 꽃가루가.."처럼 대화를 이어갔습니다. 보고서는 이런 대응이 당장 구매로 이어지지 않아도 기업·브랜드에 대한 호감을 높여 이후 라이브 방송 참여 제고로 이어질 것이라 적었습니다. 실시간 방송에서는 함께 시청 중인 소비자 리뷰가 오염됐을 거라는 불신이 약해지고, 유쾌한 대화 자체가 하나의 콘텐츠가 된다는 설명입니다.</p>
+
+          <h2 id="compare">진행 방식에 따라 댓글 참여도는 어떻게 달라졌나요?</h2>
+          <p class="answer-lead">같은 카테고리라도 진행 방식에 따라 댓글 참여도가 확연히 달랐습니다. 푸드 카테고리에서 쇼호스트가 댓글을 확인하며 소통한 방송은 <strong>시청자 4,000명·댓글 181개</strong>, <strong>시청자 7,600명·댓글 238개</strong>를 기록했습니다. 반면 제품 설명을 강조한 홈쇼핑형 방송은 <strong>시청자 15만 명·댓글 120개</strong>에 그쳤습니다.</p>
+
+          <p>패션 카테고리도 소통형과 홈쇼핑형으로 나뉘었습니다. 패션 시청자는 단순 질문 외에도 "입어주세요" 같은 다양한 요구를 하는 것이 특징이었습니다. 유명 브랜드 폴햄은 방송 빈도가 많지 않아 시청자 수나 댓글이 많은 편이고 제품 소개 중심의 홈쇼핑 스타일로 진행한 반면, 인지도가 낮은 브랜드인 메리제이(소호몰)는 방송하는 동안 지속적으로 시청자와 소통하고 소속감을 느끼게 해 단골(충성) 고객을 모집하는 전략을 취했습니다.</p>
+
+          <p><strong>메리제이</strong> 방송은 시간대와 상관없이 주기적으로 방송하면서 꾸준히 100개 이상의 댓글이 달릴 정도로 인기가 높았고, 관리자 댓글은 0개로 모두 쇼호스트와의 소통으로 진행했습니다. 보고서 표에는 한 방송(5시 30분, 시청자 2.9천 명)의 총 댓글 수가 545개, 댓글 참여 시청자 수 77명, 한 시청자가 최대로 단 댓글 개수가 81개로 적혀 있습니다. 다른 방송들도 각각 총 댓글 134개(참여 29명), 143개(참여 30명), 133개(참여 42명)를 기록했습니다.</p>
+
+          <p>보고서는 소규모 브랜드들의 소통 방송 때문인지 규모가 작은 스토어의 판매량이 크게 증가했다고 덧붙입니다(출처: 네이버 D-커머스 리포트). 쇼핑라이브 방송 후 판매 증가율에서 규모S(스마트스토어 파워 등급 이하)는 판매량 1,895%·판매액 1,575%, 규모L(스마트스토어 빅파워 등급 이상)은 판매량 635%·판매액 531%를 기록했습니다. 같은 기간 비(非)라이브 판매량 증가율은 규모S 1,485%·규모L 528%, 판매액 증가율은 규모S 1,156%·규모L 419%였습니다.</p>
+
+          <h2 id="limits">참고: 댓글 데이터의 한계</h2>
+          <p>보고서 마지막 부분은 쇼핑 라이브 댓글 데이터가 가진 한계와 활용 방향을 정리합니다. 라이브 커머스 시장이 아직 초창기라 댓글 수가 시청자 수에 비해 현저히 적은 경우가 많고, 댓글 내용 가운데 단순 언급 정보가 적지 않은 비중을 차지합니다. 보고서는 시장이 확대되면 댓글 데이터도 꾸준히 풍성해질 것으로 기대했습니다.</p>
+          <p>또 방송에서 '상품 구매 여부'를 직접 확인하기 어렵고, 구매 인증을 하더라도 이벤트나 일부 시청자에 한정되는 경우가 많아 전체 판매 동향을 파악하기에는 제한적입니다. 쇼호스트 외에 댓글 관리자가 질문에 답변하거나 상품을 홍보·설명하는 경우가 많은데, 모든 방송의 댓글을 확인하지 않는 이상 관리자와 소비자 댓글을 기술적으로 구분하기 어려운 부분도 있습니다. 보고서는 라이브 커머스의 댓글·소통 데이터 역시 다른 데이터와의 융합 관점에서 고려되고 역할이 정의되어야 한다고 마무리합니다.</p>
+
+          <h2 id="toc">47쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽과 본문 45쪽, 마지막 연락처 1쪽으로 모두 <strong>47쪽</strong>입니다. Part 01 접근 방향 → Part 02 카테고리 선정 → Part 03 댓글 원문 분석 순서로 이어집니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong> — 네이버 쇼핑 라이브 소비자 댓글 분석 가이드</li>
+            <li><strong>2쪽 들어가며</strong> — 왜 라이브 커머스 댓글인가</li>
+            <li><strong>3쪽 목차</strong> — Part 01~03 구성</li>
+            <li><strong>4쪽 Part 01 접근 방향</strong> — 시장 소개·데이터 수집 범위와 분석 구조</li>
+            <li><strong>5쪽 라이브 커머스 시장</strong> — 2023년 8조~10조 원 규모 전망, 플랫폼별 이용 경험률(네이버 쇼핑라이브 84.1%)</li>
+            <li><strong>6쪽 라이브 커머스란</strong> — 댓글 수집 방식 두 가지, 다시보기 300개 제한</li>
+            <li><strong>7쪽 수집 기준</strong> — 브랜드 등·시청자 수·댓글 정보, 30~40분 시점 시청자 수</li>
+            <li><strong>8쪽 수집 코드 설계</strong> — 파이썬 크롤링 코드</li>
+            <li><strong>9쪽 수집 및 활용 규모</strong> — 755개 모니터링 → 53개 활용</li>
+            <li><strong>10쪽 분석 접근 구조</strong> — 중심층 분석 → 주요 카테고리 → 인기 방송 → 댓글 원문</li>
+            <li><strong>11쪽 Part 02 카테고리 선정</strong></li>
+            <li><strong>12쪽 세 가지 분석 기준</strong> — 시청자 수·댓글 수·댓글 참여자 수</li>
+            <li><strong>13쪽 시청자 수 기준</strong> — 11:30·6:30 집중, 푸드 1위</li>
+            <li><strong>14쪽 총 댓글 수 기준</strong> — 11:30·6:30 집중, 뷰티 1위</li>
+            <li><strong>15쪽 댓글 참여자 수 기준</strong> — 오후 4:30 이후 활발, 패션·푸드 1위</li>
+            <li><strong>16쪽 기준별 요약</strong> — 푸드 상위, 뷰티 댓글, 패션 참여율</li>
+            <li><strong>17~18쪽 카테고리별 방송 횟수 비교</strong> — 푸드·패션 140회, 라이프 124회와 시각화</li>
+            <li><strong>19쪽 기준별 상위 방송 콘텐츠</strong> — 시청자 수·댓글 수·참여자 수·연예인 제외 참여자 수 1위</li>
+            <li><strong>20쪽 Part 03 댓글 원문 분석</strong></li>
+            <li><strong>21쪽 라이프 카테고리 상위 방송 상품</strong> — 시간대별 마스크·가전제품 등</li>
+            <li><strong>22~27쪽 시청자 수와 댓글 수의 관계</strong> — 7일 차트 재구성, 댓글 100개·200개 이상, 시청자 10만·1만 미만 사례</li>
+            <li><strong>28쪽 푸드·패션도 같은 패턴</strong></li>
+            <li><strong>29~30쪽 푸드 카테고리 상위 방송 상품</strong> — 영양제·다이어트 제품</li>
+            <li><strong>31쪽 패션 카테고리 브랜드 편중</strong> — 쏘우·모노타임·오조이 등</li>
+            <li><strong>32쪽 댓글 원문 분석으로</strong> — 댓글 수를 늘리는 다른 요건 찾기</li>
+            <li><strong>33~34쪽 푸름웰니스 사례</strong> — 마스크 방송 7회, 댓글 워드클라우드</li>
+            <li><strong>35~38쪽 댓글 3유형</strong> — 정보탐색형·구매 후기형·소통형</li>
+            <li><strong>39~40쪽 관리자 응대와 브랜딩 의미</strong> — 친근한 소통, 실시간 리뷰 불신 완화</li>
+            <li><strong>41쪽 푸드 진행 방식 비교</strong> — 소통형(4,000명·181개 / 7,600명·238개) vs 홈쇼핑형(15만 명·120개)</li>
+            <li><strong>42쪽 패션 진행 방식 비교</strong> — 메리제이 vs 폴햄</li>
+            <li><strong>43쪽 메리제이 방송 사례</strong> — 관리자 댓글 0개, 한 방송 545개·최다 81개</li>
+            <li><strong>44쪽 소규모 스토어 판매 증가</strong> — 네이버 D-커머스 리포트 인용</li>
+            <li><strong>45쪽 결론</strong> — 쇼핑보다 '라이브'에 주목한 댓글의 가치</li>
+            <li><strong>46쪽 참고</strong> — 댓글 데이터의 한계</li>
+            <li><strong>47쪽 마지막 장</strong> — 연락처</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 47쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 기간 기준으로 분석했나요?</summary>
+              <p>2023년 5월 16일부터 22일까지 일주일 동안 네이버 쇼핑라이브 방송을 1시간 간격 10개 시간대(9:30~18:30)로 모니터링해 최초 755개 방송을 수집하고, 시간대·카테고리별 시청자 수 상위 1위 방송 53개를 골라 댓글을 분석했습니다. 수집 기준 표에는 &#x27;오전 9시부터 오후 7시&#x27;로, 수집 규모 슬라이드에는 &#x27;9:30~18:30&#x27;로 적혀 있어 상세 페이지는 실제 수집 표(9시 30분~6시 30분, 10개 시간대)에 맞췄습니다. 2023년 7월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>댓글을 분석할 때 어떤 카테고리를 골랐나요?</summary>
+              <p>라이프·푸드·패션 3개 카테고리입니다. 시청자 수·총 댓글 수·댓글 참여자 수 세 기준의 상위 카테고리 결과와 일주일간 카테고리별 방송 횟수(푸드 140회·패션 140회·뷰티 126회·라이프 124회·키즈 94회·취미/레저 76회·테크 55회·문화생활 4회·여행/체험 3회)를 함께 보고 푸드·패션·라이프를 골랐습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>다시보기로 모은 댓글은 전체 댓글과 어떻게 다른가요?</summary>
+              <p>다시보기에서 수집할 수 있는 댓글은 네이버 내부 정책에 따라 방송당 300개 정도로 잘려 있었습니다. 보고서는 전체 댓글을 분석하려면 실시간 방송 시점에 동시 수집해야 한다고 적고 있습니다. 그래서 이 보고서의 댓글 수치는 방송당 300개 내외 범위 안에서 해석해야 합니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>47쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>방송 755개를 모니터링해 고른 53개 방송의 기준별 분석, 푸름웰니스 댓글 원문 3유형, 메리제이·폴햄 등 진행 방식 비교, 댓글 데이터의 한계까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/040df49a-342c-41cc-86a4-b06c09246d83.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (47쪽 · 3.57MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="seolhwasoo-shopping-live-comment-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>설화수 쇼핑라이브 댓글 분석 — 댓글 13,475개를 4단계로 나누면 구매인증과 호감도는 어떻게 나타날까? (16쪽 PDF)</h3>
+                <p>설화수 라이브쇼핑 댓글 13,475개를 4단계로 분류해 구매인증과 호감도를 살펴본 16쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="chuseok-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>추석 트렌드 분석 — 2019~2023년 추석 SNS 언급량은 어떻게 변했고, 2023년 '추석+여행'은 왜 늘었나? (15쪽 PDF)</h3>
+                <p>2019~2023년 추석 SNS 언급량 추이와 연관어 순위를 정리한 15쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/naver-shopping-live-comment-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
