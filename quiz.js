@@ -396,6 +396,57 @@
     });
   }
 
+  function toggleAllDepth(button) {
+    var list = resultEl ? resultEl.querySelectorAll(".qz-depth") : [];
+    if (!list.length) return;
+    var allOpen = Array.prototype.every.call(list, function (d) { return d.open; });
+    Array.prototype.forEach.call(list, function (d) { d.open = !allOpen; });
+    button.textContent = allOpen ? "모두 펼치기" : "모두 접기";
+  }
+
+  function renderDepthSection(p) {
+    var blocks = (p.result && p.result.depth) || [];
+    if (!blocks.length) return null;
+    var tools = h("div", { class: "qz-depth-tools" },
+      h("button", { type: "button", class: "qz-depth-toggle", id: "qz-depth-toggle", text: "모두 펼치기", onclick: function (e) { toggleAllDepth(e.currentTarget); } })
+    );
+    var list = blocks.map(function (b, bi) {
+      var points = (b.points || []).map(function (pt) {
+        return h("div", { class: "qz-depth-point" },
+          h("span", { class: "qz-depth-pl", text: pt.label }),
+          h("span", { class: "qz-depth-pt", text: pt.text })
+        );
+      });
+      return h("details", { class: "qz-depth", "data-depth": b.kicker || String(bi + 1), open: bi === 0 ? true : null },
+        h("summary", { class: "qz-depth-sum" },
+          h("span", { class: "qz-depth-kicker", text: b.kicker || ("심화 " + (bi + 1)) }),
+          h("span", { class: "qz-depth-title", text: b.title }),
+          h("span", { class: "qz-depth-brief", text: b.summary })
+        ),
+        h("div", { class: "qz-depth-body" },
+          (b.paragraphs || []).map(function (t) { return h("p", { text: t }); }),
+          points.length ? h("div", { class: "qz-depth-points" }, points) : null,
+          b.closing ? h("p", { class: "qz-depth-closing", text: b.closing }) : null
+        )
+      );
+    });
+    var refs = (p.result.refs || []).map(function (r) {
+      return h("p", { class: "qz-depth-ref" },
+        h("b", { text: r.label + " · " }),
+        h("a", { href: r.url, target: "_blank", rel: "noopener noreferrer", text: r.url })
+      );
+    });
+    return h("section", { class: "qz-sec qz-depth-sec", id: "qz-depth-sec" },
+      h("div", { class: "qz-sec-head" },
+        h("h3", { class: "qz-sec-title", text: "데이터 분석 관점 심화 해설" }),
+        h("span", { class: "qz-sec-sub", text: "6가지 기준을 4개 블록으로 나눠 담았어요 · 제목을 누르면 펼쳐져요" })
+      ),
+      tools,
+      h("div", { class: "qz-depth-list" }, list),
+      refs.length ? h("div", { class: "qz-depth-refs" }, refs) : null
+    );
+  }
+
   /* ---------- 결과 화면 ---------- */
   function renderResult() {
     var p = PROBLEMS[state.index];
@@ -523,6 +574,7 @@
         scoreBlocks
       ),
       h("section", { class: "qz-sec" }, storyActual, storyAlt),
+      renderDepthSection(p),
       h("div", { class: "qz-navrow" }, saveState, navRight)
     );
     showScreen("result");
