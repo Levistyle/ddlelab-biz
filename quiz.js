@@ -773,7 +773,7 @@
     var guestDone = isGuest ? Math.min(completedCount(), GUEST_LIMIT) : 0;
     var actions = h("div", { class: "qz-result-actions" });
     if (!isGuest || guestCount() < GUEST_LIMIT) {
-      actions.appendChild(h("button", { type: "button", class: "btn btn-primary", text: nextMeta ? "다음 문제 (" + nextMeta.no + " · " + nextMeta.title + ")" : "문제 목록으로", onclick: function () { if (nextMeta) openProblem(nextMeta.no); else { showScreen("board"); renderBoard(); } } }));
+      actions.appendChild(h("button", { type: "button", class: "btn btn-primary", text: nextMeta ? "다음 문제 (" + nextMeta.no + "번)" : "문제 목록으로", onclick: function () { if (nextMeta) openProblem(nextMeta.no); else { showScreen("board"); renderBoard(); } } }));
     }
     actions.appendChild(h("button", { type: "button", class: "btn", text: "문제 목록", onclick: function () { showScreen("board"); renderBoard(); } }));
     resultEl.appendChild(actions);
