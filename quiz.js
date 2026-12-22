@@ -40,6 +40,11 @@
     { key: "limit", label: "다른 설명·부작용·한계를 짚었어요", points: 1 },
     { key: "case", label: "이 사례의 조건을 구체적으로 짚었어요", points: 1 }
   ];
+  var REASON_HINTS = {
+    link: "고른 선택지의 지표 이름이나 모범 이유에 나온 표현을 이유에 이어 적어 보세요.",
+    limit: "다른 설명·부작용·한계를 짚는 말(예: 하지만, 한계, 비용, 편향, 검증 필요)을 한 마디 넣어 보세요.",
+    case: "이 사례만의 조건(숫자·기간·지역·집단 등)을 구체적으로 짚어 보세요."
+  };
   var INDUSTRIES = (INDEX.industries || []).slice();
   var Q_LABEL = { data: "질문 1 · 데이터", analysis: "질문 2 · 분석", decision: "질문 3 · 의사결정" };
   var Q_SHORT = { data: "데이터", analysis: "분석", decision: "의사결정" };
@@ -283,6 +288,46 @@
   }
 
   /* ---------- 시작 화면 ---------- */
+  function neutralTitle(title) {
+    var t = String(title || "").trim();
+    var idx = t.indexOf(",");
+    if (idx > 0) return t.slice(idx + 1).trim();
+    return t;
+  }
+
+  function pickPreviewNo() {
+    for (var i = 0; i < PROBLEMS.length; i += 1) {
+      if (!state.completed[PROBLEMS[i].id]) return PROBLEMS[i].no;
+    }
+    return PROBLEMS[0].no;
+  }
+
+  function fillPreview(card, problem) {
+    card.textContent = "";
+    var firstQ = (problem.questions || [])[0];
+    var bg = (problem.background || [])[0] || "";
+    add(card,
+      h("div", { class: "qz-preview-head" },
+        h("p", { class: "qz-preview-kicker", text: "바로 풀어볼 1문제 미리보기" }),
+        h("span", { class: "qz-preview-no", text: "문제 " + pad2(problem.no) + " / " + TOTAL })
+      ),
+      h("div", { class: "qz-problem-tags" },
+        h("span", { class: "qz-ind-chip", text: problem.industry }),
+        h("span", { class: "qz-country-chip", text: problem.country })
+      ),
+      h("h2", { class: "qz-preview-title", text: neutralTitle(problem.title) }),
+      bg ? h("p", { class: "qz-preview-bg", text: bg }) : null,
+      firstQ ? h("div", { class: "qz-preview-q" },
+        h("p", { class: "qz-qkicker", text: Q_LABEL[firstQ.id] || firstQ.id }),
+        h("p", { class: "qz-preview-prompt", text: firstQ.prompt })
+      ) : null,
+      h("div", { class: "qz-preview-actions" },
+        h("button", { type: "button", class: "btn btn-primary qz-btn-lg", id: "qz-preview-go", text: "이 문제 바로 풀기", onclick: function () { openProblem(problem.no); } }),
+        h("span", { class: "qz-muted qz-small", text: "질문 3개 · 선택지 6점 + 한 줄 이유 4점" })
+      )
+    );
+  }
+
   function renderIntro() {
     introEl.textContent = "";
     var count = completedCount();
@@ -308,34 +353,61 @@
       )
     ));
 
-    introEl.appendChild(h("section", { class: "qz-panel qz-pace-panel" },
-      h("h2", { text: "매일 2개씩 가볍게 풀어 보세요" }),
-      h("p", { text: "100개를 한 번에 다 풀 필요 없어요. 매일 2개씩 풀면 50일 뒤에는 데이터로 판단하는 눈이 잡혀요. 하루 2개로 제한된 건 아니에요." }),
-      state.mode === "member"
-        ? h("p", { text: "회원으로 로그인돼 있으니 제한 없이 원하시는 만큼 골라 푸실 수 있어요." })
-        : h("p", { text: "비회원은 2문제까지 먼저 풀어 보고, 회원가입하면 제한 없이 원하시는 만큼 골라 푸실 수 있어요." })
+    // 바로 풀어볼 1문제 미리보기 카드 (안 푼 첫 문제, 다 풀었으면 대표 문제)
+    var previewNo = pickPreviewNo();
+    var previewCard = h("section", { class: "qz-panel qz-preview", id: "qz-preview" },
+      h("p", { class: "qz-preview-kicker", text: "바로 풀어볼 1문제 미리보기" }),
+      h("p", { class: "qz-loading qz-preview-loading", text: "미리보기 문제를 불러오는 중이에요…" })
+    );
+    introEl.appendChild(previewCard);
+    loadProblem(previewNo).then(function (problem) {
+      if (state.screen === "intro" && introEl.contains(previewCard)) fillPreview(previewCard, problem);
+    }).catch(function () {
+      if (state.screen !== "intro" || !introEl.contains(previewCard)) return;
+      previewCard.textContent = "";
+      add(previewCard,
+        h("p", { class: "qz-preview-kicker", text: "바로 풀어볼 1문제 미리보기" }),
+        h("p", { class: "qz-muted", text: "미리보기 문제를 불러오지 못했어요. 문제 목록에서 골라 풀어 보세요." })
+      );
+    });
+
+    // 매일 2개 × 50일 페이스 제안 (짧게 한 줄 안내)
+    introEl.appendChild(h("section", { class: "qz-panel qz-pace-panel", "aria-label": "매일 2개 학습 페이스 제안" },
+      h("span", { class: "qz-pace-badge", text: "매일 2개 × 50일" }),
+      h("p", { class: "qz-pace-text", text: "100개를 한 번에 다 풀 필요 없어요. 매일 2개씩 가볍게 풀면 50일 뒤에는 데이터로 판단하는 눈이 잡혀요. 하루 2개로 제한된 건 아니에요." })
     ));
 
-    introEl.appendChild(h("section", { class: "qz-panel" },
-      h("h2", { text: "이렇게 진행돼요" }),
-      h("ol", { class: "qz-flow" },
-        h("li", null, h("b", { text: "문제를 고르세요." }), " 문제 목록에서 산업 카테고리로 골라 보거나, 회원은 원하는 문제를 자유롭게 선택해 풀 수 있어요."),
-        h("li", null, h("b", { text: "질문 3개에 답하세요." }), " 데이터 · 분석 · 의사결정 순서로 선택지 5~6개 중 하나를 고르고, 왜 그렇게 골랐는지 한 줄 이유를 적어요."),
-        h("li", null, h("b", { text: "채점하고 해설을 보세요." }), " 선택지 부분 점수(최고 6점)와 한 줄 이유 점수(4점)를 합쳐 질문당 10점, 문제당 30점으로 채점해요."),
-        h("li", null, h("b", { text: "심화 해설로 이어 가세요." }), " 실제로 어떻게 했는지, 다른 선택이 가능했던 조건, 심화 해설 4개 블록, 면접·회의 갈래를 함께 볼 수 있어요."),
-        h("li", null, h("b", { text: "진행은 이어져요." }), " 회원은 로그인 계정에 100문제 진행이 저장돼요. 비회원은 2문제까지 풀 수 있고 3번째 문제부터 로그인·회원가입을 안내해요.")
+    // 자세한 안내는 접어 둔다 (스크롤 길이 축소)
+    introEl.appendChild(h("details", { class: "qz-more" },
+      h("summary", null,
+        h("span", { class: "qz-more-title", text: "이렇게 진행돼요" }),
+        h("span", { class: "qz-more-sub", text: "문제 고르기 → 질문 3개 답하기 → 채점·해설 → 심화 해설 → 진행 이어 가기" })
+      ),
+      h("div", { class: "qz-more-body" },
+        h("ol", { class: "qz-flow" },
+          h("li", null, h("b", { text: "문제를 고르세요." }), " 문제 목록에서 산업 카테고리로 골라 보거나, 회원은 원하는 문제를 자유롭게 선택해 풀 수 있어요."),
+          h("li", null, h("b", { text: "질문 3개에 답하세요." }), " 데이터 · 분석 · 의사결정 순서로 선택지 5~6개 중 하나를 고르고, 왜 그렇게 골랐는지 한 줄 이유를 적어요."),
+          h("li", null, h("b", { text: "채점하고 해설을 보세요." }), " 선택지 부분 점수(최고 6점)와 한 줄 이유 점수(4점)를 합쳐 질문당 10점, 문제당 30점으로 채점해요."),
+          h("li", null, h("b", { text: "심화 해설로 이어 가세요." }), " 실제로 어떻게 했는지, 다른 선택이 가능했던 조건, 심화 해설 4개 블록, 면접·회의 갈래를 함께 볼 수 있어요."),
+          h("li", null, h("b", { text: "진행은 이어져요." }), " 회원은 로그인 계정에 100문제 진행이 저장돼요. 비회원은 2문제까지 풀 수 있고 3번째 문제부터 로그인·회원가입을 안내해요.")
+        )
       )
     ));
 
     var rubricRows = RUBRIC.map(function (r) {
       return h("li", null, h("b", { text: r.label }), " ", h("span", { class: "qz-muted", text: r.points + "점" }));
     });
-    introEl.appendChild(h("section", { class: "qz-panel" },
-      h("h2", { text: "한 줄 이유 4점은 이렇게 채점해요" }),
-      h("p", { class: "qz-muted", text: "런타임 AI를 쓰지 않고 아래 세 가지 규칙으로 채점해요. 결과 화면에서 항목별로 맞았는지 보여 드려요." }),
-      h("ul", { class: "qz-rubric-list" }, rubricRows),
-      h("ul", { class: "qz-rubric-list" },
-        h("li", null, h("b", { text: "선택지 6점" }), " ", h("span", { class: "qz-muted", text: "질문마다 가장 좋은 선택지 1개가 6점이고, 나머지 선택지는 0~5점 부분 점수예요." }))
+    introEl.appendChild(h("details", { class: "qz-more" },
+      h("summary", null,
+        h("span", { class: "qz-more-title", text: "한 줄 이유 4점은 이렇게 채점해요" }),
+        h("span", { class: "qz-more-sub", text: "선택-이유 연결 2점 · 다른 설명·부작용·한계 1점 · 사례 조건 1점 · 런타임 AI 없이 규칙 기반" })
+      ),
+      h("div", { class: "qz-more-body" },
+        h("p", { class: "qz-muted", text: "런타임 AI를 쓰지 않고 아래 세 가지 규칙으로 채점해요. 결과 화면에서 항목별로 맞았는지 보여 드려요." }),
+        h("ul", { class: "qz-rubric-list" }, rubricRows),
+        h("ul", { class: "qz-rubric-list" },
+          h("li", null, h("b", { text: "선택지 6점" }), " ", h("span", { class: "qz-muted", text: "질문마다 가장 좋은 선택지 1개가 6점이고, 나머지 선택지는 0~5점 부분 점수예요." }))
+        )
       )
     ));
 
@@ -539,7 +611,42 @@
   }
 
   /* ---------- 한 줄 이유 4점 규칙 기반 채점 ---------- */
-  var LIMIT_RE = /(한계|부작용|위험|비용|하지만|반면|대신|어려|편향|누락|오해|왜곡|단정|다를|다르|불확실|과소|과대|혼재|섞|제한|약점|맹점|부담|피해|차질|늦|지연|검증|대조|다만|한편|그러나|추가 확인|주의|문제점|놓칠|놓쳐|가리|가려|속|함정|편차|과잉|중복|누락)/;
+  // 다른 설명·부작용·한계 1점: 직접 쓴 표현 + 같은 뜻의 유사 표현·우회 표현까지 인정
+  var LIMIT_RE = /(한계|부작용|위험|리스크|우려|비용|비싼|부담|피해|차질|하지만|그러나|그렇지만|그럼에도|그런데|반면|반대로|대신|오히려|다만|한편|어려|힘들|까다|편향|편중|치우|쏠릴|쏠린|쏠림|누락|빠져|빠진|빠진다|빠질|제외|오해|왜곡|단정|속단|과장|부풀|과소|과대|과잉|중복|틀릴|틀리|빗나|어긋|다를|다르|불확실|불명확|애매|모호|혼재|섞|제한|한정|국한|약점|맹점|사각지대|함정|착시|지연|늦|검증|재확인|대조|추가 확인|점검|주의|조심|신중|유의|경계|문제점|결함|대표성|일반화|비약|확대해석|인과|교란|우연|허수|숨은|숨겨|가리|가려|속을|속여|속임|속이|놓칠|놓쳐|미흡|불완전|편차|부족)/;
+  var LIMIT_PHRASE_RE = /(알 수 없|보여 ?주지 못|보여 ?주질 못|설명하지 못|담지 못|구분하지 못|증명하지 못|말해 ?주지 않|알려 ?주지 않|드러나지 않|파악되지 않|확인할 수 없|단정하기 어|단정할 수 없|보장할 수 없|장담할 수 없|아닐 수도 있|만으로는 부족|만으론 부족|로는 부족|로는 알 수|로는 보이지 않|로는 드러나지 않|와는 다르|과는 다르|와 다를|과 다를|었다고 볼 수 없|었다고 단정)/;
+  // 선택-이유 연결 2점: 같은 뜻의 다른 표현(동의어)도 연결로 인정
+  var CONCEPT_GROUPS = [
+    ["매출", "판매", "거래액", "결제액", "구입", "구매액"],
+    ["주문", "물동량", "출고", "출하", "배송", "배달", "운송", "물류"],
+    ["고객", "소비자", "이용자", "사용자", "유저", "방문자", "회원"],
+    ["리뷰", "평점", "별점", "후기"],
+    ["검색", "조회", "클릭", "유입", "트래픽", "노출", "방문"],
+    ["재고", "입고", "보관", "창고", "물량"],
+    ["시간대", "시간별", "시간", "시각", "몇 시", "하루 중"],
+    ["요일", "주말", "평일", "주중"],
+    ["지역", "권역", "동네", "시군구", "상권", "지역별", "권역별"],
+    ["연령", "나이", "세대", "20대", "30대", "40대", "50대", "60대"],
+    ["성별", "남성", "여성", "남자", "여자"],
+    ["신규", "기존", "재방문", "재구매", "리텐션", "유지율", "충성"],
+    ["전환", "전환율", "구매율", "객단가", "결제율"],
+    ["비용", "요금", "가격", "원가", "수수료", "단가"],
+    ["할인", "쿠폰", "프로모션", "이벤트", "혜택"],
+    ["예측", "예상", "전망", "추정"],
+    ["오차", "오류", "빗나감", "잔차", "정확도"],
+    ["지연", "대기", "체류", "소요"],
+    ["불량", "하자", "클레임", "품질"],
+    ["만족", "불만", "감정", "설문"],
+    ["광고", "마케팅", "캠페인", "홍보"],
+    ["로그", "이력", "기록"],
+    ["평균", "중위", "중앙값", "분포", "편차"],
+    ["실험", "테스트", "a/b", "에이비"],
+    ["상담", "문의", "호출", "신고"],
+    ["매장", "점포", "지점", "백화점", "마트"],
+    ["이탈", "해지", "취소", "반품", "환불"],
+    ["재고", "유통기한", "신선", "폐기", "배출"]
+  ];
+  var GENERIC_WORDS = { "데이터": 1, "분석": 1, "결정": 1, "의사결정": 1, "사례": 1, "문제": 1, "정보": 1, "결과": 1, "해석": 1, "의미": 1, "중요": 1, "기준": 1, "관련": 1, "확인": 1, "활용": 1, "사용": 1, "이해": 1, "질문": 1, "선택": 1, "선택지": 1, "이유": 1 };
+  var CASE_RE = /([0-9]|시간대|시간별|권역|지역|시군구|상권|서울|수도권|지방|전국|국내|해외|주말|평일|주중|명절|추석|설 |분기|월별|일별|요일|연령|20대|30대|40대|50대|60대|세대|남성|여성|신규|기존|재방문|재구매|상위|하위|중위|가격대|카테고리|품목|매장|점포|채널|모바일|계절|한 달|두 달|한 해|초기|장기|단기|연도|연간|월간|월초|연말|연초|개강|방학|성수기|비수기)/;
   var PARTICLES = /(에서는|에게는|으로는|에서|에게|으로|까지|부터|처럼|보다|은|는|이|가|을|를|에|의|도|로|와|과|만|랑|야)$/;
   var STOP = { "때문": 1, "경우": 1, "때문이에요": 1, "것이": 1, "하는": 1, "있는": 1, "있는지": 1, "같아요": 1, "있어요": 1, "없어요": 1, "합니다": 1, "해요": 1, "이에요": 1, "예요": 1 };
 
@@ -565,15 +672,48 @@
     }
     return false;
   }
+  function normalizeKo(text) {
+    return String(text || "").toLowerCase().replace(/률/g, "율").replace(/[^0-9a-z가-힣\s/]/g, " ");
+  }
+  function conceptOverlap(text, ref) {
+    for (var g = 0; g < CONCEPT_GROUPS.length; g += 1) {
+      var group = CONCEPT_GROUPS[g];
+      var inText = false, inRef = false;
+      for (var k = 0; k < group.length; k += 1) {
+        if (text.indexOf(group[k]) >= 0) inText = true;
+        if (ref.indexOf(group[k]) >= 0) inRef = true;
+        if (inText && inRef) return true;
+      }
+    }
+    return false;
+  }
+  function bigramsOf(tokens) {
+    var set = {};
+    for (var i = 0; i < tokens.length; i += 1) {
+      var t = tokens[i];
+      if (t.length < 2 || GENERIC_WORDS[t]) continue;
+      for (var k = 0; k < t.length - 1; k += 1) set[t.slice(k, k + 2)] = 1;
+    }
+    return set;
+  }
+  function bigramOverlap(aTokens, bTokens) {
+    var a = bigramsOf(aTokens), b = bigramsOf(bTokens), n = 0;
+    for (var key in a) {
+      if (b[key]) { n += 1; if (n >= 2) return true; }
+    }
+    return false;
+  }
 
   function gradeReason(reason, option, modelReason, problem) {
     var text = String(reason || "").trim();
+    var normText = normalizeKo(text);
     var reasonTokens = coreTokens(text);
     var refTokens = coreTokens(option.text).concat(coreTokens(option.note)).concat(coreTokens(modelReason));
-    var linkPass = text.length >= 2 && tokensOverlap(reasonTokens, refTokens);
-    var limitPass = LIMIT_RE.test(text);
+    var refText = normalizeKo([option.text, option.note, modelReason].join(" "));
+    var linkPass = text.length >= 2 && (tokensOverlap(reasonTokens, refTokens) || conceptOverlap(normText, refText) || bigramOverlap(reasonTokens, refTokens));
+    var limitPass = LIMIT_RE.test(text) || LIMIT_PHRASE_RE.test(text);
     var titleTokens = coreTokens(String(problem.title || "").replace(/,/g, " "));
-    var casePass = /[0-9]/.test(text) || text.length >= 25 || tokensOverlap(reasonTokens, titleTokens);
+    var casePass = CASE_RE.test(text) || text.length >= 25 || tokensOverlap(reasonTokens, titleTokens);
     var rubric = {
       link: !!linkPass,
       limit: !!limitPass,
@@ -696,6 +836,7 @@
       h("div", { class: "qz-score-card" },
         h("p", { class: "qz-score-total" }, h("b", { text: String(res.score) }), " / " + PER_PROBLEM + "점"),
         h("p", { class: "qz-score-sub", text: "선택지 " + choiceSum + "/" + (CHOICE_MAX * 3) + "점 · 한 줄 이유 " + reasonSum + "/" + (REASON_MAX * 3) + "점" }),
+        h("p", { class: "qz-auto-note", text: "한 줄 이유 4점은 자동 점검 결과예요 — 표현이 달랐다면 아래 모범 이유와 직접 비교해 보세요." }),
         h("p", { class: "qz-muted qz-small", text: "질문마다 선택지 6점 + 한 줄 이유 4점 = 10점이에요." })
       ),
       res.note ? h("p", { class: "qz-save-note", text: res.note }) : null
@@ -721,6 +862,15 @@
           h("span", { class: "qz-opt-score-note", text: o.note })
         );
       });
+      var missed = RUBRIC.filter(function (r) { return !a.reasonGrade.rubric[r.key]; });
+      var missedHints = missed.length
+        ? h("div", { class: "qz-missed-hints" },
+            h("p", { class: "qz-missed-title", text: "놓친 항목이 있어요 — 이렇게 보완해 보세요" }),
+            h("ul", null, missed.map(function (r) {
+              return h("li", null, h("b", { text: r.label + " (+" + r.points + ") · " }), REASON_HINTS[r.key] || "");
+            }))
+          )
+        : null;
       resultEl.appendChild(h("section", { class: "qz-result-q" },
         h("p", { class: "qz-qkicker", text: Q_LABEL[a.q] }),
         h("h3", { text: q.prompt }),
@@ -728,6 +878,7 @@
           h("p", { class: "qz-mine" }, h("span", { class: "qz-option-letter", text: a.choice }), " ", h("b", { text: a.option.text }), " — 선택지 " + a.choiceScore + "점 + 이유 " + a.reasonGrade.total + "점 = ", h("b", { text: a.score + "/" + PER_Q + "점" })),
           h("p", { class: "qz-reason-quote", text: "내가 쓴 이유: " + a.reason }),
           h("ul", { class: "qz-checks" }, checks),
+          missedHints,
           best && best.letter !== a.choice
             ? h("p", { class: "qz-best" }, h("b", { text: "최고점 선택지 " + best.letter + " · " + best.text }), " — " + best.note)
             : h("p", { class: "qz-best", text: "최고점 선택지를 골랐어요. " + a.option.note }),
