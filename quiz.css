@@ -2018,3 +2018,7 @@ noscript .qz-noscript {
 .qz-rubric li { margin: 4px 0; overflow-wrap: anywhere; line-height: 1.65; }
 .qz-result-actions .btn, .qz-hero-actions .btn, .qz-quiz-actions .btn { white-space: normal; max-width: 100%; text-align: left; }
 .qz-panel, .qz-qcard, .qz-result-q, .qz-depth-body, .qz-background p { overflow-wrap: anywhere; }
+
+.qz-rubric-list { margin: 8px 0 0; padding-left: 18px; display: block; font-size: 14px; }
+.qz-rubric-list li { margin: 4px 0; overflow-wrap: anywhere; line-height: 1.65; }
+.qz-rubric-list .qz-muted { display: inline; white-space: normal; }

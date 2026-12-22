@@ -321,8 +321,8 @@
     introEl.appendChild(h("section", { class: "qz-panel" },
       h("h2", { text: "한 줄 이유 4점은 이렇게 채점해요" }),
       h("p", { class: "qz-muted", text: "런타임 AI를 쓰지 않고 아래 세 가지 규칙으로 채점해요. 결과 화면에서 항목별로 맞았는지 보여 드려요." }),
-      h("ul", { class: "qz-rubric" }, rubricRows),
-      h("ul", { class: "qz-rubric" },
+      h("ul", { class: "qz-rubric-list" }, rubricRows),
+      h("ul", { class: "qz-rubric-list" },
         h("li", null, h("b", { text: "선택지 6점" }), " ", h("span", { class: "qz-muted", text: "질문마다 가장 좋은 선택지 1개가 6점이고, 나머지 선택지는 0~5점 부분 점수예요." }))
       )
     ));
