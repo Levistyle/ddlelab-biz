@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var DATA = window.DD_QUIZ_DATA || { problems: [], apiBase: "" };
+  var DATA = window.DD_QUIZ_INDEX || { problems: [], apiBase: "" };
   var PROBLEMS = DATA.problems || [];
   var API = String(DATA.apiBase || "").replace(/\/$/, "");
   var STORAGE_KEY = "ddle-quiz-admin-key";
@@ -151,7 +151,7 @@
     add(kpisEl,
       h("div", { class: "qa-kpi" }, h("span", { text: "전체 응답" }), h("b", { text: String(records.length) }), h("small", { text: "건(문제 제출)" })),
       h("div", { class: "qa-kpi" }, h("span", { text: "참여 세션" }), h("b", { text: String(sessionCount) }), h("small", { text: "명(익명)" })),
-      h("div", { class: "qa-kpi" }, h("span", { text: "문제당 평균" }), h("b", { text: avg }), h("small", { text: "/ 18점" })),
+      h("div", { class: "qa-kpi" }, h("span", { text: "문제당 평균" }), h("b", { text: avg }), h("small", { text: "/ 30점" })),
       h("div", { class: "qa-kpi" }, h("span", { text: "자동검증 기록" }), h("b", { text: String(testCount) }), h("small", { text: "건" }))
     );
 
@@ -161,7 +161,7 @@
       var avgP = list.length ? (list.reduce(function (s, r) { return s + (Number(r.score) || 0); }, 0) / list.length).toFixed(1) : "-";
       psumEl.appendChild(h("div", { class: "qa-psum" },
         h("b", { text: (i + 1) + ". " + p.title }),
-        h("span", { text: p.country + " · " + p.industry + " · " + p.outcome + " · 응답 " + list.length + "건 · 평균 " + avgP + "점" })
+        h("span", { text: p.country + " · " + p.industry + " · 응답 " + list.length + "건 · 평균 " + avgP + "점" })
       ));
     });
 
@@ -177,7 +177,7 @@
       var head = h("div", { class: "qa-rec-head" },
         h("span", { class: "qa-rec-when", text: fmtKST(r.created_at) }),
         h("span", { class: "qa-pill", text: "문제 " + (r.problem_index || "?") + " · " + title }),
-        h("span", { class: "qa-pill qa-pill-score", text: r.score + " / " + (r.max_score || 18) + "점" }),
+        h("span", { class: "qa-pill qa-pill-score", text: r.score + " / " + (r.max_score || 30) + "점" }),
         h("span", { class: "qa-rec-id", text: "세션 " + String(r.session_id || "").slice(0, 8) }),
         r.is_test ? h("span", { class: "qa-pill qa-pill-test", text: "자동검증" }) : null,
         h("button", { type: "button", class: "qa-rec-del", text: "삭제", onclick: function () { deleteOne(r); } })
@@ -187,7 +187,7 @@
       (r.answers || []).forEach(function (a) {
         answers.appendChild(h("div", { class: "qa-ans" },
           h("span", { class: "qa-ans-q", text: Q_ORDER[a.q] || a.q }),
-          h("span", { class: "qa-ans-choice", text: a.choice + " · " + a.score + "점" }),
+          h("span", { class: "qa-ans-choice", text: a.choice + " · " + a.score + "점" + (a.choice_score != null ? " (선택 " + a.choice_score + " + 이유 " + a.reason_score + ")" : "") }),
           h("span", { class: "qa-ans-body" },
             h("span", { class: "qa-ans-reason", text: a.reason }),
             h("span", { class: "qa-ans-type", text: "유형 태그: " + (a.type || "-") })
@@ -240,7 +240,7 @@
   function downloadCsv() {
     var rows = filtered();
     if (!rows.length) { setStatus("내려받을 응답이 없어요.", true); return; }
-    var header = ["created_at_kst", "session_id", "problem_id", "problem_index", "score", "max_score", "is_test",
+    var header = ["created_at_kst", "session_id", "problem_id", "problem_index", "score", "max_score", "is_test", "member",
       "q1_choice", "q1_score", "q1_type", "q1_reason",
       "q2_choice", "q2_score", "q2_type", "q2_reason",
       "q3_choice", "q3_score", "q3_type", "q3_reason"];
@@ -248,7 +248,7 @@
     rows.forEach(function (r) {
       var byQ = {};
       (r.answers || []).forEach(function (a) { byQ[a.q] = a; });
-      var cells = [fmtKST(r.created_at), r.session_id, r.problem_id, r.problem_index, r.score, r.max_score || 18, r.is_test ? "1" : "0"];
+      var cells = [fmtKST(r.created_at), r.session_id, r.problem_id, r.problem_index, r.score, r.max_score || 30, r.is_test ? "1" : "0", r.member ? "member" : "guest"];
       ["data", "analysis", "decision"].forEach(function (qid) {
         var a = byQ[qid] || {};
         cells.push(a.choice || "", a.score == null ? "" : a.score, a.type || "", a.reason || "");

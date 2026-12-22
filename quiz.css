@@ -1677,3 +1677,339 @@ noscript .qz-noscript {
     height: 25px;
   }
 }
+
+/* =========================================================
+   실무 사례 100 Quiz (2026-12-22) — 진행 바·목록 게시판·문제·결과
+   ========================================================= */
+.qz-progress-fixed {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0f2e24;
+  color: #eef5f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.qz-progress-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.qz-progress-label { font-weight: 800; letter-spacing: 0.01em; }
+.qz-progress-track {
+  flex: 1 1 140px;
+  min-width: 90px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.qz-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: #7fd3a8;
+  transition: width 0.35s ease;
+}
+.qz-progress-text { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qz-progress-text b { font-size: 15px; }
+.qz-progress-mode {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+.qz-page .qz-main { padding-top: 24px; }
+.qz-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.qz-hero-login { font-size: 13.5px; }
+.qz-btn-lg { padding: 12px 20px; font-size: 15.5px; }
+.qz-muted { color: var(--muted); }
+.qz-small { font-size: 12.5px; }
+.qz-rubric { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; }
+.qz-join-panel { border: 1px solid #c9e0d2; background: var(--accent-soft); }
+
+/* 게시판 목록 */
+.qz-board-head h2 { margin: 6px 0 8px; font-size: 24px; letter-spacing: -0.01em; }
+.qz-mode-note { font-size: 13.5px; color: var(--accent-strong); font-weight: 600; margin: 8px 0 0; }
+.qz-filter-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 10px; }
+.qz-chip {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.qz-chip:hover { border-color: var(--accent); }
+.qz-chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.qz-board-summary { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+.qz-board-list {
+  display: grid;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.qz-board-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 130px 84px 64px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 8px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+.qz-board-header {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.qz-board-item {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.qz-board-item:hover { background: var(--accent-soft); border-color: #c9e0d2; }
+.qz-board-item.is-done { background: #f3faf6; }
+.qz-board-item.is-locked { opacity: 0.62; }
+.qz-col-no { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-strong); }
+.qz-col-title { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.qz-item-title { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.qz-item-country { font-size: 11.5px; color: var(--muted); }
+.qz-ind-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.qz-country-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f3f2;
+  color: #44514b;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.qz-outcome-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff4dd;
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.qz-done-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.qz-done-chip.is-done { border-color: #8fcaab; background: #e3f4ea; color: var(--accent-strong); }
+.qz-col-score { font-variant-numeric: tabular-nums; font-weight: 800; text-align: right; color: var(--ink); }
+.qz-board-foot { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.qz-loading { padding: 30px 4px; color: var(--muted); }
+
+/* 문제 화면 */
+.qz-quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.qz-back {
+  appearance: none; border: 0; background: transparent; color: var(--accent-strong);
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 6px 2px;
+}
+.qz-quiz-meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qz-problem-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.qz-problem-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.qz-problem-head h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.01em; }
+.qz-background p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.75; color: #26332d; }
+.qz-qcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.qz-qkicker { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.qz-qcard h3, .qz-result-q h3 { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.qz-options { display: grid; gap: 8px; }
+.qz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14.5px;
+  line-height: 1.5;
+  background: #fbfdfc;
+}
+.qz-option:hover { border-color: var(--accent); }
+.qz-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.qz-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.qz-option:has(input:focus-visible) { outline: 3px solid #9bd0b6; outline-offset: 2px; }
+.qz-option-letter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+}
+.qz-option:has(input:checked) .qz-option-letter { background: var(--accent); color: #fff; }
+.qz-reason-label { display: block; margin: 14px 0 5px; font-size: 12.5px; font-weight: 700; color: var(--accent-strong); }
+.qz-reason-input {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  background: #fff;
+  color: var(--ink);
+}
+.qz-reason-input:focus { outline: 2px solid #9bd0b6; border-color: var(--accent); }
+.qz-quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.qz-form-msg { margin: 0; color: #a3392c; font-size: 13.5px; font-weight: 700; }
+
+/* 결과 화면 */
+.qz-result-head {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.qz-result-head h2 { margin: 0 0 12px; font-size: 22px; }
+.qz-score-card { background: #f3faf6; border: 1px solid #cfe6d9; border-radius: 12px; padding: 12px 14px; }
+.qz-score-total { margin: 0; font-size: 22px; font-weight: 800; color: var(--accent-strong); }
+.qz-score-total b { font-size: 30px; }
+.qz-score-sub { margin: 2px 0; font-size: 13.5px; font-weight: 700; color: #2c4a3c; }
+.qz-save-note { margin: 10px 0 0; font-size: 13px; color: var(--clay); font-weight: 700; }
+.qz-result-q {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+.qz-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 14.5px; }
+.qz-reason-quote { margin: 0 0 10px; font-size: 13.5px; color: #33433b; background: #f6f8f7; border-radius: 8px; padding: 8px 10px; }
+.qz-checks { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 4px; }
+.qz-check { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 8px; border-radius: 8px; }
+.qz-check.is-pass { background: #eaf6ef; color: var(--accent-strong); }
+.qz-check.is-fail { background: #fbf1ee; color: #8a4a3d; }
+.qz-check-mark { font-weight: 800; }
+.qz-check-label { flex: 1 1 auto; }
+.qz-best { margin: 6px 0; font-size: 13.5px; color: #26332d; }
+.qz-model-reason { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; }
+.qz-score-table { margin-top: 10px; font-size: 13px; }
+.qz-score-table summary { cursor: pointer; color: var(--accent-strong); font-weight: 700; }
+.qz-opt-scores { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.qz-opt-score-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px; gap: 8px; align-items: start; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.qz-opt-score-row.is-mine { border-color: var(--accent); background: var(--accent-soft); }
+.qz-opt-score-text { font-weight: 600; }
+.qz-opt-score-note { grid-column: 2 / 4; color: var(--muted); font-size: 12.5px; }
+.qz-actual, .qz-depth-wrap, .qz-branches {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+.qz-section-title { margin: 0 0 8px; font-size: 17px; }
+.qz-actual p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.75; }
+.qz-links { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin: 10px 0 0; }
+.qz-links a { color: var(--accent-strong); font-weight: 700; }
+.qz-depth-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.qz-depth-toggle { padding: 6px 12px; font-size: 12.5px; }
+.qz-depth { border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; background: #fbfdfc; }
+.qz-depth summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+}
+.qz-depth summary::-webkit-details-marker { display: none; }
+.qz-depth summary::after { content: "펼치기 ▾"; float: right; font-size: 12px; color: var(--muted); }
+.qz-depth[open] summary::after { content: "접기 ▴"; }
+.qz-depth-kicker { font-size: 12px; font-weight: 800; color: var(--accent); }
+.qz-depth-title { font-size: 15px; font-weight: 800; }
+.qz-depth-body { padding: 0 14px 14px; font-size: 14px; line-height: 1.75; }
+.qz-depth-summary { font-weight: 800; color: var(--accent-strong); }
+.qz-depth-points { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 5px; }
+.qz-depth-points li { background: #f3f7f5; border-radius: 8px; padding: 6px 9px; font-size: 13.5px; }
+.qz-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.qz-branch h4 { margin: 0 0 6px; font-size: 14px; color: var(--accent-strong); }
+.qz-branch p { margin: 0; font-size: 14px; line-height: 1.7; }
+.qz-result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.qz-gate h2 { margin: 6px 0 10px; }
+.qz-gate-list { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; }
+
+@media (max-width: 720px) {
+  .qz-board-row { grid-template-columns: 34px minmax(0, 1fr) 70px; gap: 6px; }
+  .qz-board-header { display: none; }
+  .qz-col-ind { grid-column: 2; grid-row: 2; }
+  .qz-col-done { grid-column: 3; grid-row: 1; justify-self: end; }
+  .qz-col-score { grid-column: 3; grid-row: 2; justify-self: end; font-size: 12.5px; }
+  .qz-col-no { grid-row: 1; }
+  .qz-board-item { padding: 10px 8px; }
+  .qz-branches { grid-template-columns: 1fr; }
+  .qz-progress-label { display: none; }
+  .qz-progress-inner { gap: 8px; padding: 8px 0; }
+  .qz-progress-mode { font-size: 11px; padding: 2px 8px; }
+  .qz-problem-head h2, .qz-result-head h2 { font-size: 19px; }
+  .qz-hero h1 { font-size: 28px; }
+  .qz-hero { padding: 26px 20px 24px; }
+  .qz-option { font-size: 14px; }
+  .qz-checks .qz-check { font-size: 12.5px; }
+}

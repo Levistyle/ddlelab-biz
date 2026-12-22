@@ -15,6 +15,8 @@ if(mode==="register"){
 const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="register"||mode==="reset"?localStorage:sessionStorage,persistSession:true,autoRefreshToken:mode!=="register",detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:mode==="register"?{storageKey:"ddlelab-registration-v1"}:{})}});
 
 const go=p=>location.replace(p);
+const nextParam=(()=>{try{const n=new URLSearchParams(location.search).get("next")||"";return /^\/(?!\/)/.test(n)?n:"";}catch{return"";}})();
+const afterAuth=nextParam||"/mypage.html";
 const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
 function passwordHint(p,confirm){
  const missing=[];
@@ -205,7 +207,7 @@ if(mode==="login"){
   await client.auth.signOut({scope:"local"});
   show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
  }
- if(await safe()){go("/mypage.html");return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go("/mypage.html");});}
+ if(await safe()){go(afterAuth);return;}setEnabled("login-form",true);bind("login-form",async d=>{check(await client.auth.signInWithPassword({email:String(d.get("email")),password:String(d.get("password"))}));go(afterAuth);});}
 if(mode==="register"){
  const form=$("register-form");
  setEnabled("register-form",true);
@@ -222,7 +224,7 @@ if(mode==="register"){
    profile.interests=d.getAll("interests");
   }
   const result=await client.auth.signUp({email:String(d.get("email")).trim(),password:pw(d),options:{
-   emailRedirectTo:location.origin+"/login.html",
+   emailRedirectTo:location.origin+"/login.html"+(nextParam?"?next="+encodeURIComponent(nextParam):""),
    data:{signup_privacy_version:"2026-12-18",signup_privacy_agreed:true,signup_overseas_agreed:true,signup_age_confirmed:true}
   }});
   check(result);

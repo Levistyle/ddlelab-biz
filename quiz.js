@@ -1,40 +1,72 @@
-/* 뜰랩 데이터 분석 감각 퀴즈 (테스트 5문제) 프런트 스크립트
-   - 데이터: data/quiz-data.js (window.DD_QUIZ_DATA)
-   - 응답 저장: https://ddlelab-quiz.pokoh.workers.dev/quiz/responses (Cloudflare Worker + KV, 익명)
-   - 채점: 선택지 규칙 기반 부분 점수만 반영 (질문 6점 · 문제 18점 · 전체 90점).
-           한 줄 이유는 저장만 하고 테스트 단계에서는 점수에 넣지 않으며, 결과에서 모범 이유·기준과 비교하도록 보여 준다.
-   - 모든 사용자 문구는 존댓말 해요체. 선택지의 type 값은 내부 태그이므로 화면에 그리지 않는다. */
+/* 뜰랩 실무 사례 100 Quiz 프런트 스크립트
+   - 데이터: data/quiz-index.js (window.DD_QUIZ_INDEX, 목록 메타) + data/quiz/batch-NN.json (10문제 단위 본문)
+   - 채점: 질문당 10점 = 선택지 6점(문항별 부분 점수) + 한 줄 이유 4점(규칙 기반, 런타임 AI 없음)
+           이유 4점 규칙: ① 선택-이유 연결 2점 ② 다른 설명·부작용·한계 1점 ③ 사례 조건 구체성 1점
+   - 진행: 회원(로그인)은 Cloudflare Worker + KV(p:<uid>)에 계정 기준 저장, 하루 제한 없이 자유 풀이.
+           비회원은 이 브라우저(localStorage)에 저장하고 2문제까지 풀 수 있다(3번째부터 가입 안내).
+           로그인하면 비회원 기록을 계정으로 이전(최고점 기준 합치기)한다.
+   - 응답 저장: POST https://ddlelab-quiz.pokoh.workers.dev/quiz/responses
+   - 모든 사용자 노출 문구는 존댓말 해요체. 선택지의 type 값은 내부 태그이므로 화면에 그리지 않는다. */
 (function () {
   "use strict";
 
-  var DATA = window.DD_QUIZ_DATA;
+  var INDEX = window.DD_QUIZ_INDEX;
   var introEl = document.getElementById("screen-intro");
+  var boardEl = document.getElementById("screen-board");
   var quizEl = document.getElementById("screen-quiz");
   var resultEl = document.getElementById("screen-result");
-  var finalEl = document.getElementById("screen-final");
+  var gateEl = document.getElementById("screen-gate");
+  var progressCountEl = document.getElementById("qz-progress-count");
+  var progressPctEl = document.getElementById("qz-progress-pct");
+  var progressFillEl = document.getElementById("qz-progress-fill");
+  var progressModeEl = document.getElementById("qz-progress-mode");
 
-  if (!DATA || !Array.isArray(DATA.problems) || !DATA.problems.length) {
+  if (!INDEX || !Array.isArray(INDEX.problems) || INDEX.problems.length !== 100) {
     if (introEl) introEl.textContent = "퀴즈 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";
     return;
   }
 
-  var API = String(DATA.apiBase || "").replace(/\/$/, "");
-  var PROBLEMS = DATA.problems;
-  var SCORING = DATA.scoring || {};
+  var API = String(INDEX.apiBase || "").replace(/\/$/, "");
+  var PROBLEMS = INDEX.problems;
+  var TOTAL = INDEX.total || PROBLEMS.length;
+  var GUEST_LIMIT = INDEX.guestLimit || 2;
+  var SCORING = INDEX.scoring || {};
+  var PER_Q = SCORING.perQuestion || 10;
+  var PER_PROBLEM = SCORING.perProblem || 30;
+  var CHOICE_MAX = SCORING.choicePerQuestion || 6;
+  var REASON_MAX = SCORING.reasonPerQuestion || 4;
+  var RUBRIC = SCORING.reasonRubric || [
+    { key: "link", label: "선택과 이유가 이어져요", points: 2 },
+    { key: "limit", label: "다른 설명·부작용·한계를 짚었어요", points: 1 },
+    { key: "case", label: "이 사례의 조건을 구체적으로 짚었어요", points: 1 }
+  ];
+  var INDUSTRIES = (INDEX.industries || []).slice();
   var Q_LABEL = { data: "질문 1 · 데이터", analysis: "질문 2 · 분석", decision: "질문 3 · 의사결정" };
   var Q_SHORT = { data: "데이터", analysis: "분석", decision: "의사결정" };
-  var MAX_PER_Q = SCORING.choicePerQuestion || 6;
-  var MAX_PER_PROBLEM = SCORING.choicePerProblem || 18;
-  var MAX_TOTAL = SCORING.choiceTotal || 90;
-  var CHECK_SVG =
-    '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.3l2.4 2.4 5.2-5.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var Q_IDS = ["data", "analysis", "decision"];
+  var GUEST_KEY = "ddlelab-quiz100-guest-v1";
+  var SUPABASE_URL = "https://oovqaagiuezixwkvjdxe.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_pVDklE3wpf-nvpQJ1ysYEQ_u24RxbnU";
+  var NEXT_PATH = encodeURIComponent("/quiz.html");
 
   var state = {
     sessionId: newSessionId(),
-    index: 0,
-    draft: { selections: {}, reasons: {} },
-    results: [null, null, null, null, null]
+    mode: "guest",
+    user: null,
+    authReady: false,
+    completed: {},
+    filter: "전체",
+    screen: "intro",
+    currentNo: null,
+    currentProblem: null,
+    draft: null,
+    lastResult: null,
+    loadError: "",
+    saving: false,
+    saveNote: ""
   };
+  var batchCache = {};
+  var sb = null;
 
   /* ---------- 작은 도우미 ---------- */
   function add(node) {
@@ -84,543 +116,713 @@
     }
   }
 
+  function metaOf(no) {
+    for (var i = 0; i < PROBLEMS.length; i += 1) if (PROBLEMS[i].no === Number(no)) return PROBLEMS[i];
+    return null;
+  }
+  function pidOf(no) { var m = metaOf(no); return m ? m.id : ""; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isCompleted(pid) { return Boolean(state.completed[pid]); }
+  function completedCount() {
+    var n = 0;
+    PROBLEMS.forEach(function (p) { if (state.completed[p.id]) n += 1; });
+    return n;
+  }
+  function guestCount() {
+    var n = 0;
+    PROBLEMS.forEach(function (p) { if (state.completed[p.id]) n += 1; });
+    return n;
+  }
+  function canPlay(pid) {
+    if (state.mode === "member") return true;
+    if (state.completed[pid]) return true;
+    return guestCount() < GUEST_LIMIT;
+  }
+
+  /* ---------- 진행 바 ---------- */
+  function renderProgress() {
+    var n = Math.min(completedCount(), TOTAL);
+    var pct = Math.round((n / TOTAL) * 100);
+    if (progressCountEl) progressCountEl.textContent = n + "/" + TOTAL;
+    if (progressPctEl) progressPctEl.textContent = "(" + pct + "%)";
+    if (progressFillEl) progressFillEl.style.width = pct + "%";
+    if (progressModeEl) {
+      progressModeEl.textContent = state.mode === "member"
+        ? "회원 · 자유 풀이"
+        : "비회원 · " + Math.min(n, GUEST_LIMIT) + "/" + GUEST_LIMIT + "문제";
+    }
+  }
+
+  /* ---------- 게스트 저장(localStorage) ---------- */
+  function loadGuest() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(GUEST_KEY) || "null");
+      return raw && typeof raw.completed === "object" && raw.completed ? raw.completed : {};
+    } catch (err) { return {}; }
+  }
+  function saveGuest(completed) {
+    try { localStorage.setItem(GUEST_KEY, JSON.stringify({ completed: completed || {}, updatedAt: new Date().toISOString() })); } catch (err) {}
+  }
+  function clearGuest() {
+    try { localStorage.removeItem(GUEST_KEY); } catch (err) {}
+  }
+
+  /* ---------- 회원 인증(Supabase, 기존 뜰랩 회원 세션과 같은 저장소) ---------- */
+  function initAuth() {
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { flowType: "pkce", storage: sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+        });
+      }
+    } catch (err) { sb = null; }
+    if (!sb) { state.authReady = true; return; }
+    sb.auth.getSession().then(function (res) {
+      var session = res && res.data && res.data.session;
+      if (session && session.user) return becomeMember(session);
+    }).catch(function () {}).then(function () {
+      state.authReady = true;
+      renderProgress();
+      if (state.screen === "intro" || state.screen === "board" || state.screen === "gate") render();
+    });
+    sb.auth.onAuthStateChange(function (event, session) {
+      setTimeout(function () {
+        if (session && session.user) becomeMember(session);
+        else if (event === "SIGNED_OUT") becomeGuest();
+      }, 0);
+    });
+  }
+
+  function accessToken() {
+    if (!sb) return Promise.resolve("");
+    return sb.auth.getSession().then(function (res) {
+      var session = res && res.data && res.data.session;
+      return session && session.access_token ? session.access_token : "";
+    }).catch(function () { return ""; });
+  }
+
+  function apiFetch(path, options) {
+    return accessToken().then(function (token) {
+      var opts = options || {};
+      var headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+      if (token) headers.Authorization = "Bearer " + token;
+      return fetch(API + path, {
+        method: opts.method || "GET",
+        headers: headers,
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        cache: "no-store"
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) {
+          return { ok: res.ok, status: res.status, data: data || {} };
+        });
+      });
+    });
+  }
+
+  function becomeMember(session) {
+    var wasGuest = state.mode !== "member";
+    var guestCompleted = wasGuest ? loadGuest() : {};
+    state.mode = "member";
+    state.user = { id: session.user.id };
+    apiFetch("/quiz/progress").then(function (out) {
+      if (!out.ok) {
+        state.mode = "guest";
+        state.user = null;
+        state.completed = guestCompleted;
+        renderProgress();
+        return;
+      }
+      var serverCompleted = out.data.completed || {};
+      var guestKeys = Object.keys(guestCompleted);
+      if (guestKeys.length) {
+        return apiFetch("/quiz/progress/merge", {
+          method: "POST",
+          body: { completed: guestCompleted, is_test: JSON.stringify(guestCompleted).indexOf("[자동검증]") >= 0 }
+        }).then(function (merged) {
+          if (merged.ok && merged.data.completed) {
+            state.completed = merged.data.completed;
+            clearGuest();
+          } else {
+            state.completed = serverCompleted;
+          }
+        });
+      }
+      state.completed = serverCompleted;
+    }).catch(function () {
+      state.mode = "guest";
+      state.user = null;
+      state.completed = guestCompleted;
+    }).then(function () {
+      renderProgress();
+      if (state.screen === "intro" || state.screen === "board" || state.screen === "gate") render();
+    });
+  }
+
+  function becomeGuest() {
+    state.mode = "guest";
+    state.user = null;
+    state.completed = loadGuest();
+    renderProgress();
+    if (state.screen === "board" || state.screen === "gate") renderBoard();
+  }
+
+  /* ---------- 화면 전환 ---------- */
   function showScreen(name) {
-    [["intro", introEl], ["quiz", quizEl], ["result", resultEl], ["final", finalEl]].forEach(function (pair) {
+    state.screen = name;
+    [["intro", introEl], ["board", boardEl], ["quiz", quizEl], ["result", resultEl], ["gate", gateEl]].forEach(function (pair) {
       if (!pair[1]) return;
       pair[1].hidden = pair[0] !== name;
     });
     try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (err) { window.scrollTo(0, 0); }
   }
-
-  function optionOf(question, letter) {
-    for (var i = 0; i < question.options.length; i += 1) {
-      if (question.options[i].letter === letter) return question.options[i];
-    }
-    return null;
+  function render() {
+    renderProgress();
+    if (state.screen === "intro") renderIntro();
+    else if (state.screen === "board") renderBoard();
+    else if (state.screen === "gate") renderGate();
   }
 
   /* ---------- 시작 화면 ---------- */
   function renderIntro() {
     introEl.textContent = "";
-    var hero = h("section", { class: "qz-hero" },
-      h("p", { class: "qz-eyebrow", text: "DDLELAB · DATA SENSE QUIZ · TEST 5" }),
-      h("h1", { text: "실무 사례 데이터·비즈니스 감각 퀴즈" }),
-      h("p", { class: "qz-hero-lead", text: "실제 기업이 데이터를 보고 판단한 다섯 가지 사례를 놓고, 어떤 데이터를 보고 어떤 분석을 해 어떤 결정을 내릴지 골라 보는 테스트예요. 데이터 분석을 처음 접해도 풀 수 있게 만들었어요." }),
+    var count = completedCount();
+    introEl.appendChild(h("section", { class: "qz-hero" },
+      h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ · 실무 사례" }),
+      h("h1", { text: "실무 사례 100 Quiz" }),
+      h("p", { class: "qz-hero-lead", text: "실제 기업과 기관이 데이터를 보고 판단한 100가지 사례를 놓고, 어떤 데이터를 보고 어떤 분석을 해 어떤 결정을 내릴지 골라 보는 퀴즈예요. 데이터 분석을 처음 접해도 풀 수 있게 배경과 심화 해설을 함께 담았어요." }),
       h("div", { class: "qz-hero-stats" },
-        h("span", { text: "5문제 · 질문 15개" }),
-        h("span", { text: "선택지 90점 만점" }),
-        h("span", { text: "로그인 없이 참여" }),
-        h("span", { text: "약 10분" })
+        h("span", { text: "100문제 · 질문 300개" }),
+        h("span", { text: "문제당 30점 · 총 3,000점" }),
+        h("span", { text: "선택지 6점 + 한 줄 이유 4점" }),
+        h("span", { text: state.mode === "member" ? "회원 · 자유 풀이" : "비회원 · 2문제까지" })
+      ),
+      h("div", { class: "qz-hero-actions" },
+        h("button", { type: "button", class: "btn btn-primary qz-btn-lg", text: "시작하기 · 문제 목록 보기", onclick: function () { showScreen("board"); renderBoard(); } }),
+        state.mode === "member"
+          ? h("span", { class: "qz-hero-login", text: "회원으로 로그인돼 있어요. 100문제를 하루 제한 없이 골라 풀 수 있어요." })
+          : h("span", { class: "qz-hero-login" }, "이미 회원이신가요? ", h("a", { href: "/login.html?next=" + NEXT_PATH, text: "로그인" }), " · ", h("a", { href: "/register.html?next=" + NEXT_PATH, text: "회원가입" }))
       )
-    );
+    ));
 
-    var flow = h("section", { class: "qz-panel" },
+    introEl.appendChild(h("section", { class: "qz-panel" },
       h("h2", { text: "이렇게 진행돼요" }),
       h("ol", { class: "qz-flow" },
-        h("li", null,
-          h("b", { text: "1" }),
-          h("strong", { text: "상황 읽기" }),
-          h("span", { text: "실제 기업 사례의 배경을 먼저 읽어요." })
-        ),
-        h("li", null,
-          h("b", { text: "2" }),
-          h("strong", { text: "고르고 한 줄 적기" }),
-          h("span", { text: "질문마다 선택지 하나를 고르고, 그렇게 고른 이유를 한 줄로 적어요." })
-        ),
-        h("li", null,
-          h("b", { text: "3" }),
-          h("strong", { text: "바로 결과 확인" }),
-          h("span", { text: "제출하면 항목별 점수, 선택지별 점수와 이유, 실제 사례와 해설을 바로 보여 드려요." })
+        h("li", null, h("b", { text: "문제를 고르세요." }), " 문제 목록에서 산업 카테고리로 골라 보거나, 회원은 원하는 문제를 자유롭게 선택해 풀 수 있어요."),
+        h("li", null, h("b", { text: "질문 3개에 답하세요." }), " 데이터 · 분석 · 의사결정 순서로 선택지 5~6개 중 하나를 고르고, 왜 그렇게 골랐는지 한 줄 이유를 적어요."),
+        h("li", null, h("b", { text: "채점하고 해설을 보세요." }), " 선택지 부분 점수(최고 6점)와 한 줄 이유 점수(4점)를 합쳐 질문당 10점, 문제당 30점으로 채점해요."),
+        h("li", null, h("b", { text: "심화 해설로 이어 가세요." }), " 실제로 어떻게 했는지, 다른 선택이 가능했던 조건, 심화 해설 4개 블록, 면접·회의 갈래를 함께 볼 수 있어요."),
+        h("li", null, h("b", { text: "진행은 이어져요." }), " 회원은 로그인 계정에 100문제 진행이 저장돼요. 비회원은 2문제까지 풀 수 있고 3번째 문제부터 로그인·회원가입을 안내해요.")
+      )
+    ));
+
+    var rubricRows = RUBRIC.map(function (r) {
+      return h("li", null, h("b", { text: r.label }), " ", h("span", { class: "qz-muted", text: r.points + "점" }));
+    });
+    introEl.appendChild(h("section", { class: "qz-panel" },
+      h("h2", { text: "한 줄 이유 4점은 이렇게 채점해요" }),
+      h("p", { class: "qz-muted", text: "런타임 AI를 쓰지 않고 아래 세 가지 규칙으로 채점해요. 결과 화면에서 항목별로 맞았는지 보여 드려요." }),
+      h("ul", { class: "qz-rubric" }, rubricRows),
+      h("ul", { class: "qz-rubric" },
+        h("li", null, h("b", { text: "선택지 6점" }), " ", h("span", { class: "qz-muted", text: "질문마다 가장 좋은 선택지 1개가 6점이고, 나머지 선택지는 0~5점 부분 점수예요." }))
+      )
+    ));
+
+    if (state.mode !== "member" && count >= GUEST_LIMIT) {
+      introEl.appendChild(h("section", { class: "qz-panel qz-join-panel" },
+        h("h2", { text: "비회원 2문제를 모두 풀었어요" }),
+        h("p", { text: "회원가입하면 100문제를 하루 제한 없이 골라 풀고, 지금까지 푼 기록도 계정으로 이어서 볼 수 있어요." }),
+        h("div", { class: "qz-hero-actions" },
+          h("a", { class: "btn btn-primary", href: "/register.html?next=" + NEXT_PATH, text: "회원가입하고 계속 풀기" }),
+          h("a", { class: "btn", href: "/login.html?next=" + NEXT_PATH, text: "로그인" })
         )
-      )
-    );
-
-    var scoring = h("section", { class: "qz-panel" },
-      h("h2", { text: "채점 방식" }),
-      h("div", { class: "qz-note" },
-        h("b", { text: "선택지 점수 — 질문 1개 6점, 문제 1개 18점(질문 3개), 5문제 90점 만점이에요." }),
-        h("ul", null,
-          h("li", { text: "가장 타당한 관점은 6점이에요." }),
-          h("li", { text: "조건이 맞으면 충분히 설 수 있는 강한 대안은 4~5점이에요." }),
-          h("li", { text: "일부만 맞는 관점은 2~3점, 문제를 키우는 관점은 0~1점이에요." })
-        )
-      ),
-      h("div", { class: "qz-note" },
-        h("b", { text: "실제 기업이 그렇게 했다고 정답이 되지는 않아요." }),
-        h("p", { text: "점수는 실제 행동과의 일치도가 아니라 관점의 타당성으로 매겨요. 실제와 달라도 조건을 짚은 좋은 대안은 높은 점수를 받을 수 있어요." })
-      ),
-      h("div", { class: "qz-note" },
-        h("b", { text: "한 줄 이유는 테스트 단계에서 점수에 넣지 않아요." }),
-        h("p", { text: "대신 적어 주신 이유는 익명으로 저장하고, 결과 화면에서 모범 이유와 세 가지 기준에 비춰 직접 비교해 보실 수 있어요." }),
-        h("ul", null,
-          (SCORING.reasonRubric || []).map(function (r) {
-            return h("li", { text: r.label + " — " + r.points + "점" });
-          })
-        ),
-        h("p", { text: "이유까지 점수에 넣는 기준은 테스트 결과를 본 뒤 정할 예정이에요." })
-      )
-    );
-
-    var notice = h("section", { class: "qz-panel" },
-      h("h2", { text: "참여 안내" }),
-      h("div", { class: "qz-note" },
-        h("b", { text: "검색에 노출되지 않는 시험용 페이지예요." }),
-        h("p", { text: "로그인 없이 5문제를 끝까지 풀 수 있고, 하루 문제 수 제한도 두지 않아요." })
-      ),
-      h("div", { class: "qz-note" },
-        h("b", { text: "이름·이메일·전화번호는 받지 않아요." }),
-        h("p", { text: "고른 선택지, 한 줄 이유, 점수, 시각, 문제 ID와 임의의 세션 번호만 익명으로 저장해요." })
-      ),
-      h("div", { class: "qz-cta-row" },
-        h("span", { class: "qz-cta-note", text: "문제는 순서대로 이어지고, 한 문제를 제출하면 결과를 본 뒤 다음 문제로 넘어가요." }),
-        h("button", { type: "button", class: "btn btn-primary", id: "qz-start", text: "5문제 시작하기", onclick: startQuiz })
-      )
-    );
-
-    add(introEl, hero, flow, scoring, notice);
-    showScreen("intro");
+      ));
+    }
   }
 
-  function startQuiz() {
-    state.sessionId = newSessionId();
-    state.index = 0;
-    state.draft = { selections: {}, reasons: {} };
-    state.results = [null, null, null, null, null];
-    renderQuiz();
+  /* ---------- 문제 목록(게시판) ---------- */
+  function renderBoard() {
+    boardEl.textContent = "";
+    var count = completedCount();
+    var shown = PROBLEMS.filter(function (p) { return state.filter === "전체" || p.industry === state.filter; });
+
+    boardEl.appendChild(h("section", { class: "qz-board-head" },
+      h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ" }),
+      h("h2", { text: "실무 사례 100 Quiz 문제 목록" }),
+      h("p", { class: "qz-muted", text: "산업 카테고리를 눌러 원하는 사례를 골라 풀어 보세요. 목록에는 산업·완료 여부·점수만 표시해요." }),
+      state.mode === "member"
+        ? h("p", { class: "qz-mode-note", text: "회원으로 로그인돼 있어요. 하루 제한 없이 모든 문제를 골라 풀 수 있고, 진행은 계정에 저장돼요." })
+        : h("p", { class: "qz-mode-note" }, "비회원은 " + GUEST_LIMIT + "문제까지 풀 수 있어요. ", h("a", { href: "/login.html?next=" + NEXT_PATH, text: "로그인" }), " · ", h("a", { href: "/register.html?next=" + NEXT_PATH, text: "회원가입" }), "하면 100문제를 모두 풀 수 있어요.")
+    ));
+
+    var chips = h("div", { class: "qz-filter-chips", role: "group", "aria-label": "산업 카테고리" });
+    var allBtn = h("button", { type: "button", class: "qz-chip" + (state.filter === "전체" ? " is-active" : ""), "aria-pressed": state.filter === "전체" ? "true" : "false", text: "전체 " + PROBLEMS.length, onclick: function () { state.filter = "전체"; renderBoard(); } });
+    chips.appendChild(allBtn);
+    INDUSTRIES.forEach(function (ind) {
+      var n = PROBLEMS.filter(function (p) { return p.industry === ind; }).length;
+      chips.appendChild(h("button", {
+        type: "button",
+        class: "qz-chip" + (state.filter === ind ? " is-active" : ""),
+        "aria-pressed": state.filter === ind ? "true" : "false",
+        text: ind + " " + n,
+        onclick: function () { state.filter = ind; renderBoard(); }
+      }));
+    });
+    boardEl.appendChild(chips);
+
+    boardEl.appendChild(h("p", { class: "qz-board-summary", text: "완료 " + count + "/" + TOTAL + " · 지금 보여 주는 문제 " + shown.length + "개" + (state.filter !== "전체" ? " (" + state.filter + ")" : "") }));
+
+    var list = h("div", { class: "qz-board-list", role: "list" });
+    var head = h("div", { class: "qz-board-row qz-board-header", "aria-hidden": "true" },
+      h("span", { class: "qz-col-no", text: "번호" }),
+      h("span", { class: "qz-col-title", text: "제목" }),
+      h("span", { class: "qz-col-ind", text: "산업" }),
+      h("span", { class: "qz-col-done", text: "완료 여부" }),
+      h("span", { class: "qz-col-score", text: "점수" })
+    );
+    list.appendChild(head);
+
+    shown.forEach(function (p) {
+      var rec = state.completed[p.id];
+      var locked = !canPlay(p.id);
+      var row = h("button", {
+        type: "button",
+        class: "qz-board-row qz-board-item" + (rec ? " is-done" : "") + (locked ? " is-locked" : ""),
+        role: "listitem",
+        dataset: { no: String(p.no), pid: p.id },
+        onclick: function () { openProblem(p.no); }
+      },
+        h("span", { class: "qz-col-no", text: pad2(p.no) }),
+        h("span", { class: "qz-col-title" }, h("span", { class: "qz-item-title", text: p.title }), h("span", { class: "qz-item-country", text: p.country })),
+        h("span", { class: "qz-col-ind" }, h("span", { class: "qz-ind-chip", text: p.industry })),
+        h("span", { class: "qz-col-done" }, rec
+          ? h("span", { class: "qz-done-chip is-done", text: "완료" })
+          : h("span", { class: "qz-done-chip", text: locked ? "로그인 후" : "미시작" })),
+        h("span", { class: "qz-col-score", text: rec ? rec.best + "/" + PER_PROBLEM : "-" })
+      );
+      list.appendChild(row);
+    });
+    boardEl.appendChild(list);
+    boardEl.appendChild(h("p", { class: "qz-board-foot" }, h("button", { type: "button", class: "btn", text: "처음으로", onclick: function () { showScreen("intro"); renderIntro(); } }), " ", h("button", { type: "button", class: "btn btn-primary", text: "다음에 풀 문제 찾기", onclick: function () { openNext(); } })));
+  }
+
+  function openNext() {
+    var next = null;
+    for (var i = 0; i < PROBLEMS.length; i += 1) {
+      if (!state.completed[PROBLEMS[i].id]) { next = PROBLEMS[i]; break; }
+    }
+    if (!next) { showScreen("board"); renderBoard(); return; }
+    openProblem(next.no);
+  }
+
+  function loadProblem(no) {
+    var meta = metaOf(no);
+    if (!meta) return Promise.reject(new Error("no problem"));
+    if (batchCache[meta.batch]) {
+      var cached = batchCache[meta.batch].filter(function (p) { return p.no === meta.no; })[0];
+      if (cached) return Promise.resolve(cached);
+    }
+    return fetch("data/quiz/batch-" + pad2(meta.batch) + ".json", { cache: "force-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http " + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        batchCache[meta.batch] = json.problems || [];
+        var found = batchCache[meta.batch].filter(function (p) { return p.no === meta.no; })[0];
+        if (!found) throw new Error("missing problem");
+        return found;
+      });
+  }
+
+  function openProblem(no) {
+    var meta = metaOf(no);
+    if (!meta) return;
+    if (!canPlay(meta.id)) { showScreen("gate"); renderGate(); return; }
+    state.loadError = "";
+    quizEl.textContent = "";
+    quizEl.appendChild(h("p", { class: "qz-loading", text: "문제를 불러오는 중이에요…" }));
+    showScreen("quiz");
+    loadProblem(no).then(function (problem) {
+      state.currentNo = no;
+      state.currentProblem = problem;
+      state.draft = { sel: {}, reason: {} };
+      state.lastResult = null;
+      renderQuiz();
+    }).catch(function () {
+      state.loadError = "문제를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+      renderQuiz();
+    });
   }
 
   /* ---------- 문제 화면 ---------- */
   function renderQuiz() {
-    var p = PROBLEMS[state.index];
-    state.draft = { selections: {}, reasons: {} };
     quizEl.textContent = "";
-
-    var idx = state.index;
-    var barPercent = Math.round(((idx + 0.5) / PROBLEMS.length) * 100);
-
-    var progress = h("div", { class: "qz-progress-wrap" },
-      h("div", { class: "qz-progress-head" },
-        h("span", { class: "qz-progress-count", text: "문제 " + (idx + 1) + " / " + PROBLEMS.length }),
-        h("span", { class: "qz-topnote", text: "질문 3개 · 선택지 18점 만점" })
-      ),
-      h("div", { class: "qz-progress-track", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(PROBLEMS.length), "aria-valuenow": String(idx + 1), "aria-label": "퀴즈 진행 상황" },
-        h("div", { class: "qz-progress-bar", style: "width:" + barPercent + "%" })
-      )
-    );
-
-    var meta = h("div", { class: "qz-meta-row" },
-      h("span", { class: "qz-chip qz-chip-accent", text: p.country }),
-      h("span", { class: "qz-chip", text: p.industry }),
-      h("span", { class: "qz-chip", text: p.outcome })
-    );
-
-    var situation = h("div", { class: "qz-situation" },
-      h("span", { class: "qz-label", text: "배경" }),
-      h("p", { text: (p.background || []).join(" ") })
-    );
-
-    var qCards = p.questions.map(function (q, qi) {
-      var titleId = "qz-qtitle-" + qi;
-      var optionsWrap = h("div", { class: "qz-options", role: "radiogroup", "aria-labelledby": titleId });
-      q.options.forEach(function (o) {
-        var inputId = "qz-opt-" + qi + "-" + o.letter;
-        var input = h("input", { type: "radio", name: "qz-" + idx + "-" + q.id, value: o.letter, id: inputId });
-        var label = h("label", { class: "qz-option", for: inputId, "data-letter": o.letter },
-          input,
-          h("span", { class: "qz-letter", "aria-hidden": "true", text: o.letter }),
-          h("span", { class: "qz-otext", text: o.text }),
-          h("span", { class: "qz-ocheck", "aria-hidden": "true", html: CHECK_SVG })
-        );
-        input.addEventListener("change", function () {
-          state.draft.selections[q.id] = o.letter;
-          Array.prototype.forEach.call(optionsWrap.querySelectorAll(".qz-option"), function (lab) {
-            lab.classList.toggle("is-selected", lab.dataset.letter === o.letter);
-            lab.classList.remove("is-invalid");
-          });
-        });
-        optionsWrap.appendChild(label);
-      });
-
-      var reasonId = "qz-reason-" + qi;
-      var countEl = h("span", { class: "qz-reason-count", text: "0 / 140" });
-      var reasonInput = h("input", {
-        type: "text",
-        class: "qz-reason",
-        id: reasonId,
-        maxlength: "140",
-        autocomplete: "off",
-        placeholder: "예: 고른 선택지가 왜 이 사례에 맞는지 한 줄로 적어 주세요",
-        "aria-describedby": reasonId + "-meta"
-      });
-      reasonInput.addEventListener("input", function () {
-        state.draft.reasons[q.id] = reasonInput.value;
-        countEl.textContent = Array.from(reasonInput.value).length + " / 140";
-        reasonInput.classList.remove("is-invalid");
-      });
-
-      var card = h("div", { class: "qz-qcard", role: "group", "aria-labelledby": titleId },
-        h("div", { class: "qz-qhead" },
-          h("div", null,
-            h("span", { class: "qz-qnum", text: Q_LABEL[q.id] || "질문" }),
-            h("h3", { class: "qz-qtitle", id: titleId, text: q.prompt })
-          ),
-          h("span", { class: "qz-qpoints", text: MAX_PER_Q + "점" })
-        ),
-        optionsWrap,
-        h("div", { class: "qz-reason-wrap" },
-          h("label", { class: "qz-reason-label", for: reasonId }, "한 줄 이유", h("small", { text: "· 테스트 단계에서는 점수에 넣지 않아요" })),
-          reasonInput,
-          h("div", { class: "qz-reason-meta", id: reasonId + "-meta" },
-            h("span", { text: "결과에서 모범 이유와 기준(선택-이유 연결 2 · 부작용·한계 1 · 사례 조건 1)을 함께 보여 드려요." }),
-            countEl
-          )
-        )
-      );
-      return card;
-    });
-
-    var alertBox = h("div", { class: "qz-alert", id: "qz-alert", role: "alert", hidden: true });
-    var submitBtn = h("button", { type: "button", class: "btn btn-primary", id: "qz-submit", text: "답 제출하고 결과 보기" });
-    submitBtn.addEventListener("click", function () { submitCurrent(submitBtn); });
-
-    var actions = h("div", { class: "qz-actions" },
-      h("span", { class: "qz-actions-note", text: "제출하면 이 문제의 채점 결과와 해설을 바로 보여 드려요." }),
-      submitBtn
-    );
-
-    add(quizEl, progress, meta, h("h2", { class: "qz-prob-title", text: p.title }), situation, qCards, alertBox, actions);
-    showScreen("quiz");
-  }
-
-  function submitCurrent(button) {
-    var p = PROBLEMS[state.index];
-    var alertBox = document.getElementById("qz-alert");
-    var firstInvalid = null;
-    var hasError = false;
-
-    p.questions.forEach(function (q, qi) {
-      var sel = state.draft.selections[q.id];
-      var groupCard = document.getElementById("qz-qtitle-" + qi).closest(".qz-qcard");
-      var optionLabels = groupCard.querySelectorAll(".qz-option");
-      if (!sel) {
-        hasError = true;
-        Array.prototype.forEach.call(optionLabels, function (lab) { lab.classList.add("is-invalid"); });
-        if (!firstInvalid) firstInvalid = optionLabels[0];
-      }
-      var input = document.getElementById("qz-reason-" + qi);
-      var reasonText = String(state.draft.reasons[q.id] || "").trim();
-      if (reasonText.length < 2) {
-        hasError = true;
-        input.classList.add("is-invalid");
-        if (!firstInvalid) firstInvalid = input;
-      }
-    });
-
-    if (hasError) {
-      alertBox.hidden = false;
-      alertBox.className = "qz-alert";
-      alertBox.textContent = "선택하지 않은 질문이 있거나 한 줄 이유가 비어 있어요. 표시된 곳을 확인한 뒤 다시 제출해 주세요.";
-      if (firstInvalid) {
-        firstInvalid.scrollIntoView({ block: "center", behavior: "smooth" });
-        if (typeof firstInvalid.focus === "function") firstInvalid.focus({ preventScroll: true });
-      }
+    if (state.loadError) {
+      quizEl.appendChild(h("section", { class: "qz-panel" },
+        h("p", { text: state.loadError }),
+        h("button", { type: "button", class: "btn btn-primary", text: "목록으로", onclick: function () { showScreen("board"); renderBoard(); } })
+      ));
       return;
     }
-    alertBox.hidden = true;
+    var p = state.currentProblem;
+    if (!p) return;
 
-    var answers = p.questions.map(function (q) {
-      var letter = state.draft.selections[q.id];
-      var opt = optionOf(q, letter);
-      return {
-        q: q.id,
-        choice: letter,
-        type: opt ? opt.type : "",
-        score: opt ? Number(opt.score) : 0,
-        reason: String(state.draft.reasons[q.id] || "").trim().slice(0, 140)
-      };
+    quizEl.appendChild(h("div", { class: "qz-quiz-top" },
+      h("button", { type: "button", class: "qz-back", text: "← 문제 목록", onclick: function () { showScreen("board"); renderBoard(); } }),
+      h("span", { class: "qz-quiz-meta", text: "문제 " + p.no + " / " + TOTAL })
+    ));
+
+    quizEl.appendChild(h("section", { class: "qz-problem-head" },
+      h("div", { class: "qz-problem-tags" },
+        h("span", { class: "qz-ind-chip", text: p.industry }),
+        h("span", { class: "qz-country-chip", text: p.country })
+      ),
+      h("h2", { text: p.title }),
+      h("div", { class: "qz-background" }, (p.background || []).map(function (para) { return h("p", { text: para }); }))
+    ));
+
+    p.questions.forEach(function (q, qi) {
+      var qid = q.id;
+      var card = h("section", { class: "qz-qcard", dataset: { q: qid } },
+        h("p", { class: "qz-qkicker", text: Q_LABEL[qid] || qid }),
+        h("h3", { text: q.prompt })
+      );
+      var group = h("div", { class: "qz-options", role: "radiogroup", "aria-label": (Q_LABEL[qid] || qid) + " 선택지" });
+      q.options.forEach(function (o) {
+        var inputId = "q-" + qid + "-" + o.letter;
+        var radio = h("input", { type: "radio", name: "qz-" + qid, id: inputId, value: o.letter });
+        radio.addEventListener("change", function () {
+          if (!state.draft) state.draft = { sel: {}, reason: {} };
+          state.draft.sel[qid] = o.letter;
+        });
+        group.appendChild(h("label", { class: "qz-option", for: inputId },
+          radio,
+          h("span", { class: "qz-option-letter", text: o.letter }),
+          h("span", { class: "qz-option-text", text: o.text })
+        ));
+      });
+      card.appendChild(group);
+      var ta = h("textarea", {
+        class: "qz-reason-input",
+        id: "reason-" + qid,
+        name: "reason-" + qid,
+        rows: 2,
+        maxlength: 200,
+        placeholder: "왜 그 선택지를 골랐는지 한 줄로 적어 주세요. (예: 이 지표가 ~를 바로 보여 주기 때문이에요)",
+        "aria-label": (Q_SHORT[qid] || qid) + " 선택 이유"
+      });
+      ta.addEventListener("input", function () {
+        if (!state.draft) state.draft = { sel: {}, reason: {} };
+        state.draft.reason[qid] = ta.value;
+      });
+      card.appendChild(h("label", { class: "qz-reason-label", for: "reason-" + qid, text: "한 줄 이유 (4점 · 선택-이유 연결 2 · 다른 설명·부작용·한계 1 · 사례 조건 1)" }));
+      card.appendChild(ta);
+      quizEl.appendChild(card);
     });
-    var score = answers.reduce(function (sum, a) { return sum + a.score; }, 0);
+
+    var msg = h("p", { class: "qz-form-msg", id: "qz-form-msg", role: "alert" });
+    var submitBtn = h("button", { type: "button", class: "btn btn-primary qz-btn-lg", text: "채점하고 결과 보기", onclick: function () { submitProblem(submitBtn); } });
+    quizEl.appendChild(h("div", { class: "qz-quiz-actions" }, submitBtn, msg));
+    quizEl.appendChild(h("p", { class: "qz-muted qz-small", text: "질문마다 선택지 하나를 고르고 한 줄 이유를 적어 주세요. 모든 문구는 존댓말 해요체예요." }));
+  }
+
+  /* ---------- 한 줄 이유 4점 규칙 기반 채점 ---------- */
+  var LIMIT_RE = /(한계|부작용|위험|비용|하지만|반면|대신|어려|편향|누락|오해|왜곡|단정|다를|다르|불확실|과소|과대|혼재|섞|제한|약점|맹점|부담|피해|차질|늦|지연|검증|대조|다만|한편|그러나|추가 확인|주의|문제점|놓칠|놓쳐|가리|가려|속|함정|편차|과잉|중복|누락)/;
+  var PARTICLES = /(에서는|에게는|으로는|에서|에게|으로|까지|부터|처럼|보다|은|는|이|가|을|를|에|의|도|로|와|과|만|랑|야)$/;
+  var STOP = { "때문": 1, "경우": 1, "때문이에요": 1, "것이": 1, "하는": 1, "있는": 1, "있는지": 1, "같아요": 1, "있어요": 1, "없어요": 1, "합니다": 1, "해요": 1, "이에요": 1, "예요": 1 };
+
+  function coreTokens(text) {
+    var out = [];
+    String(text || "").toLowerCase().replace(/[^0-9a-z가-힣\s]/g, " ").split(/\s+/).forEach(function (w) {
+      if (!w) return;
+      var core = w.replace(PARTICLES, "");
+      if (core.length < 2) core = w;
+      if (core.length < 2) return;
+      if (STOP[core] || STOP[w]) return;
+      out.push(core);
+    });
+    return out;
+  }
+  function tokensOverlap(aList, bList) {
+    for (var i = 0; i < aList.length; i += 1) {
+      for (var j = 0; j < bList.length; j += 1) {
+        var a = aList[i], b = bList[j];
+        if (a === b) return true;
+        if (a.length >= 2 && b.length >= 2 && (a.indexOf(b) === 0 || b.indexOf(a) === 0) && Math.min(a.length, b.length) >= 2) return true;
+      }
+    }
+    return false;
+  }
+
+  function gradeReason(reason, option, modelReason, problem) {
+    var text = String(reason || "").trim();
+    var reasonTokens = coreTokens(text);
+    var refTokens = coreTokens(option.text).concat(coreTokens(option.note)).concat(coreTokens(modelReason));
+    var linkPass = text.length >= 2 && tokensOverlap(reasonTokens, refTokens);
+    var limitPass = LIMIT_RE.test(text);
+    var titleTokens = coreTokens(String(problem.title || "").replace(/,/g, " "));
+    var casePass = /[0-9]/.test(text) || text.length >= 25 || tokensOverlap(reasonTokens, titleTokens);
+    var rubric = {
+      link: !!linkPass,
+      limit: !!limitPass,
+      case: !!casePass
+    };
+    var total = (linkPass ? 2 : 0) + (limitPass ? 1 : 0) + (casePass ? 1 : 0);
+    return { rubric: rubric, total: total };
+  }
+
+  /* ---------- 제출·채점 ---------- */
+  function submitProblem(button) {
+    if (state.saving) return;
+    var p = state.currentProblem;
+    if (!p) return;
+    var msg = document.getElementById("qz-form-msg");
+    for (var i = 0; i < Q_IDS.length; i += 1) {
+      var qid = Q_IDS[i];
+      if (!state.draft.sel[qid]) { if (msg) msg.textContent = (Q_SHORT[qid] || qid) + " 질문의 선택지를 골라 주세요."; return; }
+      if (!String(state.draft.reason[qid] || "").trim()) { if (msg) msg.textContent = (Q_SHORT[qid] || qid) + " 질문의 한 줄 이유를 적어 주세요."; return; }
+    }
+    if (msg) msg.textContent = "";
+    state.saving = true;
+    if (button) { button.disabled = true; button.textContent = "채점·저장 중…"; }
+
+    var answers = [];
+    p.questions.forEach(function (q, qi) {
+      var qid = q.id;
+      var letter = state.draft.sel[qid];
+      var option = q.options.filter(function (o) { return o.letter === letter; })[0];
+      var reason = String(state.draft.reason[qid] || "").trim();
+      var graded = gradeReason(reason, option, q.modelReason, p);
+      answers.push({
+        q: qid, choice: letter, option: option, reason: reason,
+        choiceScore: option.score, reasonGrade: graded, score: option.score + graded.total
+      });
+    });
+    var score = answers.reduce(function (s, a) { return s + a.score; }, 0);
+
     var payload = {
       session_id: state.sessionId,
       problem_id: p.id,
-      problem_index: state.index + 1,
-      answers: answers,
-      score: score,
-      client_at: new Date().toISOString()
+      answers: answers.map(function (a) { return { q: a.q, choice: a.choice, reason: a.reason, reason_score: a.reasonGrade.total }; }),
+      client_at: new Date().toISOString(),
+      is_test: false,
+      website: ""
     };
 
-    button.disabled = true;
-    button.textContent = "제출하고 있어요...";
-
-    postResponse(payload).then(function (saveResult) {
-      state.results[state.index] = {
-        payload: payload,
-        answers: answers,
-        score: score,
-        saved: saveResult.ok ? "saved" : "failed",
-        error: saveResult.ok ? null : saveResult.error || null
-      };
+    // 로컬(비회원) 기록은 바로 반영
+    var memberMode = state.mode === "member";
+    function finish(savedLocally, note) {
+      state.saving = false;
+      if (button) { button.disabled = false; button.textContent = "채점하고 결과 보기"; }
+      state.lastResult = { problem: p, answers: answers, score: score, saved: savedLocally, note: note || "" };
+      showScreen("result");
       renderResult();
-    });
-  }
+    }
 
-  function postResponse(payload) {
-    if (!API) return Promise.resolve({ ok: false, error: "no_api" });
-    var controller = null;
-    try { controller = new AbortController(); } catch (err) { controller = null; }
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 7000) : null;
-    return fetch(API + "/quiz/responses", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      cache: "no-store",
-      signal: controller ? controller.signal : undefined
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return null; }).then(function (data) {
-          if (res.ok && data && data.ok) return { ok: true, key: data.key || null };
-          return { ok: false, error: (data && data.message) || ("HTTP " + res.status) };
-        });
-      })
-      .catch(function () { return { ok: false, error: "network" }; })
-      .then(function (out) { if (timer) clearTimeout(timer); return out; });
-  }
-
-  function retrySave(res, button) {
-    button.disabled = true;
-    button.textContent = "다시 저장하고 있어요...";
-    postResponse(res.payload).then(function (saveResult) {
-      res.saved = saveResult.ok ? "saved" : "failed";
-      res.error = saveResult.ok ? null : saveResult.error || null;
-      renderResult();
-    });
-  }
-
-  function toggleAllDepth(button) {
-    var list = resultEl ? resultEl.querySelectorAll(".qz-depth") : [];
-    if (!list.length) return;
-    var allOpen = Array.prototype.every.call(list, function (d) { return d.open; });
-    Array.prototype.forEach.call(list, function (d) { d.open = !allOpen; });
-    button.textContent = allOpen ? "모두 펼치기" : "모두 접기";
-  }
-
-  function renderDepthSection(p) {
-    var blocks = (p.result && p.result.depth) || [];
-    if (!blocks.length) return null;
-    var tools = h("div", { class: "qz-depth-tools" },
-      h("button", { type: "button", class: "qz-depth-toggle", id: "qz-depth-toggle", text: "모두 펼치기", onclick: function (e) { toggleAllDepth(e.currentTarget); } })
-    );
-    var list = blocks.map(function (b, bi) {
-      var points = (b.points || []).map(function (pt) {
-        return h("div", { class: "qz-depth-point" },
-          h("span", { class: "qz-depth-pl", text: pt.label }),
-          h("span", { class: "qz-depth-pt", text: pt.text })
-        );
+    if (memberMode) {
+      apiFetch("/quiz/responses", { method: "POST", body: payload }).then(function (out) {
+        if (out.ok && out.data && out.data.completed) {
+          state.completed = out.data.completed;
+          renderProgress();
+          finish(true, "");
+        } else if (out.ok) {
+          finish(true, "");
+        } else if (out.status === 401) {
+          becomeGuest();
+          recordGuestCompletion(p.id, score);
+          finish(true, "로그인이 만료돼 비회원 기록으로 저장했어요. 다시 로그인하면 회원 기록으로 이어집니다.");
+        } else {
+          finish(false, "응답을 서버에 저장하지 못했어요. 결과는 그대로 볼 수 있어요.");
+        }
+      }).catch(function () {
+        finish(false, "네트워크 문제로 응답을 저장하지 못했어요. 결과는 그대로 볼 수 있어요.");
       });
-      return h("details", { class: "qz-depth", "data-depth": b.kicker || String(bi + 1), open: bi === 0 ? true : null },
-        h("summary", { class: "qz-depth-sum" },
-          h("span", { class: "qz-depth-kicker", text: b.kicker || ("심화 " + (bi + 1)) }),
-          h("span", { class: "qz-depth-title", text: b.title }),
-          h("span", { class: "qz-depth-brief", text: b.summary })
-        ),
-        h("div", { class: "qz-depth-body" },
-          (b.paragraphs || []).map(function (t) { return h("p", { text: t }); }),
-          points.length ? h("div", { class: "qz-depth-points" }, points) : null,
-          b.closing ? h("p", { class: "qz-depth-closing", text: b.closing }) : null
-        )
-      );
-    });
-    var refs = (p.result.refs || []).map(function (r) {
-      return h("p", { class: "qz-depth-ref" },
-        h("b", { text: r.label + " · " }),
-        h("a", { href: r.url, target: "_blank", rel: "noopener noreferrer", text: r.url })
-      );
-    });
-    return h("section", { class: "qz-sec qz-depth-sec", id: "qz-depth-sec" },
-      h("div", { class: "qz-sec-head" },
-        h("h3", { class: "qz-sec-title", text: "데이터 분석 관점 심화 해설" }),
-        h("span", { class: "qz-sec-sub", text: "6가지 기준을 4개 블록으로 나눠 담았어요 · 제목을 누르면 펼쳐져요" })
-      ),
-      tools,
-      h("div", { class: "qz-depth-list" }, list),
-      refs.length ? h("div", { class: "qz-depth-refs" }, refs) : null
-    );
+    } else {
+      recordGuestCompletion(p.id, score);
+      apiFetch("/quiz/responses", { method: "POST", body: payload }).catch(function () {});
+      finish(true, "");
+    }
+  }
+
+  function recordGuestCompletion(pid, score) {
+    var completed = loadGuest();
+    var prev = completed[pid] || { best: 0, last: 0, attempts: 0 };
+    completed[pid] = {
+      best: Math.max(Number(prev.best) || 0, score),
+      last: score,
+      attempts: (Number(prev.attempts) || 0) + 1,
+      updatedAt: new Date().toISOString()
+    };
+    if (state.mode !== "member") state.completed = completed;
+    saveGuest(completed);
+    renderProgress();
   }
 
   /* ---------- 결과 화면 ---------- */
   function renderResult() {
-    var p = PROBLEMS[state.index];
-    var res = state.results[state.index];
     resultEl.textContent = "";
+    var res = state.lastResult;
+    if (!res) { showScreen("board"); renderBoard(); return; }
+    var p = res.problem;
+    var choiceSum = res.answers.reduce(function (s, a) { return s + a.choiceScore; }, 0);
+    var reasonSum = res.answers.reduce(function (s, a) { return s + a.reasonGrade.total; }, 0);
+    var nextMeta = null;
+    for (var i = 0; i < PROBLEMS.length; i += 1) if (PROBLEMS[i].no === p.no + 1) nextMeta = PROBLEMS[i];
 
-    var head = h("div", { class: "qz-result-top" },
-      h("div", { class: "qz-result-heading" },
-        h("span", { class: "qz-label", text: "문제 " + (state.index + 1) + " 결과" }),
-        h("h2", { text: p.title }),
-        h("p", { text: "선택지 점수 " + res.score + "점 / " + MAX_PER_PROBLEM + "점 만점 (질문 3개 각 " + MAX_PER_Q + "점). 한 줄 이유는 테스트 단계에서 점수에 넣지 않았어요." })
+    resultEl.appendChild(h("div", { class: "qz-quiz-top" },
+      h("button", { type: "button", class: "qz-back", text: "← 문제 목록", onclick: function () { showScreen("board"); renderBoard(); } }),
+      h("span", { class: "qz-quiz-meta", text: "문제 " + p.no + " / " + TOTAL + " · 결과" })
+    ));
+
+    resultEl.appendChild(h("section", { class: "qz-result-head" },
+      h("div", { class: "qz-problem-tags" },
+        h("span", { class: "qz-ind-chip", text: p.industry }),
+        h("span", { class: "qz-country-chip", text: p.country }),
+        h("span", { class: "qz-outcome-chip", text: "결과 분류 · " + p.outcome })
       ),
-      h("div", { class: "qz-score-box", "aria-label": "선택지 점수 " + res.score + "점" },
-        h("strong", { text: String(res.score) }),
-        h("span", { text: "/ " + MAX_PER_PROBLEM + "점" })
-      )
-    );
+      h("h2", { text: p.title }),
+      h("div", { class: "qz-score-card" },
+        h("p", { class: "qz-score-total" }, h("b", { text: String(res.score) }), " / " + PER_PROBLEM + "점"),
+        h("p", { class: "qz-score-sub", text: "선택지 " + choiceSum + "/" + (CHOICE_MAX * 3) + "점 · 한 줄 이유 " + reasonSum + "/" + (REASON_MAX * 3) + "점" }),
+        h("p", { class: "qz-muted qz-small", text: "질문마다 선택지 6점 + 한 줄 이유 4점 = 10점이에요." })
+      ),
+      res.note ? h("p", { class: "qz-save-note", text: res.note }) : null
+    ));
 
-    /* 문항별 점수 · 이유 */
-    var rubric = SCORING.reasonRubric || [];
-    var answerCards = p.questions.map(function (q, qi) {
-      var a = res.answers[qi];
-      var opt = optionOf(q, a.choice);
-      return h("div", { class: "qz-acre" },
-        h("div", { class: "qz-acre-head" },
-          h("div", { class: "qz-acre-title" }, h("span", { text: Q_LABEL[q.id] || "" }), q.prompt),
-          h("span", { class: "qz-acre-score", text: "선택지 " + a.score + " / " + MAX_PER_Q + "점" })
-        ),
-        h("p", { class: "qz-my-pick" }, h("b", { text: "내 선택" }), a.choice + ". " + (opt ? opt.text : "")),
-        h("div", { class: "qz-quote" },
-          h("span", { class: "qz-quote-label is-mine", text: "내 한 줄 이유" }),
-          a.reason
-        ),
-        h("div", { class: "qz-quote qz-quote-model" },
-          h("span", { class: "qz-quote-label", text: "모범 이유 (작성 예시)" }),
-          q.modelReason
-        ),
-        h("div", { class: "qz-rubric" },
-          h("div", { class: "qz-rubric-title", text: "이유 체크 기준 (4점 만점 · 테스트 단계에서는 점수에 넣지 않아요)" }),
-          h("ul", null, rubric.map(function (r) {
-            return h("li", null, h("span", { text: r.label }), h("span", { text: r.points + "점" }));
-          })),
-          h("p", { class: "qz-rubric-note", text: "적어 주신 이유는 그대로 저장됐어요. 모범 이유와 위 기준에 비춰 스스로 비교해 보세요." })
-        )
-      );
-    });
-
-    /* 선택지별 점수와 이유 */
-    var scoreBlocks = p.questions.map(function (q) {
-      var mine = res.answers.filter(function (a) { return a.q === q.id; })[0];
-      var rows = q.options.slice().sort(function (x, y) { return y.score - x.score; }).map(function (o) {
-        var chosen = mine && mine.choice === o.letter;
-        return h("div", { class: "qz-score-row" + (chosen ? " is-chosen" : "") },
-          h("span", { class: "qz-sr-letter", text: o.letter }),
-          h("span", { class: "qz-sr-score", text: o.score + "점" }),
-          h("div", { class: "qz-sr-body" },
-            h("div", { class: "qz-sr-text", text: o.text }),
-            h("div", { class: "qz-sr-note", text: o.note })
-          ),
-          chosen ? h("span", { class: "qz-sr-mine", text: "내 선택" }) : null
+    // 질문별 채점 상세
+    res.answers.forEach(function (a) {
+      var q = p.questions.filter(function (x) { return x.id === a.q; })[0];
+      var best = q.options.filter(function (o) { return o.score === 6; })[0];
+      var checks = RUBRIC.map(function (r) {
+        var pass = a.reasonGrade.rubric[r.key];
+        return h("li", { class: "qz-check" + (pass ? " is-pass" : " is-fail") },
+          h("span", { class: "qz-check-mark", text: pass ? "✓" : "✗" }),
+          h("span", { class: "qz-check-label", text: r.label + " (" + r.points + "점)" }),
+          h("b", { text: pass ? "+" + r.points : "0" })
         );
       });
-      return h("div", { class: "qz-qscore-block" },
-        h("h4", null, h("span", { text: Q_LABEL[q.id] || "" }), q.prompt),
-        rows
-      );
+      var scoreRows = q.options.map(function (o) {
+        return h("li", { class: "qz-opt-score-row" + (o.letter === a.choice ? " is-mine" : "") },
+          h("span", { class: "qz-option-letter", text: o.letter }),
+          h("span", { class: "qz-opt-score-text", text: o.text }),
+          h("b", { text: o.score + "점" }),
+          h("span", { class: "qz-opt-score-note", text: o.note })
+        );
+      });
+      resultEl.appendChild(h("section", { class: "qz-result-q" },
+        h("p", { class: "qz-qkicker", text: Q_LABEL[a.q] }),
+        h("h3", { text: q.prompt }),
+        h("div", { class: "qz-choice-summary" },
+          h("p", { class: "qz-mine" }, h("span", { class: "qz-option-letter", text: a.choice }), " ", h("b", { text: a.option.text }), " — 선택지 " + a.choiceScore + "점 + 이유 " + a.reasonGrade.total + "점 = ", h("b", { text: a.score + "/" + PER_Q + "점" })),
+          h("p", { class: "qz-reason-quote", text: "내가 쓴 이유: " + a.reason }),
+          h("ul", { class: "qz-checks" }, checks),
+          best && best.letter !== a.choice
+            ? h("p", { class: "qz-best" }, h("b", { text: "최고점 선택지 " + best.letter + " · " + best.text }), " — " + best.note)
+            : h("p", { class: "qz-best", text: "최고점 선택지를 골랐어요. " + a.option.note }),
+          h("p", { class: "qz-model-reason" }, h("b", { text: "모범 이유: " }), q.modelReason),
+          h("details", { class: "qz-score-table" }, h("summary", { text: "이 질문의 선택지별 점수 보기" }), h("ul", { class: "qz-opt-scores" }, scoreRows))
+        )
+      ));
     });
 
-    var saveState = h("span", { class: "qz-save-state" + (res.saved === "failed" ? " is-error" : ""),
-      text: res.saved === "saved" ? "응답이 익명으로 저장됐어요." : "응답을 저장하지 못했어요. 결과는 그대로 보실 수 있어요." });
-
-    var navRight = h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end" });
-    if (res.saved === "failed") {
-      var retryBtn = h("button", { type: "button", class: "btn btn-outline", text: "다시 저장하기" });
-      retryBtn.addEventListener("click", function () { retrySave(res, retryBtn); });
-      navRight.appendChild(retryBtn);
-    }
-    var isLast = state.index === PROBLEMS.length - 1;
-    var nextBtn = h("button", { type: "button", class: "btn btn-primary", id: "qz-next", text: isLast ? "전체 결과 보기" : "다음 문제" });
-    nextBtn.addEventListener("click", function () {
-      if (isLast) {
-        renderFinal();
-      } else {
-        state.index += 1;
-        renderQuiz();
-      }
-    });
-    navRight.appendChild(nextBtn);
-
-    var storyActual = h("div", { class: "qz-story" },
-      h("h3", { text: p.result.actualHeading || "실제로는 이렇게 했어요." }),
-      (p.result.actual || []).map(function (t) { return h("p", { text: t }); })
-    );
-    var altParagraphs = (p.result.alternative || []).map(function (t, i) {
-      return h("p", { class: i === 0 ? "qz-alt-lead" : null, text: t });
-    });
-    var storyAlt = h("div", { class: "qz-story" },
-      h("h3", { text: "다른 선택이 가능했던 조건" }),
-      altParagraphs,
-      h("div", { class: "qz-lesson" },
-        h("div", null, h("b", { text: "취준생이라면" }), p.result.jobSeeker),
-        h("div", null, h("b", { text: "실무자라면" }), p.result.practitioner)
-      ),
-      h("div", { class: "qz-linkbox" },
-        h("b", { text: "실제 사례 링크" }),
-        h("a", { href: p.result.link, target: "_blank", rel: "noopener noreferrer", text: p.result.link }),
-        h("code", { text: p.result.link })
+    // 실제 사례
+    var r = p.result;
+    resultEl.appendChild(h("section", { class: "qz-actual" },
+      h("h3", { class: "qz-section-title", text: r.actualHeading || "실제로는 이렇게 했어요." }),
+      (r.actual || []).map(function (t) { return h("p", { text: t }); }),
+      h("h3", { class: "qz-section-title", text: "다른 선택이 가능했던 조건" }),
+      (r.alternative || []).map(function (t) { return h("p", { text: t }); }),
+      h("p", { class: "qz-links" },
+        h("a", { href: r.link, target: "_blank", rel: "noopener noreferrer", text: "실제 사례 원문 보기" }),
+        (r.refs || []).map(function (x) { return [" · ", h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer", text: x.label })]; })
       )
-    );
+    ));
 
-    add(resultEl,
-      head,
-      h("section", { class: "qz-sec" },
-        h("div", { class: "qz-sec-head" },
-          h("h3", { class: "qz-sec-title", text: "문항별 점수와 내 한 줄 이유" }),
-          h("span", { class: "qz-sec-sub", text: "선택지 6점 · 이유는 비교용으로만 보여 드려요" })
-        ),
-        answerCards
+    // 심화 해설 4개 접기 블록
+    var depthWrap = h("section", { class: "qz-depth-wrap" },
+      h("div", { class: "qz-depth-head" },
+        h("h3", { class: "qz-section-title", text: "심화 해설 6가지 기준" }),
+        h("button", { type: "button", class: "btn qz-depth-toggle", text: "모두 펼치기", onclick: function (ev) { toggleDepth(ev.currentTarget); } })
       ),
-      h("section", { class: "qz-sec" },
-        h("div", { class: "qz-sec-head" },
-          h("h3", { class: "qz-sec-title", text: "선택지별 점수와 이유" }),
-          h("span", { class: "qz-sec-sub", text: "실제 기업의 선택이 아니라 관점의 타당성으로 매긴 점수예요" })
-        ),
-        scoreBlocks
-      ),
-      h("section", { class: "qz-sec" }, storyActual, storyAlt),
-      renderDepthSection(p),
-      h("div", { class: "qz-navrow" }, saveState, navRight)
+      h("p", { class: "qz-muted qz-small", text: "지표 정의 · 쪼개기와 비교 집단 · 상관과 원인 · 표본·편향·측정 함정 · 의사결정 연결 · 한계와 다음 확인을 네 블록으로 나눠 담았어요." })
     );
-    showScreen("result");
+    (r.depth || []).forEach(function (d) {
+      var body = h("div", { class: "qz-depth-body" },
+        h("p", { class: "qz-depth-summary", text: d.summary }),
+        (d.paragraphs || []).map(function (t) { return h("p", { text: t }); }),
+        h("ul", { class: "qz-depth-points" }, (d.points || []).map(function (pt) {
+          return h("li", null, h("b", { text: pt.label + ": " }), pt.text);
+        })),
+        d.closing ? h("p", { class: "qz-depth-closing", text: d.closing }) : null
+      );
+      depthWrap.appendChild(h("details", { class: "qz-depth" },
+        h("summary", null, h("span", { class: "qz-depth-kicker", text: d.kicker }), h("span", { class: "qz-depth-title", text: d.title })),
+        body
+      ));
+    });
+    resultEl.appendChild(depthWrap);
+
+    // 취준생 · 실무자 갈래
+    resultEl.appendChild(h("section", { class: "qz-branches" },
+      h("div", { class: "qz-branch" }, h("h4", { text: "취준생 갈래 · 면접에서 말하기" }), h("p", { text: r.jobSeeker })),
+      h("div", { class: "qz-branch" }, h("h4", { text: "실무자 갈래 · 회의에서 묻기" }), h("p", { text: r.practitioner }))
+    ));
+
+    // 다음 · 가입 안내
+    var isGuest = state.mode !== "member";
+    var guestDone = isGuest ? Math.min(completedCount(), GUEST_LIMIT) : 0;
+    var actions = h("div", { class: "qz-result-actions" });
+    if (!isGuest || guestCount() < GUEST_LIMIT) {
+      actions.appendChild(h("button", { type: "button", class: "btn btn-primary", text: nextMeta ? "다음 문제 (" + nextMeta.no + " · " + nextMeta.title + ")" : "문제 목록으로", onclick: function () { if (nextMeta) openProblem(nextMeta.no); else { showScreen("board"); renderBoard(); } } }));
+    }
+    actions.appendChild(h("button", { type: "button", class: "btn", text: "문제 목록", onclick: function () { showScreen("board"); renderBoard(); } }));
+    resultEl.appendChild(actions);
+
+    if (isGuest && guestDone >= GUEST_LIMIT) {
+      resultEl.appendChild(h("section", { class: "qz-panel qz-join-panel" },
+        h("h2", { text: "비회원 2문제를 모두 풀었어요" }),
+        h("p", { text: "회원가입하면 산업 카테고리별로 100문제를 하루 제한 없이 골라 풀 수 있고, 지금까지 푼 기록도 계정으로 이어서 볼 수 있어요." }),
+        h("div", { class: "qz-hero-actions" },
+          h("a", { class: "btn btn-primary", href: "/register.html?next=" + NEXT_PATH, text: "회원가입하고 계속 풀기" }),
+          h("a", { class: "btn", href: "/login.html?next=" + NEXT_PATH, text: "로그인" })
+        ),
+        h("p", { class: "qz-muted qz-small", text: "기존 뜰랩 회원 계정으로 로그인하면 같은 기록이 그대로 이어져요. 가입·로그인 뒤 이 페이지로 돌아와요." })
+      ));
+    }
   }
 
-  /* ---------- 최종 화면 ---------- */
-  function renderFinal() {
-    finalEl.textContent = "";
-    var total = 0;
-    var rows = PROBLEMS.map(function (p, i) {
-      var res = state.results[i];
-      var sc = res ? res.score : 0;
-      total += sc;
-      return h("div", { class: "qz-final-row" },
-        h("div", { class: "qz-final-row-main" },
-          h("b", { text: (i + 1) + ". " + p.title }),
-          h("span", { text: p.country + " · " + p.industry + " · " + p.outcome })
-        ),
-        h("span", { class: "qz-final-row-score", text: sc + " / " + MAX_PER_PROBLEM + "점" })
-      );
-    });
-    var allSaved = state.results.every(function (r) { return r && r.saved === "saved"; });
-    var again = h("button", { type: "button", class: "btn btn-outline", text: "처음부터 다시 풀기", onclick: startQuiz });
+  function toggleDepth(button) {
+    var details = resultEl.querySelectorAll("details.qz-depth");
+    var anyClosed = false;
+    for (var i = 0; i < details.length; i += 1) if (!details[i].open) anyClosed = true;
+    for (var j = 0; j < details.length; j += 1) details[j].open = anyClosed;
+    if (button) button.textContent = anyClosed ? "모두 접기" : "모두 펼치기";
+  }
 
-    add(finalEl,
-      h("section", { class: "qz-hero qz-final" },
-        h("p", { class: "qz-eyebrow", text: "5 / 5 완료" }),
-        h("h2", { text: "5문제를 모두 풀었어요." }),
-        h("p", { class: "qz-final-sub", text: "실제 사례 다섯 개를 놓고 데이터·분석·의사결정을 골라 봤어요." }),
-        h("div", { class: "qz-final-total" }, h("strong", { text: String(total) }), h("span", { text: "/ " + MAX_TOTAL + "점" })),
-        h("p", { class: "qz-final-sub", text: "선택지 점수 합계예요. 한 줄 이유는 점수에 넣지 않고 익명으로 저장했어요." })
+  /* ---------- 가입 안내(게이트) 화면 ---------- */
+  function renderGate() {
+    gateEl.textContent = "";
+    gateEl.appendChild(h("section", { class: "qz-panel qz-gate" },
+      h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ" }),
+      h("h2", { text: "회원가입하면 100문제를 계속 풀 수 있어요" }),
+      h("p", { text: "비회원은 2문제까지 풀 수 있어요. 회원으로 로그인하면 산업 카테고리별 게시판에서 원하는 문제를 하루 제한 없이 골라 풀고, 진행과 점수를 계정에 이어서 저장할 수 있어요." }),
+      h("ul", { class: "qz-gate-list" },
+        h("li", { text: "지금까지 비회원으로 푼 기록은 회원가입·로그인 뒤 계정으로 이어져요." }),
+        h("li", { text: "산업 카테고리 필터와 게시판 목록에서 원하는 사례를 고를 수 있어요." }),
+        h("li", { text: "상단 진행 바에 100문제 중 몇 개를 완료했는지 계속 보여요." })
       ),
-      h("section", { class: "qz-panel" },
-        h("h2", { text: "문제별 점수" }),
-        h("div", { class: "qz-final-list" }, rows),
-        h("p", { class: "qz-final-note", text: allSaved ? "모든 응답이 익명으로 저장됐어요. 참여해 주셔서 감사해요." : "일부 응답은 저장되지 못했어요. 네트워크 상태를 확인한 뒤 처음부터 다시 풀어 주세요." }),
-        h("div", { class: "qz-cta-row" },
-          h("span", { class: "qz-cta-note", text: "다시 풀면 새 세션으로 처음부터 기록해요." }),
-          again
-        )
-      )
-    );
-    showScreen("final");
+      h("div", { class: "qz-hero-actions" },
+        h("a", { class: "btn btn-primary qz-btn-lg", href: "/register.html?next=" + NEXT_PATH, text: "회원가입하고 계속 풀기" }),
+        h("a", { class: "btn qz-btn-lg", href: "/login.html?next=" + NEXT_PATH, text: "로그인" })
+      ),
+      h("button", { type: "button", class: "qz-back", text: "← 문제 목록으로", onclick: function () { showScreen("board"); renderBoard(); } })
+    ));
   }
 
   /* ---------- 시작 ---------- */
-  if (!introEl || !quizEl || !resultEl || !finalEl) return;
+  state.completed = loadGuest();
+  showScreen("intro");
   renderIntro();
+  renderProgress();
+  initAuth();
 })();

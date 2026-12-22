@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>실무 사례 데이터·비즈니스 감각 퀴즈 (테스트 5문제) | 뜰랩(ddlelab)</title>
-  <meta name="description" content="실제 기업 사례 5개로 데이터·분석·의사결정 감각을 점검하는 뜰랩 테스트 퀴즈예요.">
+  <title>실무 사례 100 Quiz | 뜰랩(ddlelab)</title>
+  <meta name="description" content="실제 기업·기관 사례 100개로 데이터·분석·의사결정 감각을 점검하는 뜰랩 실무 사례 100 Quiz예요.">
   <meta name="theme-color" content="#0f2e24">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
@@ -14,22 +14,28 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css?v=20261222a">
   <link rel="stylesheet" href="/brand.css?v=10">
-  <link rel="stylesheet" href="/quiz.css?v=20261222b">
+  <link rel="stylesheet" href="/quiz.css?v=20261222c">
 </head>
 <body class="quiz-page">
   <a class="skip-link" href="#quiz-main">본문으로 바로가기</a>
-  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/magazine.html">뜰랩 매거진</a><a href="/solutions.html">솔루션</a><a href="/store.html">뜰랩스토어</a><a href="/free-reports.html">무료보고서</a><a href="/data-library.html">데이터 저장소</a><a href="/online-courses.html">온라인 강의</a></nav><a class="ddle-account" href="/login.html">로그인</a><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="주요 메뉴"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/magazine.html">뜰랩 매거진</a><a href="/solutions.html">솔루션</a><a href="/store.html">뜰랩스토어</a><a href="/free-reports.html">무료보고서</a><a href="/data-library.html">데이터 저장소</a><a href="/online-courses.html">온라인 강의</a><a href="/contact.html">문의하기</a></div></details></div></header>
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/magazine.html">뜰랩 매거진</a><a href="/solutions.html">솔루션</a><a href="/store.html">뜰랩스토어</a><a href="/free-reports.html">무료보고서</a><a href="/data-library.html">데이터 저장소</a><a href="/online-courses.html">온라인 강의</a></nav><a class="ddle-account" href="/login.html?next=%2Fquiz.html">로그인</a><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="주요 메뉴"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/magazine.html">뜰랩 매거진</a><a href="/solutions.html">솔루션</a><a href="/store.html">뜰랩스토어</a><a href="/free-reports.html">무료보고서</a><a href="/data-library.html">데이터 저장소</a><a href="/online-courses.html">온라인 강의</a><a href="/contact.html">문의하기</a></div></details></div></header>
+
+  <div id="qz-progress" class="qz-progress-fixed" role="status" aria-live="polite">
+    <div class="wrap qz-progress-inner">
+      <span class="qz-progress-label">실무 사례 100 Quiz 진행</span>
+      <span class="qz-progress-track" aria-hidden="true"><span class="qz-progress-fill" id="qz-progress-fill"></span></span>
+      <span class="qz-progress-text"><b id="qz-progress-count">0/100</b> <span id="qz-progress-pct">(0%)</span></span>
+      <span class="qz-progress-mode" id="qz-progress-mode">비회원 · 2문제까지</span>
+    </div>
+  </div>
 
   <main id="quiz-main" class="qz-main">
     <div class="wrap qz-wrap">
-      <div class="qz-topbar">
-        <span class="qz-badge">테스트 5문제</span>
-        <span class="qz-topnote">검색 비공개 시험 페이지 · 로그인 없이 참여</span>
-      </div>
       <section id="screen-intro" class="qz-screen" aria-live="polite"></section>
+      <section id="screen-board" class="qz-screen" hidden></section>
       <section id="screen-quiz" class="qz-screen" hidden></section>
       <section id="screen-result" class="qz-screen" hidden></section>
-      <section id="screen-final" class="qz-screen" hidden></section>
+      <section id="screen-gate" class="qz-screen" hidden></section>
       <noscript><p class="qz-noscript">이 퀴즈는 자바스크립트를 켜야 풀 수 있어요. 브라우저 설정에서 자바스크립트를 허용한 뒤 다시 열어 주세요.</p></noscript>
     </div>
   </main>
@@ -50,12 +56,13 @@
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>이 페이지는 테스트용이라 검색에 노출되지 않아요. 이름·이메일·전화번호는 받지 않고, 고른 선택지·한 줄 이유·점수·시각·문제 ID·세션 번호만 익명으로 저장해요.</p>
+      <p>이 페이지는 검색에 노출되지 않아요. 이름·이메일·전화번호는 받지 않고, 고른 선택지·한 줄 이유·점수·시각·문제 ID·세션 번호(로그인 시 회원 ID)만 저장해요. 회원 진행은 로그인 계정으로, 비회원 진행은 이 브라우저에만 저장해요.</p>
       <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
     </div>
   </footer>
   <script src="/nav.js" defer></script>
-  <script src="/data/quiz-data.js?v=20261222b"></script>
-  <script src="/quiz.js?v=20261222b" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
+  <script src="/data/quiz-index.js?v=20261222c"></script>
+  <script src="/quiz.js?v=20261222c" defer></script>
 </body>
 </html>
