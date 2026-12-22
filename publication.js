@@ -194,7 +194,7 @@
   if(section==="reports"){renderReports(items);return;}
   const children=[];
   for(const item of items){
-   const card=element("article",null,catalog?"da-card mag-card":"da-card"),actions=element("div",null,"da-actions"),link=element("a",null,"btn btn-primary");
+   const card=element("article",null,catalog?"da-card mag-card":"da-card mag-link-card"),actions=element("div",null,"da-actions"),link=element("a",null,"btn btn-primary");
    if(section==="magazine"){
     link.textContent="글 읽기";
     link.href="/issues.html?id="+encodeURIComponent(item.id);
@@ -209,9 +209,18 @@
     link.textContent=section==="reports"?"PDF 열기":"데이터 내려받기";
     if(section==="reports"){link.target="_blank";link.rel="noopener";}
    }
-   actions.append(link);
-   adminButtons(actions,item);
    const title=element("h3",item.title);
+   if(section==="magazine"){
+    const titleLink=element("a",item.title,"mag-entry-link");
+    titleLink.href=link.href;
+    title.replaceChildren(titleLink);
+    const read=element("span","글 읽기 →","mag-more");
+    read.setAttribute("aria-hidden","true");
+    actions.append(read);
+   }else{
+    actions.append(link);
+   }
+   adminButtons(actions,item);
    const summary=element("p",item.body,catalog?"mag-card-sum":null);
    if(section==="courses"){
     const titleLink=link.cloneNode();

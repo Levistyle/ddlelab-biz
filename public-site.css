@@ -235,3 +235,28 @@
 @media (max-width: 360px) {
   .public-site .home-intro-actions .btn { width: 100%; }
 }
+
+/* One article link per card, with the title, summary and read affordance sharing its hit area. */
+.public-site .mag-link-card { position: relative; }
+.public-site .mag-entry-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.public-site .mag-entry-link:focus-visible::after {
+  outline: 3px solid var(--page-link);
+  outline-offset: 3px;
+}
+.public-site .mag-link-card :is(.mag-aside-link, .content-edit-link) {
+  position: relative;
+  z-index: 1;
+}
+.public-site .mag-link-card:has(.mag-entry-link:hover) .mag-more,
+.public-site .mag-link-card:has(.mag-entry-link:focus-visible) .mag-more {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.public-footer #subscribe { scroll-margin-top: 96px; }

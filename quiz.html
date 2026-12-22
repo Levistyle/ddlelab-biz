@@ -116,6 +116,7 @@
   <link rel="stylesheet" href="/styles.css?v=20261222a">
   <link rel="stylesheet" href="/brand.css?v=10">
   <link rel="stylesheet" href="/quiz.css?v=20261222ux">
+<link rel="stylesheet" href="/public-site.css?v=20261222nav">
 </head>
 <body class="quiz-page">
   <a class="skip-link" href="#quiz-main">본문으로 바로가기</a>
@@ -141,26 +142,18 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
-        <div>
-          <p class="footer-name">뜰랩(ddlelab)</p>
-          <p class="footer-desc">누구에게나 열린 연구실</p>
-        </div>
-      </div>
-      <div class="footer-links"><a href="/">홈</a>
-        <a href="/about.html">뜰랩 소개</a>
-        <a href="/magazine.html">뜰랩 매거진</a>
-        <a href="/store.html">뜰랩스토어</a>
-        <a href="/contact.html">문의</a>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
+  <footer class="site-footer public-footer">
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="/"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt=""><span><span class="footer-name">뜰랩(ddlelab)</span><span class="footer-desc">누구에게나 열린 데이터·AI 연구실</span></span></a>
+    <nav class="footer-nav" aria-label="푸터 사이트 메뉴"><h2>둘러보기</h2><div class="footer-links"><a href="/about.html">소개</a><a href="/magazine.html">뜰랩 매거진</a><a href="/solutions.html">솔루션</a><a href="/quiz.html" aria-current="page">실무 퀴즈</a><a href="/store.html">뜰랩스토어</a><a href="/free-reports.html">무료보고서</a><a href="/data-library.html">데이터 저장소</a><a href="/online-courses.html">온라인 강의</a></div></nav>
+    <nav class="footer-nav" aria-label="푸터 이용 안내"><h2>이용 안내</h2><div class="footer-links"><a href="/contact.html">문의하기</a><a href="/membership.html">회원가입</a><a href="/magazine.html#subscribe">뉴스레터 구독</a><a href="https://cafe.naver.com/ddlelab">뜰랩 카페</a><a href="/member-privacy.html">개인정보 처리방침</a></div></nav>
+    
+  </div>
+  <div class="wrap footer-bottom">
       <p>이름·이메일·전화번호는 받지 않고, 고른 선택지·한 줄 이유·점수·시각·문제 ID·세션 번호(로그인 시 회원 ID)만 저장해요. 회원 진행은 로그인 계정으로, 비회원 진행은 이 브라우저에만 저장해요.</p>
       <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
     </div>
-  </footer>
+</footer>
   <script src="/nav.js?v=20261222ux" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" defer></script>
   <script src="/data/quiz-index.js?v=20261222c"></script>
