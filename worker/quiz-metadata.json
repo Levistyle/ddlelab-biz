@@ -1,0 +1,12 @@
+{
+  "main_module": "quiz-worker.js",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "bindings": [
+    {
+      "type": "kv_namespace",
+      "name": "QUIZ",
+      "namespace_id": "b0600a0c89a94105827e912e3ad99747"
+    }
+  ]
+}

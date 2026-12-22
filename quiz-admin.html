@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>뜰랩 퀴즈 응답 확인 (테스트 관리자) | 뜰랩(ddlelab)</title>
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20261222a">
+  <link rel="stylesheet" href="/brand.css?v=10">
+  <link rel="stylesheet" href="/quiz.css?v=20261222a">
+</head>
+<body class="qa-page">
+  <a class="skip-link" href="#qa-main">본문으로 바로가기</a>
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a></div></header>
+
+  <main id="qa-main" class="qa-main">
+    <div class="wrap qa-wrap">
+      <section class="qa-head">
+        <p class="qz-eyebrow">DDLELAB QUIZ · TEST ADMIN</p>
+        <h1>데이터 분석 감각 퀴즈 · 응답 확인</h1>
+        <p>테스트 5문제에 쌓인 익명 응답을 확인하는 관리자 화면이에요. 검색에 노출되지 않으며, 관리자 키를 입력해야 열려요.</p>
+      </section>
+
+      <section class="qa-key-panel" id="qa-key-panel">
+        <form class="qa-key-form" id="qa-key-form" autocomplete="off">
+          <label for="qa-key">관리자 키
+            <input type="password" id="qa-key" name="key" autocomplete="off" spellcheck="false" placeholder="관리자 키를 입력해 주세요">
+          </label>
+          <button type="submit" class="btn btn-primary" id="qa-login">확인</button>
+          <button type="button" class="btn btn-ghost" id="qa-lock" hidden>잠금</button>
+        </form>
+        <p class="qa-status" id="qa-status" role="status" aria-live="polite">관리자 키를 입력하면 응답 목록을 불러와요.</p>
+      </section>
+
+      <div id="qa-dashboard" hidden>
+        <section class="qa-panel">
+          <h2>요약</h2>
+          <p class="qa-desc">문제 제출 1건이 응답 1건이에요. 한 사람이 5문제를 끝까지 풀면 응답 5건이 쌓여요. 시각은 한국 시간(KST) 기준이에요.</p>
+          <div class="qa-kpis" id="qa-kpis"></div>
+          <div class="qa-problem-summary" id="qa-problem-summary"></div>
+        </section>
+
+        <section class="qa-panel">
+          <h2>응답 기록</h2>
+          <p class="qa-desc">저장 항목은 세션 UUID·문제 ID·선택지·한 줄 이유·점수·시각·선택지 내부 유형 태그뿐이에요. 이름·이메일·전화번호는 받지 않아요.</p>
+          <div class="qa-toolbar">
+            <select id="qa-filter-problem" aria-label="문제별로 거르기">
+              <option value="">전체 문제</option>
+            </select>
+            <label class="qa-check"><input type="checkbox" id="qa-filter-test"> [자동검증]만 보기</label>
+            <span class="qa-spacer"></span>
+            <button type="button" class="btn btn-outline" id="qa-refresh">새로고침</button>
+            <button type="button" class="btn btn-outline" id="qa-csv">CSV 내려받기</button>
+            <button type="button" class="btn btn-outline" id="qa-delete-test">[자동검증] 모두 삭제</button>
+          </div>
+          <div class="qa-list" id="qa-list"></div>
+          <p class="qa-foot-note">응답은 Cloudflare Workers + KV(<code>ddlelab-quiz</code>)에 저장되고, 이 화면은 <code>ddlelab-quiz.pokoh.workers.dev</code>의 관리자 API를 관리자 키로 불러옵니다.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">누구에게나 열린 연구실</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/">홈</a><a href="/about.html">뜰랩 소개</a><a href="/contact.html">문의</a></div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>관리자 확인용 페이지라 검색에 노출되지 않아요.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="/data/quiz-data.js?v=20261222a"></script>
+  <script src="/quiz-admin.js?v=20261222a" defer></script>
+</body>
+</html>
