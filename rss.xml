@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] AI 분석가는 데이터 분석가를 대체하지 못한다, 사라지지 않는 역량은 무엇일까?</title>
+      <link>https://ddlelab.com/magazine/ai-analyst-wont-replace-data-analyst.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/ai-analyst-wont-replace-data-analyst.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[AI가 내 일자리를 빼앗아갈까? 원문은 AI가 단순 반복 업무를 자동화할 뿐, ‘분석가의 핵심 역할’까지 대체하지는 못한다고 짚습니다. AI가 잘하는 반복 업무(데이터 전처리, 일상 보고서 생성)와 여전히 인간 분석가가 중요한 3가지 이유(문제 정의와 맥락 이해, 가설 설계와 검증 전략, 결과 해석과 커뮤니케이션), AI를 분석 도구로 활용하고 고차원적 사고 역량을 강화하는 AI와 협업하는 분석가, Ahmed Elsamadisi·Masterschool·arXiv 논문 ‘Complement or substitute?’ 인용 3개, 자동화되는 영역과 사라지지 않는 영역, 필수 역량(AI 도구 활용, 도메인 전문성, 윤리적·비판적 사고)을 정리했습니다. 오늘 업무에 적용하는 5단계 흐름, 비교표 7종, 카드 12장, 10항목 셀프 체크리스트, 복붙 프롬프트 3종과 통합본, 실무 사례 100 Quiz·무료 포트폴리오 진단·질문 서비스·뜰랩스토어 안내, FAQ 8문항을 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트</title>
