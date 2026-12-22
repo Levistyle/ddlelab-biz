@@ -289,7 +289,7 @@
     introEl.appendChild(h("section", { class: "qz-hero" },
       h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ · 실무 사례" }),
       h("h1", { text: "실무 사례 100 Quiz" }),
-      h("p", { class: "qz-hero-lead", text: "실제 기업과 기관이 데이터를 보고 판단한 100가지 사례를 놓고, 어떤 데이터를 보고 어떤 분석을 해 어떤 결정을 내릴지 골라 보는 퀴즈예요. 데이터 분석을 처음 접해도 풀 수 있게 배경과 심화 해설을 함께 담았어요." }),
+      h("p", { class: "qz-hero-lead", text: "실제 기업과 기관이 데이터를 바탕으로 판단한 100가지 사례를 놓고, 어떤 데이터를 보고 어떻게 쪼개 비교해 어떤 결정을 내릴지 골라 보는 퀴즈예요. 통계 공식 없이도 데이터 분석을 처음 접하는 분이 실무 감각을 익힐 수 있게 배경과 심화 해설을 함께 담았어요. 하나씩 풀다 보면 면접 답변이나 회의 질문으로 바로 꺼내 쓸 판단 기준이 쌓여요." }),
       h("div", { class: "qz-hero-stats" },
         h("span", { text: "100문제 · 질문 300개" }),
         h("span", { text: "문제당 30점 · 총 3,000점" }),
@@ -302,6 +302,14 @@
           ? h("span", { class: "qz-hero-login", text: "회원으로 로그인돼 있어요. 100문제를 하루 제한 없이 골라 풀 수 있어요." })
           : h("span", { class: "qz-hero-login" }, "이미 회원이신가요? ", h("a", { href: "/login.html?next=" + NEXT_PATH, text: "로그인" }), " · ", h("a", { href: "/register.html?next=" + NEXT_PATH, text: "회원가입" }))
       )
+    ));
+
+    introEl.appendChild(h("section", { class: "qz-panel qz-pace-panel" },
+      h("h2", { text: "매일 2개씩 가볍게 풀어 보세요" }),
+      h("p", { text: "100개를 한 번에 다 풀 필요 없어요. 매일 2개씩 풀면 50일 뒤에는 데이터로 판단하는 눈이 잡혀요. 하루 2개로 제한된 건 아니에요." }),
+      state.mode === "member"
+        ? h("p", { text: "회원으로 로그인돼 있으니 제한 없이 원하시는 만큼 골라 푸실 수 있어요." })
+        : h("p", { text: "비회원은 2문제까지 먼저 풀어 보고, 회원가입하면 제한 없이 원하시는 만큼 골라 푸실 수 있어요." })
     ));
 
     introEl.appendChild(h("section", { class: "qz-panel" },

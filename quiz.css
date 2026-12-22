@@ -153,19 +153,24 @@
   background: #f7faf8;
   border: 1px solid #e1ebe4;
   border-radius: 14px;
-  padding: 14px 14px 13px;
+  padding: 14px 15px 14px;
   min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
 }
 .qz-flow b {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 10px 3px;
+  border-radius: 999px;
   background: var(--accent);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   margin-bottom: 8px;
 }
 .qz-flow strong {
@@ -1737,6 +1742,12 @@ noscript .qz-noscript {
 .qz-small { font-size: 12.5px; }
 .qz-rubric { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; }
 .qz-join-panel { border: 1px solid #c9e0d2; background: var(--accent-soft); }
+.qz-pace-panel {
+  border-color: #c9e0d2;
+  background: linear-gradient(180deg, #f3faf6 0%, #ffffff 62%);
+}
+.qz-pace-panel h2 { margin-bottom: 8px; }
+.qz-pace-panel p + p { margin-top: 6px; }
 
 /* 게시판 목록 */
 .qz-board-head h2 { margin: 6px 0 8px; font-size: 24px; letter-spacing: -0.01em; }
