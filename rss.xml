@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] AI가 SQL을 짜주는 시대, 데이터 분석가는 왜 재무제표를 봐야 할까?</title>
+      <link>https://ddlelab.com/magazine/ai-era-analyst-financial-statements.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/ai-era-analyst-financial-statements.html</guid>
+      <pubDate>Tue, 22 Dec 2026 11:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[AI가 SQL 쿼리와 파이썬 전처리 코드, 시각화 차트까지 대신 만들어 주는 시대에 데이터 분석가가 재무제표와 사업보고서를 봐야 하는 이유를 정리했습니다. 데이터 분석가의 경쟁력은 “지금 우리 회사가 돈을 버는 구조에서 가장 시급한 병목이 무엇인가”를 짚어내는 능력이고, 그 답은 서비스 로그 파일이 아니라 회사의 재무제표와 사업보고서 안에 있습니다. 로그 지표만 들여다보다가 “유입과 유료 전환율이 20% 올랐다”고 보고했는데 분기 손익계산서에서 광고선전비와 할인 비용(판관비)이 매출총이익 증가 속도보다 가파르게 불어나 영업이익이 오히려 줄어든 함정, 3개년 손익계산서와 영업활동 현금흐름으로 확장기와 수익성 방어기를 구분해 같은 이탈률 데이터에도 실행 제안이 정반대가 되는 이유를 다룹니다. 금융감독원 전자공시시스템(DART)에서 ‘정기공시’만 체크해 최근 사업보고서 1건과 최신 분기(반기)보고서 1건을 PDF로 받는 방법, 내려받은 PDF 2개를 AI에 올리고 사업 구조·재무 동향·전략 단계·핵심 질문 3가지와 KPI를 묻는 복사용 AI 기업 분석 프롬프트, 포트폴리오에서 “이 회사가 지금 가장 아파하는 비용과 수익 구조”로 문제 정의를 시작하는 법을 담았습니다. 비교표 7종, 10항목 셀프 체크리스트, 복붙 프롬프트 3종과 통합본, 무료 포트폴리오 진단·질문 서비스·뜰랩스토어 안내, FAQ 8문항을 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 데이터 분석 보고서는 AI 말고 직접 써보세요! 보고서가 분석을 깊게 만드는 이유</title>
