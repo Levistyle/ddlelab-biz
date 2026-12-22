@@ -286,10 +286,14 @@
   function renderIntro() {
     introEl.textContent = "";
     var count = completedCount();
+    var heroLeadBase = "실제 기업과 기관이 데이터를 바탕으로 판단한 100가지 사례를 놓고, 어떤 데이터를 보고 어떻게 쪼개 비교해 어떤 결정을 내릴지 골라 보는 퀴즈예요. 통계 공식 없이도 데이터 분석을 처음 접하는 분이 실무 감각을 익힐 수 있게 배경과 심화 해설을 함께 담았어요. 하나씩 풀다 보면 면접 답변이나 회의 질문으로 바로 꺼내 쓸 판단 기준이 쌓여요.";
+    var heroLead = state.mode === "member"
+      ? heroLeadBase + " 회원으로 로그인돼 있어 100가지 사례를 모두 산업별로 골라 보고, 진행 기록도 계정에 이어서 쌓을 수 있어요."
+      : heroLeadBase + " 비회원은 2문제까지 먼저 풀어 보실 수 있고, 무료로 회원가입하면 100가지 사례를 모두 산업별로 골라 보고 진행 기록도 이어서 쌓을 수 있어요.";
     introEl.appendChild(h("section", { class: "qz-hero" },
       h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ · 실무 사례" }),
       h("h1", { text: "실무 사례 100 Quiz" }),
-      h("p", { class: "qz-hero-lead", text: "실제 기업과 기관이 데이터를 바탕으로 판단한 100가지 사례를 놓고, 어떤 데이터를 보고 어떻게 쪼개 비교해 어떤 결정을 내릴지 골라 보는 퀴즈예요. 통계 공식 없이도 데이터 분석을 처음 접하는 분이 실무 감각을 익힐 수 있게 배경과 심화 해설을 함께 담았어요. 하나씩 풀다 보면 면접 답변이나 회의 질문으로 바로 꺼내 쓸 판단 기준이 쌓여요." }),
+      h("p", { class: "qz-hero-lead", text: heroLead }),
       h("div", { class: "qz-hero-stats" },
         h("span", { text: "100문제 · 질문 300개" }),
         h("span", { text: "문제당 30점 · 총 3,000점" }),
