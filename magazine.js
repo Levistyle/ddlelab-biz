@@ -304,6 +304,7 @@
     // 주소에 남은 필터(#mentoring)와 해시태그(?tag=역주행)로 시작합니다.
     var initialRaw = (window.location.hash || "").replace("#", "");
     var initialFilter = resolveFilter(initialRaw);
+    var isSectionLink = Boolean(initialRaw && document.getElementById(initialRaw));
     state.filter = initialFilter;
 
     var initialTag = "";
@@ -317,9 +318,11 @@
       var initialKey = normalizeText(initialTag);
       if (tagMap[initialKey]) initialTag = tagMap[initialKey].label;
       state.tag = initialTag;
+      var tagDetails = cloudWrap && cloudWrap.closest("details");
+      if (tagDetails) tagDetails.open = true;
     }
 
-    render(Boolean(initialRaw && initialRaw !== initialFilter) || Boolean(initialTag));
+    render(!isSectionLink && (Boolean(initialRaw && initialRaw !== initialFilter) || Boolean(initialTag)));
   }
 
   /* ---------- 초기화 ---------- */

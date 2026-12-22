@@ -130,7 +130,10 @@
    if(!/^[0-9a-f-]{36}\.(pdf|csv|xlsx|tsv|json)$/.test(item.file_path||""))continue;
    const href=detailHref(item),url=storageUrl(item);
    const card=element("article",null,"da-card mag-card da-report-card"),actions=element("div",null,"da-actions");
-   const title=element("h3",null,"da-report-title"),titleLink=element("a",item.title);
+   const fullTitle=String(item.title||"");
+   const pageCount=fullTitle.match(/\s*\((\d+)쪽\s+PDF\)\s*$/i);
+   const [shortTitle,...subtitle]=fullTitle.replace(/\s*\(\d+쪽\s+PDF\)\s*$/i,"").split(" — ");
+   const title=element("h3",null,"da-report-title"),titleLink=element("a",shortTitle);
    titleLink.href=href;
    title.append(titleLink);
    const view=element("a","내용 보기","btn btn-primary");
@@ -140,10 +143,10 @@
    actions.append(view,pdf);
    adminButtons(actions,item);
    const summary=element("p",null,"mag-card-sum da-report-preview");
-   const summaryLink=element("a",summaryOf(item.body));
+   const summaryLink=element("a",subtitle.join(" — ")||summaryOf(item.body));
    summaryLink.href=href;
    if(summaryLink.textContent)summary.append(summaryLink);
-   card.append(cardTag("PDF 보고서"),title,summary,actions);
+   card.append(cardTag(pageCount?"PDF · "+pageCount[1]+"쪽":"PDF 보고서"),title,summary,actions);
    children.push(card);
   }
   grid.replaceChildren(...children);

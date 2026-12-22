@@ -118,7 +118,9 @@ function loading(message){
  return ()=>{status.removeAttribute("data-loading");if(status.textContent===message)show("");};
 }
 for(const box of document.querySelectorAll(".password-rules[data-check]")){
- const input=box.previousElementSibling.querySelector("input");
+ const entry=(box.closest(".login-password-help")||box).previousElementSibling;
+ const input=entry?.querySelector("input");
+ if(!input)continue;
  const updateRules=()=>{
   const password=input.value;
   const tests=[Array.from(password).length>=8&&new TextEncoder().encode(password).length<=72,/[A-Z]/.test(password),/[a-z]/.test(password),/[0-9]/.test(password),/[^A-Za-z0-9\s]/.test(password)];
@@ -132,7 +134,7 @@ for(const box of document.querySelectorAll(".password-rules[data-check]")){
  input.addEventListener("focus",updateRules);
  window.addEventListener("pageshow",updateRules);
  updateRules();
- const toggle=box.previousElementSibling.querySelector(".password-visibility");
+ const toggle=entry.querySelector(".password-visibility");
  if(toggle){
   toggle.hidden=false;
   toggle.addEventListener("click",()=>{

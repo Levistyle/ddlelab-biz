@@ -156,3 +156,82 @@
 .public-site :is(.brand-sub, .mag-list-head .mag-count, .sol-tool-no, .store-head .section-desc, .dl-request-copy .dl-req-note) {
   color: var(--page-muted);
 }
+
+/* Put primary actions and content within easy reach on desktop and mobile. */
+.public-site .home-intro,
+.public-site .compact-intro,
+.public-site .mag-hero.section-intro {
+  padding-block: clamp(32px, 4.5vw, 54px);
+}
+.public-site .home-intro .sol-hero-lead {
+  max-width: 34em;
+}
+.public-site .home-intro-actions .btn,
+.public-site .section-quick-actions .btn { white-space: normal; text-align: center; }
+.public-site .section-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.public-site .section-quick-actions .btn-outline {
+  color: #f7f5ef;
+  border-color: #a9c3b3;
+}
+.public-site .section-quick-actions .btn-outline:hover {
+  background: rgba(255, 255, 255, .12);
+}
+.public-site .compact-intro .sol-hero-jump { margin-top: 22px; }
+.public-site .compact-intro .sol-jump { padding-block: 12px; }
+.public-site .mag-hero .mag-stats b { color: #d3ebbb; }
+.public-site .mag-hero .mag-stats { margin-top: 14px; }
+.public-site .mag-hero .mag-controls { padding-top: 18px; }
+.public-site .mag-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+}
+.public-site .mag-intro-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #d3ebbb;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.public-site .mag-tagcloud-section { padding-block: 8px; }
+.public-site .mag-tagcloud-details > summary,
+.login-password-help > summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.public-site .mag-tagcloud-details[open] { padding-bottom: 14px; }
+.public-site .mag-tagcloud-details[open] .mag-tagcloud-head { margin-top: 8px; }
+.public-site .mag-filter .chip { min-height: 44px; }
+.public-site .mag-card[data-tags] h3 { line-height: 1.4; }
+.public-site .mag-card[data-tags] .mag-series-inline { display: none; }
+.public-site .catalog-section .da-report-title {
+  font-size: clamp(17px, 2.2vw, 21px);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.login-password-help > summary {
+  font-size: .9rem;
+  color: #14684a;
+}
+.login-password-help > summary:focus-visible { outline: 3px solid #14684a; outline-offset: 2px; }
+@media (max-width: 680px) {
+  .public-site .site-header .nav-toggle { min-width: 44px; min-height: 44px; }
+  .public-site .home-intro .dl-chart { display: none; }
+  .public-site .home-intro .dl-split { gap: 0; }
+  .public-site .home-intro .sol-hero-lead { font-size: 16px; }
+  .public-site .mag-hero .mag-hero-top { padding-bottom: 10px; }
+  .public-site .mag-hero .mag-title { margin-block: 14px 10px; }
+  .public-site .mag-hero .mag-lead { font-size: 16px; }
+}
+@media (max-width: 360px) {
+  .public-site .home-intro-actions .btn { width: 100%; }
+}

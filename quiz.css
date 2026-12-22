@@ -2198,3 +2198,28 @@ noscript .qz-noscript {
   .qz-more-body { padding: 12px 15px 14px; }
   .qz-preview-prompt { font-size: 14.5px; }
 }
+
+.qz-intro-meta { margin: 0 0 18px; color: #d3ebbb; font-size: .9rem; }
+.qz-hero-actions .btn-outline { border-color: #a9c3b3; color: #fff; }
+.qz-hero-actions .btn-outline:hover { background: rgba(255, 255, 255, .12); }
+.qz-hero-login { flex-basis: 100%; }
+.qz-industry-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 12px; }
+.qz-industry-filter label { font-weight: 700; }
+.qz-industry-filter select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 32px 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.qz-industry-filter select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 680px) {
+  .nav-mobile .nav-toggle { min-width: 44px; min-height: 44px; }
+  .qz-intro-meta { margin-bottom: 12px; }
+}
+@media (max-width: 360px) {
+  .qz-hero-actions .btn { width: 100%; justify-content: center; }
+}

@@ -351,22 +351,19 @@
   function renderIntro() {
     introEl.textContent = "";
     var count = completedCount();
-    var heroLeadBase = "실제 기업과 기관이 데이터를 바탕으로 판단한 100가지 사례를 놓고, 어떤 데이터를 보고 어떻게 쪼개 비교해 어떤 결정을 내릴지 골라 보는 퀴즈예요. 통계 공식 없이도 데이터 분석을 처음 접하는 분이 실무 감각을 익힐 수 있게 배경과 심화 해설을 함께 담았어요. 하나씩 풀다 보면 면접 답변이나 회의 질문으로 바로 꺼내 쓸 판단 기준이 쌓여요.";
-    var heroLead = state.mode === "member"
-      ? heroLeadBase + " 회원으로 로그인돼 있어 100가지 사례를 모두 산업별로 골라 보고, 진행 기록도 계정에 이어서 쌓을 수 있어요."
-      : heroLeadBase + " 비회원은 2문제까지 먼저 풀어 보실 수 있고, 무료로 회원가입하면 100가지 사례를 모두 산업별로 골라 보고 진행 기록도 이어서 쌓을 수 있어요.";
+    var heroLead = "실제 기업·기관 사례를 보고, 어떤 데이터를 골라 어떻게 판단할지 연습해 보세요.";
     introEl.appendChild(h("section", { class: "qz-hero" },
       h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ · 실무 사례" }),
       h("h1", { text: "실무 사례 100 Quiz" }),
       h("p", { class: "qz-hero-lead", text: heroLead }),
-      h("div", { class: "qz-hero-stats" },
-        h("span", { text: "100문제 · 질문 300개" }),
-        h("span", { text: "문제당 30점 · 총 3,000점" }),
-        h("span", { text: "선택지 6점 + 한 줄 이유 4점" }),
-        h("span", { text: state.mode === "member" ? "회원 · 자유 풀이" : "비회원 · 2문제까지" })
-      ),
+      h("p", { class: "qz-intro-meta", text: TOTAL + "개 사례 · 사례당 질문 3개" + (state.mode === "guest" ? " · 비회원 " + GUEST_LIMIT + "개 체험" : "") }),
       h("div", { class: "qz-hero-actions" },
-        h("button", { type: "button", class: "btn btn-primary qz-btn-lg", text: "시작하기 · 문제 목록 보기", onclick: function () { showScreen("board"); renderBoard(); } }),
+        count < TOTAL ? h("button", { type: "button", class: "btn btn-primary qz-btn-lg", text: count === 0 ? "첫 문제 바로 풀기" : "이어서 풀기", onclick: openNext }) : null,
+        h("button", { type: "button", class: "btn btn-outline qz-btn-lg", text: "문제 목록 보기", onclick: function () {
+          showScreen("board");
+          renderBoard();
+          boardEl.querySelector("h2").focus();
+        } }),
         state.mode === "member"
           ? h("span", { class: "qz-hero-login", text: "회원으로 로그인돼 있어요. 100문제를 하루 제한 없이 골라 풀 수 있어요." })
           : h("span", { class: "qz-hero-login" }, "이미 회원이신가요? ", h("a", { href: "/login.html?next=" + NEXT_PATH, text: "로그인" }), " · ", h("a", { href: "/register.html?next=" + NEXT_PATH, text: "회원가입" }))
@@ -451,27 +448,29 @@
 
     boardEl.appendChild(h("section", { class: "qz-board-head" },
       h("p", { class: "qz-eyebrow", text: "DDLELAB · 100 QUIZ" }),
-      h("h2", { text: "실무 사례 100 Quiz 문제 목록" }),
-      h("p", { class: "qz-muted", text: "산업 카테고리를 눌러 원하는 사례를 골라 풀어 보세요. 목록에는 산업·완료 여부·점수만 표시해요." }),
+      h("h2", { tabindex: "-1", text: "실무 사례 100 Quiz 문제 목록" }),
+      h("p", { class: "qz-muted", text: "관심 있는 산업을 선택하거나 목록에서 바로 문제를 열어 보세요." }),
       state.mode === "member"
         ? h("p", { class: "qz-mode-note", text: "회원으로 로그인돼 있어요. 하루 제한 없이 모든 문제를 골라 풀 수 있고, 진행은 계정에 저장돼요." })
         : h("p", { class: "qz-mode-note" }, "비회원은 " + GUEST_LIMIT + "문제까지 풀 수 있어요. ", h("a", { href: "/login.html?next=" + NEXT_PATH, text: "로그인" }), " · ", h("a", { href: "/register.html?next=" + NEXT_PATH, text: "회원가입" }), "하면 100문제를 모두 풀 수 있어요.")
     ));
 
-    var chips = h("div", { class: "qz-filter-chips", role: "group", "aria-label": "산업 카테고리" });
-    var allBtn = h("button", { type: "button", class: "qz-chip" + (state.filter === "전체" ? " is-active" : ""), "aria-pressed": state.filter === "전체" ? "true" : "false", text: "전체 " + PROBLEMS.length, onclick: function () { state.filter = "전체"; renderBoard(); } });
-    chips.appendChild(allBtn);
-    INDUSTRIES.forEach(function (ind) {
-      var n = PROBLEMS.filter(function (p) { return p.industry === ind; }).length;
-      chips.appendChild(h("button", {
-        type: "button",
-        class: "qz-chip" + (state.filter === ind ? " is-active" : ""),
-        "aria-pressed": state.filter === ind ? "true" : "false",
-        text: ind + " " + n,
-        onclick: function () { state.filter = ind; renderBoard(); }
-      }));
+    var filter = h("select", { id: "qz-industry", onchange: function () {
+      state.filter = filter.value;
+      renderBoard();
+      document.getElementById("qz-industry").focus();
+    } });
+    ["전체"].concat(INDUSTRIES).forEach(function (industry) {
+      var total = industry === "전체" ? PROBLEMS.length : PROBLEMS.filter(function (problem) {
+        return problem.industry === industry;
+      }).length;
+      filter.appendChild(h("option", { value: industry, text: industry + " (" + total + ")" }));
     });
-    boardEl.appendChild(chips);
+    filter.value = state.filter;
+    boardEl.appendChild(h("div", { class: "qz-industry-filter" },
+      h("label", { for: "qz-industry", text: "산업별로 보기" }),
+      filter
+    ));
 
     boardEl.appendChild(h("p", { class: "qz-board-summary", text: "완료 " + count + "/" + TOTAL + " · 지금 보여 주는 문제 " + shown.length + "개" + (state.filter !== "전체" ? " (" + state.filter + ")" : "") }));
 
@@ -552,6 +551,7 @@
       state.draft = { sel: {}, reason: {} };
       state.lastResult = null;
       renderQuiz();
+      quizEl.querySelector(".qz-problem-head h2")?.focus({ preventScroll: true });
     }).catch(function () {
       state.loadError = "문제를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.";
       renderQuiz();
@@ -581,7 +581,7 @@
         h("span", { class: "qz-ind-chip", text: p.industry }),
         h("span", { class: "qz-country-chip", text: p.country })
       ),
-      h("h2", { text: p.title }),
+      h("h2", { tabindex: "-1", text: p.title }),
       h("div", { class: "qz-background" }, (p.background || []).map(function (para) { return h("p", { text: para }); }))
     ));
 
