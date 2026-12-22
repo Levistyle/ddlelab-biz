@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 분석 공부, AI 활용법 6가지 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="데이터 분석을 공부할 때 AI를 커닝페이퍼처럼 쓰면 독이 되는 이유와 제대로 활용하는 6가지 방법을 정리했습니다. 도메인 지식 넓히기, 데이터 종류별 기술 Map, 분석 주제 세트, AI & Data 트렌드 모니터링, 나만의 프롬프트, 챗GPT·제미나이·클로드 비교와 복붙 프롬프트 4종, 10항목 체크리스트, FAQ 8문항을 담았습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/study-data-analysis-with-ai.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261219a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트">
+  <meta property="og:description" content="데이터 분석 공부에 AI를 어떻게 써야 할까요? 커닝페이퍼처럼 쓰면 독이 되는 이유와 도메인 지식·기술 Map·분석 주제·트렌드·프롬프트·AI 비교 6가지 방법, 복붙 프롬프트 4종.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/study-data-analysis-with-ai.html">
+  <meta property="og:image" content="https://ddlelab.com/images/study-data-analysis-with-ai-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-22T17:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-22T17:00:00+09:00">
+  <meta property="article:section" content="실무 · AI 학습">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트">
+  <meta name="twitter:description" content="데이터 분석 공부에 AI를 어떻게 써야 할까요? 커닝페이퍼처럼 쓰면 독이 되는 이유와 도메인 지식·기술 Map·분석 주제·트렌드·프롬프트·AI 비교 6가지 방법, 복붙 프롬프트 4종.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/study-data-analysis-with-ai-og.png">
+  <meta name="twitter:image:alt" content="[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트 | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/study-data-analysis-with-ai.html#article",
+      "headline": "[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트",
+      "description": "데이터 분석을 공부할 때 AI를 커닝페이퍼처럼 쓰면 독이 되는 이유와 제대로 활용하는 6가지 방법을 정리했습니다. 도메인 지식 넓히기, 데이터 종류별 기술 Map, 분석 주제 세트, AI & Data 트렌드 모니터링, 나만의 프롬프트, 챗GPT·제미나이·클로드 비교와 복붙 프롬프트 4종, 10항목 체크리스트, FAQ 8문항을 담았습니다.",
+      "datePublished": "2026-12-22T17:00:00+09:00",
+      "dateModified": "2026-12-22T17:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "실무 · AI 학습",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/study-data-analysis-with-ai.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 공부",
+        "AI 활용법",
+        "데이터 분석 프롬프트",
+        "챗GPT",
+        "제미나이",
+        "클로드",
+        "분석 주제",
+        "트렌드 모니터링"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/study-data-analysis-with-ai-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "데이터 분석 공부, 데이터 분석 공부법, AI 활용법, 챗GPT, 제미나이, 클로드, 데이터 분석 프롬프트, 도메인 지식, 기술 Map, 분석 주제, AI 트렌드, 데이터 분석 멘토링"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트",
+          "item": "https://ddlelab.com/magazine/study-data-analysis-with-ai.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "데이터 분석 공부에서 AI를 커닝페이퍼처럼 쓰면 왜 독이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI에게 정답이나 결과만 받아 적으면 그럴듯한 출력은 남지만 스스로 문제를 세우고 데이터를 읽는 힘은 자라지 않습니다. 원문은 “AI를 커닝페이퍼처럼 쓰면 독이 됨.”이라고 짚으며, 도메인 지식·데이터 종류별 기술 Map·분석 주제·트렌드 모니터링·나만의 프롬프트·생성형 AI 비교로 AI를 공부의 지도를 넓히는 데 쓰라고 제안합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도메인 지식은 AI로 어떻게 넓히나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI에게 우리나라 산업분류 기준으로 몇가지 산업이 있는지 알려달라고 하고, 산업별로 최근 10년 간의 자료를 바탕으로 트렌드 분석을 요청합니다. 시장 특성과 최근 동향, 어떤 데이터를 주로 다루고, 데이터 분석 관점에서 중요하게 봐야 할 가치, 그 산업에서 데이터 분석가로 취업할 때 필요한 역량을 묻습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "데이터 종류별 기술 Map은 어떻게 만드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "데이터 종류가 무엇이고 데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리해 달라고 요청합니다. 모르는 용어는 나올때마다 이해될때까지 설명해 달라고 하면 됩니다. 그렇게 완성이 되면 전체 판이 보일겁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 주제는 어떻게 만들어 공부하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들고, 각 산업별 X 분석 주제별로 분석 배경·목적·목표·가설, 분석 데이터 종류와 접근 방식·데이터 분석 설계, 실제 분석 과정, 데이터를 읽는 내용과 해석의 내용 구분, 가상으로 얻은 결과, 요약 및 결론 정리·실행 제안을 세트로 만들어 달라고 요청합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인사이트와 실행 제안이 잘 써지지 않는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "데이터 분석을 공부하면서 제일 어려운 것이 인사이트와 실행 제안이고, 모두 결론에 해당합니다. 결론이 써지지 않는 이유는 앞 단의 문제제기, 가설, 배경, 목적, 목표 같은 것들을 써 본 적이 없거나 쓸 줄 모르기 때문입니다. 앞 단의 설계와 뒷 단의 결론이 어떻게 하나의 흐름으로 연결되는지 익혀야 앞 뒤 내용을 모두 쓸 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI & Data 트렌드는 어떻게 모니터링하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI에게 웹검색을 통해서 최근 AI & Data trend를 각각 3가지씩 뽑아 달라고 하고, 요청할 때마다 이전에 뽑은 정보를 제외하고 새로운 정보를 알려달라고 합니다. 적어도 2~3일에 한 번씩 요청하면서 모니터링하면 조금씩 시장의 움직임이 보입니다. 취업 시장이 얼어붙은 건 AI 때문이므로 AI가 어떻게 흘러가는지를 알아야 대응 방향이 보입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "나만의 프롬프트는 어떻게 만드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "위에 1~4까지 얘기한 내용들을 기반으로 AI와 엎치락 뒤치락 대화해 보면서 자신만의 프롬프트를 만들어 보세요. 프롬프트라고 대단한 게 아닙니다. 어떤 내용을 더 물어봐야 하는지, 어떤 내용을 더 체크해야 하고 또 고민해야 하는지 가이드를 확보하는 일이고, 이 과정에서 AI 특성을 배우게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생성형 AI는 종류별로 어떻게 이용하면 좋을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "챗GPT, 제미나이, 클로드 모두 무료 계정을 만들고 동일한 주제를 3개 AI에 던져 답변을 받아 보세요. 매번 3개를 쓰다보면 차이가 보입니다. 그 중에 유료를 써 보는 것도 좋은 방법이고, 유료와 무료의 차이는 큽니다. 한 달에 하나의 AI를 번갈아 써보면 비용에 대한 부담을 줄일 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .mag-flow--plain li{font-size:15px}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  .mag-letter{margin:28px 0 6px;letter-spacing:-.01em}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>실무 · AI 학습</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 데이터 분석 공부와 AI 활용</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 데이터 분석 공부,<br>
+AI를 어떻게 활용해야 할까?<br>
+6가지 방법과 복붙 프롬프트</h1>
+            <p class="lead">
+              AI를 커닝페이퍼처럼 쓰면 독이 됩니다.
+              그렇다면 데이터 분석을 공부할 때 AI는 어떻게 이용하면 좋을까요?
+              <strong>도메인 지식 넓히기, 데이터 종류별 기술 Map, 분석 주제 만들기, AI &amp; Data 트렌드 모니터링, 자신만의 프롬프트, 생성형 AI 종류별 비교</strong>까지
+              원문이 제안한 6가지 활용법을 순서대로 정리했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.22</span>
+              <span>읽는 시간 약 9분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#intro">데이터 분석 공부, AI를 커닝페이퍼처럼 쓰면 왜 독이 될까요?</a></li>
+              <li><a href="#domain">도메인 지식은 AI로 어떻게 넓힐까요?</a></li>
+              <li><a href="#map">데이터 종류별 기술 Map은 어떻게 만들까요?</a></li>
+              <li><a href="#topic">분석 주제를 만드는 방법은 어떻게 공부할까요?</a></li>
+              <li><a href="#trend">AI &amp; Data 트렌드는 어떻게 모니터링할까요?</a></li>
+              <li><a href="#prompt">이 모든 걸 나만의 프롬프트로는 어떻게 만드나요?</a></li>
+              <li><a href="#compare">생성형 AI는 종류별로 어떻게 비교해 볼까요?</a></li>
+              <li><a href="#routine">6가지 방법을 공부 루틴으로 묶으면 어떻게 될까요?</a></li>
+              <li><a href="#checklist">오늘 무엇부터 해보면 될까요? 셀프 체크리스트</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</a></li>
+              <li><a href="#sources">원문 안내와 참고 자료</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>핵심 주장:</strong> AI를 커닝페이퍼처럼 쓰면 독이 됩니다. 데이터 분석을 공부할 때 AI는 도메인 지식, 데이터 종류별 기술 Map, 분석 주제, AI &amp; Data 트렌드, 나만의 프롬프트, 생성형 AI 비교라는 6가지 방향으로 씁니다.</li>
+              <li><strong>도메인 지식:</strong> 우리나라 산업분류 기준으로 몇가지 산업이 있는지 묻고, 산업별 최근 10년 간의 자료를 바탕으로 한 트렌드 분석으로 시장 특성과 최근 동향, 주로 다루는 데이터, 데이터 분석 관점에서 중요하게 봐야 할 가치, 취업에 필요한 역량을 물어봅니다.</li>
+              <li><strong>데이터 종류별 기술 Map:</strong> 데이터 종류별 분석 기법과 필요 역량을 한 판에 정리해 달라고 하고, 모르는 용어는 나올때마다 이해될때까지 설명해 달라고 합니다.</li>
+              <li><strong>분석 주제 세트:</strong> 산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들고, 분석 배경·목적·목표·가설부터 데이터 종류·접근 방식·설계·분석 과정·읽기와 해석 구분·가상 결과·요약과 결론·실행 제안까지 한 세트로 받아 봅니다.</li>
+              <li><strong>트렌드 모니터링:</strong> AI에게 웹검색으로 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 달라고 하고, 이전에 뽑은 정보를 제외한 새로운 정보를 적어도 2~3일에 한 번씩 요청합니다.</li>
+              <li><strong>나만의 프롬프트와 AI 비교:</strong> 1~4를 바탕으로 AI와 엎치락 뒤치락 대화하며 자신만의 프롬프트를 만들고, 챗GPT·제미나이·클로드 무료 계정으로 같은 주제를 3개 AI에 던져 차이를 봅니다. 유료는 한 달에 하나씩 번갈아 씁니다.</li>
+              <li><strong>정리 도구:</strong> 비교표 8종, 흐름 카드 6묶음 27단계, 카드 6장, 10항목 셀프 체크리스트, 복붙 프롬프트 4종과 통합본(복사 버튼 5개), FAQ 8문항.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·핵심 의도는 그대로 살렸고, 요약 카드·비교표·단계 카드·체크리스트·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다.</p>
+          </div>
+
+          <h2 id="intro">데이터 분석 공부, AI를 커닝페이퍼처럼 쓰면 왜 독이 될까요?</h2>
+          <p class="answer-lead"><strong>AI에게 정답만 받아 적는 커닝페이퍼로 쓰면 답은 남지만 분석하는 힘은 남지 않습니다. 원문은 AI를 산업과 데이터, 분석 주제의 지도를 넓혀 주는 상대로 씁니다.</strong></p>
+
+          <p>데이터 분석을 공부할 때 AI는 이렇게 이용해보면 좋겠습니다. 원문은 첫 문장부터 <strong>“AI를 커닝페이퍼처럼 쓰면 독이 됨.”</strong>이라고 짚습니다. 코드와 결과를 대신 써 달라고만 하면 그럴듯한 출력은 나오지만, 스스로 문제를 세우고 데이터를 읽는 흐름은 익히지 못합니다.</p>
+
+          <p>그래서 원문이 제안하는 AI 활용법은 분석 결과를 대신 받는 쪽이 아니라 <strong>공부할 범위와 순서를 파악하는 쪽</strong>에 있습니다. 도메인 지식 넓히기(01), 데이터 종류별 기술 Map(02), 분석 주제 만들기(03), AI &amp; Data 트렌드 모니터링(04), 자신만의 프롬프트(05), 생성형 AI 종류별 비교(06)까지 6가지입니다.</p>
+
+          <p class="mag-quote">“AI를 커닝페이퍼처럼 쓰면 독이 됨.”</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>커닝페이퍼로 쓰는 AI vs 공부 지도를 넓히는 AI</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">커닝페이퍼처럼 쓸 때</th>
+                  <th scope="col">원문이 제안하는 활용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">AI에게 맡기는 것</th>
+                  <td>정답·코드·결과를 대신 받음</td>
+                  <td>산업 지식, 데이터 종류별 기술 Map, 분석 주제, 트렌드, 나만의 프롬프트, AI 비교</td>
+                </tr>
+                <tr>
+                  <th scope="row">공부에 남는 것</th>
+                  <td>결과만 남음</td>
+                  <td>데이터 종류와 분석 기법, 필요 역량의 전체 판</td>
+                </tr>
+                <tr>
+                  <th scope="row">질문 방식</th>
+                  <td>“정답 알려줘”</td>
+                  <td>“어떤 내용을 더 물어봐야 하는지, 더 체크하고 고민해야 하는지”의 가이드 확보</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문의 6가지 활용법과 05의 프롬프트 설명을 뜰랩이 정리한 표입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">이 글의 핵심 질문</p>
+            <p>데이터 분석을 공부할 때 AI를 정답만 받는 커닝페이퍼로 쓰면 왜 독이 되고, 어떻게 써야 스스로 분석하는 힘을 넓힐 수 있을까요?</p>
+          </div>
+
+          <h2 id="domain">도메인 지식은 AI로 어떻게 넓힐까요?</h2>
+          <p class="answer-lead"><strong>우리나라 산업분류 기준으로 산업이 몇가지인지 묻고, 산업별로 최근 10년 간의 자료를 바탕으로 한 트렌드 분석을 요청하는 것부터 시작합니다.</strong></p>
+
+          <p><strong>01. 도메인 지식을 넓히는데 이용합니다.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">AI에게 이렇게 물어보세요</p>
+            <p>AI에게 우리나라 산업분류 기준으로 몇가지 산업이 있는지 알려달라고 하고<br>
+            그 산업에 대해 최근 10년 간의 자료를 바탕으로 트렌드 분석을 해서<br>
+            시장 특성과 최근 동향, 그리고 어떤 데이터를 주로 다루고<br>
+            데이터 분석 관점에서 중요하게 봐야 할 가치는 무엇인지,<br>
+            또 그 산업에서 데이터 분석가로 취업할 때 필요한 역량은 무엇인지 물어보세요.</p>
+          </div>
+
+          <p>이 과정에서 데이터 종류가 어떤 게 있는지도 알게 되고 관심있는 분야가 생기기도 합니다. 또 막연하게 데이터 분석 기술을 배우는 걸 막아줄지도 모르죠.</p>
+
+          <p>이거 산업별로 자료 보는데 얼마나 걸릴까요? 하루 이틀이면 차고도 넘칩니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>산업분류 확인</strong><br>우리나라 산업분류 기준으로 몇가지 산업이 있는지 AI에게 물어봅니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>최근 10년 트렌드 분석</strong><br>그 산업에 대해 최근 10년 간의 자료를 바탕으로 트렌드 분석을 요청합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>시장·데이터·가치 질문</strong><br>시장 특성과 최근 동향, 어떤 데이터를 주로 다루고, 데이터 분석 관점에서 중요하게 봐야 할 가치를 묻습니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>취업 역량 확인</strong><br>또 그 산업에서 데이터 분석가로 취업할 때 필요한 역량을 묻습니다.</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>산업별로 AI에게 물어볼 것 5가지</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순서</th>
+                  <th scope="col">물어볼 것</th>
+                  <th scope="col">원문 표현</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>산업 개수</td>
+                  <td>우리나라 산업분류 기준으로 몇가지 산업이 있는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>최근 10년 트렌드</td>
+                  <td>최근 10년 간의 자료를 바탕으로 트렌드 분석</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>시장 특성·최근 동향</td>
+                  <td>시장 특성과 최근 동향</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>주로 다루는 데이터</td>
+                  <td>어떤 데이터를 주로 다루고</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>중요하게 봐야 할 가치·취업 역량</td>
+                  <td>데이터 분석 관점에서 중요하게 봐야 할 가치는 무엇인지, 또 그 산업에서 데이터 분석가로 취업할 때 필요한 역량은 무엇인지</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문 01의 질문을 뜰랩이 순서대로 나눈 표입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">도메인 지식을 넓히면 막연함이 줄어듭니다</p>
+            <p>이 과정에서 데이터 종류가 어떤 게 있는지도 알게 되고 관심있는 분야가 생기기도 합니다. 또 막연하게 데이터 분석 기술을 배우는 걸 막아줄지도 모르죠. 산업별로 자료를 직접 찾으면 하루 이틀이면 차고도 넘치니, AI에게 먼저 지도를 그려 달라고 요청해 보세요.</p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 1 · 도메인 지식 넓히기</h3>
+                <p>원문 01의 질문을 그대로 프롬프트로 정리했습니다. 산업분류 기준 산업 수를 묻고, [산업명]만 바꿔 최근 10년 트렌드와 시장 특성, 주로 다루는 데이터, 중요하게 봐야 할 가치, 취업에 필요한 역량을 물어봅니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-domain-knowledge">너는 데이터 분석 커리어 멘토야. 아래 질문에 답해 줘.
+
+1. 우리나라 산업분류 기준으로 몇가지 산업이 있는지 알려 줘.
+2. 관심 있는 산업 [산업명]에 대해 최근 10년 간의 자료를 바탕으로 트렌드 분석을 해서 아래를 정리해 줘.
+- 시장 특성과 최근 동향
+- 어떤 데이터를 주로 다루고
+- 데이터 분석 관점에서 중요하게 봐야 할 가치는 무엇인지
+- 또 그 산업에서 데이터 분석가로 취업할 때 필요한 역량은 무엇인지
+3. 각 항목에는 기준 연도와 출처를 함께 적고, 확인할 수 없는 수치는 추측하지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 산업분류: 대분류 개수 | 중분류 예시
+- [산업명] 최근 10년 트렌드 요약 5줄:
+- 시장 특성과 최근 동향:
+- 주로 다루는 데이터:
+- 데이터 분석 관점에서 중요하게 봐야 할 가치:
+- 데이터 분석가로 취업할 때 필요한 역량:
+- 데이터 종류가 어떤 게 있는지, 관심 가질 만한 분야 2가지:
+- 더 공부해 볼 키워드 5개:
+- 확인 필요:</pre>
+              <div class="prompt-byline">
+                <span>[산업명]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-domain-knowledge">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="map">데이터 종류별 기술 Map은 어떻게 만들까요?</h2>
+          <p class="answer-lead"><strong>데이터 종류별로 분석 기법과 필요 역량을 한 판에 정리해 달라고 하고, 모르는 용어는 나올때마다 이해될때까지 설명해 달라고 합니다.</strong></p>
+
+          <p><strong>02. 데이터 종류별 기술 Map을 만듭니다.</strong></p>
+
+          <p>앞서와 연장선이기는 하지만 데이터 분석가라고 하더라도 다루는 데이터가 천차만별입니다. 당연히 그에 따른 기술이나 기법도 제각각이겠죠.</p>
+
+          <p>그래서 데이터 종류가 무엇이고 데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리해 보세요. 모르는 용어는 나올때마다 이해될때까지 설명해 달라고 하세요. 그렇게 완성이 되면 전체 판이 보일겁니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>데이터 종류 나누기</strong><br>먼저 데이터 종류가 무엇인지 나눕니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>분석 기법·필요 역량 정리</strong><br>데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>모르는 용어 설명 요청</strong><br>모르는 용어는 나올때마다 이해될때까지 설명해 달라고 합니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>전체 판 확인</strong><br>그렇게 완성이 되면 전체 판이 보일겁니다.</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>데이터 종류별 기술 Map에 담을 열 (뜰랩 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">데이터 종류</th>
+                  <th scope="col">대표 예시</th>
+                  <th scope="col">주로 하는 분석 질문</th>
+                  <th scope="col">분석 기법</th>
+                  <th scope="col">필요 역량</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">거래·매출 데이터</th>
+                  <td>주문, 결제, 매출 내역</td>
+                  <td>무엇이 팔리고 어디서 줄었나</td>
+                  <td>집계·세그먼트 분석, 코호트, 퍼널</td>
+                  <td>지표 정의, SQL, 시각화</td>
+                </tr>
+                <tr>
+                  <th scope="row">로그·행동 데이터</th>
+                  <td>앱·웹 이벤트, 클릭 로그</td>
+                  <td>어디서 이탈하고 무엇을 먼저 보나</td>
+                  <td>퍼널, 리텐션, 경로 분석</td>
+                  <td>이벤트 설계, 퍼널 해석</td>
+                </tr>
+                <tr>
+                  <th scope="row">텍스트·리뷰 데이터</th>
+                  <td>리뷰, 문의, 댓글</td>
+                  <td>고객은 무엇에 불만이고 무엇을 칭찬하나</td>
+                  <td>텍스트 분류, 키워드·감성 분석</td>
+                  <td>도메인 어휘, 표본 편향 점검</td>
+                </tr>
+                <tr>
+                  <th scope="row">시계열 데이터</th>
+                  <td>일별 매출, 센서·트래픽</td>
+                  <td>언제 오르고 내리며 다음은 어떻게 될까</td>
+                  <td>추세·계절성 분해, 예측</td>
+                  <td>기준 시점, 누수 방지</td>
+                </tr>
+                <tr>
+                  <th scope="row">설문·표 형식 데이터</th>
+                  <td>설문 응답, 엑셀 표</td>
+                  <td>집단별 차이가 있는가</td>
+                  <td>교차표, 가설 검정</td>
+                  <td>질문 설계, 표본 대표성</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문 02가 말한 ‘한 판’에 담을 항목을 뜰랩이 예시로 채운 표입니다. 데이터 종류와 기법은 산업에 따라 달라질 수 있습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">모르는 용어는 나올 때마다, 이해될 때까지</p>
+            <p>기술 Map은 한 번에 완성하지 않아도 됩니다. 모르는 용어는 나올때마다 이해될때까지 설명해 달라고 하세요. 그렇게 완성이 되면 전체 판이 보일겁니다.</p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 2 · 데이터 종류별 기술 Map</h3>
+                <p>데이터 종류별 분석 기법과 필요 역량을 한 판으로 정리해 달라고 요청합니다. 모르는 용어는 ‘이해했다’고 할 때까지 하나씩 설명하게 합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-tech-map">너는 데이터 분석 학습 코치야. 데이터 분석가가 다루는 데이터 종류별로 기술 Map을 한 판에 정리해 줘.
+
+[내 상황]
+- 관심 산업: [산업명]
+- 지금까지 배운 것:
+- 모르는 용어:
+
+[해줄 일]
+1. 데이터 종류가 무엇이고, 데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리해 줘.
+2. 한 판은 다음 열로 만들어 줘: 데이터 종류 | 대표 예시 | 주로 하는 분석 질문 | 분석 기법 | 필요 역량
+3. 모르는 용어는 나올때마다 이해될때까지 설명해 줘. 내가 "이해했다" 또는 "다음"이라고 할 때까지 다음 용어로 넘어가지 마.
+4. 표 아래에 내가 지금 1순위로 공부할 영역 2가지와 이유를 적어 줘.
+5. 내가 적지 않은 내용은 지어내지 말고, 일반적으로 쓰이는 기법이라면 "일반 예시"라고 표시해 줘.</pre>
+              <div class="prompt-byline">
+                <span>관심 산업과 모르는 용어를 적고 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-tech-map">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="topic">분석 주제를 만드는 방법은 어떻게 공부할까요?</h2>
+          <p class="answer-lead"><strong>산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들고, 분석 배경·목적·목표·가설부터 요약·결론·실행 제안까지 한 세트로 만들어 달라고 합니다.</strong></p>
+
+          <p><strong>03. 분석 주제를 만드는 방법을 공부하세요.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">분석 주제 세트로 만들어 달라고 요청하세요</p>
+            <p>산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들어서<br>
+            각 산업별 X 분석 주제별로 분석 배경, 목적, 목표, 가설을 작성하고<br>
+            그에 맞는 분석 데이터 종류와 접근 방식, 데이터 분석 설계,<br>
+            그리고 실제 분석 과정, 분석 과정에서 데이터를 읽는 내용과 해석의 내용 구분,<br>
+            가상으로 얻은 결과, 그에 따른 요약 및 결론 정리, 실행 제안을 세트로 만들어 달라고 하세요.</p>
+          </div>
+
+          <p>우리가 데이터 분석을 공부하면서 제일 어려운 게 무엇인가요? 인사이트, 실행 제안 이런 것들입니다. 모두 결론에 해당하는 것들이죠.</p>
+
+          <p>그런데 이 결론에 해당하는 내용이 써지지 않는 이유는 앞 단의 문제제기, 가설, 배경, 목적, 목표 같은 것들을 써 본 적이 없거나 쓸 줄 모르기 때문입니다. 그래서 앞 단의 설계와 뒷 단의 결론이 어떻게 하나의 흐름으로 연결되는지를 익혀야 앞 뒤 내용을 모두 쓸 수 있습니다.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>가장 어려운 것</h3>
+              <p>우리가 데이터 분석을 공부하면서 제일 어려운 게 무엇인가요? 인사이트, 실행 제안 이런 것들입니다. 모두 결론에 해당하는 것들이죠.</p>
+              <span class="mag-task-role">인사이트 · 실행 제안</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>앞 단을 써 본 적이 없어서</h3>
+              <p>그런데 이 결론에 해당하는 내용이 써지지 않는 이유는 앞 단의 문제제기, 가설, 배경, 목적, 목표 같은 것들을 써 본 적이 없거나 쓸 줄 모르기 때문입니다.</p>
+              <span class="mag-task-role">문제제기 · 가설 · 배경 · 목적 · 목표</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>앞뒤를 하나의 흐름으로</h3>
+              <p>그래서 앞 단의 설계와 뒷 단의 결론이 어떻게 하나의 흐름으로 연결되는지를 익혀야 앞 뒤 내용을 모두 쓸 수 있습니다.</p>
+              <span class="mag-task-role">설계 → 분석 → 결론 → 실행 제안</span>
+            </div>
+          </div>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>분석 배경, 목적, 목표, 가설</strong><br>왜 이 주제를 분석하는지, 무엇을 확인할지 앞 단에서 먼저 정합니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>데이터 종류·접근 방식·설계</strong><br>그에 맞는 분석 데이터 종류와 접근 방식, 데이터 분석 설계를 정합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>실제 분석 과정</strong><br>데이터를 다루는 분석 과정을 단계별로 적습니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>읽기와 해석 구분</strong><br>분석 과정에서 데이터를 읽는 내용과 해석의 내용을 구분합니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>가상으로 얻은 결과</strong><br>가상으로 얻은 결과를 예시로 둡니다.</div></li>
+            <li><span class="mag-flow-num">06</span><div><strong>요약·결론·실행 제안</strong><br>그에 따른 요약 및 결론 정리, 실행 제안까지 한 세트로 씁니다.</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>분석 주제 세트의 앞 단 설계와 뒷 단 결론</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">들어가는 내용</th>
+                  <th scope="col">원문이 짚은 포인트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">앞 단 설계</th>
+                  <td>분석 배경, 목적, 목표, 가설</td>
+                  <td>문제제기·가설·배경·목적·목표를 써 본 적이 없거나 쓸 줄 모르면 결론이 써지지 않습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">데이터와 설계</th>
+                  <td>분석 데이터 종류와 접근 방식, 데이터 분석 설계</td>
+                  <td>주제에 맞는 데이터와 접근 방식을 먼저 정합니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">분석 과정</th>
+                  <td>실제 분석 과정, 데이터를 읽는 내용과 해석의 내용 구분</td>
+                  <td>읽은 내용과 해석한 내용을 나눠 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">가상 결과</th>
+                  <td>가상으로 얻은 결과</td>
+                  <td>결과를 예시로 두고 결론으로 이어 갑니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">뒷 단 결론</th>
+                  <td>요약 및 결론 정리, 실행 제안 (인사이트)</td>
+                  <td>앞 단의 설계와 하나의 흐름으로 연결돼야 앞뒤 내용을 모두 쓸 수 있습니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문 03의 항목을 뜰랩이 앞 단·분석·뒷 단으로 나눈 표입니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 3 · 분석 주제 세트 만들기</h3>
+                <p>산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들고, 분석 배경·목적·목표·가설부터 요약·결론·실행 제안까지 한 세트로 받아 봅니다. 가상 결과는 예시라고 표시하게 합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-analysis-topic">너는 데이터 분석 실무 멘토야. [산업명]에서 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들어 줘.
+그리고 각 산업별 X 분석 주제별로 아래 항목을 한 세트로 만들어 줘.
+
+1. 분석 배경, 목적, 목표, 가설
+2. 그에 맞는 분석 데이터 종류와 접근 방식, 데이터 분석 설계
+3. 실제 분석 과정
+4. 분석 과정에서 데이터를 읽는 내용과 해석의 내용 구분
+5. 가상으로 얻은 결과
+6. 그에 따른 요약 및 결론 정리, 실행 제안
+
+[규칙]
+- 가상으로 얻은 결과는 예시라고 분명히 표시하고, 실제 수치처럼 쓰지 마.
+- 각 주제마다 앞 단의 설계(문제제기·가설·배경·목적·목표)와 뒷 단의 결론(요약·결론·실행 제안)이 어떻게 하나의 흐름으로 연결되는지 1문장으로 짚어 줘.
+- 내가 적지 않은 수치는 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 분석 주제 3가지: 주제명 | 핵심 질문
+- 주제별 세트: 위 1~6 항목 순서대로
+- 앞 단의 설계와 뒷 단의 결론 연결 요약:</pre>
+              <div class="prompt-byline">
+                <span>[산업명]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-analysis-topic">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="trend">AI &amp; Data 트렌드는 어떻게 모니터링할까요?</h2>
+          <p class="answer-lead"><strong>AI에게 웹검색으로 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 달라고 하고, 요청할 때마다 이전에 뽑은 정보를 제외한 새로운 정보를 2~3일에 한 번씩 받습니다.</strong></p>
+
+          <p><strong>04. AI &amp; Data 트렌드를 모니터링하세요.</strong></p>
+
+          <p>AI에게 웹검색을 통해서 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 달라고 하세요. 그리고 내가 요청할 때마다 이전에 뽑은 정보를 제외하고 새로운 정보를 알려달라고 하세요.</p>
+
+          <p>적어도 2~3일에 한 번씩 요청하면서 모니터링하면 조금씩 시장의 움직임이 보일 겁니다. 취업 시장이 얼어붙은 건 AI 때문입니다. AI가 어떻게 흘러가는지를 알아야 대응 방향이 보입니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>웹검색으로 최근 3가지씩</strong><br>AI에게 웹검색을 통해서 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 달라고 합니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>이전에 뽑은 정보 제외</strong><br>내가 요청할 때마다 이전에 뽑은 정보를 제외하고 새로운 정보를 알려달라고 합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>2~3일에 한 번씩 반복</strong><br>적어도 2~3일에 한 번씩 요청하면서 모니터링하면 조금씩 시장의 움직임이 보입니다.</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>AI &amp; Data 트렌드 모니터링: 무엇을, 언제, 어떻게</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">원문의 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">무엇을</th>
+                  <td>웹검색을 통해서 최근 AI &amp; Data trend를 각각 3가지씩</td>
+                </tr>
+                <tr>
+                  <th scope="row">다음 요청</th>
+                  <td>요청할 때마다 이전에 뽑은 정보를 제외하고 새로운 정보</td>
+                </tr>
+                <tr>
+                  <th scope="row">주기</th>
+                  <td>적어도 2~3일에 한 번씩 요청</td>
+                </tr>
+                <tr>
+                  <th scope="row">왜</th>
+                  <td>취업 시장이 얼어붙은 건 AI 때문이고, AI가 어떻게 흘러가는지를 알아야 대응 방향이 보입니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문 04의 문장을 뜰랩이 기준별로 정리한 표입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">매번 같은 답이 돌아오지 않게</p>
+            <p>지난번에 뽑은 6개 제목을 적어 두고 다음 요청에 붙여 넣으면, 같은 뉴스가 반복되지 않고 새로운 움직임만 쌓입니다. 적어도 2~3일에 한 번씩 요청하면서 모니터링하면 조금씩 시장의 움직임이 보일 겁니다.</p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 4 · AI &amp; Data 트렌드 모니터링</h3>
+                <p>웹검색으로 최근 AI &amp; Data trend를 각각 3가지씩 뽑고, 다음 요청부터는 지난번에 뽑은 정보를 제외한 새로운 정보만 받습니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-trend-monitoring">너는 AI &amp; Data 트렌드 분석가야. 웹검색을 통해서 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 줘.
+
+[규칙]
+- "AI trend 3가지"와 "Data trend 3가지"를 나눠서 각각 최근 순으로 3가지씩 골라 줘.
+- 각 항목에는 출처 링크와 날짜를 붙여 줘.
+- 아래 [이전에 뽑은 정보]에 있는 내용은 제외하고 새로운 정보만 알려 줘.
+- 검색으로 확인한 사실과 네 해석을 구분해 줘.
+
+[이전에 뽑은 정보]
+(첫 요청이면 비워 두고, 다음 요청부터 지난번에 받은 제목 6개를 붙여 넣으세요.)
+-
+-
+-
+-
+-
+-
+
+[출력 형식]
+- AI trend 3가지: 제목 | 한 줄 요약 | 출처·날짜
+- Data trend 3가지: 제목 | 한 줄 요약 | 출처·날짜
+- 지난번 요청에서 뺀 항목:
+- 취업·공부 대응 방향 1문장:</pre>
+              <div class="prompt-byline">
+                <span>첫 요청은 비워 두고, 다음부터 지난 제목 6개를 붙여 넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-trend-monitoring">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="prompt">이 모든 걸 나만의 프롬프트로는 어떻게 만드나요?</h2>
+          <p class="answer-lead"><strong>위에 1~4까지 얘기한 내용들을 기반으로 AI와 엎치락 뒤치락 대화해 보면서 자신만의 프롬프트를 만들어 보세요. 프롬프트는 어떤 내용을 더 물어보고, 더 체크하고 고민해야 하는지의 가이드를 확보하는 일입니다.</strong></p>
+
+          <p><strong>05. 이 모든 걸 자신만의 프롬프트로 만드세요.</strong></p>
+
+          <p>위에 1~4까지 얘기한 내용들을 기반으로 AI와 엎치락 뒤치락 대화해 보면서 자신만의 프롬프트를 만들어 보세요. 프롬프트라고 대단한 게 아닙니다. 어떤 내용을 더 물어봐야 하는지, 어떤 내용을 더 체크해야 하고 또 고민해야 하는지 가이드를 확보하는 일입니다. 이 과정에서 AI 특성을 배우게 됩니다</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>1~4 정리</strong><br>위에 1~4까지 얘기한 내용들을 기반으로 시작합니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>AI와 엎치락 뒤치락 대화</strong><br>AI와 질문을 주고받으며 답을 다듬어 갑니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>질문·체크·고민 가이드 확보</strong><br>어떤 내용을 더 물어봐야 하는지, 더 체크하고 고민해야 하는지의 가이드를 남깁니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>나만의 프롬프트 완성</strong><br>이 과정에서 AI 특성을 배우게 됩니다</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>프롬프트를 ‘가이드’로 본다는 것</caption>
+              <thead>
+                <tr>
+                  <th scope="col">흔히 오해하는 것</th>
+                  <th scope="col">원문의 관점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">프롬프트는 대단한 정답 문장이다</th>
+                  <td>프롬프트라고 대단한 게 아닙니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">한 번에 완성해야 한다</th>
+                  <td>1~4까지 얘기한 내용들을 기반으로 AI와 엎치락 뒤치락 대화해 보면서 자신만의 프롬프트를 만들어 보세요</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI에게만 필요한 기술이다</th>
+                  <td>어떤 내용을 더 물어봐야 하는지, 어떤 내용을 더 체크해야 하고 또 고민해야 하는지 가이드를 확보하는 일이고, 이 과정에서 AI 특성을 배우게 됩니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문 05의 문장을 뜰랩이 오해와 관점으로 나눈 표입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">프롬프트는 가이드를 확보하는 일입니다</p>
+            <p>프롬프트라고 대단한 게 아닙니다. 어떤 내용을 더 물어봐야 하는지, 어떤 내용을 더 체크해야 하고 또 고민해야 하는지 가이드를 확보하는 일입니다. 위의 프롬프트 4종을 출발점으로 삼아, 내 상황에 맞게 고쳐 쓰면서 자신만의 프롬프트로 만들어 보세요.</p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>프롬프트 4종 한 번에 복사</h3>
+                <p>위의 원문 기반 프롬프트 4종을 한 번에 복사해 두고, 도메인 지식 → 데이터 종류별 기술 Map → 분석 주제 세트 → AI &amp; Data 트렌드 모니터링 순서로 하나씩 붙여넣으세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-all-ai-study">[1. 도메인 지식 넓히기]
+너는 데이터 분석 커리어 멘토야. 아래 질문에 답해 줘.
+
+1. 우리나라 산업분류 기준으로 몇가지 산업이 있는지 알려 줘.
+2. 관심 있는 산업 [산업명]에 대해 최근 10년 간의 자료를 바탕으로 트렌드 분석을 해서 아래를 정리해 줘.
+- 시장 특성과 최근 동향
+- 어떤 데이터를 주로 다루고
+- 데이터 분석 관점에서 중요하게 봐야 할 가치는 무엇인지
+- 또 그 산업에서 데이터 분석가로 취업할 때 필요한 역량은 무엇인지
+3. 각 항목에는 기준 연도와 출처를 함께 적고, 확인할 수 없는 수치는 추측하지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 산업분류: 대분류 개수 | 중분류 예시
+- [산업명] 최근 10년 트렌드 요약 5줄:
+- 시장 특성과 최근 동향:
+- 주로 다루는 데이터:
+- 데이터 분석 관점에서 중요하게 봐야 할 가치:
+- 데이터 분석가로 취업할 때 필요한 역량:
+- 데이터 종류가 어떤 게 있는지, 관심 가질 만한 분야 2가지:
+- 더 공부해 볼 키워드 5개:
+- 확인 필요:
+
+[2. 데이터 종류별 기술 Map]
+너는 데이터 분석 학습 코치야. 데이터 분석가가 다루는 데이터 종류별로 기술 Map을 한 판에 정리해 줘.
+
+[내 상황]
+- 관심 산업: [산업명]
+- 지금까지 배운 것:
+- 모르는 용어:
+
+[해줄 일]
+1. 데이터 종류가 무엇이고, 데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리해 줘.
+2. 한 판은 다음 열로 만들어 줘: 데이터 종류 | 대표 예시 | 주로 하는 분석 질문 | 분석 기법 | 필요 역량
+3. 모르는 용어는 나올때마다 이해될때까지 설명해 줘. 내가 "이해했다" 또는 "다음"이라고 할 때까지 다음 용어로 넘어가지 마.
+4. 표 아래에 내가 지금 1순위로 공부할 영역 2가지와 이유를 적어 줘.
+5. 내가 적지 않은 내용은 지어내지 말고, 일반적으로 쓰이는 기법이라면 "일반 예시"라고 표시해 줘.
+
+[3. 분석 주제 세트 만들기]
+너는 데이터 분석 실무 멘토야. [산업명]에서 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들어 줘.
+그리고 각 산업별 X 분석 주제별로 아래 항목을 한 세트로 만들어 줘.
+
+1. 분석 배경, 목적, 목표, 가설
+2. 그에 맞는 분석 데이터 종류와 접근 방식, 데이터 분석 설계
+3. 실제 분석 과정
+4. 분석 과정에서 데이터를 읽는 내용과 해석의 내용 구분
+5. 가상으로 얻은 결과
+6. 그에 따른 요약 및 결론 정리, 실행 제안
+
+[규칙]
+- 가상으로 얻은 결과는 예시라고 분명히 표시하고, 실제 수치처럼 쓰지 마.
+- 각 주제마다 앞 단의 설계(문제제기·가설·배경·목적·목표)와 뒷 단의 결론(요약·결론·실행 제안)이 어떻게 하나의 흐름으로 연결되는지 1문장으로 짚어 줘.
+- 내가 적지 않은 수치는 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 분석 주제 3가지: 주제명 | 핵심 질문
+- 주제별 세트: 위 1~6 항목 순서대로
+- 앞 단의 설계와 뒷 단의 결론 연결 요약:
+
+[4. AI &amp; Data 트렌드 모니터링]
+너는 AI &amp; Data 트렌드 분석가야. 웹검색을 통해서 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 줘.
+
+[규칙]
+- "AI trend 3가지"와 "Data trend 3가지"를 나눠서 각각 최근 순으로 3가지씩 골라 줘.
+- 각 항목에는 출처 링크와 날짜를 붙여 줘.
+- 아래 [이전에 뽑은 정보]에 있는 내용은 제외하고 새로운 정보만 알려 줘.
+- 검색으로 확인한 사실과 네 해석을 구분해 줘.
+
+[이전에 뽑은 정보]
+(첫 요청이면 비워 두고, 다음 요청부터 지난번에 받은 제목 6개를 붙여 넣으세요.)
+-
+-
+-
+-
+-
+-
+
+[출력 형식]
+- AI trend 3가지: 제목 | 한 줄 요약 | 출처·날짜
+- Data trend 3가지: 제목 | 한 줄 요약 | 출처·날짜
+- 지난번 요청에서 뺀 항목:
+- 취업·공부 대응 방향 1문장:</pre>
+              <div class="prompt-byline">
+                <span>프롬프트 4종을 순서대로 붙여넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-all-ai-study">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 정리한 산업 정보와 분석 주제는 초안입니다. 출처와 기준 연도를 확인하고, 가상 결과가 실제 수치처럼 쓰이지 않았는지, 내가 적지 않은 수치가 지어내지 않았는지 한 번 더 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="compare">생성형 AI는 종류별로 어떻게 비교해 볼까요?</h2>
+          <p class="answer-lead"><strong>챗GPT, 제미나이, 클로드 무료 계정을 만들고 같은 주제를 3개 AI에 던져 답변을 비교해 보세요. 유료는 한 달에 하나씩 번갈아 쓰면 비용 부담을 줄일 수 있습니다.</strong></p>
+
+          <p><strong>06. 생성형 AI 종류별로 이용해 보세요.</strong></p>
+
+          <p>챗GPT, 제미나이, 클로드 다 무료 계정 만들고 동일한 주제를 3개 AI에 던져서 답변을 받아 보세요. 매번 3개를 쓰다보면 차이가 보일 겁니다.</p>
+
+          <p>그 중에 유료를 써 보는 것도 좋은 방법입니다. 유료와 무료의 차이는 크니까요. 한 달에 하나의 AI를 번갈아 써보면 비용에 대한 부담을 줄일 수 있습니다.</p>
+
+          <p>이 외에도 더 많은데 그건 차차 설명할게요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>무료 계정 3개</h3>
+              <p>챗GPT, 제미나이, 클로드 다 무료 계정 만들고</p>
+              <span class="mag-task-role">챗GPT · 제미나이 · 클로드</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>같은 주제를 3개 AI에</h3>
+              <p>동일한 주제를 3개 AI에 던져서 답변을 받아 보세요. 매번 3개를 쓰다보면 차이가 보일 겁니다.</p>
+              <span class="mag-task-role">같은 질문 · 다른 답변 비교</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>유료는 한 달에 하나씩</h3>
+              <p>그 중에 유료를 써 보는 것도 좋은 방법입니다. 유료와 무료의 차이는 크니까요. 한 달에 하나의 AI를 번갈아 써보면 비용에 대한 부담을 줄일 수 있습니다.</p>
+              <span class="mag-task-role">비용 부담 줄이기</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>생성형 AI 종류별 비교와 비용 관리</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">방법</th>
+                  <th scope="col">원문 이유</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">무료 비교</th>
+                  <td>챗GPT, 제미나이, 클로드 다 무료 계정을 만들고 같은 주제를 3개 AI에 던지기</td>
+                  <td>매번 3개를 쓰다보면 차이가 보입니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">유료 체험</th>
+                  <td>그 중에 유료를 써 보기</td>
+                  <td>유료와 무료의 차이는 큽니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">비용 관리</th>
+                  <td>한 달에 하나의 AI를 번갈아 써보기</td>
+                  <td>비용에 대한 부담을 줄일 수 있습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">다음 예고</th>
+                  <td>이 외에도 더 많은 내용</td>
+                  <td>차차 설명할 예정입니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문 06의 문장을 뜰랩이 구분별로 정리한 표입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">3개 AI에 같은 질문을 던져 보세요</p>
+            <p>동일한 주제를 3개 AI에 던져서 답변을 받아 보세요. 매번 3개를 쓰다보면 차이가 보일 겁니다. 그 중에 유료를 써 보는 것도 좋은 방법이고, 한 달에 하나의 AI를 번갈아 써보면 비용에 대한 부담을 줄일 수 있습니다.</p>
+          </div>
+
+          <h2 id="routine">6가지 방법을 공부 루틴으로 묶으면 어떻게 될까요?</h2>
+          <p class="answer-lead"><strong>도메인 지식으로 관심 산업을 정하고, 데이터 종류별 기술 Map으로 범위를 좁힌 뒤, 분석 주제 세트로 앞 단 설계와 뒷 단 결론을 연결해 보고, 트렌드 모니터링·나만의 프롬프트·3개 AI 비교로 이어가면 됩니다.</strong></p>
+
+          <p>원문의 6가지 방법은 따로 떨어진 팁이 아니라, 앞의 결과가 뒤의 질문으로 이어지는 순서입니다. 01에서 관심 있는 분야와 데이터 종류를 알게 되고, 02에서 그 데이터의 분석 기법과 필요 역량을 한 판에 정리하고, 03에서 실전 분석 주제로 앞뒤 흐름을 연습합니다. 04의 트렌드 모니터링과 05의 나만의 프롬프트, 06의 생성형 AI 비교는 이 지도를 계속 고쳐 나가는 과정입니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>도메인 지식으로 관심 산업 정하기</strong><br>산업분류와 최근 10년 트렌드, 주로 다루는 데이터와 취업 역량을 확인합니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>데이터 종류별 기술 Map으로 범위 좁히기</strong><br>데이터 종류별 분석 기법과 필요 역량을 한 판에 정리합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>분석 주제 세트로 연결 연습</strong><br>앞 단의 설계와 뒷 단의 결론이 어떻게 하나의 흐름으로 연결되는지 익힙니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>AI &amp; Data 트렌드 모니터링</strong><br>적어도 2~3일에 한 번씩 이전에 뽑은 정보를 제외한 새로운 정보를 요청합니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>나만의 프롬프트 만들기</strong><br>1~4를 바탕으로 AI와 대화하며 질문·체크·고민 가이드를 확보합니다.</div></li>
+            <li><span class="mag-flow-num">06</span><div><strong>3개 AI에 같은 주제 던져 비교하기</strong><br>챗GPT, 제미나이, 클로드에 동일한 주제를 던져 차이를 보고, 유료는 한 달에 하나씩 씁니다.</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>원문의 AI 활용법 6가지 한눈에 보기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">활용법</th>
+                  <th scope="col">AI에게 요청하는 것</th>
+                  <th scope="col">남는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">01</th>
+                  <td>도메인 지식 넓히기</td>
+                  <td>산업분류, 최근 10년 트렌드, 시장 특성과 최근 동향, 주로 다루는 데이터, 중요하게 봐야 할 가치, 취업 역량</td>
+                  <td>관심 분야와 데이터 종류</td>
+                </tr>
+                <tr>
+                  <th scope="row">02</th>
+                  <td>데이터 종류별 기술 Map</td>
+                  <td>데이터 종류별 분석 기법과 필요 역량, 모르는 용어 설명</td>
+                  <td>전체 판이 보이는 기술 지도</td>
+                </tr>
+                <tr>
+                  <th scope="row">03</th>
+                  <td>분석 주제 만들기</td>
+                  <td>산업별 분석 주제 3가지와 배경·목적·목표·가설부터 요약·결론·실행 제안까지 세트</td>
+                  <td>앞 단 설계와 뒷 단 결론의 연결</td>
+                </tr>
+                <tr>
+                  <th scope="row">04</th>
+                  <td>AI &amp; Data 트렌드 모니터링</td>
+                  <td>웹검색으로 최근 AI &amp; Data trend 각각 3가지, 이전에 뽑은 정보 제외</td>
+                  <td>시장 움직임과 대응 방향</td>
+                </tr>
+                <tr>
+                  <th scope="row">05</th>
+                  <td>나만의 프롬프트</td>
+                  <td>1~4를 바탕으로 대화하며 질문·체크·고민 가이드 만들기</td>
+                  <td>나만의 프롬프트와 AI 특성 이해</td>
+                </tr>
+                <tr>
+                  <th scope="row">06</th>
+                  <td>생성형 AI 종류별 비교</td>
+                  <td>챗GPT·제미나이·클로드에 같은 주제 던지기, 유료는 한 달에 하나씩</td>
+                  <td>AI별 차이와 비용 부담 관리</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문의 6가지 제목과 각 절의 문장을 뜰랩이 요약한 표입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">6가지 방법을 하나의 루틴으로</p>
+            <p>01에서 고른 관심 산업이 02의 기술 Map과 03의 분석 주제에 계속 쓰입니다. 04의 트렌드 모니터링은 2~3일에 한 번씩, 05의 프롬프트 다듬기는 공부할 때마다, 06의 3개 AI 비교는 하나의 주제로 이어서 해보세요.</p>
+          </div>
+
+          <h2 id="checklist">오늘 무엇부터 해보면 될까요? 셀프 체크리스트</h2>
+          <p class="answer-lead">원문의 6가지 활용법을 <strong>10개 체크 항목</strong>으로 바꿨습니다. 하나라도 ‘아니오’라면 그 항목부터 해보면 됩니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">AI를 커닝페이퍼가 아니라 공부 도구로 쓰는 10가지</p>
+            <ul class="mag-check-list">
+              <li>우리나라 산업분류 기준으로 몇가지 산업이 있는지 AI에게 물어봤다</li>
+              <li>관심 산업의 최근 10년 간의 자료를 바탕으로 트렌드 분석을 요청해 시장 특성과 최근 동향, 주로 다루는 데이터, 중요하게 봐야 할 가치, 취업에 필요한 역량을 확인했다</li>
+              <li>데이터 종류가 무엇이고 데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리한 기술 Map을 만들었다</li>
+              <li>모르는 용어는 나올때마다 이해될때까지 설명해 달라고 했다</li>
+              <li>산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들어 봤다</li>
+              <li>분석 배경·목적·목표·가설부터 데이터 종류·접근 방식·설계·분석 과정·읽기와 해석 구분·가상 결과·요약·결론·실행 제안까지 한 세트로 써 봤다</li>
+              <li>앞 단의 설계와 뒷 단의 결론이 어떻게 하나의 흐름으로 연결되는지 확인했다</li>
+              <li>AI에게 웹검색으로 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 달라고 했고, 이전에 뽑은 정보를 제외한 새로운 정보를 적어도 2~3일에 한 번씩 요청하고 있다</li>
+              <li>1~4까지 얘기한 내용들을 기반으로 AI와 대화하며 어떤 내용을 더 물어보고 체크하고 고민해야 하는지 가이드를 확보했다</li>
+              <li>챗GPT, 제미나이, 클로드 무료 계정으로 동일한 주제를 3개 AI에 던져 차이를 비교해 봤다</li>
+            </ul>
+          </div>
+
+          <p>10개 중 7개 이상에 자신 있게 “예”라고 답할 수 있다면, AI를 커닝페이퍼가 아니라 공부 지도를 넓히는 도구로 쓰고 있는 것입니다. 답하지 못한 항목은 위의 표와 프롬프트로 하나씩 확인해 보세요.</p>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">AI로 그린 지도를 실제 포트폴리오와 분석 습관으로 옮기는 연습이 필요합니다. 배운 내용이 문제 정의·데이터 설계·해석·실행 제안으로 이어졌는지 무료 진단으로 점검해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 짚어 주고, 장표 제목 진단과 면접 질문까지 받아볼 수 있습니다. 로그인 없이 무료로 사용할 수 있습니다.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 질문 서비스 3종</p>
+            <p>공부 방향과 포트폴리오를 두고 1:1로 더 묻고 싶다면, 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오·진단 결과 기반 이메일 피드백, 데이터 분석 실무 질문 심층 대답을 받아볼 수 있습니다.</p>
+            <p><a href="../questions.html">뜰랩 질문 서비스 살펴보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩스토어</p>
+            <p>데이터 분석 공부와 실무에 바로 쓰는 전자책과 부록 자료를 뜰랩스토어에서 확인할 수 있습니다. 《직장인 칼퇴 치트키: 챗GPT 데이터 분석 실무 프롬프트 100》처럼 바로 복붙해 쓰는 프롬프트 모음도 함께 살펴보세요.</p>
+            <p><a href="../store.html">뜰랩스토어 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 회원전용 무료 배포 자료 안내</p>
+            <p>데이터 분석 포트폴리오 강의와 비전공 직장인을 위한 실무 가이드북, 전자책 안내는 네이버 카페 뜰랩에서 무료로 확인하실 수 있습니다.</p>
+            <p><a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">무료 가이드북 다운로드 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="ai-era-data-analysis-3-competencies.html">생성형 AI 시대, 코딩을 안 해도 될까? 데이터 분석 실무 3가지 핵심 역량</a>: AI 시대에 문제 정의·데이터 검증·비즈니스 임팩트를 보는 법</li>
+              <li><a href="data-analysis-learning-steps.html">비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</a>: 데이터 분석 공부를 시작할 때 먼저 할 일</li>
+              <li><a href="chatgpt-data-analysis-prompt-design.html">챗GPT 데이터 분석, 왜 뻔한 요약만 돌아올까? 프롬프트 3원칙</a>: 맥락 사전 주입·프로세스 분할·코드 로직 검증</li>
+              <li><a href="ai-data-analysis-thinking-process.html">AI에게 분석·보고서를 다 맡기면 왜 안 될까? 생각을 남기는 6단계</a>: AI를 쓰되 생각하는 과정까지 맡기지 않는 연습</li>
+            </ul>
+          </div>
+
+          <h2 id="sources">원문 안내와 참고 자료</h2>
+          <p class="answer-lead">이 글은 2026년 8월 17일 브런치에 올린 원문을 뜰랩 매거진 구성으로 다시 정리한 글입니다. 원문의 본문 내용·문장·핵심 의도는 그대로 유지했습니다.</p>
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>원문: <a href="https://brunch.co.kr/@maven/556" target="_blank" rel="noopener">데이터 분석을 공부할 때 AI 활용 방법</a></li>
+              <li>뜰랩 매거진: <a href="ai-era-data-analysis-3-competencies.html">생성형 AI 시대, 코딩을 안 해도 될까? 데이터 분석 실무 3가지 핵심 역량</a></li>
+              <li>뜰랩 매거진: <a href="data-analysis-learning-steps.html">비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</a></li>
+              <li>뜰랩 매거진: <a href="chatgpt-data-analysis-prompt-design.html">챗GPT 데이터 분석, 왜 뻔한 요약만 돌아올까? 프롬프트 3원칙</a></li>
+              <li>뜰랩 매거진: <a href="ai-data-analysis-thinking-process.html">AI에게 분석·보고서를 다 맡기면 왜 안 될까? 생각을 남기는 6단계</a></li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+              <li>뜰랩 질문 서비스: <a href="../questions.html">questions.html</a></li>
+              <li>뜰랩스토어: <a href="../store.html">store.html</a></li>
+              <li>뜰랩 카페 무료 자료: <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">cafe.naver.com/ddlelab</a></li>
+            </ul>
+          </div>
+          <p>원문은 도메인 지식부터 생성형 AI 종류별 비교까지 6가지 활용법을 다룬 뒤, “이 외에도 더 많은데 그건 차차 설명할게요.”라고 예고하며 끝납니다. 이어지는 공부와 포트폴리오 준비에 도움이 필요하면 아래 문의 채널이나 뜰랩 카페를 이용해 주세요.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>데이터 분석 공부에서 AI를 커닝페이퍼처럼 쓰면 왜 독이 되나요?</summary>
+              <p>AI에게 정답이나 결과만 받아 적으면 그럴듯한 출력은 남지만 스스로 문제를 세우고 데이터를 읽는 힘은 자라지 않습니다. 원문은 “AI를 커닝페이퍼처럼 쓰면 독이 됨.”이라고 짚으며, 도메인 지식·데이터 종류별 기술 Map·분석 주제·트렌드 모니터링·나만의 프롬프트·생성형 AI 비교로 AI를 공부의 지도를 넓히는 데 쓰라고 제안합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>도메인 지식은 AI로 어떻게 넓히나요?</summary>
+              <p>AI에게 우리나라 산업분류 기준으로 몇가지 산업이 있는지 알려달라고 하고, 산업별로 최근 10년 간의 자료를 바탕으로 트렌드 분석을 요청합니다. 시장 특성과 최근 동향, 어떤 데이터를 주로 다루고, 데이터 분석 관점에서 중요하게 봐야 할 가치, 그 산업에서 데이터 분석가로 취업할 때 필요한 역량을 묻습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>데이터 종류별 기술 Map은 어떻게 만드나요?</summary>
+              <p>데이터 종류가 무엇이고 데이터 종류별로 분석 기법, 필요 역량 같은 내용을 한 판에 정리해 달라고 요청합니다. 모르는 용어는 나올때마다 이해될때까지 설명해 달라고 하면 됩니다. 그렇게 완성이 되면 전체 판이 보일겁니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 주제는 어떻게 만들어 공부하나요?</summary>
+              <p>산업별로 실전에서 주로 활용되는 분석 주제를 3가지 정도 만들고, 각 산업별 X 분석 주제별로 분석 배경·목적·목표·가설, 분석 데이터 종류와 접근 방식·데이터 분석 설계, 실제 분석 과정, 데이터를 읽는 내용과 해석의 내용 구분, 가상으로 얻은 결과, 요약 및 결론 정리·실행 제안을 세트로 만들어 달라고 요청합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>인사이트와 실행 제안이 잘 써지지 않는 이유는 무엇인가요?</summary>
+              <p>데이터 분석을 공부하면서 제일 어려운 것이 인사이트와 실행 제안이고, 모두 결론에 해당합니다. 결론이 써지지 않는 이유는 앞 단의 문제제기, 가설, 배경, 목적, 목표 같은 것들을 써 본 적이 없거나 쓸 줄 모르기 때문입니다. 앞 단의 설계와 뒷 단의 결론이 어떻게 하나의 흐름으로 연결되는지 익혀야 앞 뒤 내용을 모두 쓸 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI &amp; Data 트렌드는 어떻게 모니터링하나요?</summary>
+              <p>AI에게 웹검색을 통해서 최근 AI &amp; Data trend를 각각 3가지씩 뽑아 달라고 하고, 요청할 때마다 이전에 뽑은 정보를 제외하고 새로운 정보를 알려달라고 합니다. 적어도 2~3일에 한 번씩 요청하면서 모니터링하면 조금씩 시장의 움직임이 보입니다. 취업 시장이 얼어붙은 건 AI 때문이므로 AI가 어떻게 흘러가는지를 알아야 대응 방향이 보입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>나만의 프롬프트는 어떻게 만드나요?</summary>
+              <p>위에 1~4까지 얘기한 내용들을 기반으로 AI와 엎치락 뒤치락 대화해 보면서 자신만의 프롬프트를 만들어 보세요. 프롬프트라고 대단한 게 아닙니다. 어떤 내용을 더 물어봐야 하는지, 어떤 내용을 더 체크해야 하고 또 고민해야 하는지 가이드를 확보하는 일이고, 이 과정에서 AI 특성을 배우게 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>생성형 AI는 종류별로 어떻게 이용하면 좋을까요?</summary>
+              <p>챗GPT, 제미나이, 클로드 모두 무료 계정을 만들고 동일한 주제를 3개 AI에 던져 답변을 받아 보세요. 매번 3개를 쓰다보면 차이가 보입니다. 그 중에 유료를 써 보는 것도 좋은 방법이고, 유료와 무료의 차이는 큽니다. 한 달에 하나의 AI를 번갈아 써보면 비용에 대한 부담을 줄일 수 있습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>AI로 공부 지도를 그렸다면, 내 포트폴리오가 그 지도를 문제 정의로 담았는지 무료로 점검해 보세요</h3>
+              <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 확인하고, 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>AI로 공부 지도를 그렸다면, 포트폴리오 구조부터 점검해 볼까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형과 실행 제안을 무료로 진단하고, 면접 압박 질문까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D">#데이터분석</a>
+            <a class="article-tag" href="/magazine.html?tag=AI%ED%99%9C%EC%9A%A9">#AI활용</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D%EA%B3%B5%EB%B6%80">#데이터분석공부</a>
+            <a class="article-tag" href="/magazine.html?tag=%EA%B3%B5%EB%B6%80%EB%B2%95">#공부법</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8">#프롬프트</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="ai-era-data-analysis-3-competencies.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 생성형 AI 시대, 코딩을 안 해도 될까? 데이터 분석 실무 3가지 핵심 역량</h3>
+                <p>SQL·파이썬 기초 코딩은 AI가 대체할 때 남는 문제 정의·데이터 검증·비즈니스 임팩트를 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="data-analysis-learning-steps.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 비전공자가 데이터 분석을 가장 빨리 배우는 방법, 파이썬보다 먼저 할 5단계</h3>
+                <p>데이터 분석을 어디서부터 어떻게 공부할지, 파이썬보다 먼저 할 5단계를 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 포트폴리오, 문제 정의·분석 기준·실행 제안까지 미리 점검해 보세요</h3>
+                <p>본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 장표 제목·면접 질문까지 무료로 진단합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/study-data-analysis-with-ai">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>내 보고서와 포트폴리오, 어디가 약한지<br>같이 짚어 볼까요?</h2>
+          <p>보고서 해석부터 포트폴리오 프로젝트 주제 잡기까지, 비전공자 취업 준비를 함께 점검합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

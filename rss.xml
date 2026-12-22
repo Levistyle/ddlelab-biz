@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 17:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] 데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트</title>
+      <link>https://ddlelab.com/magazine/study-data-analysis-with-ai.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/study-data-analysis-with-ai.html</guid>
+      <pubDate>Tue, 22 Dec 2026 17:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[데이터 분석을 공부할 때 AI를 커닝페이퍼처럼 쓰면 독이 된다는 원문의 지적과 함께, 도메인 지식 넓히기·데이터 종류별 기술 Map·분석 주제 세트·AI & Data 트렌드 모니터링·나만의 프롬프트·생성형 AI 종류별 비교까지 6가지 AI 활용법을 정리했습니다. 우리나라 산업분류 기준 산업별 최근 10년 트렌드와 시장 특성, 주로 다루는 데이터, 데이터 분석 관점에서 중요하게 봐야 할 가치, 취업에 필요한 역량을 묻는 법, 데이터 종류별 분석 기법과 필요 역량을 한 판에 정리하는 기술 Map, 산업별 분석 주제 3가지와 분석 배경·목적·목표·가설부터 요약·결론·실행 제안까지 세트로 만드는 법, 웹검색으로 AI & Data trend를 각각 3가지씩 뽑고 이전에 뽑은 정보를 제외해 2~3일에 한 번씩 모니터링하는 법, 1~4를 기반으로 나만의 프롬프트를 만드는 법, 챗GPT·제미나이·클로드 무료 계정으로 같은 주제를 3개 AI에 던져 비교하고 유료는 한 달에 하나씩 번갈아 쓰는 법을 다룹니다. 비교표 8종, 흐름 카드 6묶음, 10항목 셀프 체크리스트, 복붙 프롬프트 4종과 통합본, 무료 포트폴리오 진단·질문 서비스·뜰랩스토어 안내, FAQ 8문항을 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] AI가 SQL을 짜주는 시대, 데이터 분석가는 왜 재무제표를 봐야 할까?</title>
