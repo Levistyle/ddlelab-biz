@@ -74,6 +74,12 @@
   var sb = null;
 
   /* ---------- 작은 도우미 ---------- */
+  /* GA4 이벤트 — 개인정보·답안 원문 없이 문제 ID·산업·회원 여부·점수만 보낸다. gtag가 없으면 조용히 넘어간다. */
+  function track(name, params) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", name, params || {});
+  }
+
   function add(node) {
     for (var i = 1; i < arguments.length; i += 1) {
       var child = arguments[i];
@@ -550,6 +556,7 @@
       state.currentProblem = problem;
       state.draft = { sel: {}, reason: {} };
       state.lastResult = null;
+      track("quiz_start", { problem_id: problem.id, industry: problem.industry, is_member: state.mode === "member" });
       renderQuiz();
       quizEl.querySelector(".qz-problem-head h2")?.focus({ preventScroll: true });
     }).catch(function () {
@@ -771,6 +778,7 @@
       });
     });
     var score = answers.reduce(function (s, a) { return s + a.score; }, 0);
+    track("quiz_submit", { problem_id: p.id, industry: p.industry, is_member: state.mode === "member", score: score });
 
     var payload = {
       session_id: state.sessionId,
