@@ -4,12 +4,54 @@ const $=id=>document.getElementById(id),status=$("member-status");
 const show=t=>{status.textContent=t;};
 if(!window.supabase){show("인증 모듈을 불러오지 못했습니다.");return;}
 const mode=document.body.dataset.memberMode;
-const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="reset"?localStorage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:{})}});
+/* 로그인 세션은 localStorage에 두어 새 탭·재방문에서도 유지한다. 예전 sessionStorage 세션이 있으면 한 번 옮겨 온다. */
+const authStorage={
+ getItem(k){
+  try{
+   const v=localStorage.getItem(k);
+   if(v!=null)return v;
+   const legacy=sessionStorage.getItem(k);
+   if(legacy!=null){localStorage.setItem(k,legacy);sessionStorage.removeItem(k);return legacy;}
+   return null;
+  }catch{try{return sessionStorage.getItem(k);}catch{return null;}}
+ },
+ setItem(k,v){
+  try{localStorage.setItem(k,v);}catch{try{sessionStorage.setItem(k,v);}catch{}}
+  try{sessionStorage.removeItem(k);}catch{}
+ },
+ removeItem(k){
+  try{localStorage.removeItem(k);}catch{}
+  try{sessionStorage.removeItem(k);}catch{}
+ }
+};
+/* ?next= 는 같은 출처의 상대 경로만 허용한다(//, \, 절대 URL, 로그인·가입 화면 자신은 거부). */
+function safeNext(){
+ try{
+  const raw=String(new URLSearchParams(location.search).get("next")||"").trim();
+  if(!raw||raw.length>512||raw[0]!=="/"||raw.startsWith("//")||raw.includes("\\")||/[\u0000-\u001f\u007f]/.test(raw))return "";
+  const url=new URL(raw,location.origin);
+  if(url.origin!==location.origin)return "";
+  const path=url.pathname;
+  if(path==="/login.html"||path==="/register.html"||path==="/reset-password.html")return "";
+  return path+url.search+url.hash;
+ }catch{return "";}
+}
+function keepNextInLinks(){
+ const next=safeNext();
+ if(!next)return;
+ for(const link of document.querySelectorAll('a[href="/register.html"],a[href="/login.html"]')){
+  const href=link.getAttribute("href");
+  if(href.includes("next="))continue;
+  link.href=href+"?next="+encodeURIComponent(next);
+ }
+}
+const cleanAuthUrl=()=>{const next=safeNext();history.replaceState(null,"",location.pathname+(next?"?next="+encodeURIComponent(next):""));};
+const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="reset"?localStorage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:{})}});
 
 function markAdmin(active){
  try{
-  if(active)sessionStorage.setItem("ddle-admin-nav","active");
-  else sessionStorage.removeItem("ddle-admin-nav");
+  if(active){localStorage.setItem("ddle-admin-nav","active");sessionStorage.setItem("ddle-admin-nav","active");}
+  else{localStorage.removeItem("ddle-admin-nav");sessionStorage.removeItem("ddle-admin-nav");}
  }catch{}
  window.dispatchEvent(new Event("ddle-account-change"));
 }
@@ -215,11 +257,12 @@ if(mode==="stats"){
  };
  const u=await safe();if(!u){go("/login.html");return;}const load=async()=>{const restore=pending($("stats-refresh"),"새로고침 중"),done=loading("회원 통계를 불러오는 중입니다.");$("stats-kpi").textContent="";$("stats-groups").textContent="";$("stats-monthly").textContent="";try{const r=await client.rpc("member_statistics");check(r);renderStats(r.data);$("stats-panel").hidden=false;markAdmin(true);show("관리자 인증 완료");}catch{markAdmin(false);$("stats-panel").hidden=true;show("관리자 권한이 없거나 인증이 만료되었습니다.");}finally{restore();done();}};$("stats-refresh").addEventListener("click",load);await load();if(!$("stats-panel").hidden){try{await editor();}catch{show("통계는 불러왔지만 초안 목록을 불러오지 못했습니다. 새로고침해 주세요.");}}return;}
 if(mode==="login"){
+ keepNextInLinks();
  const params=new URLSearchParams(location.search);
  const verificationCode=params.get("code");
  const authError=params.has("error")||location.hash.startsWith("#error=");
  if(verificationCode||authError){
-  history.replaceState(null,"",location.pathname);
+  cleanAuthUrl();
   if(verificationCode){
    const signupClient=window.supabase.createClient(PROJECT_URL,KEY,{auth:{
     flowType:"pkce",storage:localStorage,storageKey:"ddlelab-registration-v1",persistSession:true,autoRefreshToken:false,detectSessionInUrl:false
@@ -240,11 +283,12 @@ if(mode==="login"){
   const admin=role.data?.role==="admin";
   markAdmin(admin);
   if(!admin)await applySignupDraft(client,user).catch(()=>false);
-  go(admin?"/member-admin.html":"/mypage.html");
+  const next=safeNext();
+  go(next||(admin?"/member-admin.html":"/mypage.html"));
  }
  if(sessionStorage.getItem("ddlelab-password-updated")==="1"){
   sessionStorage.removeItem("ddlelab-password-updated");
-  history.replaceState(null,"",location.pathname);
+  cleanAuthUrl();
   await client.auth.signOut({scope:"local"});
   show("비밀번호가 변경됐습니다. 새 비밀번호로 로그인해 주세요.");
  }

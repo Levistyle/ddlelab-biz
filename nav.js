@@ -34,7 +34,7 @@
   }
   function update() {
     let admin = false;
-    try { admin = sessionStorage.getItem('ddle-admin-nav') === 'active'; } catch {}
+    try { admin = (localStorage.getItem('ddle-admin-nav') || sessionStorage.getItem('ddle-admin-nav')) === 'active'; } catch {}
     link.textContent = admin ? '관리자' : '로그인';
     link.href = admin ? '/member-admin.html' : '/login.html';
     if (link.pathname === location.pathname) link.setAttribute('aria-current','page');
@@ -58,7 +58,7 @@ document.querySelectorAll('header a[href="/magazine.html"], header a[href="magaz
   const css=document.createElement("link");
   css.rel="stylesheet";css.href="/content-edit.css?v=20261219a";document.head.append(css);
   const script=document.createElement("script");
-  script.src="/content-edit.js?v=20261221a";document.head.append(script);
+  script.src="/content-edit.js?v=20261222a";document.head.append(script);
 })();
 
 document.querySelectorAll(".site-header .header-inner").forEach(row=>{

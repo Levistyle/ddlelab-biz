@@ -18,6 +18,12 @@
   if(className)node.className=className;
   return node;
  };
+ const authTokenKey="sb-oovqaagiuezixwkvjdxe-auth-token";
+ const authStorage={
+  getItem(k){try{const v=localStorage.getItem(k);if(v!=null)return v;const legacy=sessionStorage.getItem(k);if(legacy!=null){localStorage.setItem(k,legacy);sessionStorage.removeItem(k);return legacy;}return null;}catch{try{return sessionStorage.getItem(k);}catch{return null;}}},
+  setItem(k,v){try{localStorage.setItem(k,v);}catch{try{sessionStorage.setItem(k,v);}catch{}}try{sessionStorage.removeItem(k);}catch{}},
+  removeItem(k){try{localStorage.removeItem(k);}catch{}try{sessionStorage.removeItem(k);}catch{}}
+ };
  const hint=element("small","파일을 바꾸지 않으려면 비워 두세요. 새 파일을 고르면 기존 파일이 교체됩니다.","publication-edit-hint");
  hint.hidden=true;
  if(fileInput){
@@ -243,7 +249,7 @@
  void reload();
  let auth;
  try{
-  if(!sessionStorage.getItem("sb-oovqaagiuezixwkvjdxe-auth-token"))return;
+  if(!authStorage.getItem(authTokenKey))return;
   if(!window.supabase){
    await new Promise((resolve,reject)=>{
     const script=element("script");
@@ -253,7 +259,7 @@
   }
   const publishableKey="sb_publishable_pVDklE3wpf-nvpQJ1ysYEQ_u24RxbnU";
   auth=window.supabase.createClient(endpoint,publishableKey,{auth:{
-   storage:sessionStorage,persistSession:true,detectSessionInUrl:false
+   storage:authStorage,persistSession:true,detectSessionInUrl:false
   }}).auth;
   const {data,error}=await auth.getSession();
   if(error||!data.session||!(await request("publication_access",{},data.session.access_token)).allowed)return;

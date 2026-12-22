@@ -172,12 +172,32 @@
     try { localStorage.removeItem(GUEST_KEY); } catch (err) {}
   }
 
-  /* ---------- 회원 인증(Supabase, 기존 뜰랩 회원 세션과 같은 저장소) ---------- */
+  /* ---------- 회원 인증(Supabase, 기존 뜰랩 회원 세션과 같은 저장소) ----------
+     로그인 세션은 localStorage에 두어 새 탭·재방문에서도 유지한다. 예전 sessionStorage 세션이 있으면 한 번 옮겨 온다. */
+  var authStorage = {
+    getItem: function (k) {
+      try {
+        var v = localStorage.getItem(k);
+        if (v != null) return v;
+        var legacy = sessionStorage.getItem(k);
+        if (legacy != null) { localStorage.setItem(k, legacy); sessionStorage.removeItem(k); return legacy; }
+        return null;
+      } catch (err) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    },
+    setItem: function (k, v) {
+      try { localStorage.setItem(k, v); } catch (err) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+      try { sessionStorage.removeItem(k); } catch (e) {}
+    },
+    removeItem: function (k) {
+      try { localStorage.removeItem(k); } catch (e) {}
+      try { sessionStorage.removeItem(k); } catch (e) {}
+    }
+  };
   function initAuth() {
     try {
       if (window.supabase && typeof window.supabase.createClient === "function") {
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-          auth: { flowType: "pkce", storage: sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+          auth: { flowType: "pkce", storage: authStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
         });
       }
     } catch (err) { sb = null; }

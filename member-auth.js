@@ -12,11 +12,46 @@ if(mode==="register"){
   if(saved&&saved.expiresAt<=Date.now())localStorage.removeItem("ddlelab-signup-profile");
  }catch{}
 }
-const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="register"||mode==="reset"?localStorage:sessionStorage,persistSession:true,autoRefreshToken:mode!=="register",detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:mode==="register"?{storageKey:"ddlelab-registration-v1"}:{})}});
+/* 로그인 세션은 localStorage에 두어 새 탭·재방문에서도 유지한다. 예전 sessionStorage 세션이 있으면 한 번 옮겨 온다. */
+const authStorage={
+ getItem(k){
+  try{
+   const v=localStorage.getItem(k);
+   if(v!=null)return v;
+   const legacy=sessionStorage.getItem(k);
+   if(legacy!=null){localStorage.setItem(k,legacy);sessionStorage.removeItem(k);return legacy;}
+   return null;
+  }catch{try{return sessionStorage.getItem(k);}catch{return null;}}
+ },
+ setItem(k,v){
+  try{localStorage.setItem(k,v);}catch{try{sessionStorage.setItem(k,v);}catch{}}
+  try{sessionStorage.removeItem(k);}catch{}
+ },
+ removeItem(k){
+  try{localStorage.removeItem(k);}catch{}
+  try{sessionStorage.removeItem(k);}catch{}
+ }
+};
+/* ?next= 는 같은 출처의 상대 경로만 허용한다(//, \, 절대 URL, 로그인·가입 화면 자신은 거부). */
+function safeNext(){
+ try{
+  const raw=String(new URLSearchParams(location.search).get("next")||"").trim();
+  if(!raw||raw.length>512||raw[0]!=="/"||raw.startsWith("//")||raw.includes("\\")||/[\u0000-\u001f\u007f]/.test(raw))return "";
+  const url=new URL(raw,location.origin);
+  if(url.origin!==location.origin)return "";
+  const path=url.pathname;
+  if(path==="/login.html"||path==="/register.html"||path==="/reset-password.html")return "";
+  return path+url.search+url.hash;
+ }catch{return "";}
+}
+const client=window.supabase.createClient(PROJECT_URL,KEY,{auth:{flowType:"pkce",storage:mode==="register"||mode==="reset"?localStorage:authStorage,persistSession:true,autoRefreshToken:mode!=="register",detectSessionInUrl:false,...(mode==="reset"?{storageKey:"ddlelab-recovery-v1",autoRefreshToken:false}:mode==="register"?{storageKey:"ddlelab-registration-v1"}:{})}});
 
 const go=p=>location.replace(p);
-const nextParam=(()=>{try{const n=new URLSearchParams(location.search).get("next")||"";return /^\/(?!\/)/.test(n)?n:"";}catch{return"";}})();
+const nextParam=safeNext();
 const afterAuth=nextParam||"/mypage.html";
+if(nextParam)for(const link of document.querySelectorAll('a[href="/login.html"],a[href="/register.html"]')){
+ if(!link.getAttribute("href").includes("next="))link.href=link.getAttribute("href")+"?next="+encodeURIComponent(nextParam);
+}
 const setEnabled=(id,b)=>{const f=$(id);if(f)f.querySelector("fieldset").disabled=!b;};
 function passwordHint(p,confirm){
  const missing=[];

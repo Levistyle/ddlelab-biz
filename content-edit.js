@@ -28,9 +28,16 @@ async function api(op,payload={},access){
  if(!response.ok)throw Object.assign(new Error("저장 요청을 처리하지 못했습니다."),{status:response.status});
  return response.json();
 }
+/* 로그인 세션은 localStorage에 둔다. 예전 sessionStorage 세션이 있으면 한 번 옮겨 온다. */
+const authTokenKey="sb-oovqaagiuezixwkvjdxe-auth-token";
+const authStorage={
+ getItem(k){try{const v=localStorage.getItem(k);if(v!=null)return v;const legacy=sessionStorage.getItem(k);if(legacy!=null){localStorage.setItem(k,legacy);sessionStorage.removeItem(k);return legacy;}return null;}catch{try{return sessionStorage.getItem(k);}catch{return null;}}},
+ setItem(k,v){try{localStorage.setItem(k,v);}catch{try{sessionStorage.setItem(k,v);}catch{}}try{sessionStorage.removeItem(k);}catch{}},
+ removeItem(k){try{localStorage.removeItem(k);}catch{}try{sessionStorage.removeItem(k);}catch{}}
+};
 async function editorClient(){
  try{
-  if(!sessionStorage.getItem("sb-oovqaagiuezixwkvjdxe-auth-token"))return null;
+  if(!authStorage.getItem(authTokenKey))return null;
   if(!window.supabase){
    await new Promise((resolve,reject)=>{
     const script=el("script");
@@ -38,7 +45,7 @@ async function editorClient(){
     script.onload=resolve;script.onerror=reject;document.head.append(script);
    });
   }
-  const client=window.supabase.createClient(url,key,{auth:{flowType:"pkce",storage:sessionStorage,persistSession:true,detectSessionInUrl:false}});
+  const client=window.supabase.createClient(url,key,{auth:{flowType:"pkce",storage:authStorage,persistSession:true,detectSessionInUrl:false}});
   const allowed=await client.rpc("member_statistics");
   return allowed.error?null:client;
  }catch{return null;}
