@@ -2550,6 +2550,7 @@ ol.article-list li { padding-left: 30px; }
 .mag-tag[data-cat="mentoring"] { background: var(--accent-soft); color: var(--accent-strong); }
 .mag-tag[data-cat="perspective"] { background: #eceaf4; color: #453a75; }
 .mag-tag[data-cat="ai-guide"] { background: #fbf7ec; color: #8a6a2f; }
+.mag-tag[data-cat="ai-lecture"] { background: #e7eef7; color: #2a5677; }
 .mag-tag[data-cat="guide"] { background: #eef2e6; color: #55631f; }
 .mag-read-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .mag-card h3 {
