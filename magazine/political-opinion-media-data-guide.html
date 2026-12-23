@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법 | 뜰랩의 시선 · 뜰랩</title>
+  <meta name="description" content="역대 한국갤럽 지지율 추이, 빅카인즈 1개월 보도량, 네이버 뉴스 댓글 데이터를 같은 기준으로 대조한 뜰랩의 시선. 차트 5장과 표 5개, 상단 해석 안내, 중립 검증 프롬프트, FAQ 수록.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/political-opinion-media-data-guide.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[뜰랩의 시선] 정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법">
+  <meta property="og:description" content="역대 한국갤럽 지지율 추이, 빅카인즈 1개월 보도량, 네이버 뉴스 댓글 데이터를 같은 기준으로 대조한 뜰랩의 시선. 차트 5장과 표 5개, 상단 해석 안내, 중립 검증 프롬프트, FAQ 수록.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/political-opinion-media-data-guide.html">
+  <meta property="og:image" content="https://ddlelab.com/images/political-data-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법 | 뜰랩의 시선 · 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-23T23:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-23T23:00:00+09:00">
+  <meta property="article:section" content="뜰랩의 시선 · 정치·여론 데이터">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[뜰랩의 시선] 정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법">
+  <meta name="twitter:description" content="역대 한국갤럽 추이, 빅카인즈 1개월 보도량, 네이버 뉴스 댓글을 같은 기준으로 겹쳐 본 데이터 매거진. 차트 5장·표 5개·FAQ 5문항.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/political-data-og.png">
+  <meta name="twitter:image:alt" content="정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법 | 뜰랩의 시선 · 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/political-opinion-media-data-guide.html#article",
+      "headline": "[뜰랩의 시선] 정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법",
+      "description": "역대 한국갤럽 직무 긍정률 추이(1988~2026), 빅카인즈 1개월 대표 이슈 보도량, 네이버 뉴스 댓글 데이터를 같은 기준으로 대조한 데이터 매거진입니다. 첫 30% 미만 진입까지 걸린 시간과 반등 폭·계기(표 1·표 2·차트 1·차트 2), 2026년 12월 3주 수치를 역대 2년 차와 겹쳐 본 비교, 같은 1개월 기준 정권별 대표 이슈 보도량(표 3·차트 3), 현 정부의 조희대 대법원장 탄핵과 한준호 장관 인사 논란 12개 매체별 비교(표 4·차트 4), 언론 선후 관계를 확인하는 방법론 소개(VAR 시계열·의제설정·역의제설정·임계점 구간), 한준호 관련 네이버 뉴스 댓글 최다 기사 1위 조선일보와 2위 MBC의 공감순 상위 댓글 논조 분포(표 5·차트 5), 일곱 가지 데이터 한계, 중립 검증용 복붙 프롬프트, FAQ 5문항을 담았습니다. 조희대 탄핵 기사 댓글은 수집하지 않았음을 명시합니다.",
+      "datePublished": "2026-12-23T23:00:00+09:00",
+      "dateModified": "2026-12-23T23:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "뜰랩의 시선",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/political-opinion-media-data-guide.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "한국갤럽 직무 긍정률",
+        "빅카인즈 보도량",
+        "네이버 뉴스 댓글 분석",
+        "여론조사",
+        "데이터리터러시",
+        "의제설정"
+      ],
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "한국갤럽 데일리 오피니언 역대 직무 긍정률(1988~2026)",
+          "publisher": {
+            "@type": "Organization",
+            "name": "한국갤럽"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "빅카인즈 비회원 통합검색",
+          "url": "https://www.bigkinds.or.kr",
+          "publisher": {
+            "@type": "Organization",
+            "name": "한국언론진흥재단"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "네이버 뉴스 댓글 수·작성 통계·공감순 댓글 (2026-12-21 수집)",
+          "publisher": {
+            "@type": "Organization",
+            "name": "네이버"
+          }
+        }
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/political-data-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[뜰랩의 시선] 정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법",
+          "item": "https://ddlelab.com/magazine/political-opinion-media-data-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "한국갤럽과 리얼미터 수치는 왜 항상 조금씩 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "조사 방식(전화면접 vs ARS)과 표본 구성이 달라서 생기는 차이입니다. 절대 수치 하나만 보지 말고, 같은 기관의 시계열이 어떻게 움직이는지 함께 보는 게 정확합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "빅카인즈는 유료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한국언론진흥재단이 운영하는 서비스로 비회원도 검색과 건수 조회가 열려 있습니다. 무료 회원가입을 하면 일간 키워드 트렌드와 최대 20,000건 엑셀 내려받기도 쓸 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "댓글 분석에서 공감순 상위 100건만 봐도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상위 공감 댓글은 여론의 핵심 불만이나 쟁점을 빠르게 잡는 데는 유용합니다. 다만 전체 댓글의 정확한 찬반 비율은 아니므로, 글이나 보고서에는 반드시 '공감순 상위 표본'이라고 밝혀야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "조희대 탄핵과 한준호 논란 보도량은 왜 2배 차이가 나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 30일 구간으로 조회했지만 검색어 범위(조희대 AND 탄핵 대 한준호 단일어)와 이슈가 실제로 달아오른 기간이 달라, 총량 차이를 관심도 차이로 단정할 수 없습니다. 12개 매체별 분포는 두 이슈가 대체로 비슷했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "조희대 탄핵 기사의 댓글도 같이 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이번 댓글 표본은 2026년 12월 21일 수집을 마친 한준호 관련 기사 1~3위에만 있습니다. 조희대 탄핵 기사 댓글은 수집하지 않아 비교하지 않았습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-episode-line{margin:-6px 0 16px;font-size:clamp(17px,2vw,20px);line-height:1.5;letter-spacing:-.02em;color:var(--ink-2);font-weight:600}
+  .mag-opinion-note{margin:0 0 32px;padding:20px 22px 20px 20px;background:#f1f7f3;border:1px solid #cfe1d6;border-left:4px solid var(--gold);border-radius:var(--radius)}
+  .mag-opinion-note .article-notice-title{color:var(--gold);margin:0 0 8px}
+  .mag-opinion-note p{font-size:14px;line-height:1.8;color:var(--ink-2);margin:0}
+  .chart-fig{margin:26px 0 10px}
+  .chart-fig a{display:block;text-decoration:none}
+  .chart-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#f8f5ec;box-shadow:var(--shadow-sm)}
+  .chart-fig a:hover img{border-color:var(--accent-soft-2)}
+  .chart-fig figcaption{margin-top:10px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .chart-fig figcaption strong{color:var(--accent-strong)}
+  .zoom-hint{display:inline-block;margin-left:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .data-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .data-table .term{display:block;font-size:11.5px;font-weight:400;color:var(--muted);white-space:nowrap}
+  .data-table .muted{color:var(--muted);font-size:12px}
+  .data-table tr.row-now th,.data-table tr.row-now td{background:#fbf3df}
+  .data-table tr.row-now th{box-shadow:inset 3px 0 0 var(--gold)}
+  .data-table tr.sum-row th,.data-table tr.sum-row td{background:var(--accent-soft);font-weight:700;border-top:1px solid var(--line-strong)}
+  .data-table.tbl-now{min-width:720px}
+  .data-table.tbl-media{min-width:620px}
+  .data-table.tbl-comments{min-width:760px}
+  @media(max-width:680px){
+    .data-table.tbl-comments th:nth-child(5),.data-table.tbl-comments td:nth-child(5){display:none}
+    #table5-hint{display:none}
+    .zoom-hint{display:block;margin-left:0}
+  }
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>뜰랩의 시선</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">뜰랩의 시선 · 데이터로 읽는 정치·여론</p>
+            <h1><span class="mag-series">[뜰랩의 시선]</span>정권 지지율은 언제,<br>어떻게 흔들릴까?</h1>
+            <p class="mag-episode-line"><strong>여론조사·보도량·댓글 데이터로 읽는 법</strong></p>
+            <p class="lead">
+              특정 진영의 해석 대신 <strong>역대 한국갤럽 추이, 빅카인즈 1개월 보도량, 네이버 뉴스 댓글 데이터</strong>를 같은 기준으로 대조해 봤습니다.
+              차트 5장과 표 5개로 한눈에 따라올 수 있게 정리했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.23</span>
+              <span>읽는 시간 약 14분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+              <span>차트 5장 · 표 5개</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#s1">레임덕은 정말 임기 말에만 올까?</a></li>
+              <li><a href="#s2">30% 밑으로 떨어지기까지 걸린 시간과 반등</a></li>
+              <li><a href="#s3">2026년 12월 3주 수치를 역대 2년 차와 겹쳐 보면</a></li>
+              <li><a href="#s4">같은 1개월 기준 정권별 대표 이슈 보도량</a></li>
+              <li><a href="#s5">현 정부 두 이슈: 조희대 탄핵과 한준호 논란, 12개 매체 비교</a></li>
+              <li><a href="#s6">언론이 먼저 움직였나? 데이터가 충분할 때 확인하는 방법</a></li>
+              <li><a href="#s7">같은 이슈를 두고 댓글은 어디서 갈렸나?</a></li>
+              <li><a href="#s8">이 데이터를 읽을 때 반드시 밝혀야 할 한계</a></li>
+              <li><a href="#s9">직접 따라 해보는 중립 검증용 AI 프롬프트</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+              <li><a href="#sources">자료 출처</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice mag-opinion-note" role="note" aria-label="이 글의 해석 안내">
+            <p class="article-notice-title">읽기 전에 · 이 글의 해석 안내</p>
+            <p>여기서의 해석은 데이터 관점에서의 주관적 판단에 따른 해석이며, 정치 관점에서의 해석과는 차이가 있을 수 있습니다. 또한 공개된 자료 중 분석가가 한정된 시간 내 접근 가능한 내용을 선택해 이용했기 때문에 모든 자료를 검토한 것은 아닙니다. 따라서 보는 시각에 따라 다르게 읽힐 수 있습니다.</p>
+          </div>
+
+          <p>뉴스에 지지율 숫자가 뜰 때마다 비슷한 반응이 나옵니다. 한쪽에서는 "이제 끝났다"고 말하고, 다른 쪽에서는 "원래 조사기관마다 다르다"며 넘깁니다.</p>
+
+          <p>이 글은 어느 정당이나 인물을 두둔하거나 비판하기 위한 글이 아닙니다. 지지율 숫자를 볼 때 왜 감정적인 해석보다 비교 기준이 먼저 필요한지, 공개된 데이터만으로 어디까지 읽을 수 있는지 정리했습니다.</p>
+
+          <p>정치 기사를 데이터 관점으로 읽어보고 싶은 독자라면, 아래 세 가지 층위(여론조사 → 보도량 → 댓글 반응)를 순서대로 따라가 보면 흐름이 훨씬 또렷해집니다.</p>
+
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>첫 30% 미만 진입:</strong> 노태우 1개월, 윤석열 2개월 반, 이명박 3개월, 노무현 6개월, 박근혜 1년 11개월, 김영삼 2년 3개월, 김대중 3년, 문재인 3년 11개월 순이었습니다. 현 정부는 2026년 12월 3주 한국갤럽 31%로 아직 30%선을 지키고 있고, 리얼미터는 29.3%로 처음 20%대에 들어섰습니다.</li>
+              <li><strong>반등:</strong> 대부분 30%대 초반이나 40%대 초반까지 짧게 반등했습니다. 이명박 정부만 21%에서 49%까지 약 2년에 걸쳐 U자형으로 회복했습니다.</li>
+              <li><strong>정권별 보도량:</strong> 같은 1개월 기준으로 윤석열 비상계엄·탄핵 65,005건, 문재인 조국 사태 32,603건, 박근혜 국정농단 24,820건, 현 정부 조희대 탄핵 15,863건, 한준호 논란 7,511건입니다.</li>
+              <li><strong>현 정부 두 이슈:</strong> 12개 매체 합계가 조희대 탄핵 5,319건, 한준호 논란 2,355건입니다. 매체별 분포는 비슷하고 YTN이 두 이슈 모두 1위(1,343건·642건)입니다.</li>
+              <li><strong>댓글 논조:</strong> 한준호 관련 1위 조선일보 기사(공감순 노출 81건)는 학력·이력 비판 83%, 2위 MBC 기사(90건)는 정부·여권·인사검증 비판 60%가 중심이었습니다. 조희대 탄핵 기사 댓글은 아직 수집하지 않았습니다.</li>
+              <li><strong>이 글의 범위:</strong> 데이터가 충분할 때 의제설정과 역의제설정을 가리는 방법은 방향만 소개했습니다. 실제 인과 검증 결과로 읽지 말아 주세요.</li>
+            </ul>
+            <p class="key-note">모든 수치는 2026년 12월 21일~23일 공개 자료 조회 기준이며, 조사 기관과 조회 시점에 따라 달라질 수 있습니다. 차트와 표의 각주에 표본과 한계를 함께 적었습니다.</p>
+          </div>
+
+          <h2 id="s1">레임덕은 정말 임기 말에만 올까?</h2>
+
+          <p>흔히 레임덕이라고 하면 임기 4~5년 차를 떠올립니다. 하지만 한국갤럽의 1988~2026년 역대 대통령 분기별·주간 직무 긍정률과 한국민족문화대백과사전 분석을 나란히 놓아 보면 패턴이 세 갈래로 갈립니다.</p>
+
+          <p>첫째는 임기 초 급락형입니다. 노무현(1년 차 1분기 60% → 4분기 22%), 이명박(1분기 52% → 2분기 21%, 중도실용 전환 뒤 3년 차 49%로 U자형 회복), 윤석열(1분기 50% → 2분기 29%) 정부가 여기에 속합니다.</p>
+
+          <p>둘째는 중반 반등 후 말기 추락형입니다. 김영삼(83% → 28% → 41% → 6%), 김대중(71% → 38% → 54% → 24%) 정부는 임기 중반을 넘겨 한 번 반등했다가 말기에 크게 내려갔습니다.</p>
+
+          <p>셋째는 중반 변곡점·급붕괴형입니다. 박근혜 정부는 30~50%대를 오가다 4년 차 총선(33%)과 국정농단(12%, 주간 최저 4~5%)에서 급락했고, 문재인 정부는 81%에서 3년 차 40%대 중반을 지나 4년 차 코로나·총선 국면(61%)에 반등한 뒤 35~42%로 임기를 마쳤습니다.</p>
+
+          <p>시기와 상관없이 정권이 흔들릴 때 반복되는 신호는 네 가지입니다. 여소야대나 선거 패배, 인사와 민생 정책 실패, 친인척과 측근 비리, 그리고 단임제 구조 속 여권 내부 분열입니다.</p>
+
+          <h2 id="s2">30% 밑으로 떨어지기까지 얼마나 걸렸고, 어떻게 반등했나?</h2>
+
+          <p class="answer-lead">"지금 30%대 초반이 위험한가?"를 따지려면 과거 정부들이 처음 30% 아래로 내려간 시점과, 그 뒤 반등에 걸린 시간과 계기를 같이 놓아 보는 편이 훨씬 정확합니다.</p>
+
+          <p>먼저 집계 기준을 하나 짚고 가야 합니다. 한국갤럽은 13대(노태우)~17대(이명박)까지 분기별 수치를, 18대(박근혜) 이후부터 주간 조사를 기준으로 공개했습니다. 그래서 앞선 다섯 정권은 분기 단위, 최근 세 정권은 주 단위로 보는 게 맞습니다.</p>
+
+          <p class="sub-label">표 1 · 첫 30% 미만 진입 시점과 취임 후 소요 시간</p>
+          <div class="data-table-wrap">
+            <table class="data-table tbl-now">
+              <caption>한국갤럽 직무 긍정률, 시기별 오름차순 (현 정부는 맨 아래)</caption>
+              <thead>
+                <tr><th scope="col">정부</th><th scope="col">첫 30% 미만 진입</th><th scope="col">취임 후 소요 시간</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">노태우 <span class="term">1988~1993</span></th><td>1988년 1분기 (29%)</td><td>약 1개월 (30일)</td></tr>
+                <tr><th scope="row">김영삼 <span class="term">1993~1998</span></th><td>1995년 2분기 (28%)</td><td>약 2년 3개월 (820일)</td></tr>
+                <tr><th scope="row">김대중 <span class="term">1998~2003</span></th><td>2001년 1분기 (27%)</td><td>약 3년 (1,095일)</td></tr>
+                <tr><th scope="row">노무현 <span class="term">2003~2008</span></th><td>2003년 3분기 (29%)</td><td>약 6개월 (180일)</td></tr>
+                <tr><th scope="row">이명박 <span class="term">2008~2013</span></th><td>2008년 2분기 (21%)</td><td>약 3개월 (90일)</td></tr>
+                <tr><th scope="row">박근혜 <span class="term">2013~2017</span></th><td>2015년 1월 4주 (29%)</td><td>약 1년 11개월 (700일)</td></tr>
+                <tr><th scope="row">문재인 <span class="term">2017~2022</span></th><td>2021년 4월 5주 (29%)</td><td>약 3년 11개월 (1,451일)</td></tr>
+                <tr><th scope="row">윤석열 <span class="term">2022~2025</span></th><td>2022년 7월 4주 (28%)</td><td>약 2개월 반 (80~81일)</td></tr>
+                <tr class="row-now"><th scope="row">현 정부 (이재명) <span class="term">2025.6~</span></th><td>아직 30% 미만 진입 전: 2026년 12월 3주 31%</td><td>취임 1년 6개월 차 (567일 경과)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <figure class="mag-fig chart-fig" id="chart1">
+            <a href="../images/political-data/chart-01-first-below30.png" target="_blank" rel="noopener" aria-label="차트 1 크게 보기">
+              <img src="../images/political-data/chart-01-first-below30.png" width="1440" height="1056" loading="lazy" decoding="async" alt="역대 대통령별 첫 30% 미만 진입까지 걸린 시간 가로 막대 차트. 노태우 1개월, 윤석열 2개월 반, 이명박 3개월, 노무현 6개월, 박근혜 1년 11개월, 김영삼 2년 3개월, 김대중 3년, 문재인 3년 11개월, 현 정부는 미진입으로 갤럽 31%, 리얼미터 29.3%.">
+            </a>
+            <figcaption><strong>차트 1.</strong> 첫 30% 미만까지 걸린 시간(한국갤럽, 경과 일수). 현 정부는 30% 미만 진입이 아니라 취임 후 경과 기간(567일)을 참고 막대로 표시했습니다.<span class="zoom-hint">이미지를 누르면 크게 볼 수 있습니다.</span></figcaption>
+          </figure>
+
+          <p>현 정부는 한국갤럽 기준으로 아직 주간 30%선을 지키고 있습니다. 2026년 12월 3주 조사에서 31%였고, 리얼미터(12월 14~18일 조사)에서는 29.3%로 처음 20%대에 들어섰습니다. 조사 기관에 따라 갈리는 지점이라 표에서는 한국갤럽 기준으로 줄을 세우고, 리얼미터 수치를 함께 적었습니다.</p>
+
+          <p>표 1을 시기 순으로 늘어놓으면 두 가지가 눈에 들어옵니다. 노태우·이명박·윤석열 정부는 취임 몇 달 안에 30% 아래로 내려갔고, 김영삼·김대중·문재인 정부는 임기 후반에야 처음 30%를 밑돌았습니다. 노무현·박근혜 정부는 그 중간에 있습니다.</p>
+
+          <p>첫 30% 미만 진입 시점의 수치만 보면 노무현·박근혜·문재인·노태우 정부가 29%, 김영삼·윤석열 정부가 28%, 김대중 정부가 27%, 이명박 정부가 21%입니다. 30% 선을 살짝 밑돈 경우와 20%대 초반까지 떨어진 경우는 의미가 다르니, 다음 표에서 반등 폭과 계기를 함께 봐야 합니다.</p>
+
+          <p class="sub-label">표 2 · 저점에서 반등 고점까지: 폭, 소요 기간, 계기</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>한국갤럽 직무 긍정률, 시기별 오름차순 (현 정부는 맨 아래)</caption>
+              <thead>
+                <tr><th scope="col">정부</th><th scope="col">저점 → 반등 고점</th><th scope="col">반등 소요 기간</th><th scope="col">반등 계기</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">노태우</th><td>29% → 57%</td><td>약 3개월 (1분기)</td><td>직선제 출범 이후 안정화 기대 (2분기 급반등)</td></tr>
+                <tr><th scope="row">김영삼</th><td>28% → 41%</td><td>약 9개월 (3분기)</td><td>역사 바로 세우기 (전두환·노태우 구속)</td></tr>
+                <tr><th scope="row">김대중</th><td>27% → 33%</td><td>약 12개월 (4분기)</td><td>임기 5년 차 30%대 유지. 2000년 남북 정상회담 국면에 38% → 54%(약 1분기) 반등 사례도 있음</td></tr>
+                <tr><th scope="row">노무현</th><td>29% → 34%</td><td>약 3개월 (3분기). 말기 12% → 27%는 약 1년</td><td>4년 연임제 개헌 제안·한미 FTA 타결 등</td></tr>
+                <tr><th scope="row">이명박</th><td>21% → 49%</td><td>약 2년 (2분기 32% 경유)</td><td>대국민 사과·친서민 중도실용 전환·대통령실 개편</td></tr>
+                <tr><th scope="row">박근혜</th><td>29% → 43%</td><td>2주 만에 30% 회복 후 2015년 4분기 43%</td><td>단기 회복 뒤 2016년 국정농단 전까지 유지</td></tr>
+                <tr><th scope="row">문재인</th><td>29% → 34%</td><td>1주</td><td>임기 말까지 20%대 재진입 없음</td></tr>
+                <tr><th scope="row">윤석열</th><td>28% → 33%</td><td>약 7~8주 (직후 28% 재하락)</td><td>일시 반등 후 20~30%대 박스권</td></tr>
+                <tr class="row-now"><th scope="row">현 정부 (이재명)</th><td>해당 없음 (갤럽 31%, 리얼미터 29.3%)</td><td>2026년 12월 3주 기준</td><td>아직 30% 미만 진입 전이라 반등 사례가 없음. 12월 부정 평가 이유 1위 인사(25%), 2위 대법원장 탄핵·사법부 압박(13%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <figure class="mag-fig chart-fig" id="chart2">
+            <a href="../images/political-data/chart-02-rebound-range.png" target="_blank" rel="noopener" aria-label="차트 2 크게 보기">
+              <img src="../images/political-data/chart-02-rebound-range.png" width="1440" height="1056" loading="lazy" decoding="async" alt="역대 정부 저점에서 반등 고점까지의 덤벨 차트. 노태우 29%에서 57%, 김영삼 28%에서 41%, 김대중 27%에서 33%, 노무현 29%에서 34%, 이명박 21%에서 49%, 박근혜 29%에서 43%, 문재인 29%에서 34%, 윤석열 28%에서 33%, 현 정부는 31%로 미진입.">
+            </a>
+            <figcaption><strong>차트 2.</strong> 첫 30% 미만 저점과 그 뒤 반등 고점(한국갤럽). 오른쪽은 반등 소요 기간과 계기입니다.<span class="zoom-hint">이미지를 누르면 크게 볼 수 있습니다.</span></figcaption>
+          </figure>
+
+          <p>표에서 바로 보이는 특징이 세 가지입니다.</p>
+
+          <p>첫째, 빠르게 30%를 되찾은 정권은 추가 하락을 막았습니다. 박근혜 정부는 2015년 1월 29%로 내려간 뒤 2주 만에 30%대를 회복했고, 문재인 정부는 LH 의혹·부동산 악재로 2021년 4월 말 29%를 찍었지만 1주 만에 34%로 올라서며 임기를 마쳤습니다.</p>
+
+          <p>둘째, 몇 개월 이상 20%대에 머문 정권은 '말'보다 '노선·인사 전환'이 있을 때만 오래 버텼습니다. 이명박 정부는 광우병 촛불 파동으로 취임 3개월 만에 21%까지 내려갔지만, 대국민 사과와 친서민 중도실용 전환, 대통령실 개편·미소금융 같은 대책을 이어 가며 약 6개월 만에 32%, 약 2년 만에 49%까지 U자형으로 회복했습니다(5년 차 친형 구속 직후 17% → 28%도 대국민 사과와 독도 방문이 겹친 4주 반등이었습니다). 반면 노무현 정부는 2003년 3분기 29%에서 2004년 2분기 34%로 올라왔다가 곧바로 23%로 다시 밀렸고, 말기 12%에서 27%로 오른 반등도 4년 연임제 개헌 제안과 한미 FTA 타결 등 굵직한 의제와 함께 나타났습니다.</p>
+
+          <p>셋째, 반등이 1~2주짜리 일시 회복에 그치면 20~30%대 박스권이 굳어집니다. 윤석열 정부는 취임 약 80일 만에 28%(8월 1주 24%)까지 떨어진 뒤 9월 3주 33%로 반등했지만 바로 다음 주 28%로 되돌아갔습니다. 30% 미만 전 중반 반등 사례로는 김대중 정부의 남북 정상회담(2000년 2분기 38% → 3분기 54%, 약 1분기)과 문재인 정부의 코로나19 초기 대응·총선(2020년 1분기 46% → 2분기 61%, 약 1분기)이 대표적입니다.</p>
+
+          <h2 id="s3">2026년 12월 3주 수치를 역대 2년 차와 겹쳐 보면</h2>
+
+          <p>현 정부의 2026년 12월 3주 조사는 조사기관마다 비슷한 구간에 모였습니다.</p>
+
+          <p>한국갤럽(12월 15~17일 조사, 18일 발표)에서는 직무 긍정 31%, 부정 61%였습니다. 취임 첫 조사(2025년 6월 24~26일, 64%)와 비교하면 절반 수준이고, 11월 4주 41%에서 3주 만에 10%p 내려간 수치입니다.</p>
+
+          <p>긍정 평가 이유는 외교(35%), 경제·민생(8%)이었고, 부정 평가 이유는 인사(25%), 대법원장 탄핵·사법부 압박(13%), 경제·민생(11%), 독재·독단(8%) 순이었습니다.</p>
+
+          <p>같은 기간 리얼미터(12월 14~18일 조사, 21일 발표)는 긍정 29.3%, 부정 68.9%로 주간 조사 기준 처음 20%대에 들어섰습니다. 호남 긍정률도 44.6%(-14.2%p)로 꺾였습니다. 한길리서치(29.8%)와 조원씨앤아이(29.4%)도 20%대 후반이었습니다.</p>
+
+          <p>역대 정부 취임 2년 전후 한국갤럽 수치(노태우 28%, 윤석열 24%, 노무현·박근혜 33%, 김영삼 37%, 이명박 44%, 문재인 47%, 김대중 49%)와 나란히 두면 2년 차 기준 하위권에 진입한 셈입니다.</p>
+
+          <p>하락의 방아쇠를 보면, 경제 지표보다 인사와 사법부·독단 이슈가 부정 이유 상위를 차지했습니다. 외교 성과에 기댄 지지율은 국내 논란이 커질 때 완충력이 약하다는 점도 이전 정부 사례와 닮았습니다.</p>
+
+          <h2 id="s4">같은 1개월 기준으로 정권별 대표 이슈 보도량을 비교하면</h2>
+
+          <p>한국언론진흥재단 빅카인즈(비회원 검색)에서 정권별 대표 이슈를 이슈마다 대표 1개월 구간으로 잘라 기사 수를 뽑았습니다. 모든 검색은 일반 키워드 검색이고, 기간은 이슈마다 다릅니다.</p>
+
+          <p class="sub-label">표 3 · 정권별 대표 이슈와 빅카인즈 기사 수</p>
+          <div class="data-table-wrap">
+            <table class="data-table tbl-media">
+              <caption>이슈별 대표 1개월 구간, 빅카인즈 비회원 통합검색 (2026-12-21 조회) · 정권 임기 순(같은 정권은 조회 기간 순)</caption>
+              <thead>
+                <tr><th scope="col">정권 · 대표 이슈</th><th scope="col">조회 기간</th><th scope="col">검색어</th><th scope="col" class="num">기사 수</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">박근혜 정부 · 최순실 국정농단</th><td>2016.10.1~11.1</td><td>최순실</td><td class="num">24,820건<br><span class="muted">조선일보 0건(미수록)</span></td></tr>
+                <tr><th scope="row">문재인 정부 · 조국 사태</th><td>2019.8.9~9.9</td><td>조국</td><td class="num">32,603건</td></tr>
+                <tr><th scope="row">윤석열 정부 · 임기 초 지지율</th><td>2022.7.1~8.1</td><td>윤석열 AND 지지율</td><td class="num">4,765건</td></tr>
+                <tr><th scope="row">윤석열 정부 · 김건희 여사 논란</th><td>2024.1.15~2.15</td><td>김건희 AND (명품백 OR 디올백 OR 가방)</td><td class="num">4,043건</td></tr>
+                <tr><th scope="row">윤석열 정부 · 비상계엄·탄핵</th><td>2024.12.3~2025.1.3</td><td>윤석열 AND (계엄 OR 탄핵)</td><td class="num">65,005건</td></tr>
+                <tr class="row-now"><th scope="row">현 정부 · 조희대 대법원장 탄핵</th><td>2026.11.21~12.21</td><td>조희대 AND 탄핵</td><td class="num">15,863건</td></tr>
+                <tr class="row-now"><th scope="row">현 정부 · 한준호 장관 인사 논란</th><td>2026.11.21~12.21</td><td>한준호</td><td class="num">7,511건</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <figure class="mag-fig chart-fig" id="chart3">
+            <a href="../images/political-data/chart-03-bigkinds-total.png" target="_blank" rel="noopener" aria-label="차트 3 크게 보기">
+              <img src="../images/political-data/chart-03-bigkinds-total.png" width="1440" height="912" loading="lazy" decoding="async" alt="정권 임기 순으로 정리한 정권별 대표 이슈 보도량 가로 막대 차트. 박근혜 국정농단 24,820건, 문재인 조국 사태 32,603건, 윤석열 임기 초 지지율 4,765건, 윤석열 김건희 논란 4,043건, 윤석열 비상계엄·탄핵 65,005건, 현 정부 조희대 탄핵 15,863건, 한준호 논란 7,511건.">
+            </a>
+            <figcaption><strong>차트 3.</strong> 같은 1개월 기준 정권별 대표 이슈 보도량을 정권 임기 순(같은 정권은 조회 기간 순)으로 정리했습니다(빅카인즈, 2026-12-21 조회). 박근혜 정부 국정농단 구간은 조선일보가 0건(미수록)으로 표시됩니다.<span class="zoom-hint">이미지를 누르면 크게 볼 수 있습니다.</span></figcaption>
+          </figure>
+
+          <p>숫자 크기만 보면 현 정부의 두 이슈는 윤석열 정부 비상계엄·탄핵(65,005건)이나 문재인 정부 조국 사태(32,603건)보다 작습니다. 다만 이 수치는 검색어 범위와 이슈가 실제로 달아오른 기간이 서로 달라, 정권별 '관심도 순위'로 바로 읽을 수는 없습니다. 박근혜 정부 국정농단 구간은 조선일보 데이터가 빅카인즈에 0건으로 표시돼(미수록) 총량이 실제보다 적게 잡혀 있습니다.</p>
+
+          <p>그래서 숫자 크기보다 매체별 분포를 같이 봐야 합니다. 문재인 정부 조국 사태는 조선일보 1,238건·중앙일보 1,447건으로 한겨레 437건의 약 2.8배, 3.3배였습니다. 반면 현 정부의 두 이슈는 12개 주요 매체가 모두 다뤘고, 매체별 순위도 두 이슈가 거의 겹칩니다. 다음 절에서 나란히 비교합니다.</p>
+
+          <h2 id="s5">현 정부 두 이슈: 조희대 탄핵과 한준호 논란을 12개 매체로 나란히 비교</h2>
+
+          <p>현 정부를 향한 최근 이슈는 크게 두 가지입니다. 조희대 대법원장 탄핵(15,863건)과 한준호 장관 인사 논란(7,511건)입니다. 기존 초안은 한준호 이슈만 따로 떼어 다뤘는데, 두 이슈 모두 같은 30일 구간(2026.11.21~12.21)으로 조회했기 때문에 같은 조건에서 비교할 수 있습니다.</p>
+
+          <p class="sub-label">표 4 · 현 정부 두 이슈의 12개 매체별 보도량</p>
+          <div class="data-table-wrap">
+            <table class="data-table tbl-media">
+              <caption>빅카인즈 '검색필터 &gt; 언론사' 화면 표시값, 2026.11.21~12.21, 조희대 내림차순</caption>
+              <thead>
+                <tr><th scope="col">매체</th><th scope="col" class="num">조희대 탄핵</th><th scope="col" class="num">한준호 논란</th><th scope="col" class="num">격차</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">YTN</th><td class="num">1,343건</td><td class="num">642건</td><td class="num">2.1배</td></tr>
+                <tr><th scope="row">중앙일보</th><td class="num">525건</td><td class="num">231건</td><td class="num">2.3배</td></tr>
+                <tr><th scope="row">KBS</th><td class="num">454건</td><td class="num">145건</td><td class="num">3.1배</td></tr>
+                <tr><th scope="row">조선일보</th><td class="num">442건</td><td class="num">170건</td><td class="num">2.6배</td></tr>
+                <tr><th scope="row">문화일보</th><td class="num">425건</td><td class="num">196건</td><td class="num">2.2배</td></tr>
+                <tr><th scope="row">동아일보</th><td class="num">397건</td><td class="num">170건</td><td class="num">2.3배</td></tr>
+                <tr><th scope="row">경향신문</th><td class="num">381건</td><td class="num">178건</td><td class="num">2.1배</td></tr>
+                <tr><th scope="row">한국일보</th><td class="num">342건</td><td class="num">161건</td><td class="num">2.1배</td></tr>
+                <tr><th scope="row">한겨레</th><td class="num">331건</td><td class="num">156건</td><td class="num">2.1배</td></tr>
+                <tr><th scope="row">서울신문</th><td class="num">300건</td><td class="num">122건</td><td class="num">2.5배</td></tr>
+                <tr><th scope="row">MBC</th><td class="num">194건</td><td class="num">88건</td><td class="num">2.2배</td></tr>
+                <tr><th scope="row">SBS</th><td class="num">185건</td><td class="num">96건</td><td class="num">1.9배</td></tr>
+                <tr class="sum-row"><th scope="row">12개 매체 합계</th><td class="num">5,319건</td><td class="num">2,355건</td><td class="num">2.3배</td></tr>
+                <tr class="sum-row"><th scope="row">전체 검색 결과</th><td class="num">15,863건</td><td class="num">7,511건</td><td class="num">2.1배</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <figure class="mag-fig chart-fig" id="chart4">
+            <a href="../images/political-data/chart-04-current-media-compare.png" target="_blank" rel="noopener" aria-label="차트 4 크게 보기">
+              <img src="../images/political-data/chart-04-current-media-compare.png" width="1440" height="1128" loading="lazy" decoding="async" alt="현 정부 두 이슈 12개 매체별 보도량 비교 차트. 조희대 탄핵과 한준호 논란을 매체별로 나란히 표시. YTN 1,343건과 642건, 중앙일보 525건과 231건, KBS 454건과 145건 등.">
+            </a>
+            <figcaption><strong>차트 4.</strong> 현 정부 두 이슈의 12개 매체별 보도량 비교(빅카인즈 언론사 필터 화면 표시값). 오른쪽은 조희대/한준호 배수입니다.<span class="zoom-hint">이미지를 누르면 크게 볼 수 있습니다.</span></figcaption>
+          </figure>
+
+          <p>표에서 보이는 특징은 세 가지입니다.</p>
+
+          <p>첫째, 두 이슈 모두 YTN이 가장 많고(1,343건·642건), 중앙일보(525건·231건)가 그 뒤를 잇습니다. 12개 매체 합계는 조희대 탄핵 5,319건, 한준호 논란 2,355건으로 전체 검색 결과의 33.5%, 31.4%를 차지해 매체 구성이 비슷합니다.</p>
+
+          <p>둘째, 매체별 격차는 대체로 2~2.6배 범위에 있습니다. 다만 KBS는 조희대 탄핵 454건 대 한준호 145건으로 3.1배 차이가 나 가장 격차가 크고, SBS는 185건 대 96건으로 1.9배로 가장 작습니다.</p>
+
+          <p>셋째, 보수·진보 신문 구도를 보면 보수 성향 6개 신문(조선·중앙·동아·문화·한국·서울) 합계가 조희대 탄핵 2,431건, 한준호 논란 1,050건이고, 진보 성향 2개 신문(한겨레·경향) 합계는 712건, 334건입니다. 매체 수가 6대2로 다르므로 비율을 그대로 비교하면 안 되지만, 같은 조건의 조국 사태(보수 6개 5,401건 대 진보 2개 1,284건, 약 4.2대1)보다는 쏠림이 약합니다(조희대 3.4대1, 한준호 3.1대1). 조선일보와 한겨레를 1대1로 놓으면 조희대 442건 대 331건(1.3배), 한준호 170건 대 156건(1.1배), 조국 사태 1,238건 대 437건(2.8배)입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">조회 구간의 함정</p>
+            <p>두 검색 모두 같은 30일 창을 썼지만, 한준호 논란은 후보자 지명일(11월 23일) 기준 29일 구간으로 잡혔고 실제 검증 논란은 12월 10일 인사청문회와 14일 임명 이후 11~12일에 집중됐습니다. 반면 조희대 탄핵은 11월 하순부터 12월 중순까지 탄핵 추진 보도가 이어진 이슈입니다. 그러니 15,863건과 7,511건을 그대로 '관심도 2배 차이'로 읽기보다, 각 이슈가 실제로 달아오른 기간을 감안해 읽어야 합니다. 이번 조회에는 일자별 보도량이 포함되지 않아 하루 평균 보도량 비교는 하지 않았습니다.</p>
+          </div>
+
+          <p>이제 남는 질문은 독자 반응입니다. 다만 댓글 표본은 앞서 수집을 마친 한준호 이슈 기사에만 있고, 조희대 탄핵 기사의 댓글은 아직 수집하지 않았습니다. 아래 댓글 분석은 한준호 이슈에 한정해 읽어 주세요.</p>
+
+          <h2 id="s6">언론이 먼저 움직였나? 데이터가 충분할 때 확인하는 방법</h2>
+
+          <p>지지율만 보면 원인과 결과가 잘 안 보입니다. 그래서 언론 보도량과 여론조사의 선후 관계를 함께 보려는 시도가 있습니다. 다만 이번 글에서 확보한 자료는 이슈별 1개월 합계 보도량과 한 시점의 지지율뿐이라, 어느 쪽이 먼저 움직였는지 인과를 검증하기에는 부족합니다. 여기서는 실제 검증 결과를 단정하지 않고, 데이터가 충분할 때 어떤 방법으로 가릴 수 있는지만 방향을 소개합니다.</p>
+
+          <p>가장 많이 쓰는 방법은 두 변수의 시계열을 함께 놓고 벡터자기회귀(VAR) 모형으로 선행·후행 관계를 보는 것입니다. 최영재(2008)는 노무현 정부 시기 언론 보도와 여론의 관계를 VAR 시계열로, 이완수(2007)는 김대중·노무현 정부의 경제 뉴스와 여론을 같은 방식으로 분석했습니다. 두 연구가 참고하는 개념은 세 가지입니다.</p>
+
+          <p>첫째, 의제설정입니다. 언론이 어떤 이슈를 앞서 크게 다루면 여론이 뒤따라 움직이는 경우입니다.</p>
+
+          <p>둘째, 역의제설정입니다. 여론이나 정치권 반응이 먼저 달아오르고 보도가 뒤따르는 경우입니다.</p>
+
+          <p>셋째, 임계점 구간입니다. 진영을 가리지 않고 매체가 한꺼번에 합류하면서 보도량이 급증하는 구간입니다.</p>
+
+          <p>이 세 가지를 실제로 가려내려면 최소한 다음 자료가 필요합니다. 같은 이슈에 대한 일자별 기사 수(또는 일별 검색량), 같은 기간의 일별·주별 여론조사 수치(같은 기관 시계열), 그리고 기사·댓글·검색량의 시점을 맞춘 정렬이어야 합니다. 이번에 조회한 빅카인즈 1개월 합계는 이런 분석의 '규모'를 비교하는 데는 쓸 수 있지만, 선후 관계 판별에는 쓸 수 없습니다.</p>
+
+          <p>지금 바로 해볼 수 있는 범위는 이 정도입니다. 빅카인즈의 검색 기간을 주 단위로 잘라 이슈별 기사 수를 각각 조회하고, 같은 주의 한국갤럽·리얼미터 수치를 표로 나란히 놓은 뒤, 보도량이 늘어난 주와 지지율이 내려간 주가 붙어 있는지 눈으로 확인하는 것입니다. 여기에 네이버 데이터랩 검색어 트렌드나 빅카인즈 키워드 트렌드를 더하면 시점 비교가 조금 더 촘촘해집니다. 다만 이 단계에서도 인과를 확정하지는 못하고 '선행·후행 후보'를 추릴 수 있을 뿐입니다.</p>
+
+          <h2 id="s7">같은 이슈를 두고 댓글은 어디서 갈렸나?</h2>
+
+          <p>이번 댓글 표본 분석은 기 수집된 한준호 이슈 기사에 한정되며, 조희대 탄핵 기사 댓글은 미수집 상태입니다. 2026년 11월 24일부터 12월 21일까지 네이버 뉴스에 올라온 '한준호' 관련 기사 576건 중 댓글 수가 조회된 539건을 줄 세웠더니 상위 5개 기사는 다음과 같았습니다.</p>
+
+          <p class="sub-label">표 5 · 네이버 뉴스 '한준호' 관련 기사 댓글 수 상위 5개</p>
+          <div class="data-table-wrap">
+            <table class="data-table tbl-comments">
+              <caption>2026-12-21 조회, 댓글 수는 수집 시점 값</caption>
+              <thead>
+                <tr><th scope="col">순위</th><th scope="col">매체</th><th scope="col" class="num">댓글 수</th><th scope="col">발행</th><th scope="col">기사 제목</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1위</th><td>조선일보</td><td class="num">1,636개</td><td>2026-12-03 20:25</td><td>'연대 원주캠퍼스 편입' 한준호, 보건대 졸업 이력은 제출안해</td></tr>
+                <tr><th scope="row">2위</th><td>MBC</td><td class="num">1,529개</td><td>2026-12-12 20:11</td><td>"형님, 한준호입니다" 정면 돌파‥임명 강행 기류에 '우려'</td></tr>
+                <tr><th scope="row">3위</th><td>MBC</td><td class="num">1,439개</td><td>2026-12-08 23:02</td><td>한준호, 육아휴직 도중 해외유학 사과‥"휴직급여 반납할 것"</td></tr>
+                <tr><th scope="row">4위</th><td>조선일보</td><td class="num">1,433개</td><td>2026-12-10 22:56</td><td>한준호 학력 누락 감싼 양부남 "원광보건전문대 영광스러울 것"</td></tr>
+                <tr><th scope="row">5위</th><td>연합뉴스</td><td class="num">1,115개</td><td>2026-12-14 23:19</td><td>한준호, 15일 공식업무 돌입…국무회의 참석 후 현장 행보(종합)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint" id="table5-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>1위 조선일보 기사(12월 3일, '연대 원주캠퍼스 편입' 한준호, 보건대 졸업 이력은 제출안해)의 댓글 작성자 비중은 남성 77%, 50대 38%, 60대 35%였습니다. 공감순 상위 100건 중 노출된 81건을 키워드로 분류하면 학력 누락과 이른바 '학력 세탁' 비판이 83%, 거짓·사기 언급 42%, 조롱 표현 32%였고 옹호 댓글은 0건이었습니다.</p>
+
+          <p>2위 MBC 기사(12월 12일, "형님, 한준호입니다" 정면 돌파‥임명 강행 기류에 '우려')의 작성자 비중도 남성 75%, 50대 41%, 60대 26%로 크게 다르지 않았습니다. 다만 비판의 화살이 개인을 넘어 여권 전체로 번진 점이 달랐습니다. 공감순 상위 100건 중 노출된 90건에서 이재명 대통령·민주당·청와대 비판이 60%, 거짓·사기 언급이 19%, 사퇴·임명 철회 요구가 16%, 지지층 실망·이탈 표명이 14%였습니다. 3위 MBC 기사에서도 사퇴 요구 23%, 정부·여당 비판 22%가 상위를 차지했습니다.</p>
+
+          <figure class="mag-fig chart-fig" id="chart5">
+            <a href="../images/political-data/chart-05-comment-tone.png" target="_blank" rel="noopener" aria-label="차트 5 크게 보기">
+              <img src="../images/political-data/chart-05-comment-tone.png" width="1440" height="1152" loading="lazy" decoding="async" alt="한준호 관련 댓글 최다 기사 1위 조선일보와 2위 MBC의 공감순 상위 댓글 논조 분포 비교 차트. 학력·이력 의혹 비판 83% 대 4%, 거짓말·사기 프레임 42% 대 19%, 조롱·비하 32% 대 16%, 사퇴·임명 철회 요구 6% 대 16%, 정부·여권·인사검증 비판 17% 대 60%, 지지층 실망·이탈 해당 없음 대 14%.">
+            </a>
+            <figcaption><strong>차트 5.</strong> 댓글 최다 기사 1위(조선일보)와 2위(MBC)의 공감순 상위 댓글 논조 분포 비교입니다. 키워드로 나눈 근사치이고 한 댓글이 여러 항목에 중복 집계됩니다.<span class="zoom-hint">이미지를 누르면 크게 볼 수 있습니다.</span></figcaption>
+          </figure>
+
+          <p>보수지 기사뿐 아니라 공영 매체 기사의 상위 공감 댓글에서도 여권 책임론과 사퇴 요구가 높게 나타났다는 점은, 이 이슈가 특정 진영 독자층 안에만 갇혀 있지 않다는 신호로 읽힙니다. 단 이 수치는 상위 공감 댓글의 논조를 키워드로 나눈 근사치이고, 한 댓글이 여러 항목에 중복 집계됩니다. 전체 댓글의 찬반 비율로 읽으면 안 됩니다.</p>
+
+          <h2 id="s8">이 데이터를 읽을 때 반드시 밝혀야 할 한계</h2>
+
+          <p>정치 데이터를 다룰 때는 결론보다 한계를 먼저 적어 두는 편이 맞습니다. 이번 집계에는 일곱 가지 제약이 있습니다.</p>
+
+          <p>첫째, 한국갤럽의 조사 방식 변화입니다. 13~17대 정부는 분기별 수치, 18대 이후는 주간 수치이며 시기마다 유무선 비율·조사 방식도 달라 절대 수치를 같은 잣대로만 읽으면 안 됩니다.</p>
+
+          <p>둘째, 빅카인즈 수치는 일반 키워드 검색 결과라 중복 기사나 단순 언급 기사가 섞입니다. '한준호' 단일어 검색에는 동명이인(방송인 등) 기사도 일부 포함될 수 있고, '조국' 검색에도 동음이의어가 섞일 수 있습니다.</p>
+
+          <p>셋째, 2016년 박근혜 정부 국정농단 구간에는 조선일보 데이터가 빅카인즈에 미수록(0건)돼 있어 총량이 실제보다 적게 잡힙니다.</p>
+
+          <p>넷째, 조회 구간의 차이입니다. 두 현 정부 이슈 모두 같은 30일 창을 썼지만, 한준호 논란은 실제 검증 논란이 12월 10일 청문회와 14일 임명 이후 11~12일에 집중됐고 조희대 탄핵은 11월 하순부터 보도가 이어졌습니다. 이번 조회에는 일자별 보도량이 없어 하루 평균 밀도를 비교하지 못했습니다.</p>
+
+          <p>다섯째, 댓글 표본의 범위입니다. 네이버 뉴스 댓글 API는 최신순 조회 제한 때문에 공감순 상위 100건 범위만 수집했고(1위 노출 81건, 2위 노출 90건), 논조 비율은 키워드 중복을 허용한 근사치입니다. 전체 댓글의 정확한 여론 비율이라고 단정할 수는 없습니다.</p>
+
+          <p>여섯째, 댓글 표본이 한준호 이슈에 한정됩니다. 조희대 탄핵 기사의 댓글은 수집하지 않아 두 이슈의 댓글 반응을 비교하지는 못했습니다.</p>
+
+          <p>일곱째, SNS 전체 언급량(인스타그램·커뮤니티·유튜브)은 메타 등이 일자별 원시 데이터를 무료로 열지 않아 직접 검증하지 못했습니다. 썸트렌드 무료 구간도 최근 1개월 블로그와 네이버 뉴스까지만 열립니다.</p>
+
+          <h2 id="s9">직접 따라 해보는 중립 검증용 AI 프롬프트</h2>
+
+          <p>정치 기사나 여론조사 요약본을 AI에 그대로 넣으면 한쪽 논조로 쏠리기 쉽습니다. 아래 프롬프트처럼 출처와 한계를 강제로 분리하게 시켜 보세요.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>복사용 프롬프트 · 중립 비교 정리</h3>
+                <p>진영 평가 표현을 빼고, 확인된 수치와 해석을 나누고, 데이터 한계와 표본 범위를 먼저 밝히게 합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="promptText">아래 정치·여론조사 기사와 수치를 중립적으로 비교 정리해 줘.
+1. 특정 진영을 지지하거나 평가하는 표현은 빼고, 수치·조사 기간·조사기관만 표로 정리해.
+2. '사실로 확인된 수치'와 '해석·추정'을 두 문단으로 엄격히 나눠 적어.
+3. 보도량 비교가 있다면 조회 기간의 실제 피크 구간, 미수록 매체, 이슈별 조회 구간 차이 같은 데이터 한계를 먼저 밝혀.
+4. 댓글·커뮤니티 반응이 포함되면 표본 범위(공감순 상위 몇 건인지)와 키워드 분류 한계를 빠짐없이 적어.
+5. 비교 대상 이슈가 둘 이상이면 같은 기간·같은 매체 기준인지 확인하고, 한쪽 이슈만 다룬 표본이 있으면 그 범위를 명시해.</pre>
+              <div class="prompt-byline">
+                <span>기사·수치 원문을 아래에 붙여 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="promptText">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>한국갤럽과 리얼미터 수치는 왜 항상 조금씩 다른가요?</summary>
+              <p>조사 방식(전화면접 vs ARS)과 표본 구성이 달라서 생기는 차이입니다. 절대 수치 하나만 보지 말고, 같은 기관의 시계열이 어떻게 움직이는지 함께 보는 게 정확합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>빅카인즈는 유료인가요?</summary>
+              <p>한국언론진흥재단이 운영하는 서비스로 비회원도 검색과 건수 조회가 열려 있습니다. 무료 회원가입을 하면 일간 키워드 트렌드와 최대 20,000건 엑셀 내려받기도 쓸 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>댓글 분석에서 공감순 상위 100건만 봐도 되나요?</summary>
+              <p>상위 공감 댓글은 여론의 핵심 불만이나 쟁점을 빠르게 잡는 데는 유용합니다. 다만 전체 댓글의 정확한 찬반 비율은 아니므로, 글이나 보고서에는 반드시 '공감순 상위 표본'이라고 밝혀야 합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>조희대 탄핵과 한준호 논란 보도량은 왜 2배 차이가 나나요?</summary>
+              <p>같은 30일 구간으로 조회했지만 검색어 범위(조희대 AND 탄핵 대 한준호 단일어)와 이슈가 실제로 달아오른 기간이 달라, 총량 차이를 관심도 차이로 단정할 수 없습니다. 12개 매체별 분포는 두 이슈가 대체로 비슷했습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>조희대 탄핵 기사의 댓글도 같이 분석했나요?</summary>
+              <p>아니요. 이번 댓글 표본은 2026년 12월 21일 수집을 마친 한준호 관련 기사 1~3위에만 있습니다. 조희대 탄핵 기사 댓글은 수집하지 않아 비교하지 않았습니다.</p>
+            </details>
+          </div>
+
+          <h2 id="sources">자료 출처</h2>
+          <div class="callout">
+            <p class="callout-title">이 글에서 확인한 공개 자료</p>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.85;color:#5c4b23">
+              <li>한국갤럽 데일리 오피니언 역대 직무 긍정률(1988~2026)</li>
+              <li>리얼미터 주간 집계(2026.12.14~18)</li>
+              <li>한국언론진흥재단 빅카인즈(<a href="https://www.bigkinds.or.kr" target="_blank" rel="noopener">bigkinds.or.kr</a>) 비회원 통합검색, 2026-12-21 조회</li>
+              <li>네이버 뉴스 댓글 수·작성 통계·공감순 댓글, 2026-12-21 수집</li>
+            </ul>
+          </div>
+
+          <div class="article-notice article-notice--ref">
+            <p class="article-notice-title">확인한 것과 확인하지 않은 것</p>
+            <p>확인한 것: 한국갤럽 역대 직무 긍정률(분기·주간), 리얼미터 12월 14~18일 주간 집계, 빅카인즈 비회원 통합검색 기사 수(2026-12-21 조회), 네이버 뉴스 댓글 수 상위 기사 5건과 공감순 상위 댓글의 키워드 분류. 확인하지 않은 것: 일자별 보도량·하루 평균 밀도, 조희대 탄핵 기사 댓글, SNS 전체 언급량. 이 글의 해석은 데이터 관점의 주관적 판단이며 정치 관점의 해석과 다를 수 있습니다.</p>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>숫자를 비교하는 감각을 내 업무 데이터로 연습해 볼까요?</h3>
+              <p>데이터를 보고 쪼개 비교하며 판단하는 연습은 실무 사례 100 Quiz나 무료 포트폴리오 진단에서 이어서 해볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="../quiz.html">실무 사례 100 Quiz</a>
+          </div>
+
+          <a class="mag-banner" href="../quiz.html">
+            <span class="mag-banner-body">
+              <b>기사 수치를 읽는 힘을 실제 사례 100개로 연습하고 싶다면?</b>
+              실제 기업·기관 100사례 × 질문 300개로 데이터를 보고 판단하는 감각을 무료로 연습해 보세요.
+            </span>
+            <span class="mag-banner-cta">실무 사례 100 Quiz <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EC%97%AC%EB%A1%A0%EC%A1%B0%EC%82%AC">#여론조사</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%B9%85%EC%B9%B4%EC%9D%B8%EC%A6%88">#빅카인즈</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%96%B8%EB%A1%A0%EB%B3%B4%EB%8F%84%EB%9F%89">#언론보도량</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8C%93%EA%B8%80%EB%B6%84%EC%84%9D">#댓글분석</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A6%AC%ED%84%B0%EB%9F%AC%EC%8B%9C">#데이터리터러시</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%95%9C%EA%B5%AD%EA%B0%A4%EB%9F%BD">#한국갤럽</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%A6%AC%EC%96%BC%EB%AF%B8%ED%84%B0">#리얼미터</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="chatgpt-data-analysis-prompts.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</h3>
+                <p>이 글의 중립 검증 프롬프트를 내 데이터에 맞춰 바꾸는 법과 데이터 종류별 중심 지표를 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="why-number-filled-report-rejected.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 숫자만 채운 보고서, 왜 반려될까? 비교 기준선·축 분해·실행안 1줄 3단계 해석 루틴</h3>
+                <p>숫자 하나만 놓고 단정하지 않고, 비교 기준선과 축을 나눠 읽는 해석 루틴을 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="analysis-question-steps.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 분석 질문, 왜 데이터로 다 답하려 할까? 현상·구조·원인·의사결정으로 나누는 법</h3>
+                <p>답할 수 있는 질문과 데이터만으로 답할 수 없는 질문을 나눠 보는 기준입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../quiz.html">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>실무 사례 100 Quiz: 실제 기업·기관 100사례 × 질문 300개 무료 퀴즈</h3>
+                <p>어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내렸는지 골라 보며 데이터 → 분석 → 의사결정 감각을 연습해요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/political-opinion-media-data-guide">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>이 데이터를 내 업무나<br>보고서에 어떻게 붙일지 같이 짚어 볼까요?</h2>
+          <p>지표 해석부터 보고서 문장, 포트폴리오 프로젝트 주제 잡기까지 함께 점검해요.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

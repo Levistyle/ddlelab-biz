@@ -9,6 +9,7 @@
     all: "전체",
     mentoring: "데이터 분석 멘토링",
     perspective: "데이터 분석가의 시선",
+    "ddlelab-view": "뜰랩의 시선",
     "ai-guide": "AI 실전 가이드",
     "ai-lecture": "무료 AI 강의 추천"
   };
