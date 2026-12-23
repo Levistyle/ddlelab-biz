@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향, 방송 후 검색·SNS·구매는 어떻게 움직였나? (32쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2015~2018년 SNS 언급량, 네이버 검색·쇼핑인사이트, 인천공항 출국 통계, 여행 예능 시청률을 교차 분석한 32쪽 무료 보고서입니다. 여행 방송 프로그램 언급이 2016년 14,329건에서 2018년 28,676건으로 늘고, 다낭·나트랑·푸꾸옥·스페인·블라디보스톡 5개 지역에서 이슈 → 관심 → 고민 → 행동의 구매 프로세스가 관측됐다고 정리합니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/travel-trend-bigdata-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향, 방송 후 검색·SNS·구매는 어떻게 움직였나? (32쪽 PDF)">
+  <meta property="og:description" content="여행 SNS 2,633만 건·해외 출국 2,869만 명·방송 언급 28,676건. 다낭·나트랑·푸꾸옥·스페인·블라디보스톡 검색·SNS·쇼핑 클릭·광고운영데이터 교차 분석. 2019년 5월 기준 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/travel-trend-bigdata-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/travel-trend-bigdata-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향 (32쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향, 방송 후 검색·SNS·구매는 어떻게 움직였나? (32쪽 PDF)">
+  <meta name="twitter:description" content="여행 SNS 2,633만 건·해외 출국 2,869만 명·방송 언급 28,676건. 다낭·나트랑·푸꾸옥·스페인·블라디보스톡 검색·SNS·쇼핑 클릭·광고운영데이터 교차 분석. 2019년 5월 기준 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/travel-trend-bigdata-analysis-og.png">
+  <meta name="twitter:image:alt" content="2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향 (32쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/travel-trend-bigdata-analysis.html#report",
+      "headline": "2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향, 방송 후 검색·SNS·구매는 어떻게 움직였나? (32쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "2019 여행 트렌드",
+      "description": "2015~2018년 SNS 언급량, 네이버 검색·쇼핑인사이트, 인천공항 출국 통계, 여행 예능 시청률, 광고운영데이터를 교차 분석한 32쪽 무료 데이터 분석 보고서입니다. 여행 방송 프로그램 언급 증가와 다낭·나트랑·푸꾸옥·스페인·블라디보스톡 5개 지역의 소비자 구매 프로세스를 정리했습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-23T16:00:00+09:00",
+      "dateModified": "2026-12-23T16:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/travel-trend-bigdata-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/travel-trend-bigdata-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "여행 트렌드",
+        "2019 Travel Trend",
+        "여행 방송 프로그램",
+        "SNS 언급량",
+        "검색어 트렌드",
+        "광고운영데이터",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/travel-trend-bigdata-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_여행_트렌드_빅데이터_분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/a2510d7e-8807-42e4-a06c-a0d640385264.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "3638088"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2019 여행 트렌드",
+          "item": "https://ddlelab.com/reports/travel-trend-bigdata-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/travel-trend-bigdata-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 32쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 기간 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2015년부터 2018년까지의 SNS 언급량과 연관어, 네이버 검색트렌드, 네이버 쇼핑인사이트(상품 클릭 지수), 인천공항 출국 통계, 국내 여행 예능 시청률, 뜰랩(ddlelab) 광고운영데이터를 2019년 5월 기준으로 정리해 분석했습니다. 2017년은 황금연휴가 많았던 특수성이 있어 일부 데이터는 2016년과 2018년을 비교했습니다. 2019년 5월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 한마디로 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여행 관심의 계기로 '여행 방송 프로그램'의 영향력이 커지고 있고, 방송 노출 뒤에는 여행지 검색·SNS 언급(관심) → 쇼핑 클릭(고민) → 광고운영데이터(행동) 순으로 반응이 이어지는 구간이 관측된다는 점입니다. 보고서는 이를 '이슈(자극) 발생 → 관심 형성 및 제고 → 선택과 고민 교차 → 행동 개시'의 4단계 구매 프로세스로 정리하고, 데이터 변곡점에 맞춘 마케팅 활용 지점을 제안합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'광고운영데이터'는 어떤 데이터인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "뜰랩(ddlelab)이 보유한 온라인 광고 운영 데이터로, 광고에 사용되는 키워드별 클릭 수를 말합니다. 보고서는 이 데이터가 실제 구매 행태에 가깝다는 점에 주목해 방송 이후 소비자 행동 지표로 활용했고, 여행지 키워드 간 피어슨 상관계수(0.6 이상 높은 연관성)를 내 비교·대체 여행지를 묶는 데도 썼습니다. 다낭은 호이안 0.75·마카오 0.72·세부 0.70, 나트랑은 푸꾸옥 0.75 순으로 상관관계가 높게 나타났습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>2019 여행 트렌드</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 2019 여행 트렌드</p>
+            <h1><span class="mag-series">[무료보고서]</span> 2019 여행 트렌드 — 여행 방송 프로그램이 여행지 선택에 미치는 영향, 방송 후 검색·SNS·구매는 어떻게 움직였나?</h1>
+            <p class="lead">
+              2015년부터 2018년까지의 SNS 언급량, 네이버 검색·쇼핑인사이트, 인천공항 출국 통계, 여행 예능 시청률 데이터를 교차 분석해
+              <strong>여행 방송 프로그램의 영향력</strong>을 살펴본 32쪽 보고서입니다. 방송 직후 검색·SNS 언급이 오르고 뒤이어 쇼핑 클릭과
+              광고운영데이터가 반등하는 흐름을 <strong>다낭·나트랑·푸꾸옥·스페인·블라디보스톡</strong> 5개 지역에서 비교했습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/a2510d7e-8807-42e4-a06c-a0d640385264.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (32쪽 · 3.47MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.23</span>
+              <span>PDF 32쪽 · 3.47MB</span>
+              <span>2015~2018년 SNS 언급량·검색어 트렌드·출국 통계</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#trend">2015~2018년 여행 트렌드는 무엇이 달라졌나?</a></li>
+              <li><a href="#cause">여행이 가고 싶어지는 계기는 무엇이었나?</a></li>
+              <li><a href="#method">여행 방송 프로그램의 영향력은 어떻게 검증했나?</a></li>
+              <li><a href="#local">5개 여행지에서는 방송 이후 소비가 어떻게 움직였나?</a></li>
+              <li><a href="#process">구매 프로세스와 마케팅 활용 지점은?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점</a></li>
+              <li><a href="#toc">32쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2015년부터 2018년까지의 SNS 언급량과 네이버 검색·쇼핑인사이트, 인천공항 출국 통계, 여행 예능 시청률 데이터를 바탕으로 정리한 PDF 보고서 본문(2019년 5월 기준)을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2018년 '여행' 관련 SNS 게시물은 2,633만 건입니다.</strong> 2015년 1,102만 건 → 2016년 2,077만 건 → 2017년 2,865만 건 → 2018년 2,633만 건으로, 2016년 대비 2017년은 37.95% 늘고 2017년 대비 2018년은 8.07% 줄었습니다. 2017년과 2018년 법정공휴일은 모두 69일이었고 2017년은 황금연휴가 유독 많았던 해여서, 보고서는 이를 감안하면 관심은 여전히 증가 추세로 판단합니다.</li>
+              <li><strong>2018년 내국인 해외 출국 인원은 2,869만 명입니다.</strong> 출국 증가율은 2015년 20.1% → 2016년 15.9% → 2017년 18.4% → 2018년 8.3%로 둔화했습니다. 보고서는 증가율이 줄어든 것을 관심 저조가 아니라 해외여행의 대중화, 성장이 안정된 성숙기 도래로 해석합니다.</li>
+              <li><strong>베트남·러시아·스페인 등 TV에 방영된 지역이 눈에 띄게 늘었습니다.</strong> 2018년 인천공항 출국자 수는 일본 6,173,112명, 중국 5,589,712명, 베트남 3,010,265명 순입니다. 보고서는 베트남·러시아·스페인을 최종 분석 지역으로 고르고, 베트남은 다낭·나트랑·푸꾸옥, 러시아는 블라디보스톡으로 세부 지역을 좁혔습니다.</li>
+              <li><strong>여행이 가고 싶어지는 계기로 '방송 프로그램' 언급이 2배 늘었습니다.</strong> 여행 방송 프로그램 관련 SNS 언급은 2016년 14,329건 → 2017년 23,657건 → 2018년 28,676건으로 증가한 반면, 지인 추천(2,620 → 2,849 → 2,574건)과 단순 후기(9,724 → 12,723 → 6,664건)는 정체·감소했습니다.</li>
+              <li><strong>5개 지역에서 '이슈 → 관심 → 고민 → 행동' 구매 프로세스가 관측됐습니다.</strong> 다낭·나트랑·블라디보스톡·스페인은 방송 이후 검색·SNS인 관심 지표가 먼저 오르고, 검색트렌드 최고점 뒤 SNS 언급 최고점, SNS 언급이 꺾인 뒤 광고운영데이터가 반등하는 구간이 나왔습니다. 푸꾸옥은 이전에 관심이 낮던 지역이 방송을 거치며 자리 잡은 경우로 패턴이 달랐습니다.</li>
+              <li><strong>광고운영데이터 상관관계분석으로 비교·대체 여행지를 묶었습니다.</strong> 여행지 키워드별 클릭 수의 피어슨 상관계수를 내고 0.6 이상을 높은 연관성으로 봤습니다. 다낭은 호이안 0.75·마카오 0.72·세부 0.70, 나트랑은 푸꾸옥 0.75, 푸꾸옥은 리조트·나트랑 등과 0.75, 블라디보스톡은 삿포로 0.63이었습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2015~2018년 SNS 언급량·네이버 검색·쇼핑인사이트·인천공항 출국 통계·여행 예능 시청률·광고운영데이터 기준이며, 현재 시점의 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="trend">2015~2018년 여행 트렌드는 무엇이 달라졌나?</h2>
+          <p class="answer-lead">보고서는 SNS 언급량과 출국 통계, 네이버 검색·쇼핑 데이터를 2015년부터 2018년까지 놓고 여행 트렌드의 변화를 <strong>4가지(Trend 01~04)</strong>로 나눠 봤습니다.</p>
+
+          <p><strong>Trend 01, 여행에 대한 대중적 관심은 지속 증가했습니다.</strong> 2018년 '여행' 관련 SNS 게시물은 2,633만 건을 형성했습니다. 2017년 2,865만 건과 비교하면 8.07% 줄었지만, 2017년은 황금연휴가 많아 장기 휴가가 가능했던 특수성이 있는 해입니다. 같은 해 내국인 해외 출국은 2,869만 명을 기록했고, 보고서는 중복 출국 인원이 섞여 있을 수 있다고 밝혔습니다.</p>
+
+          <p><strong>Trend 02, 기존 인기 지역 외 다양한 신규 여행지가 등장했습니다.</strong> 인천공항을 통해 출국한 나라별 통계를 보면 일본·중국·홍콩·싱가포르·대만은 계절과 무관하게 비교적 일정하게 유지됐고, 태국·필리핀·미국·프랑스·캐나다 등은 여름·겨울 성수기에 출국이 늘었습니다. 그중 베트남·말레이시아·러시아·라오스·스페인은 최근 눈에 띄게 늘거나 꾸준히 증가한 지역으로 꼽혔습니다.</p>
+
+          <p><strong>Trend 03, 자유롭게 설계하는 여행 선호가 뚜렷해졌습니다.</strong> 한국관광공사 해외여행 자료에서 개별여행은 2013년 39.4%에서 2017년 59.7%로 늘고, 전체패키지는 38.4%에서 25.3%로 줄었습니다. "선호 여행지가 없다"는 응답도 33%로 높아졌습니다. 같은 기간 여행사 SNS 언급량은 92,671건에서 95,200건(2.7% 증가)에 그친 반면, OTA(Online Travel Agency)는 29,780건에서 32,893건(10.5% 증가), 투어OTA는 13,611건에서 23,395건(71.9% 증가)으로 늘었습니다.</p>
+
+          <p><strong>Trend 04, 여행이 일상화됐습니다.</strong> 출발·체재 관련 언급 중 화요일·수요일·목요일에 대한 언급이 2016년 대비 2018년 각각 452.7%, 442.0%, 391.8% 늘었습니다. 즉흥 여행 관련 언급은 12,999건에서 16,098건으로, 가족여행 언급은 22,415건에서 35,268건으로 증가한 반면 패키지 언급은 9,705건에서 8,128건으로 줄었습니다. 맛집 언급은 2017년 59,865건에서 2018년 66,095건으로 늘고 관람·공연 언급은 2017년 22,942건에서 2018년 19,911건으로 줄어, '관람'보다 '경험'을 중시하는 흐름도 확인했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>여행 트렌드 4가지 요약 (PDF 7~12쪽 기준 · 2015~2018년)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">확인한 내용</th>
+                  <th scope="col">주요 수치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Trend 01<br>여행 관심</th><td>여행 관련 SNS 게시물과 해외 출국은 꾸준히 증가. 2018년은 황금연휴 특수성이 있던 2017년 대비 소폭 감소</td><td>SNS 게시물 2015년 1,102만 → 2017년 2,865만 → 2018년 2,633만 건. 출국 증가율 20.1% → 15.9% → 18.4% → 8.3%, 2018년 출국 2,869만 명</td></tr>
+                <tr><th scope="row">Trend 02<br>신규 여행지</th><td>베트남·러시아·스페인 등 TV에 방영된 지역이 최근 눈에 띄게 증가</td><td>2018년 출국자 1위 일본 6,173,112명, 2위 중국 5,589,712명, 3위 베트남 3,010,265명</td></tr>
+                <tr><th scope="row">Trend 03<br>자유여행·OTA</th><td>개별(자유)여행 선호가 뚜렷해지고 OTA·투어OTA 관심이 증가</td><td>개별여행 39.4%(2013) → 59.7%(2017), 전체패키지 38.4% → 25.3%. OTA 언급 29,780 → 32,893건(+10.5%), 투어OTA 13,611 → 23,395건(+71.9%)</td></tr>
+                <tr><th scope="row">Trend 04<br>여행 일상화</th><td>평일 즉흥 여행, 일상 체험, 가족 단위 자유여행이 증가</td><td>화요일 +452.7%·수요일 +442.0%·목요일 +391.8%(2016→2018). 즉흥 여행 언급 12,999 → 16,098건, 가족여행 언급 22,415 → 35,268건, 패키지 언급 9,705 → 8,128건</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="cause">여행이 가고 싶어지는 계기는 무엇이었나?</h2>
+          <p class="answer-lead">보고서는 SNS에 언급된 '여행이 가고 싶어지는' 상황을 <strong>지인 추천·단순 후기·여행 방송 프로그램</strong> 세 가지 계기로 나눠 봤습니다. 최근 3년간 지인 추천과 단순 후기 요소는 정체·감소한 반면, 방송 프로그램의 영향력은 지속 증가 추세입니다.</p>
+
+          <p>2018년 '여행&amp;가고싶다' 연관 언급의 워드클라우드에서는 '가고싶다'가 가장 크게 나타났고, '신난다', '떠나고싶다', '행복하다' 같은 감정 키워드가 함께 눈에 띄었습니다. 반면 같은 기간 단순 후기 언급은 2017년 12,723건에서 2018년 6,664건으로 줄고, 지인 추천 언급은 2,620건(2016) → 2,849건(2017) → 2,574건(2018)으로 정체했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>'여행&amp;가고싶다' 언급 내용 중 계기별 SNS buzz 추이 (단위: 건 · PDF 13쪽)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">계기</th>
+                  <th scope="col">2016년</th>
+                  <th scope="col">2017년</th>
+                  <th scope="col">2018년</th>
+                  <th scope="col">흐름</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">여행 방송 프로그램</th><td>14,329</td><td>23,657</td><td>28,676</td><td>3년간 2배 가까이 증가</td></tr>
+                <tr><th scope="row">단순 후기</th><td>9,724</td><td>12,723</td><td>6,664</td><td>2017년 이후 급감</td></tr>
+                <tr><th scope="row">지인 추천</th><td>2,620</td><td>2,849</td><td>2,574</td><td>사실상 정체</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="method">여행 방송 프로그램의 영향력은 어떻게 검증했나?</h2>
+          <p class="answer-lead">보고서는 여행 방송 프로그램에 대한 실질적인 영향력을 보기 위해 <strong>대표 여행 프로그램과 특정 여행지를 선정한 뒤, 해당 여행지 관련 방송 이후의 소비 행태를 추적</strong>하는 사례 분석 구조를 택했습니다. 국내에서 방영되는 다양한 여행 관련 예능 중 최근 12회 시청률과 2018년 SNS 정보량을 비교해 분석 대상 프로그램을 골랐습니다.</p>
+
+          <p>후보는 윤식당2·배틀트립·짠내투어·뭉쳐야 뜬다 네 편이었습니다. 윤식당2는 시청률이 압도적으로 높았지만 스페인이라는 특정 지역에 한정된 점을 고려해 스페인 지역 영향력 탐색용으로만 반영했고, 주 분석은 다양한 여행지를 다룬 <strong>배틀트립과 짠내투어</strong>를 중심으로 진행했습니다. 뭉쳐야 뜬다는 시청률과 SNS 정보량 모두 낮아 최종 분석에서 빠졌습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>국내 주요 여행 예능 프로그램 4편 비교 (PDF 15~16쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">프로그램</th>
+                  <th scope="col">방영 기간</th>
+                  <th scope="col">시청률</th>
+                  <th scope="col">2018년 SNS 정보량</th>
+                  <th scope="col">분석 반영</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">윤식당2</th><td>2018.01.05~03.23 (11부작)</td><td>최고 16.0%</td><td>152,094건</td><td>시청률은 압도적이지만 스페인 한정 지역 → 스페인 영향력 탐색용으로만 반영</td></tr>
+                <tr><th scope="row">배틀트립</th><td>2016.04.16~방영 중</td><td>최근 7.4%</td><td>86,423건</td><td>다양한 여행지 컨텐츠 → 주 분석 대상</td></tr>
+                <tr><th scope="row">짠내투어</th><td>2017.11.25~방영 중</td><td>최근 2.4%</td><td>79,256건</td><td>다양한 여행지 컨텐츠 → 주 분석 대상</td></tr>
+                <tr><th scope="row">뭉쳐야 뜬다</th><td>2018.10.27~2019.02.09 (15부작)</td><td>최고 2.0%</td><td>26,300건</td><td>시청률·SNS 정보량 모두 낮아 최종 분석에서 제외</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>여행지는 프로그램에서 다룬 지역과 인천공항 출국 통계를 함께 놓고 골랐습니다. 배틀트립과 짠내투어에 공통으로 방영된 13개국 중 평균 방영 횟수가 높은 나라와 실제 출국 규모가 뚜렷하게 증가한 나라를 대조한 결과, 베트남·러시아·스페인이 최종 분석 지역으로 남았습니다. 베트남은 2017년 대비 SNS '가고싶다' 언급이 크게 늘어난 세부 지역을 따로 뽑았습니다(다낭 37.8%, 하노이 17.1%, 나트랑 140.4%, 푸꾸옥 260.0% 증가). 스페인은 세부 지역 단위로 증가가 뚜렷하지 않아 국가명 그대로 분석했습니다.</p>
+
+          <h2 id="local">5개 여행지에서는 방송 이후 소비가 어떻게 움직였나?</h2>
+          <p class="answer-lead">각 여행지에 대해 <strong>SNS 언급, 네이버 검색트렌드, 네이버 쇼핑인사이트(상품 클릭), 광고운영데이터(광고 클릭)</strong>를 같은 기간에 놓고 교차 트렌드 분석을 진행했습니다. 소비자 관심과 행동의 흐름을 보기 위해 데이터의 y값을 같은 비율로 맞춰 비교하고, 장기 시계열의 추세 변화는 국소회귀모형(Local Regression)으로 확인했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>5개 여행지 세부 분석 결과 (PDF 19~23쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">여행지</th>
+                  <th scope="col">방송 이후 관심·행동 흐름</th>
+                  <th scope="col">연령별 클릭 추이</th>
+                  <th scope="col">핵심 키워드 (Data Summary)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">베트남 · 다낭</th><td>방송 직후 네이버 검색·쇼핑이 나란히 상승 → 쇼핑 감소 시점에 광고운영데이터 급증 → 검색·쇼핑·SNS가 하락하는 시점에 광고운영데이터가 다시 반등</td><td>20~50대 전반이 고르게 성장 후 5~6개월 뒤 같은 패턴으로 감소. 30대 대비 40대 감소폭이 둔화</td><td>주말·평일·새벽 여행, 3박4일·2박3일, 가족·아이·부모님, 현지·꿀팁·커피숍</td></tr>
+                <tr><th scope="row">베트남 · 나트랑</th><td>방송 직후 모든 데이터가 구분이 어려울 만큼 고르게 상승 → 광고운영데이터 소폭 감소 뒤 관심 지표가 완만해지는 시점에 광고 수용도가 반등</td><td>20·30대는 관심 증가 후 감소 패턴. 40대는 비교적 증가 양상</td><td>새벽 도착·저녁 출발, 3박·2박·휴식, 커플·연인·부부·아이, 로컬식당·시내·분위기</td></tr>
+                <tr><th scope="row">베트남 · 푸꾸옥</th><td>방송 이후에도 광고운영데이터는 큰 변동 없이 일정하게 유지된 반면, 네이버 검색·SNS 관심은 지속 상승. 신규 지역 특성상 광고 수용도로 바로 이어지지는 않은 사례로 해석</td><td>연령별 클릭 추이 그래프에서 고른 관심 분포가 확인됨</td><td>평일·주중·주말 무관, 3박4일·3박·4박·5일, 가족·모녀·신혼, 가성비·투어·힐링</td></tr>
+                <tr><th scope="row">스페인</th><td>방송에 따른 단기 변화는 뚜렷하지 않았으나, 검색·쇼핑 데이터가 초반 주목을 받은 뒤 광고운영데이터가 점진적으로 증가</td><td>여행 가격대가 높고 거리가 멀어 20·30대보다 40~50대 관심이 두드러짐</td><td>일요일·화요일, 열흘·일주일, 친구·혼자·가이드, 문화·패스·가우디</td></tr>
+                <tr><th scope="row">러시아 · 블라디보스톡</th><td>방송 직후 검색·SNS·광고운영데이터의 증감폭이 비교적 뚜렷. 관심 감소 시점에 광고 지표도 줄었다가, 관심이 정체된 뒤 광고운영데이터가 소폭 증가하며 유지</td><td>20대 선호도가 높아 타 지역 대비 방송 영향이 단기적으로 높게 나타남</td><td>2시간·하루, 2박·2박3일·1박, 친구·엄마·부모님, 공연·발레·트레킹</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 특히 <strong>다낭</strong>을 방송 직후 정보 검색이 늘고 SNS 언급이 하락하는 시점에 광고 수용도가 급증한 사례로, <strong>나트랑</strong>을 관심 상승이 완만해지는 시점에 정체됐던 광고 수용도가 반등한 사례로 정리했습니다. 스페인과 블라디보스톡은 각각 40~50대, 20대의 관심이 두드러져 타깃 연령대에 따라 반응 시점이 달랐습니다.</p>
+
+          <h2 id="process">구매 프로세스와 마케팅 활용 지점은?</h2>
+          <p class="answer-lead">5개 여행지 구매 프로세스 분석 결과 <strong>4개 지역(나트랑·다낭·블라디보스톡·스페인)</strong>에서 동일한 패턴이 확인됐습니다. 방송 프로그램에 따른 수동적 노출 이후 소비자 관심(검색트렌드·SNS 언급)이 상승하고, 실제 소비자 행동에 해당하는 광고운영데이터는 두 번의 변곡점을 거쳐 장기적으로 상승하는 모습을 보였습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>여행지별 구매 프로세스 4단계와 지속 기간 (PDF 24~26쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구간</th>
+                  <th scope="col">의미</th>
+                  <th scope="col">단계별 데이터 흐름</th>
+                  <th scope="col">기간</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">① 이슈(자극) 발생</th><td>여행 프로그램 방영 이후 방송 클립·영상 등으로 노출</td><td>키워드 검색량·여행상품 클릭량이 증가하고 SNS 언급량·광고운영데이터는 유지</td><td>방송 시점 직후 평균 2주 내외</td></tr>
+                <tr><th scope="row">② 관심 형성 및 제고</th><td>검색트렌드·쇼핑인사이트가 오르고 SNS 언급도 늘며 빠른 소비자는 즉시 구매</td><td>키워드 검색량·여행상품 클릭량 최고점, SNS 언급량 상승</td><td>평균 4~5개월</td></tr>
+                <tr><th scope="row">③ 선택과 고민 교차</th><td>적극적 검색과 상품 비교로 선택과 고민이 시작됨</td><td>SNS 언급량 최고점, 검색·클릭은 감소, 광고운영데이터는 증가 시작</td><td>평균 1~2개월</td></tr>
+                <tr><th scope="row">④ 행동 개시</th><td>늦게 반응한 소비자도 2차 자극을 받고 행동으로 이동</td><td>광고운영데이터 증가 지속, 검색·클릭·SNS는 감소</td><td>최소 2~3개월 지속 상승 예상(전체 기간은 데이터 부족으로 판단 보류)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>여행지별 관심·고민 기간은 나트랑 6개월, 다낭 9개월, 블라디보스톡 3개월, 스페인 6개월로 추정했습니다. 보고서는 이 흐름을 데이터 변곡점으로 정리해 마케팅 활용 지점을 제안합니다. ① 검색트렌드와 SNS 데이터가 함께 오르는 자극 초기에는 상승하는 관심을 놓치지 않도록, ② 검색트렌드 최고점 뒤 SNS 언급이 최고점을 찍는 구간에는 SNS가 후행 지표임을 감안해, ③ SNS 언급이 꺾인 뒤 광고운영데이터가 반등하는 구간에는 방송의 1차 자극 이후 후기·언급을 통한 2차 자극을 설계하라는 것입니다.</p>
+
+          <p>부록 성격으로 <strong>광고운영데이터 상관관계분석</strong>도 실었습니다. 광고 키워드(여행지)별 클릭 수의 피어슨 상관계수를 구하고 0.6 이상을 높은 연관성으로 봤습니다. 다낭은 호이안 0.75·마카오 0.72·세부 0.70·괌 0.69·코타키나발루 0.67, 나트랑은 푸꾸옥 0.75, 푸꾸옥은 리조트·나트랑 등과 0.75, 블라디보스톡은 삿포로 0.63 순으로 높게 나타났습니다. 상관관계가 높은 지역을 묶어 대체 여행지로 보고, 각 지역의 Key Buying Factor와 소비자 리뷰(Consumer Real Buzz)를 함께 정리했습니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p>보고서는 데이터 기간과 해석의 한계를 스스로 밝히고 있습니다. 첫째, 모든 데이터는 2019년 5월 기준이고 분석 기간은 2015~2018년입니다. 둘째, 2017년은 황금연휴가 많았던 특수성이 있어 일부 데이터는 2016년과 2018년을 비교했습니다. 셋째, 데이터 특성상 오염을 막기 위해 각 키워드가 속한 원문을 확인해 유의미한 키워드만 골랐고, 서로 다른 키워드를 비교할 때 y축을 동일하게 맞추지 않은 부분도 있습니다. 넷째, 데이터별 관측 기간이 달라 장기간 이어지는 소비자의 직접적 구매 행동을 파악하는 데에는 한계가 있었습니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+
+          <h2 id="toc">32쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽과 목차 1쪽, CHAPTER 1~4 본문 27쪽, 마지막 연락처 1쪽으로 모두 <strong>32쪽</strong>입니다. CHAPTER 1 분석 설계 → CHAPTER 2 여행, Trend Watching → CHAPTER 3 여행, Media Effect Diagnosis → CHAPTER 4 핵심 내용 요약 순서로 이어집니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong> — 2019 Travel Trend: 여행 방송 프로그램이 여행지 선택에 미치는 영향</li>
+            <li><strong>2쪽 목차</strong> — CHAPTER 1~4 구성</li>
+            <li><strong>3쪽 CHAPTER 1. 분석 설계 및 접근 방향</strong></li>
+            <li><strong>4쪽 Report Objective</strong> — 최근 3년 데이터 분석으로 여행 트렌드 이해, 여행 산업에서의 방송 프로그램 영향력 파악, 디지털 환경의 소비자 구매 행태 파악</li>
+            <li><strong>5쪽 Data Source &amp; Design</strong> — Social Buzz Data, Naver Data, Public Statistics Data, 뜰랩(ddlelab) Marketing Data</li>
+            <li><strong>6쪽 뜰랩(ddlelab) Approach</strong> — Trend Watching &amp; Diagnosis, Core Process(분석 주제·가설 설정 → 데이터 수집 → 데이터 정제/가공 → 데이터 분석 → 보고서 작성)</li>
+            <li><strong>7쪽 CHAPTER 2. 여행, Trend Watching</strong></li>
+            <li><strong>8쪽 Trend 01</strong> — 여행에 대한 대중적 관심 지속 증가, 2018년 '여행' 관련 SNS 게시물 2,633만 건</li>
+            <li><strong>9쪽 Trend 01</strong> — 실제 지난 해 해외 출국 인원 2,869만 명 기록</li>
+            <li><strong>10쪽 Trend 02</strong> — 베트남, 러시아, 스페인 등 TV 방영 지역 인기 급증</li>
+            <li><strong>11쪽 Trend 03</strong> — 자유롭게 설계하는 여행 선호 점차 뚜렷</li>
+            <li><strong>12쪽 Trend 03</strong> — 패키지 중심의 종합여행사 대비 OTA 방식 관심 증가</li>
+            <li><strong>13쪽 Trend 04</strong> — 평일 즉흥 여행, 일상 체험, 가족여행 증가</li>
+            <li><strong>14쪽 방송 프로그램 영향력</strong> — 여행 방송 프로그램 관련 언급 buzz 2016~2018년 추이</li>
+            <li><strong>15쪽 CHAPTER 3. 여행, Media Effect Diagnosis</strong></li>
+            <li><strong>16쪽 영향력 검증 프로세스</strong> — 분석 여행 프로그램·지역 선정부터 소비자 심층 니즈 분석까지</li>
+            <li><strong>17쪽 프로그램 선정</strong> — 배틀트립·짠내투어·뭉쳐야 뜬다·윤식당2 시청률과 SNS 정보량 비교</li>
+            <li><strong>18쪽 여행지 선정</strong> — 배틀트립·짠내투어 공통 방영 13개국 중 평균 방영 횟수와 출국 증가 기준</li>
+            <li><strong>19쪽 세부 여행지 선정</strong> — 다낭·나트랑·푸꾸옥·블라디보스톡·스페인</li>
+            <li><strong>20쪽 세부 분석 01. 베트남 - 다낭</strong></li>
+            <li><strong>21쪽 세부 분석 02. 베트남 - 나트랑</strong></li>
+            <li><strong>22쪽 세부 분석 03. 베트남 - 푸꾸옥</strong></li>
+            <li><strong>23쪽 세부 분석 04. 스페인</strong></li>
+            <li><strong>24쪽 세부 분석 05. 러시아 - 블라디보스톡</strong></li>
+            <li><strong>25쪽 분석 결과 종합 정리 (1/2)</strong> — 4개 여행지 유사 행동 패턴 도출</li>
+            <li><strong>26쪽 분석 결과 종합 정리 (2/2)</strong> — 구간별 데이터 흐름과 지속 기간</li>
+            <li><strong>27쪽 여행, Digital Consumption Process 정의</strong> — 이슈(자극) 발생 → 관심 형성 및 제고 → 선택과 고민 교차 → 행동 개시</li>
+            <li><strong>28쪽 비교·대체 여행지 분석</strong> — 뜰랩(ddlelab) 광고운영데이터 상관관계분석</li>
+            <li><strong>29쪽 주요 여행지별 상관관계 높은 지역</strong> — Key Buying Factor와 Consumer Real Buzz</li>
+            <li><strong>30쪽 CHAPTER 4. 핵심 내용 요약</strong></li>
+            <li><strong>31쪽 마케팅 전략</strong> — 데이터 변곡점을 활용한 마케팅 전략 수립 가능</li>
+            <li><strong>32쪽 마지막 장</strong> — End Of Document · Contact Us</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 32쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 기간 기준으로 분석했나요?</summary>
+              <p>2015년부터 2018년까지의 SNS 언급량과 연관어, 네이버 검색트렌드, 네이버 쇼핑인사이트(상품 클릭 지수), 인천공항 출국 통계, 국내 여행 예능 시청률, 뜰랩(ddlelab) 광고운영데이터를 2019년 5월 기준으로 정리해 분석했습니다. 2017년은 황금연휴가 많았던 특수성이 있어 일부 데이터는 2016년과 2018년을 비교했습니다. 2019년 5월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 한마디로 무엇인가요?</summary>
+              <p>여행 관심의 계기로 &#x27;여행 방송 프로그램&#x27;의 영향력이 커지고 있고, 방송 노출 뒤에는 여행지 검색·SNS 언급(관심) → 쇼핑 클릭(고민) → 광고운영데이터(행동) 순으로 반응이 이어지는 구간이 관측된다는 점입니다. 보고서는 이를 &#x27;이슈(자극) 발생 → 관심 형성 및 제고 → 선택과 고민 교차 → 행동 개시&#x27;의 4단계 구매 프로세스로 정리하고, 데이터 변곡점에 맞춘 마케팅 활용 지점을 제안합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;광고운영데이터&#x27;는 어떤 데이터인가요?</summary>
+              <p>뜰랩(ddlelab)이 보유한 온라인 광고 운영 데이터로, 광고에 사용되는 키워드별 클릭 수를 말합니다. 보고서는 이 데이터가 실제 구매 행태에 가깝다는 점에 주목해 방송 이후 소비자 행동 지표로 활용했고, 여행지 키워드 간 피어슨 상관계수(0.6 이상 높은 연관성)를 내 비교·대체 여행지를 묶는 데도 썼습니다. 다낭은 호이안 0.75·마카오 0.72·세부 0.70, 나트랑은 푸꾸옥 0.75 순으로 상관관계가 높게 나타났습니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>32쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>여행 트렌드 4가지, 여행 방송 프로그램 언급 추이, 프로그램·여행지 선정 기준, 다낭·나트랑·푸꾸옥·스페인·블라디보스톡 5개 지역 세부 분석, 구매 프로세스 4단계, 광고운영데이터 상관관계분석까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/a2510d7e-8807-42e4-a06c-a0d640385264.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (32쪽 · 3.47MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="seasonality-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF)</h3>
+                <p>네이버 검색어 트렌드와 640개 키워드로 계절성(Seasonality)의 변화를 분석한 65쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="hmr-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>가정간편식(HMR) 시장 트렌드 분석 — 간편식은 왜 '즉석식품'에서 '요리'로 진화했고, 50대가 새 타깃이 됐나? (47쪽 PDF)</h3>
+                <p>2016~2019년 네이버 검색어 트렌드와 SNS 언급 데이터로 간편식 시장의 성장 요인과 연령별 타깃을 분석한 47쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/travel-trend-bigdata-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
