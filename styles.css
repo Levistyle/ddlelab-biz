@@ -3062,6 +3062,8 @@ ol.article-list li { padding-left: 30px; }
   letter-spacing: 0;
   color: var(--accent-strong);
 }
+/* 시리즈 회차 — h1 끝 */
+.mag-episode { display: inline-block; white-space: nowrap; }
 /* 시리즈 말머리 — 카드 제목 안 */
 .mag-series-inline {
   display: block;
