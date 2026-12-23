@@ -73,7 +73,8 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
   const section=path.startsWith("/magazine/")||path==="/issues.html"?"/magazine.html"
     :path.startsWith("/reports/case-")?"/data-library.html"
     :path.startsWith("/reports/")?"/free-reports.html"
-    :path.startsWith("/guides/")?"/solutions.html":"";
+    :path.startsWith("/guides/")?"/solutions.html"
+    :path.startsWith("/store/")||path==="/store-1000.html"||path==="/store-10000.html"?"/store.html":"";
   for(const row of document.querySelectorAll(".site-header .header-inner")){
     const desktop=row.querySelector(".site-nav");
     const mobile=row.querySelector(".nav-mobile-panel");
