@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석가의 시선] 스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까?</title>
+      <link>https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html</guid>
+      <pubDate>Wed, 23 Dec 2026 10:00:00 +0900</pubDate>
+      <category>소상공인 실무</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[스마트스토어 광고 성과를 매출이나 ROAS가 아니라 공헌이익으로 점검하는 방법을 가상의 스토어 '소담살림' 수치로 정리했습니다. 판매가에서 원가·결제·플랫폼 수수료·판매자 부담 배송비·포장비·반품 기대비용을 빼 건당 공헌이익과 손익분기 ROAS(판매가 ÷ 공헌이익 = 100% ÷ 공헌이익률)를 구하는 식, 공헌이익률별 손익분기 ROAS 표, 같은 ROAS 350%에서도 한 건에 1,582원 손해가 나는 저마진 상품과 10,887원이 남는 고마진 상품을 나란히 놓은 상품 3개 비교표, 14일 누적 ROAS를 손익분기 ROAS로 나눈 배수로 키워드·캠페인을 OFF·유지·증액으로 나누는 판정 기준표와 키워드 6개 예시, 광고 후 공헌이익이 24만 7천 원에서 144만 원으로 늘어난 Before→After, 복붙 AI 프롬프트 2종, FAQ 6개를 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] AI 분석가는 데이터 분석가를 대체하지 못한다, 사라지지 않는 역량은 무엇일까?</title>

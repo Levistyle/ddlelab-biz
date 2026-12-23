@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까? | 데이터 분석가의 시선 · 뜰랩</title>
+  <meta name="description" content="스마트스토어 광고비를 매출이 아니라 공헌이익으로 점검하는 방법입니다. 판매가에서 원가·결제 수수료·배송비·포장비·반품 기대비용을 빼는 식, 상품별 손익분기 ROAS(공헌이익률의 역수), 같은 ROAS 350%에서 흑자와 적자가 갈리는 상품 3개 비교표, 키워드·캠페인별 OFF·유지·증액 판정 기준, Before→After와 복붙 AI 프롬프트 2종을 가상 스토어 수치로 담았습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html">
+  <link rel="stylesheet" href="../styles.css?v=20261219a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석가의 시선] 스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까?">
+  <meta property="og:description" content="손익분기 ROAS = 판매가 ÷ 건당 공헌이익. 같은 ROAS 350%라도 저마진 상품은 −1,582원, 고마진 상품은 +10,887원. 상품·키워드별 광고 ON/OFF 기준과 Before→After를 가상 스토어 수치로 정리했습니다.">
+  <meta property="og:url" content="https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html">
+  <meta property="og:image" content="https://ddlelab.com/images/smartstore-ad-contribution-profit-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="같은 ROAS 350%인데 어떤 상품은 손해 본다 — 손익분기 ROAS 613% · 330% · 179% | 뜰랩(ddlelab)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석가의 시선] 스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까?">
+  <meta name="twitter:description" content="공헌이익으로 손익분기 ROAS를 구하고, 상품과 키워드별로 광고를 켜고 끄는 기준을 가상 스토어 수치로 계산했습니다.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/smartstore-ad-contribution-profit-og.png">
+  <meta name="twitter:image:alt" content="같은 ROAS 350%인데 어떤 상품은 손해 본다 — 손익분기 ROAS 613% · 330% · 179% | 뜰랩(ddlelab)">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html#article",
+      "headline": "[데이터 분석가의 시선] 스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까?",
+      "description": "스마트스토어 광고 성과를 매출이나 ROAS가 아니라 공헌이익 기준으로 점검하는 방법. 판매가에서 원가·결제 수수료·판매자 부담 배송비·포장비·반품 기대비용을 빼 건당 공헌이익과 손익분기 ROAS(판매가 ÷ 공헌이익)를 구하고, 같은 ROAS 350%에서도 흑자와 적자가 갈리는 상품 3개 비교, 키워드와 캠페인 유형별 OFF·유지·증액 판정 기준, Before→After 개선 사례, 복붙 AI 프롬프트 2종을 담았습니다.",
+      "datePublished": "2026-12-23T10:00:00+09:00",
+      "dateModified": "2026-12-23T10:00:00+09:00",
+      "inLanguage": "ko",
+      "mainEntityOfPage": "https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "스마트스토어 광고비",
+        "공헌이익",
+        "손익분기 ROAS",
+        "스마트스토어 검색광고",
+        "공헌이익률"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/smartstore-ad-contribution-profit-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "인사이트",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "스마트스토어 광고비·공헌이익: ROAS 몇 %부터 손해일까?",
+          "item": "https://ddlelab.com/guides/smartstore-ad-contribution-profit-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "스마트스토어 ROAS가 몇 %부터 손해인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "하나의 기준선은 없고, 그 상품의 공헌이익률로 정합니다. 손익분기 ROAS는 100%를 공헌이익률로 나눈 값이라 공헌이익률 30%면 333%, 25%면 400%, 16.3%면 613%입니다. ROAS가 이 값보다 낮으면 광고비를 쓰고 남는 돈이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 ROAS라도 상품마다 흑자와 적자가 갈리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 ROAS 350%라도 공헌이익률 16.3% 상품은 판매가 12,900원에 공헌이익 2,104원이 남아 광고비 3,686원을 쓰면 1,582원 손해가 납니다. 공헌이익률 55.9% 상품은 판매가 39,800원에 22,258원이 남아 같은 조건에서도 10,887원이 남습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공헌이익에 어떤 비용까지 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매가에서 원가, 결제·플랫폼 수수료, 판매자가 부담하는 배송비, 포장비, 반품 기대비용을 뺍니다. 임대료·인건비 같은 고정비는 넣지 않습니다. 반품 기대비용은 반품률에 왕복 배송비와 검수·재포장비를 곱해 건당 비용으로 미리 빼 둡니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수수료율이나 반품률이 없는데 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "판매자센터 정산 내역에서 결제·수수료 부담을 판매가로 나눈 평균 비율을 쓰고, 반품률은 최근 90일 취소·반품 관리에서 주문 대비 반품 건수로 계산합니다. 데이터가 없는 신상품이라면 같은 카테고리의 2~3%로 시작해 매월 실제 값으로 바꿉니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ROAS가 손익분기보다 낮게 나오면 바로 광고를 꺼야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "하루나 며칠치 값으로는 판단하지 않습니다. 최근 14일 누적 ROAS가 손익분기 ROAS의 0.8배 미만이고 클릭이 100회 이상일 때 입찰 조정이나 중지를 검토합니다. 0.8~1.1배 구간은 예산을 유지하고 입찰가·소재·키워드를 먼저 손봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 대행 비용과 기간은 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "광고·공헌이익 분석 대행과 맞춤 대시보드 제작은 50만~100만 원대에서 상품과 캠페인 수에 따라 견적을 정합니다. 작업 기간은 보통 2~4주이고, 판매자센터 주문·광고 보고서 내려받기 파일이 있으면 시작합니다. 손익분기 ROAS 기준표만 세팅하는 3회 패키지는 15만 원입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">인사이트</a>
+          <span aria-hidden="true">/</span>
+          <strong>스마트스토어·자사몰</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow">업종별 실전 가이드 · 스마트스토어·자사몰</p>
+            <h1><span class="mag-series">[데이터 분석가의 시선]</span>스마트스토어 광고비·공헌이익 점검,<br>ROAS 몇 %부터 손해일까?</h1>
+            <p class="lead">
+              광고비를 쓰고 나서 남는 돈은 매출이 아니라 공헌이익에서 광고비를 뺀 값입니다.
+              판매가에서 원가·수수료·배송비·포장비·반품 기대비용을 빼 건당 공헌이익을 구하고,
+              손익분기 ROAS로 상품과 키워드별 광고를 켜고 끄는 순서를 가상의 스마트스토어 상품 3개로 계산해 보았습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.23</span>
+              <span>읽는 시간 약 13분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#profit">매출이 아니라 공헌이익으로 보는 이유</a></li>
+              <li><a href="#bep">손익분기 ROAS 계산법</a></li>
+              <li><a href="#three">같은 ROAS 350%, 흑자와 적자가 갈리는 곳</a></li>
+              <li><a href="#verdict">키워드·캠페인 OFF·유지·증액 기준</a></li>
+              <li><a href="#change">광고비를 바꾸면 남는 돈 (Before→After)</a></li>
+              <li><a href="#prompt">복붙 AI 프롬프트 2종</a></li>
+              <li><a href="#limit">혼자 하면 막히는 지점</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap">
+        <div class="article-body">
+
+          <div class="article-notice">
+            <p class="article-notice-title">이 글은 가상 스토어 수치로 계산한 예시입니다</p>
+            <p>
+              이 글에 나오는 스마트스토어 '소담살림'과 상품 3개, 광고 성과 수치는 계산 원리를 설명하려고 만든 가상의 예시입니다.
+              실제 스토어의 매출이나 광고 성과가 아니며, 수익을 보장하지 않습니다.
+            </p>
+            <p>
+              결제·플랫폼 수수료 4%, 판매자 부담 배송비, 반품률 같은 값은 2026년 12월 기준으로 흔히 쓰이는 범위를 단순화한 가정입니다.
+              실제 비율은 판매자센터 정산 내역과 판매 조건에 따라 다르므로, 본인 스토어의 숫자로 같은 계산을 다시 해 보시길 권합니다.
+            </p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>광고의 본전선은 매출이 아니라 공헌이익에서 나옵니다.</strong> 한 건 팔 때 남는 공헌이익(판매가 − 원가 − 결제·플랫폼 수수료 − 판매자 부담 배송비 − 포장비 − 반품 기대비용)으로 <strong>손익분기 ROAS = 판매가 ÷ 건당 공헌이익</strong>을 먼저 구합니다.</li>
+              <li><strong>공헌이익률 30%면 손익분기 ROAS가 333%, 16.3%면 613%입니다.</strong> 같은 ROAS 350%라도 저마진 상품은 한 건에 1,582원 손해, 고마진 상품은 10,887원 이익이 납니다.</li>
+              <li><strong>판정은 최근 14일 누적 ROAS를 상품별 손익분기 ROAS로 나눈 배수로 합니다.</strong> 0.8배 미만이면 중지 검토, 0.8~1.1배면 유지·점검, 1.2배 이상이고 예산이 다 소진되면 20%씩 증액합니다.</li>
+              <li><strong>가상 스토어에서 저마진 상품 광고를 끄고 고마진으로 예산을 옮긴 결과, 광고 매출은 3.9% 줄었지만 광고 후 공헌이익은 24만 7천 원에서 144만 원으로 늘었습니다.</strong></li>
+            </ul>
+            <p class="key-note">이 글의 스토어('소담살림')와 상품 3개 수치는 모두 이해를 돕기 위한 가상의 예시입니다. 매출이나 광고 수익을 보장하지 않습니다.</p>
+          </div>
+
+          <h2 id="profit">광고 성과를 매출이나 ROAS로만 보면 왜 판단을 틀리나요?</h2>
+          <p class="answer-lead">광고비를 쓰고 남는 돈은 매출이 아니라 <strong>공헌이익에서 광고비를 뺀 값</strong>이기 때문입니다. 매출이 커져도 건당 공헌이익이 얇으면 광고는 손해를 키웁니다.</p>
+          <p>관리 화면에서 보는 ROAS 350%는 광고비 1만 원을 써서 결제금액 3만 5천 원을 만들었다는 뜻입니다. 그 3만 5천 원이 통째로 남는 돈이 되는 게 아니라, 그 안에서 상품 원가와 결제·플랫폼 수수료, 판매자가 낸 배송비, 포장비, 반품으로 생기는 비용을 빼야 합니다. 남은 금액이 1만 원보다 크면 이익이고 작으면 손해입니다. 이 남는 금액을 공헌이익이라고 부릅니다.</p>
+          <p>공헌이익은 임대료·인건비·광고비 같은 고정비를 빼기 전의 금액이라, 한 건을 더 팔 때 스토어에 얼마가 기여하는지를 보여 줍니다. 그래서 광고를 켤지 끌지 판단할 때는 매출이나 단순 마진('판매가 − 원가')이 아니라 공헌이익을 기준선으로 씁니다. 단순 마진에는 수수료와 배송비가 빠져 있어서 실제보다 남는 돈을 크게 보이게 만듭니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>공헌이익과 손익분기 ROAS를 구하는 식 (가정: 광고비는 고정비)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구하는 값</th>
+                  <th scope="col">식</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">건당 공헌이익</th>
+                  <td>판매가 − 원가 − 결제·플랫폼 수수료 − 판매자 부담 배송비 − 포장비 − 반품 기대비용</td>
+                </tr>
+                <tr>
+                  <th scope="row">공헌이익률</th>
+                  <td>건당 공헌이익 ÷ 판매가</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">손익분기 ROAS</th>
+                  <td>판매가 ÷ 건당 공헌이익 (= 100% ÷ 공헌이익률)</td>
+                </tr>
+                <tr>
+                  <th scope="row">광고 후 건당 이익</th>
+                  <td>건당 공헌이익 − (판매가 ÷ ROAS)</td>
+                </tr>
+                <tr>
+                  <th scope="row">클릭당 허용 상한</th>
+                  <td>건당 공헌이익 × 구매전환율</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>비용 항목은 다섯 가지입니다. 판매자센터 정산 내역과 실제 발송 비용을 열어 보면 대부분 바로 채울 수 있고, 빠뜨리기 쉬운 것만 알아 두면 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>공헌이익에서 빼는 비용과 빠뜨리기 쉬운 항목</caption>
+              <thead>
+                <tr>
+                  <th scope="col">비용 항목</th>
+                  <th scope="col">넣는 값</th>
+                  <th scope="col">빠뜨리기 쉬운 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">상품 원가</th>
+                  <td>매입가 + 매입 배송비(사입했다면)</td>
+                  <td>사은품·부자재를 원가에 섞어 두고 포장비와 따로 적지 않는 것</td>
+                </tr>
+                <tr>
+                  <th scope="row">결제·플랫폼 수수료</th>
+                  <td>판매가 × 실제 부담률</td>
+                  <td>카드·간편결제 수수료, 매출연동 수수료, 쿠폰·포인트 부담</td>
+                </tr>
+                <tr>
+                  <th scope="row">판매자 부담 배송비</th>
+                  <td>한 건당 평균 발송 비용</td>
+                  <td>무료배송이면 전액, 조건부 무료배송이면 판매자가 낸 몫만</td>
+                </tr>
+                <tr>
+                  <th scope="row">포장비</th>
+                  <td>박스·완충재·동봉 카드·사은품</td>
+                  <td>부피가 다른 상품의 포장비를 한 값으로 뭉개는 것</td>
+                </tr>
+                <tr>
+                  <th scope="row">반품 기대비용</th>
+                  <td>반품률 × (왕복 배송비 + 검수·재포장비)</td>
+                  <td>취소만 보고 반품을 빼먹는 것</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">반품 비용은 두 번 빼지 않습니다</p>
+            <p>공헌이익에 반품 기대비용을 미리 넣었다면 ROAS는 관리 화면의 결제금액 기준을 그대로 써도 됩니다. 반대로 반품을 공헌이익에 넣지 않았다면 광고 매출에서 취소·반품 금액을 먼저 빼고 ROAS를 계산합니다. 같은 비용을 한 번만 빼야 손익분기선이 실제와 맞습니다.</p>
+          </div>
+
+          <h2 id="bep">손익분기 ROAS는 어떻게 계산하나요?</h2>
+          <p class="answer-lead">판매가를 건당 공헌이익으로 나누면 됩니다. <strong>공헌이익률의 역수</strong>라서 공헌이익률 25%면 400%, 30%면 333%가 본전선입니다.</p>
+          <p>예를 들어 판매가 29,900원인 상품의 건당 공헌이익이 8,970원이면 공헌이익률은 30.0%이고, 손익분기 ROAS는 29,900 ÷ 8,970 = 333%가 됩니다. 광고비 1만 원으로 매출 3만 3,300원을 만들어야 겨우 본전이고 그보다 적으면 광고를 쓸수록 손해가 커집니다. 공헌이익률에서 바로 바꾸고 싶으면 100 ÷ 30 × 100, 즉 333%입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>공헌이익률에 따른 손익분기 ROAS (가상)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">공헌이익률</th>
+                  <th scope="col">손익분기 ROAS</th>
+                  <th scope="col">광고비 1만 원으로 만들어야 하는 매출</th>
+                  <th scope="col">ROAS 350%일 때 광고비 1만 원의 손익</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">10%</th>
+                  <td>1,000%</td>
+                  <td>10만 원</td>
+                  <td>-6,500원</td>
+                </tr>
+                <tr>
+                  <th scope="row">20%</th>
+                  <td>500%</td>
+                  <td>5만 원</td>
+                  <td>-3,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">25%</th>
+                  <td>400%</td>
+                  <td>4만 원</td>
+                  <td>-1,250원</td>
+                </tr>
+                <tr>
+                  <th scope="row">30%</th>
+                  <td>333%</td>
+                  <td>3만 3,300원</td>
+                  <td>+500원</td>
+                </tr>
+                <tr>
+                  <th scope="row">40%</th>
+                  <td>250%</td>
+                  <td>2만 5,000원</td>
+                  <td>+4,000원</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">50%</th>
+                  <td>200%</td>
+                  <td>2만 원</td>
+                  <td>+7,500원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">관리 화면 ROAS와 손익분기 ROAS는 재는 대상이 다릅니다</p>
+            <p>관리 화면의 ROAS는 광고를 통해 들어온 주문의 결제금액을 광고비로 나눈 값이라, 취소·반품이 아직 차감되지 않은 경우가 많고 광고가 없어도 왔을 주문(자연 검색·재방문)은 잡히지 않습니다. 그래서 손익분기선과 비교할 때는 같은 기간 14일 누적끼리, 같은 결제금액 기준으로 맞춰야 합니다. 광고를 보고 산 사람이 다음에 광고 없이 다시 사는 후광 효과는 숫자에 안 잡히므로, 손익분기보다 20% 이상 낮은 키워드는 후광을 감안해도 손해라고 보는 편이 안전합니다.</p>
+          </div>
+
+          <p>키워드 하나를 볼 때는 ROAS를 계산하기 전에 클릭당 허용 상한을 같이 씁니다. 건당 공헌이익에 그 키워드의 구매전환율을 곱한 금액이 클릭 한 번에 낼 수 있는 상한입니다. 공헌이익 22,258원인 고마진 상품의 전환율이 2%라면 클릭당 445원까지, 공헌이익 2,104원인 저마진 상품의 전환율이 2%라면 42원까지입니다. 같은 클릭 비용 333원을 써도 한 상품은 이익이고 다른 상품은 손해라는 점이 이 숫자에 그대로 드러납니다.</p>
+
+          <h2 id="three">같은 ROAS 350%인데 어떤 상품은 흑자, 어떤 상품은 적자인 이유는?</h2>
+          <p class="answer-lead">한 건을 팔았을 때 남는 <strong>공헌이익이 상품마다 다르기</strong> 때문입니다. ROAS 350%는 '광고비 1만 원당 매출 3만 5천 원'이라는 같은 조건이지만, 그 매출에서 남는 몫이 16%인 상품과 56%인 상품은 결과가 갈립니다.</p>
+          <p>가상의 스마트스토어 '소담살림'이 주방·생활용품 42개를 파는 상황을 가정하겠습니다. 최근 28일 동안 광고에 예산이 실린 상품 중 성격이 다른 세 개를 골랐습니다. 판매가 12,900원짜리 주방세제 리필 2개 묶음(저마진), 24,900원짜리 실리콘 조리도구 3종 세트(중마진), 39,800원짜리 선물용 디퓨저 세트(고마진)입니다. 결제·플랫폼 수수료는 세 상품 모두 판매가의 4%로 가정했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>같은 ROAS 350%에서 상품 3개 비교 (가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">A 저마진 · 주방세제 리필 2개</th>
+                  <th scope="col">B 중마진 · 조리도구 3종 세트</th>
+                  <th scope="col">C 고마진 · 디퓨저 세트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">판매가</th>
+                  <td>12,900원</td>
+                  <td>24,900원</td>
+                  <td>39,800원</td>
+                </tr>
+                <tr>
+                  <th scope="row">원가</th>
+                  <td>7,100원</td>
+                  <td>13,100원</td>
+                  <td>11,900원</td>
+                </tr>
+                <tr>
+                  <th scope="row">결제·플랫폼 수수료 (4%)</th>
+                  <td>516원</td>
+                  <td>996원</td>
+                  <td>1,592원</td>
+                </tr>
+                <tr>
+                  <th scope="row">판매자 부담 배송비</th>
+                  <td>2,500원</td>
+                  <td>2,500원</td>
+                  <td>3,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">포장비</th>
+                  <td>500원</td>
+                  <td>600원</td>
+                  <td>900원</td>
+                </tr>
+                <tr>
+                  <th scope="row">반품 기대비용</th>
+                  <td>180원 (반품률 3.0%)</td>
+                  <td>150원 (반품률 2.5%)</td>
+                  <td>150원 (반품률 2.0%)</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">건당 공헌이익</th>
+                  <td>2,104원</td>
+                  <td>7,554원</td>
+                  <td>22,258원</td>
+                </tr>
+                <tr>
+                  <th scope="row">공헌이익률</th>
+                  <td>16.3%</td>
+                  <td>30.3%</td>
+                  <td>55.9%</td>
+                </tr>
+                <tr>
+                  <th scope="row">손익분기 ROAS</th>
+                  <td><strong>613%</strong></td>
+                  <td>330%</td>
+                  <td>179%</td>
+                </tr>
+                <tr>
+                  <th scope="row">ROAS 350%일 때 건당 광고비</th>
+                  <td>3,686원</td>
+                  <td>7,114원</td>
+                  <td>11,371원</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">ROAS 350%일 때 건당 이익</th>
+                  <td><strong>-1,582원</strong></td>
+                  <td>+440원</td>
+                  <td><strong>+10,887원</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">클릭당 허용 상한 (전환율 2% 가정)</th>
+                  <td>42원</td>
+                  <td>151원</td>
+                  <td>445원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>A는 12,900원을 받아 2,104원이 남습니다. 공헌이익률이 16.3%라서 ROAS 350%로 들어온 주문마다 광고비 3,686원을 쓰게 되고, 한 건에 1,582원씩 손해가 납니다. 지난 28일 광고 주문 210건이면 33만 2,160원 손실입니다. B는 7,554원이 남아 7,114원을 쓰고 440원이 남습니다. 본전을 겨우 넘긴 수준이라 키워드 하나만 나빠져도 바로 적자로 돌아섭니다. C는 22,258원이 남아 11,371원을 쓰고도 10,887원이 남습니다. 세 상품의 ROAS가 똑같이 350%여도 어디에 예산을 써야 하는지는 이렇게 갈립니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">저마진 상품 광고를 살리려면 ROAS가 아니라 공헌이익률을 먼저 올립니다</p>
+            <p>공헌이익률이 28.6%를 넘어야 ROAS 350%에서 본전을 넘습니다. A 상품이라면 판매가를 15,900원으로 올렸을 때 공헌이익 4,984원(31.3%), 손익분기 ROAS 319%가 되어 350%에서도 441원이 남습니다. 2개 묶음을 22,900원에 팔면 배송비를 한 번만 내니 공헌이익 4,504원(19.7%)으로 16.3%보다 3.4%p 오르지만 손익분기 ROAS는 508%라 350%에는 아직 못 미칩니다. 판매가 인상이나 사입 단가 협상처럼 공헌이익률 자체를 바꾸는 쪽이 묶음 판매보다 먼저입니다.</p>
+          </div>
+
+          <h2 id="verdict">키워드와 캠페인은 OFF·유지·증액을 무엇으로 나누나요?</h2>
+          <p class="answer-lead">최근 14일 누적 ROAS를 그 상품의 손익분기 ROAS로 나눈 <strong>배수</strong>로 나눕니다. 클릭 100회가 안 되는 키워드는 판정하지 않고 2주를 더 기다립니다.</p>
+          <p>하루 단위 ROAS로 입찰을 껐다 켰다 하면 우연에 휘둘립니다. 클릭 100회 남짓에 전환 한두 건 차이로 ROAS가 200%p씩 움직이기 때문입니다. 14일 누적값으로 배수를 만들고, 표본이 쌓인 키워드부터 판정합니다. 배수는 '키워드 ROAS ÷ 그 상품의 손익분기 ROAS'로 계산합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>14일 누적 ROAS로 하는 판정 기준 (가상 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">손익분기 대비 배수</th>
+                  <th scope="col">판정</th>
+                  <th scope="col">조건</th>
+                  <th scope="col">다음 행동</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">0.8배 미만</th>
+                  <td><strong>중지 검토</strong></td>
+                  <td>클릭 100회 이상, 14일 누적</td>
+                  <td>입찰을 내리거나 OFF하고, 그 예산을 1.2배 이상 키워드로 옮깁니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">0.8~1.1배</th>
+                  <td>유지·점검</td>
+                  <td>클릭 100회 이상</td>
+                  <td>예산은 그대로 두고 입찰가·소재·키워드만 손봅니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">1.1~1.2배</th>
+                  <td>증액 후보</td>
+                  <td>예산 소진률 90% 이상</td>
+                  <td>캠페인 안에서 이 키워드의 비중을 늘립니다</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">1.2배 이상</th>
+                  <td><strong>증액</strong></td>
+                  <td>2주 연속, 예산 소진률 90% 이상</td>
+                  <td>예산을 20% 올리고 2주 뒤 다시 판정합니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">-</th>
+                  <td>판정 보류</td>
+                  <td>클릭 100회 미만</td>
+                  <td>2주를 더 쌓은 뒤 판정합니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>예산 소진률은 하루 예산을 다 쓴 날의 비율입니다. 소진률이 낮은데 증액하면 지금도 못 쓰는 예산만 늘어납니다. 1.2배 이상 키워드는 2주 연속 유지될 때 20%씩 올리고, 하루에 몇 배로 늘리지 않습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>가상 스토어의 키워드 6개 판정 예시 (14일 누적, 가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">키워드 (유형)</th>
+                  <th scope="col">상품</th>
+                  <th scope="col">클릭</th>
+                  <th scope="col">광고비</th>
+                  <th scope="col">광고 매출</th>
+                  <th scope="col">ROAS</th>
+                  <th scope="col">손익분기 대비</th>
+                  <th scope="col">판정</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">디퓨저 선물세트 (일반)</th>
+                  <td>C</td>
+                  <td>410</td>
+                  <td>142,000원</td>
+                  <td>745,000원</td>
+                  <td>525%</td>
+                  <td>2.93배</td>
+                  <td><strong>증액</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">집들이 선물 (일반)</th>
+                  <td>C</td>
+                  <td>190</td>
+                  <td>76,000원</td>
+                  <td>278,600원</td>
+                  <td>367%</td>
+                  <td>2.05배</td>
+                  <td>증액</td>
+                </tr>
+                <tr>
+                  <th scope="row">소담살림 (브랜드)</th>
+                  <td>C</td>
+                  <td>150</td>
+                  <td>18,000원</td>
+                  <td>159,200원</td>
+                  <td>884%</td>
+                  <td>4.94배</td>
+                  <td>유지</td>
+                </tr>
+                <tr>
+                  <th scope="row">실리콘 조리도구 (일반)</th>
+                  <td>B</td>
+                  <td>380</td>
+                  <td>118,000원</td>
+                  <td>373,500원</td>
+                  <td>317%</td>
+                  <td>0.96배</td>
+                  <td>유지·점검</td>
+                </tr>
+                <tr>
+                  <th scope="row">조리도구 세트 (자동)</th>
+                  <td>B</td>
+                  <td>260</td>
+                  <td>84,000원</td>
+                  <td>199,200원</td>
+                  <td>237%</td>
+                  <td>0.72배</td>
+                  <td>중지 검토</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">주방세제 리필 (일반)</th>
+                  <td>A</td>
+                  <td>520</td>
+                  <td>96,000원</td>
+                  <td>245,000원</td>
+                  <td>255%</td>
+                  <td>0.42배</td>
+                  <td><strong>중지</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>캠페인 유형별로 기준선을 다르게 보는 법</caption>
+              <thead>
+                <tr>
+                  <th scope="col">캠페인 유형</th>
+                  <th scope="col">기준선</th>
+                  <th scope="col">판단할 때 다른 점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">브랜드·상품명 키워드</th>
+                  <td>손익분기 ROAS 그대로</td>
+                  <td>이미 우리 스토어를 찾는 사람이 누르는 광고라 광고를 꺼도 자연 검색으로 돌아올 수 있습니다. 증액은 예산 소진률, 중지는 0.8배 미만 2주로 판정합니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">일반 키워드 (신규 고객 유입)</th>
+                  <td>손익분기 × 1.1 이상만 증액</td>
+                  <td>첫 주문 뒤 재구매 기대를 감안할 여지가 있지만, 기대만으로 기준선을 낮추지 않습니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">카테고리·자동 상품광고</th>
+                  <td>캠페인 평균이 아니라 상품별 손익분기</td>
+                  <td>캠페인 전체 ROAS가 좋아도 저마진 상품이 섞여 있으면 그 상품만 OFF합니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">신상품·시즌 테스트</th>
+                  <td>2주 판정 보류</td>
+                  <td>클릭 100회가 쌓일 때까지 판정하지 않고, 테스트 예산은 클릭 100회가 나오는 금액까지만 씁니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">브랜드 키워드는 켜 두는 것과 증액하는 것을 나눠 봅니다</p>
+            <p>브랜드 키워드의 ROAS가 4.94배로 높게 나와도 그건 광고 덕에 산 주문이 아니라 이미 스토어를 찾아온 사람이 누른 클릭일 수 있습니다. 예산 소진률이 낮으면 증액해도 나가는 돈이 그대로라 효과가 없고, 예산을 다 쓰고 있을 때만 증액을 검토합니다. 반대로 브랜드 키워드를 끄면 같은 검색어의 경쟁 광고로 눈이 돌아갈 수 있어 중지 판단은 더 보수적으로 합니다.</p>
+          </div>
+
+          <h2 id="change">한 달 광고비를 바꾸면 얼마가 더 남나요? (Before→After)</h2>
+          <p class="answer-lead">고마진 상품에 예산을 몰아주고 저마진 상품 광고를 끄는 것만으로, 광고 매출이 조금 줄어도 <strong>광고 후 공헌이익은 크게 늘릴 수</strong> 있습니다.</p>
+          <p>앞의 스토어에서 지난 28일 광고 성과를 상품별로 나눠 보면 이렇습니다. 세 상품의 ROAS는 모두 350%로 같았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>지난 28일 상품별 광고 성과 (가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col">광고 주문</th>
+                  <th scope="col">광고 매출</th>
+                  <th scope="col">광고비</th>
+                  <th scope="col">ROAS</th>
+                  <th scope="col">공헌이익</th>
+                  <th scope="col">광고 후 이익</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A 저마진</th>
+                  <td>210건</td>
+                  <td>2,709,000원</td>
+                  <td>774,000원</td>
+                  <td>350%</td>
+                  <td>441,840원</td>
+                  <td><strong>-332,160원</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">B 중마진</th>
+                  <td>105건</td>
+                  <td>2,614,500원</td>
+                  <td>747,000원</td>
+                  <td>350%</td>
+                  <td>793,170원</td>
+                  <td>+46,170원</td>
+                </tr>
+                <tr>
+                  <th scope="row">C 고마진</th>
+                  <td>49건</td>
+                  <td>1,950,200원</td>
+                  <td>557,200원</td>
+                  <td>350%</td>
+                  <td>1,090,642원</td>
+                  <td><strong>+533,442원</strong></td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">합계</th>
+                  <td>364건</td>
+                  <td>7,273,700원</td>
+                  <td>2,078,200원</td>
+                  <td>350%</td>
+                  <td>2,325,652원</td>
+                  <td>+247,452원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>매출은 727만 원이 났지만 광고비를 빼고 남은 돈은 24만 7천 원입니다. A가 44만 원의 공헌이익을 벌어들였는데 그 광고비가 77만 원이라, A 혼자서 33만 원을 까먹은 셈입니다. 그 손실을 C가 53만 원을 벌어 메우고 남은 금액이 이 스토어의 광고 수익입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>처방 전후 비교 (가상 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">지금 (지난 28일)</th>
+                  <th scope="col">바꿀 것</th>
+                  <th scope="col">2주 뒤 보는 지표</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">마진 기준</th>
+                  <td>판매가 − 원가로 계산한 단순 마진</td>
+                  <td>원가·수수료·배송비·포장비·반품 기대비용을 뺀 공헌이익</td>
+                  <td>상품별 공헌이익률</td>
+                </tr>
+                <tr>
+                  <th scope="row">기준선</th>
+                  <td>전체 ROAS 350% 하나로 판정</td>
+                  <td>상품별 손익분기 ROAS (A 613%, B 330%, C 179%)</td>
+                  <td>손익분기 대비 배수</td>
+                </tr>
+                <tr>
+                  <th scope="row">저마진 상품 광고</th>
+                  <td>A도 자동 입찰로 상품가 노출</td>
+                  <td>A 광고 OFF, 판매가 인상·원가 협상 뒤 재개</td>
+                  <td>A의 광고 후 이익</td>
+                </tr>
+                <tr>
+                  <th scope="row">예산 배분</th>
+                  <td>세 상품에 비슷하게 배분</td>
+                  <td>C에 예산을 몰아주고 A 예산은 C로 이동</td>
+                  <td>상품별 광고비와 공헌이익</td>
+                </tr>
+                <tr>
+                  <th scope="row">키워드 정리</th>
+                  <td>ROAS 255% 키워드 14개 유지</td>
+                  <td>손익분기 대비 0.8배 미만 키워드 OFF</td>
+                  <td>종료한 키워드 수와 남은 예산</td>
+                </tr>
+                <tr>
+                  <th scope="row">판정 주기</th>
+                  <td>하루 단위 ROAS로 ON/OFF</td>
+                  <td>14일 누적·클릭 100회 기준으로 2주마다 한 번</td>
+                  <td>2주 누적 ROAS와 클릭 수</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 순서대로 바꿨을 때 다음 28일의 숫자가 아래입니다. A는 광고를 껐으니 광고 주문이 0건이 되었고, 남긴 예산은 B와 C로 옮겼습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>바꾼 뒤 다음 28일 (가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col">광고 주문</th>
+                  <th scope="col">광고 매출</th>
+                  <th scope="col">광고비</th>
+                  <th scope="col">ROAS</th>
+                  <th scope="col">공헌이익</th>
+                  <th scope="col">광고 후 이익</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A 저마진</th>
+                  <td>0건</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <th scope="row">B 중마진</th>
+                  <td>105건</td>
+                  <td>2,614,500원</td>
+                  <td>700,000원</td>
+                  <td>374%</td>
+                  <td>793,170원</td>
+                  <td>+93,170원</td>
+                </tr>
+                <tr>
+                  <th scope="row">C 고마진</th>
+                  <td>110건</td>
+                  <td>4,378,000원</td>
+                  <td>1,100,000원</td>
+                  <td>398%</td>
+                  <td>2,448,380원</td>
+                  <td><strong>+1,348,380원</strong></td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">합계</th>
+                  <td>215건</td>
+                  <td>6,992,500원</td>
+                  <td>1,800,000원</td>
+                  <td>389%</td>
+                  <td>3,241,550원</td>
+                  <td><strong>+1,441,550원</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>광고 매출은 727만 원에서 699만 원으로 3.9% 줄었고 광고비도 208만 원에서 180만 원으로 13.4% 줄었습니다. 그런데 광고 후 공헌이익은 24만 7천 원에서 144만 원으로 483% 늘었습니다. A 상품의 광고 주문은 사라졌지만, 그 주문은 한 건마다 손해를 보던 주문이었습니다. A의 자연 검색·재방문 주문은 이 표에 잡히지 않으며 따로 계속 팔립니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">2주 뒤에도 매출이 아니라 초과분으로 봅니다</p>
+            <p>바꾼 뒤에는 전체 매출이 아니라 상품별 '광고 후 공헌이익'과 '손익분기 ROAS를 넘긴 정도'(배수)로 봅니다. C의 ROAS가 398%면 손익분기 179%의 2.2배로, 목표한 1.2배를 넘겼으니 다음 증액을 검토할 차례입니다. B는 374%로 1.13배라 유지 구간이고, 여전히 증액은 이릅니다. 예산을 한 번에 두 배로 올리면 ROAS가 떨어지기 쉬우므로 20%씩 올리고 2주를 기다립니다.</p>
+          </div>
+
+          <h2 id="prompt">이 계산을 AI에게 한 번에 맡길 수 있나요?</h2>
+          <p class="answer-lead">상품별 원가·수수료·배송비·반품률을 표로 붙여넣으면 <strong>공헌이익과 손익분기 ROAS</strong>를 계산해 줍니다. 판매자센터 화면은 AI가 볼 수 없으므로, 수수료율과 반품률 같은 가정을 프롬프트에 직접 적어야 합니다.</p>
+          <p>아래 프롬프트 두 개를 이어서 쓰면 됩니다. 첫 번째는 상품 3개의 공헌이익과 손익분기 ROAS를 계산하고, 두 번째는 키워드 성과표를 받아 OFF·유지·증액으로 나눕니다. 상품명과 키워드는 실제 값으로 바꾸고, 거래처 이름이나 계약 조건처럼 밖으로 내면 안 되는 내용은 지우고 숫자만 넣으세요.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>상품별 공헌이익·손익분기 ROAS 계산 프롬프트</h3>
+                <p>원가·수수료·배송비·반품률을 넣으면 상품별 본전선과 ROAS별 손익을 계산합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-roas-bep">너는 이커머스 손익 구조를 오래 다룬 데이터 분석가야.
+아래 표는 내 스마트스토어 상품의 판매가와 비용 항목이야.
+상품마다 건당 공헌이익과 손익분기 ROAS를 계산해줘.
+
+[공통 가정]
+- 결제·플랫폼 수수료율: 판매가의 4% (정산 내역에서 확인한 실제 비율로 바꿔 쓸 것)
+- 판매자 부담 배송비: 아래 표의 배송비 열 (무료배송 기준, 고객이 낸 배송비는 제외)
+- 반품 기대비용 = 반품률 × (왕복 배송비 + 검수·재포장비)
+- 고정비(임대료·인건비)는 계산하지 않음
+
+[상품 표]
+상품명, 판매가, 원가, 배송비, 포장비, 반품률, 왕복배송비+재포장비
+(예) 주방세제 리필 2개, 12900, 7100, 2500, 500, 0.03, 6000
+(예) 조리도구 3종 세트, 24900, 13100, 2500, 600, 0.025, 6000
+(예) 디퓨저 선물세트, 39800, 11900, 3000, 900, 0.02, 7500
+
+[해줄 일]
+1. 상품별로 건당 공헌이익, 공헌이익률(%), 손익분기 ROAS(%)를 표로 계산해줘.
+2. ROAS 200%, 300%, 350%, 500%일 때 상품별 건당 광고비와 광고 후 이익(원)을 계산해줘.
+3. 손익분기 ROAS가 350%보다 높은 상품은 공헌이익률이 몇 % 이상이어야 350%에서 본전을 넘는지, 판매가를 얼마로 올리거나 원가를 얼마로 낮추면 되는지 각각 계산해줘.
+4. 구매전환율이 2%라고 할 때 상품별 클릭당 허용 상한(공헌이익 × 전환율)을 계산해줘.
+5. 표에 없는 값은 추정하지 말고 '확인 필요'로 남겨줘. 매출이나 수익을 보장하는 표현은 쓰지 마.
+
+[출력 형식]
+- 상품별 공헌이익·손익분기 ROAS 표
+- ROAS 시나리오별 손익 표
+- 350%에서 본전을 넘기 위한 판매가·원가 조건
+- 클릭당 허용 상한 표</pre>
+              <div class="prompt-byline">
+                <span>표의 열 이름과 가정은 우리 스토어 정산 내역에 맞게 바꿔 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-roas-bep">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 계산한 값은 가정이 틀리면 그대로 틀립니다. 수수료율과 반품률을 정산 내역과 취소·반품 관리 화면에서 확인한 실제 값으로 바꾼 뒤 다시 계산하세요.
+            </p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>키워드·캠페인별 OFF·유지·증액 판정 프롬프트</h3>
+                <p>14일 키워드 성과표와 상품별 손익분기 ROAS를 넣으면 판정과 다음 행동을 정리합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-ad-verdict">너는 검색광고를 직접 운영해 본 이커머스 마케터야.
+아래 표는 내 스마트스토어의 최근 14일 키워드 성과와 상품별 손익분기 ROAS야.
+키워드마다 광고를 중지(OFF)할지, 유지할지, 증액할지 판정해줘.
+
+[판정 규칙]
+- 손익분기 대비 배수 = 키워드 ROAS ÷ 그 상품의 손익분기 ROAS
+- 판정: 0.8배 미만 = 중지 검토 / 0.8~1.1배 = 유지·점검 / 1.1~1.2배 = 증액 후보 / 1.2배 이상 = 증액
+- 클릭 100회 미만이거나 노출이 너무 적은 키워드는 '판정 보류'
+- 예산 소진률이 90% 미만인 키워드는 증액하지 말고 '유지'로 둘 것
+- 브랜드·상품명 키워드는 중지 판단을 더 보수적으로 할 것
+
+[상품별 손익분기 ROAS]
+저마진 주방세제: 613%
+중마진 조리도구: 330%
+고마진 디퓨저: 179%
+
+[키워드 표]
+키워드, 유형(브랜드/일반/자동), 상품, 클릭, 광고비, 광고 매출, 예산 소진률(%)
+(예) 디퓨저 선물세트, 일반, 고마진 디퓨저, 410, 142000, 745000, 96
+
+[해줄 일]
+1. 키워드별로 ROAS, 손익분기 대비 배수, 판정, 판정 이유를 표로 정리해줘.
+2. 중지 검토 키워드에서 아낀 예산을 증액 키워드에 배분하는 안을 한 줄로 제안해줘.
+3. 지금 예산에서 중지 검토 키워드의 광고비를 다 끄면 14일 기준 광고 후 공헌이익이 얼마나 달라지는지 계산해줘.
+4. 2주 뒤 다시 볼 지표 3개와 '성공'으로 볼 기준(배수)을 적어줘.
+5. 표에 없는 값은 추정하지 말고 '확인 필요'로 남겨줘. 매출 상승을 보장하는 표현은 쓰지 마.
+
+[출력 형식]
+- 키워드별 판정 표
+- 예산 배분 한 줄 제안
+- 예산을 바꿨을 때 광고 후 공헌이익 변화 계산
+- 2주 뒤 확인 지표 3개와 성공 기준</pre>
+              <div class="prompt-byline">
+                <span>키워드 표는 판매자센터 광고 보고서에서 최근 14일, 키워드 기준으로 내려받으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-ad-verdict">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 뽑은 판정은 키워드 이름과 숫자만 본 결과입니다. 상품 사진·후기·시즌 이슈처럼 표에 없는 맥락은 사람이 확인해서, 판정이 어긋나는 키워드만 손으로 고치세요.
+            </p>
+          </div>
+
+          <p>마진율을 바꿔 가며 손익분기 ROAS를 바로 계산해 보려면 <a href="/margin-calculator.html">배달앱 손익 계산기</a>의 3번 탭 '광고비·ROAS 손익'을 같은 식으로 쓰면 됩니다. 상품별 ROAS와 광고 성과 표를 붙이는 방법은 <a href="../magazine/chatgpt-data-analysis-prompts.html">챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</a>에, 유입과 전환을 먼저 점검하려면 <a href="smartstore-conversion-review-guide.html">방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</a>에 이어서 정리해 두었습니다.</p>
+
+          <h2 id="limit">혼자 하면 어디서 막히나요?</h2>
+          <p class="answer-lead">상품별 원가와 반품률을 정리하는 단계, 그리고 키워드 표를 상품별 기준선에 붙여 판정하는 단계에서 멈춥니다. 방법을 몰라서라기보다 매주 같은 형식으로 다시 볼 표가 없어서입니다.</p>
+          <ul class="article-list">
+            <li><strong>수수료와 반품률이 상품마다 다릅니다.</strong> 판매자센터 정산 내역과 취소·반품 관리 화면을 상품 단위로 맞춰 붙이면, 비율을 다시 계산하는 데만 반나절이 걸립니다.</li>
+            <li><strong>키워드 표와 상품별 기준선을 붙이기 어렵습니다.</strong> 키워드는 키워드대로, 상품은 상품대로 내려받아 한 표로 합치고 손익분기 대비 배수를 계산해야 합니다.</li>
+            <li><strong>광고비를 상품·캠페인별로 나눠 보지 못한 스토어가 많습니다.</strong> 관리 화면의 ROAS 한 줄만 보면 저마진 상품이 예산을 까먹고 있다는 사실이 드러나지 않습니다.</li>
+            <li><strong>바꾼 것과 결과를 연결하지 못합니다.</strong> 예산·입찰·상세페이지를 같은 주에 바꾸면 다음 주 숫자가 좋아져도 무엇 때문인지 알 수 없습니다.</li>
+          </ul>
+          <p>이 네 지점을 대신 정리하는 것이 분석 대행과 지표 세팅입니다. 상품별 공헌이익표와 손익분기 ROAS를 만들고, 키워드·캠페인 14일 판정표와 예산 배분안을 붙이고, 바꾼 날짜와 지표를 기록하는 형식을 고정합니다.</p>
+
+          <div class="offer-box">
+            <p class="eyebrow">분석 대행 · 지표 세팅</p>
+            <h2>50만~100만 원대, 상품·캠페인 수에 따라 견적을 정합니다</h2>
+            <p>판매자센터 주문·광고 보고서 내려받기 파일이 있으면 시작합니다. 작업 기간은 보통 2~4주이고, 결과는 표와 대시보드, 해석 미팅으로 전달합니다. 손익분기 ROAS 기준표만 세팅하려면 15만 원 3회 패키지로 진행합니다.</p>
+            <ul class="offer-list">
+              <li>상품별 공헌이익·손익분기 ROAS 정리표(수수료율·반품률 반영)</li>
+              <li>키워드·캠페인 14일 판정표(OFF·유지·증액)와 예산 배분안</li>
+              <li>광고 전·후 상품별 공헌이익 비교표와 Before→After 계산</li>
+              <li>손익분기 ROAS 관리 시트(월 1회 수수료율·반품률 갱신)</li>
+              <li>주간 광고·공헌이익 대시보드(루커 스튜디오)와 해석 미팅 1회</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 대행·세팅 문의</a>
+              <a class="btn btn-ghost" href="mailto:datapd@ddlelab.com?subject=%5B%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EA%B4%91%EA%B3%A0%20%EB%B6%84%EC%84%9D%20%EB%AC%B8%EC%9D%98%5D">이메일로 자료 범위 보내기</a>
+            </div>
+            <p class="offer-note">광고 입찰 운영 대행, 상세페이지 제작, 리뷰 답글 대행은 포함하지 않습니다. 고객 이름·연락처·카드 정보는 받지 않습니다.</p>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>스마트스토어 ROAS가 몇 %부터 손해인가요?</summary>
+              <p>하나의 기준선은 없고, 그 상품의 공헌이익률로 정합니다. 손익분기 ROAS는 100%를 공헌이익률로 나눈 값이라 공헌이익률 30%면 333%, 25%면 400%, 16.3%면 613%입니다. ROAS가 이 값보다 낮으면 광고비를 쓰고 남는 돈이 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>같은 ROAS라도 상품마다 흑자와 적자가 갈리나요?</summary>
+              <p>같은 ROAS 350%라도 공헌이익률 16.3% 상품은 판매가 12,900원에 공헌이익 2,104원이 남아 광고비 3,686원을 쓰면 1,582원 손해가 납니다. 공헌이익률 55.9% 상품은 판매가 39,800원에 22,258원이 남아 같은 조건에서도 10,887원이 남습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>공헌이익에 어떤 비용까지 넣어야 하나요?</summary>
+              <p>판매가에서 원가, 결제·플랫폼 수수료, 판매자가 부담하는 배송비, 포장비, 반품 기대비용을 뺍니다. 임대료·인건비 같은 고정비는 넣지 않습니다. 반품 기대비용은 반품률에 왕복 배송비와 검수·재포장비를 곱해 건당 비용으로 미리 빼 둡니다.</p>
+            </details>
+            <details class="faq">
+              <summary>수수료율이나 반품률이 없는데 어떻게 넣나요?</summary>
+              <p>판매자센터 정산 내역에서 결제·수수료 부담을 판매가로 나눈 평균 비율을 쓰고, 반품률은 최근 90일 취소·반품 관리에서 주문 대비 반품 건수로 계산합니다. 데이터가 없는 신상품이라면 같은 카테고리의 2~3%로 시작해 매월 실제 값으로 바꿉니다.</p>
+            </details>
+            <details class="faq">
+              <summary>ROAS가 손익분기보다 낮게 나오면 바로 광고를 꺼야 하나요?</summary>
+              <p>하루나 며칠치 값으로는 판단하지 않습니다. 최근 14일 누적 ROAS가 손익분기 ROAS의 0.8배 미만이고 클릭이 100회 이상일 때 입찰 조정이나 중지를 검토합니다. 0.8~1.1배 구간은 예산을 유지하고 입찰가·소재·키워드를 먼저 손봅니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 대행 비용과 기간은 얼마나 되나요?</summary>
+              <p>광고·공헌이익 분석 대행과 맞춤 대시보드 제작은 50만~100만 원대에서 상품과 캠페인 수에 따라 견적을 정합니다. 작업 기간은 보통 2~4주이고, 판매자센터 주문·광고 보고서 내려받기 파일이 있으면 시작합니다. 손익분기 ROAS 기준표만 세팅하는 3회 패키지는 15만 원입니다.</p>
+            </details>
+          </div>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4">#스마트스토어</a>
+            <a class="article-tag" href="/magazine.html?tag=%EA%B4%91%EA%B3%A0%EB%B9%84">#광고비</a>
+            <a class="article-tag" href="/magazine.html?tag=%EA%B3%B5%ED%97%8C%EC%9D%B4%EC%9D%B5">#공헌이익</a>
+            <a class="article-tag" href="/magazine.html?tag=ROAS">#ROAS</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0">#손익분기</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%9D%B4%EC%BB%A4%EB%A8%B8%EC%8A%A4">#이커머스</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>다음에 볼 글</h2>
+            <a class="next-card" href="smartstore-conversion-review-guide.html">
+              <div>
+                <span class="chip chip-static">업종별 가이드 · 스마트스토어·자사몰</span>
+                <h3>방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</h3>
+                <p>매출을 방문 수·구매전환율·객단가 세 조각으로 나눠 움직인 조각을 먼저 가리고, 유입 경로별 전환과 상품별 조회 대비 결제, 최근 90일 리뷰, 30·60·90일 재주문율을 30분 순서로 확인합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/margin-calculator.html">
+              <div>
+                <span class="chip chip-static">무료 계산기</span>
+                <h3>건당 마진과 광고 손익분기 ROAS 계산하기</h3>
+                <p>판매가·원가·수수료·배달비를 넣으면 건당 마진과 손익분기 ROAS, 클릭당 최대 광고비 상한을 계산합니다. 3번 탭 '광고비·ROAS 손익'이 이 글과 같은 식입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 무료</span>
+                <h3>할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
+                <p>매출 +17.9% 뒤에 공헌이익 -15.7%, 60일 재구매율 14.1%. 고객 구성·재구매 시점·공헌이익 세 기준으로 다시 읽은 보고서와 연습용 CSV를 받을 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/quiz.html">
+              <div>
+                <span class="chip chip-static">실무 퀴즈 · 무료</span>
+                <h3>실무 사례 100 Quiz로 데이터 감각 점검하기</h3>
+                <p>광고·매출·재고처럼 숫자가 갈리는 실제 기업·기관 사례 100개를 고르고 한 줄 이유까지 적는 무료 퀴즈입니다. 비회원은 2문제, 회원은 100문제를 풀 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/store.html">
+              <div>
+                <span class="chip chip-static">뜰랩스토어</span>
+                <h3>전자책·질문 서비스로 다음 단계 이어가기</h3>
+                <p>공헌이익·마진 정리를 위한 실무 전자책 3종과 1:1 질문·피드백 서비스 3종을 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/store-diagnosis.html#cases">
+              <div>
+                <span class="chip chip-static">무료 진단</span>
+                <h3>5문항으로 우리 가게 매출·리뷰 상태 점검하기</h3>
+                <p>업종과 고민을 고르면 지금 손봐야 할 3가지와 AI에 붙여넣을 맞춤 프롬프트를 정리해 줍니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="guides/smartstore-ad-contribution-profit-guide">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리합니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>우리 스토어 숫자로<br>같이 계산해 보세요</h2>
+          <p>판매자센터 주문·광고 보고서 내려받기 파일 한 개면 충분합니다. 지금 단계에 맞는 다음 순서를 정리해 드립니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 상담하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="/store-diagnosis.html#diagnosis">
+            <span class="contact-label">무료 자가진단</span>
+            <span class="contact-action">5문항 1분 진단 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인 매출·리뷰 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="/solutions.html#tools">무료 도구</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/consulting.html#packages">가격·산출물</a>
+        <a href="/consulting.html#service">상담·분석</a>
+        <a href="/store-diagnosis.html#cases">사례·인사이트</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>진단 결과는 참고 자료이며 매출·성과를 보장하지 않습니다. 이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>이 글의 스토어와 수치는 이해를 돕기 위한 가상의 예시입니다. 수수료율과 광고 단가, 반품률은 판매 조건과 시점에 따라 달라집니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <script>
+    /* 프롬프트 복사 버튼: 이 페이지는 매거진 스크립트를 불러오지 않으므로 같은 동작만 따로 둡니다. */
+    (function () {
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return new Promise(function (resolve, reject) {
+              fallbackCopy(text) ? resolve() : reject(new Error("copy failed"));
+            });
+          });
+        }
+        return new Promise(function (resolve, reject) {
+          fallbackCopy(text) ? resolve() : reject(new Error("copy failed"));
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest(".copy-btn[data-copy-target]") : null;
+        if (!btn) return;
+        var target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) return;
+        if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+        var original = btn.getAttribute("data-label");
+        copyText(target.textContent).then(function () {
+          btn.textContent = "복사됨 ✓";
+          btn.classList.add("is-copied");
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.classList.remove("is-copied");
+          }, 2200);
+        }).catch(function () {
+          btn.textContent = "직접 선택해 주세요";
+          setTimeout(function () { btn.textContent = original; }, 2400);
+        });
+      });
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
