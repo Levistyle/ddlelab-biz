@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2016년 1월 1일부터 2019년 5월 31일까지 네이버 검색어 트렌드 데이터와 640개 키워드로 계절성(Seasonality)의 변화를 분석한 65쪽 무료 보고서입니다. 상관관계분석과 요인분석으로 20개 요인을 도출하고 봄·가을 시즌 약화, 겨울 여행·비치패션의 시즌 이동, 간편식과 즉석식품의 분리, 부동산·결혼·대출 검색의 연결, 검색과 SNS 언급의 차이를 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF)">
+  <meta property="og:description" content="검색어 640개·20개 요인·65쪽. 봄·가을 시즌 검색 약화, 겨울 여행·비치패션의 시즌 이동, 간편식 vs 즉석식품, 검색 vs SNS 언급 비교까지. 2019년 6월 기준 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/seasonality-trend-bigdata-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF)">
+  <meta name="twitter:description" content="검색어 640개·20개 요인·65쪽. 봄·가을 시즌 검색 약화, 겨울 여행·비치패션의 시즌 이동, 간편식 vs 즉석식품, 검색 vs SNS 언급 비교까지. 2019년 6월 기준 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/seasonality-trend-bigdata-analysis-og.png">
+  <meta name="twitter:image:alt" content="2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html#report",
+      "headline": "2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "2019 시즌성 트렌드 분석",
+      "description": "2016년 1월 1일부터 2019년 5월 31일까지 네이버 검색어 트렌드 데이터와 640개 키워드로 계절성(Seasonality)의 변화를 분석한 65쪽 무료 데이터 분석 보고서입니다. 상관관계분석과 요인분석으로 20개 요인을 도출하고 봄·가을 시즌 약화, 겨울 여행·비치패션의 시즌 이동, 간편식과 즉석식품의 분리, 검색과 SNS 언급의 차이를 정리했습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-23T10:00:00+09:00",
+      "dateModified": "2026-12-23T10:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "시즌성",
+        "Seasonality",
+        "계절성",
+        "검색어 트렌드",
+        "요인분석",
+        "상관관계분석",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/seasonality-trend-bigdata-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_시즌성_트렌드_빅데이터_분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/2e017f79-2ef5-40cb-8112-69262ce74723.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "4578318"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2019 시즌성 트렌드 분석",
+          "item": "https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/seasonality-trend-bigdata-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 65쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 기간 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네이버 검색어 트렌드 데이터를 2016년 1월 1일부터 2019년 5월 31일까지(최근 3년 5개월) 모아 분석했습니다. 소비 산업을 대표하는 상품 키워드와 소비 태도 키워드 등 모두 640개 키워드를 뽑아 일간 검색 지수를 연간·월간·주간·계절 단위로 변환해 사용했습니다. 키워드 설계에는 네이버 쇼핑 카테고리와 쇼핑인사이트·광고 키워드 도구를 참고했고, 검색 추이만으로는 해석이 애매한 부분은 SNS 언급 추이와 비교했습니다. 2019년 6월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'20개 요인'은 어떻게 나눈 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "640개 키워드의 검색량 증감 추이를 피어슨 상관계수로 비교해 상관관계분석을 하고, 그 상관관계행렬을 바탕으로 요인분석(Factor Analysis)을 적용해 비슷한 계절·패턴을 가진 키워드를 20개 요인으로 묶었습니다. 분석 전에 이상치 검출(IQR 3배 기준, 키워드별 데이터 손실 2% 이내)과 데이터 정규화를 거쳤습니다. 요인은 봄/가을, 여름, 겨울, 먹거리, 명절, 뷰티, 여행, 결혼/주거, 상승·하락이 뚜렷한 요인(비신용대출·다이어트&커피) 등으로 재그룹화해 해석했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 한마디로 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "뚜렷했던 계절적 특성이 점차 희미해지고 있다는 점입니다. 봄·가을 시즌은 물론 여름·겨울 시즌도 경향성이 약해지고 있고, 기존 시즌 키워드가 줄어든 자리에 겨울 여행·비치패션·간편식 같은 새 키워드가 들어오고 있습니다. 보고서는 검색 데이터가 소비자 관심의 즉시성을 보여 주지만 키워드 범위 설정, 지수화 데이터, 선행·후행 관계 파악에 한계가 있다고 스스로 밝히고 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>2019 시즌성 트렌드 분석</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 2019 시즌성 트렌드 분석</p>
+            <h1><span class="mag-series">[무료보고서]</span> 2019 시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나?</h1>
+            <p class="lead">
+              2016년 1월부터 2019년 5월까지 네이버 검색어 트렌드 데이터와 <strong>640개 키워드</strong>를 모아, 소비 키워드의 계절성(Seasonality)이
+              어떻게 바뀌고 있는지 살펴본 65쪽 보고서입니다. 상관관계분석과 요인분석으로 키워드를 <strong>20개 요인</strong>으로 묶고,
+              봄·가을 시즌 약화와 겨울 여행·비치패션의 시즌 이동, 간편식과 즉석식품의 분리, 부동산·결혼·대출 검색의 연결을 정리했습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/2e017f79-2ef5-40cb-8112-69262ce74723.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (65쪽 · 4.37MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.23</span>
+              <span>PDF 65쪽 · 4.37MB</span>
+              <span>2016년 1월~2019년 5월 네이버 검색어 트렌드·640개 키워드</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#method">검색어 640개와 20개 요인은 어떻게 만들었나?</a></li>
+              <li><a href="#factors">20개 요인은 어떤 시즌으로 나뉘나?</a></li>
+              <li><a href="#cases">겨울 여행·비치패션·간편식·부동산은 어떻게 움직였나?</a></li>
+              <li><a href="#sns">검색 키워드와 SNS 키워드는 어떻게 달랐나?</a></li>
+              <li><a href="#limits">이 분석을 읽을 때 주의할 점</a></li>
+              <li><a href="#toc">65쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2016년 1월 1일부터 2019년 5월 31일까지 네이버 검색어 트렌드 데이터를 바탕으로 정리한 PDF 보고서 본문(2019년 6월 기준)을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>640개 키워드를 20개 요인으로 묶었습니다.</strong> 2016년 1월 1일부터 2019년 5월 31일까지의 네이버 검색어 트렌드 데이터를 상관관계분석과 요인분석으로 분석해, 비슷한 계절·패턴을 가진 키워드를 20개 요인(Factor 01~20)으로 정리했습니다. 이상치는 IQR 3배 기준으로 걸러내되 키워드별 데이터 손실이 2%를 넘지 않도록 했습니다.</li>
+              <li><strong>계절적 특성이 전반적으로 희미해지고 있습니다.</strong> 봄·가을 시즌은 물론 여름·겨울 시즌도 검색 경향성이 점차 약해지고 있습니다. 보고서는 이를 '트렌드 변화의 기점이 되는 징후(Symptom)'로 해석합니다.</li>
+              <li><strong>겨울 여행과 비치패션의 시즌이 옮겨 가고 있습니다.</strong> 나트랑·다낭·후쿠오카 같은 겨울 여행지가 계절과 무관하게 검색됐고, 여름 키워드였던 비치원피스·모노키니 등 비치패션은 겨울 시즌으로 이동했습니다. 여행용품 검색은 11월→10월→9월로 점차 빨라졌습니다.</li>
+              <li><strong>'간편식'과 '즉석식품'의 의미가 갈라졌습니다.</strong> 간편식·햇반·아침대용식·건강식은 늘고 즉석식품·인스턴트식품·편의점도시락·삼각김밥은 줄었습니다. 생활가전도 커피머신·토스터기는 늘고 전기오븐·제빵기는 감소했습니다.</li>
+              <li><strong>검색과 SNS는 다르게 움직인 사례가 있습니다.</strong> '스드메'는 검색량이 줄어도 SNS 언급은 늘거나 유지됐고, 결혼준비→웨딩준비처럼 검색어 자체가 바뀌는 사례도 확인했습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2016년 1월~2019년 5월 네이버 검색어 트렌드 데이터 기준이며, 현재 시점의 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="method">검색어 640개와 20개 요인은 어떻게 만들었나?</h2>
+          <p class="answer-lead">보고서는 <strong>개별 키워드에서 출발해 그룹을 만드는 상향식(Bottom-Up)</strong> 분석을 택했습니다. 산업 그룹 단위로 먼저 묶으면 검색량이 큰 기존 키워드가 전체 패턴을 결정해, 최근에 등장한 신규 키워드의 변화를 놓칠 수 있다고 봤기 때문입니다.</p>
+
+          <p>키워드 리스트는 세 갈래에서 모았습니다. 네이버 쇼핑 카테고리에서 상품·여행·문화 등 산업 전체를 포괄하는 대표 키워드를 고르고, 검색광고 운영 경험을 바탕으로 금융·여행·부동산 같은 업종별 시즌 대표 키워드를 더했으며, '1인 가구'·'환경'·'혼밥'처럼 소비 패턴이나 라이프스타일과 연관될 키워드를 별도로 추가했습니다. 최종적으로 <strong>640개 키워드</strong>를 선정해 네이버 API로 일간 검색 지수를 내려받았습니다.</p>
+
+          <p>분석은 다섯 단계로 이어집니다. ① 분석 대상 영역을 정하고 키워드 리스트를 구성한 뒤 ② 2016년 이후 일별 트렌드 데이터를 수집하고 ③ 분포와 특징을 살피는 탐색적 데이터 분석(EDA)을 합니다. 시계열을 그려 보니 패턴은 대체로 네 가지 유형(상승·하락형, 뚜렷한 계절형, 주기적 급등형, 특정 이슈 급등형)으로 나뉘었습니다. ④ 이상치를 검출해 정제하고 정규화한 뒤 ⑤ 피어슨 상관계수로 키워드 간 상관관계를 분석하고, 그 상관관계행렬에 요인분석을 적용해 키워드를 그룹화했습니다. 요인 개수는 요인별 누적 분산값을 기준으로 <strong>20개</strong>로 정했습니다.</p>
+
+          <p>이상치 기준은 그대로 IQR 1.5배를 쓰지 않았습니다. 검색량 데이터는 명절 같은 특수 시즌이나 단순 이슈로도 급등할 수 있어 1.5배 기준을 적용하면 정상적인 시즌 스파이크가 잘려 나갈 수 있습니다. 그래서 <strong>IQR 3배</strong> 기준을 적용하되, 키워드별로 데이터 손실이 2%를 넘지 않도록 손실량을 함께 관리했습니다. 이후 요인마다 연도·월·계절(봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12~2월)·평일/주말 파생변수를 붙여 계절성, 연간 증감, 시즌 변동, 키워드 특성을 차례로 해석합니다.</p>
+
+          <h2 id="factors">20개 요인은 어떤 시즌으로 나뉘나?</h2>
+          <p class="answer-lead">보고서는 20개 요인을 검색량이 높은 월과 계절, 연간 증감 추이에 따라 <strong>9개 시즌·패턴 유형</strong>으로 다시 묶었습니다. 뚜렷한 계절형과 특정 시기에 상대적으로 높지만 월별 검색량이 평이한 유형을 구분한 결과입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>20개 요인 요약 (PDF 22~23쪽 기준 · 2016년 1월~2019년 5월 네이버 검색어 트렌드)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시즌·패턴 유형</th>
+                  <th scope="col">요인(Factor)</th>
+                  <th scope="col">검색량 높은 월</th>
+                  <th scope="col">특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">봄/가을</th><td>F17 봄, F08 가을, F06 봄·가을 패션</td><td>5월 · 10월 · 3~4월/9~10월</td><td>F17은 2016년 이후 급락, F08은 점진 상승, F06은 매년 점진 하락</td></tr>
+                <tr><th scope="row">여름</th><td>F02 여름 패션, F20 장마, F12 웨이트 운동</td><td>6~7월 · 7월 · 8월</td><td>F02는 큰 변화 없이 유지, F20은 한시적 상승, F12는 꾸준히 상승</td></tr>
+                <tr><th scope="row">겨울</th><td>F09 연말, F15 크리스마스</td><td>11~12월 · 12월 집중</td><td>큰 변화 없이 꾸준하게 유지</td></tr>
+                <tr><th scope="row">먹거리</th><td>F19 건강식·제철음식</td><td>1월 · 8월</td><td>한시적 소폭 상승</td></tr>
+                <tr><th scope="row">명절</th><td>F11 설·추석</td><td>1~2월 · 9월</td><td>큰 변화 없이 꾸준하게 유지</td></tr>
+                <tr><th scope="row">뷰티</th><td>F07 뷰티 용품</td><td>2월 소폭</td><td>2017년 검색량 급등, 이후 비교적 평이</td></tr>
+                <tr><th scope="row">여행</th><td>F16 국내여행, F18 해외여행패키지, F13 겨울 여행지, F05 겨울여행용품</td><td>1~4월·7~8월 / 1~2월·7월 / 12~1월 / 1~2월</td><td>F16·F13은 2017년 한시적 증가 후 회귀, F18·F05는 매년 점진 하락</td></tr>
+                <tr><th scope="row">결혼/주거</th><td>F14 분양 등 주거정보, F10 결혼 정보, F04 주택대출 탐색</td><td>월별 평이 / 12~2월 / 3월·11월</td><td>세 요인 모두 매년 꾸준히 상승, 월별로는 비교적 평이</td></tr>
+                <tr><th scope="row">상승·하락 뚜렷</th><td>F01 비신용대출, F03 다이어트&amp;커피</td><td>1~4월 / 2월</td><td>F01은 2016년 이후 전반적 하락, F03은 매년 꾸준히 상승(자기관리·삶의 질 니즈)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>연간 추이만 모아 보면 증가 요인은 Factor 03·04·07·08·10·12·14·16·19·20, 감소 요인은 Factor 01·05·06·17·18입니다(PDF 42쪽). 보고서는 이 20개 요인을 다시 세 관점으로 나눕니다. 추이 데이터로 정량 분석이 가능한 <strong>'트렌드를 나타내는 요인'</strong>(F01, F03), <strong>'계절적 특징을 잘 나타내는 요인'</strong>(F02·06·08·09·11·12·15·17·19·20), 키워드 의미를 정성적으로 읽어야 하는 <strong>'소비자 니즈 기반 요인'</strong>(F04·05·07·10·13·14·16·18)입니다(PDF 24쪽).</p>
+
+          <p>정량분석에서는 봄·가을 시즌의 상관성이 뚜렷하게 하락했고, 여름·겨울 시즌도 소폭 하락하고 있다고 정리합니다(PDF 26쪽). 정성분석 대상은 크게 '여행'(F05·13·16·18)과 '부동산'(F04·10·14) 두 영역으로 묶였습니다(PDF 28쪽).</p>
+
+          <h2 id="cases">겨울 여행·비치패션·간편식·부동산은 어떻게 움직였나?</h2>
+          <p class="answer-lead">보고서 후반부는 <strong>키워드별 검색량 변화(Check Point 03)</strong>로 앞의 요인 해석을 구체적인 사례로 풀어 봅니다. 업종별 상승·하락 키워드를 가르고, 시즌이 이동하거나 의미가 갈라지는 사례를 골라 보여 줍니다.</p>
+
+          <p>가장 먼저 눈에 띄는 것은 겨울 여행입니다. 최근 인기 여행지로 떠오른 <strong>나트랑·다낭</strong>은 봄·여름·가을·겨울 어느 계절에도 관련 정보가 검색됐고, 후쿠오카·홍콩·해외여행·제주도여행 키워드가 겨울 여행 수요를 떠받쳤습니다. 기존에 여름에만 소비되던 비치패션 키워드는 겨울 시즌으로 이동했고, 그중에서도 <strong>비치원피스</strong>의 선호가 커졌습니다(PDF 34쪽).</p>
+
+          <p>식품에서는 '간편식'과 '즉석식품'의 의미가 갈라졌습니다. 과거에는 간편식·즉석식품·햇반·편의점 도시락이 비슷한 뜻으로 쓰였지만, 최근에는 <strong>'최소한의 건강이 보장된 간편한 식사'</strong>와 인스턴트·정크푸드로 대변되는 즉석식품으로 나뉘고 있습니다. 생활가전에서도 커피머신·토스터기처럼 간편하게 먹는 식사와 연결되는 키워드는 늘고, 전기오븐·제빵기처럼 손이 많이 가는 요리 키워드는 줄었습니다(PDF 35쪽).</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>정성분석·세부 분석에서 확인한 주요 변화 사례 (PDF 29~36쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">영역</th>
+                  <th scope="col">확인한 변화</th>
+                  <th scope="col">근거</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">여행·육아용품</th><td>여행용품 검색 뒤 1~2달 간격으로 육아용품 검색이 이어짐. 여행용품 검색 시작 시기가 2016년 11월 → 2017년 10월 → 2018년 9월로 빨라지고, 육아용품 검색도 여름·겨울 중심에서 겨울 중심으로 재편</td><td>PDF 30쪽</td></tr>
+                <tr><th scope="row">부동산·결혼·대출</th><td>봄에 결정사(결혼정보업체) 검색이 늘고 여름에 웨딩준비 검색이 뒤따른 뒤 가을에 대출 정보 검색이 활성화되는 순서. 부동산 정보 탐색은 특정 시즌 없이 일상 검색으로 변화</td><td>PDF 31쪽</td></tr>
+                <tr><th scope="row">겨울 여행·비치패션</th><td>나트랑·다낭·후쿠오카는 계절과 무관하게 검색. 비치원피스·모노키니·수영복 등 비치패션이 여름에서 겨울로 이동하고 비치원피스 선호 증가</td><td>PDF 34쪽</td></tr>
+                <tr><th scope="row">간편식·즉석식품</th><td>간편식·햇반·식사대용·그래놀라·아침대용식·건강식·가정식·시리얼은 상승, 즉석식품·인스턴트식품·라면·편의점도시락·삼각김밥은 하락. 커피머신·토스터기 상승 vs 전기오븐·제빵기 감소</td><td>PDF 35쪽</td></tr>
+                <tr><th scope="row">검색 vs SNS</th><td>스드메·결혼준비(검색 감소·SNS 유지), 호캉스·넷플릭스(검색 변화와 SNS 교차), 벅스·멜론(관계성 낮음), 혼밥·공기청정기·비치원피스(유사 패턴) 등 9개 키워드 비교</td><td>PDF 36쪽</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>정성분석에서는 부동산 정보 탐색 → 결혼 정보 탐색 → 대출 정보 탐색이 서로 이어지는 흐름도 확인했습니다. 봄 시즌에 결정사 검색이 늘고, 여름에 웨딩 준비 검색이 뒤따르며, 가을에 대출 정보 검색이 활성화된다는 것입니다. 다만 부동산 관련 정보 탐색 자체는 특정 시즌이 아닌 일상적 검색으로 바뀌었다고 적었습니다(PDF 31쪽).</p>
+
+          <h2 id="sns">검색 키워드와 SNS 키워드는 어떻게 달랐나?</h2>
+          <p class="answer-lead">보고서는 정보를 찾기 위한 <strong>'검색' 키워드</strong>와 SNS에서 실제로 쓰이는 <strong>'활용' 키워드</strong>를 비교해 검증했습니다. 둘이 같은 방향으로 움직이는 경우도 있었지만, 검색량과 SNS 언급량이 따로 노는 키워드도 적지 않았습니다.</p>
+
+          <p>예를 들어 '스드메'는 포털 검색량이 하락하는데 SNS 언급량은 늘거나 꾸준히 유지돼 키워드 매체 특성이 바뀌고 있음을 보여 줬습니다. '결혼준비'는 연초에 검색이 몰리지만 '웨딩준비'는 연중 꾸준하게 검색되는 등 같은 의미의 키워드라도 시즌이 달랐습니다(PDF 21쪽). 보고서는 호캉스·넷플릭스(검색 변화와 SNS 언급 패턴 교차), 벅스·멜론(관계성 낮음), 혼밥·공기청정기·비치원피스(유사 패턴) 등을 함께 비교하며, 검색 키워드와 소셜 키워드의 차이를 후속 분석 과제로 남겼습니다(PDF 36쪽).</p>
+
+          <h2 id="limits">이 분석을 읽을 때 주의할 점은?</h2>
+          <p>보고서는 검색어 트렌드 데이터를 활용한 분석의 한계를 스스로 세 가지로 정리합니다. 첫째, 전체 산업을 대변하는지 판단할 키워드 범위를 정하기 어렵습니다. 둘째, 제공 데이터가 검색량이 아니라 0~100으로 변환한 지수화 데이터여서 실제 검색 규모가 간과될 수 있습니다. 셋째, 검색 데이터만으로는 선행·후행 관계를 파악할 수 없습니다(PDF 39쪽).</p>
+          <p>방법론의 전제도 함께 봐야 합니다. 키워드와 통계 기법의 적합성을 정성적으로 판단했고, 다수의 분석 경험을 바탕으로 거시적 경향성을 읽는 수준에서 결과를 활용했다고 적었습니다(PDF 38쪽). 모든 수치는 2016년 1월 1일부터 2019년 5월 31일까지의 데이터를 바탕으로 2019년 6월에 정리한 것이므로, 현재 시점의 시장 상황과는 다를 수 있습니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+
+          <h2 id="toc">65쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽과 목차 1쪽, 본문 37쪽, 부록 26쪽, 마지막 연락처 1쪽으로 모두 <strong>65쪽</strong>입니다. CHAPTER 1 데이터 설계 → CHAPTER 2 분석 과정 소개 → CHAPTER 3 분석 결과 정리 → CHAPTER 4 키워드 세부 분석 → CHAPTER 5 결론 → Appendix 순서로 이어집니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong> — 2019 Seasonality Trend 분석</li>
+            <li><strong>2쪽 목차</strong> — CHAPTER 1~5 구성</li>
+            <li><strong>3쪽 CHAPTER 1. 데이터 설계</strong></li>
+            <li><strong>4쪽 분석 목표</strong> — 계절적 특성 변화 탐색, 정성데이터 기반 통계 분석 연구</li>
+            <li><strong>5쪽 접근 가설 및 분석 목적</strong> — 3가지 가설과 3가지 분석 목적</li>
+            <li><strong>6쪽 분석 데이터</strong> — 네이버 검색트렌드(2016.01.01~2019.05.31), 쇼핑인사이트, SNS 빅데이터</li>
+            <li><strong>7쪽 CHAPTER 2. 분석 과정 소개</strong></li>
+            <li><strong>8쪽 분석 개요</strong> — 상관관계분석·요인분석 5단계 프로세스</li>
+            <li><strong>9쪽 데이터 설계: 분석 방향 설정 배경</strong> — 상향식(Bottom-Up) 접근</li>
+            <li><strong>10쪽 최종 검색어 리스트 구축</strong> — 640개 키워드 구성</li>
+            <li><strong>11쪽 데이터 분포 및 특징 검토</strong> — 시계열 4가지 패턴 유형</li>
+            <li><strong>12쪽 이상치 검출 테스트</strong> — IQR 3배 기준, 데이터 손실 2% 이내</li>
+            <li><strong>13쪽 유사 패턴 그룹화</strong> — 상관관계분석 → 요인분석, 20개 요인</li>
+            <li><strong>14쪽 요인 별 특징 파악</strong> — 연도·월·계절·평일/주말 파생변수</li>
+            <li><strong>15쪽 CHAPTER 3. 분석 결과 정리</strong></li>
+            <li><strong>16쪽 분석 방법론 소개</strong> — 상관관계의 의미와 적용 방법론</li>
+            <li><strong>17쪽 최종 요인 도출 과정 소개</strong></li>
+            <li><strong>18쪽 개별 요인 해석 방법</strong> — 계절성·검색 트렌드·시즌 변동·시즌 특성 정의</li>
+            <li><strong>19~21쪽 Factor 01 심화 분석</strong> — 기본 경향성, 키워드 상세, 키워드 분석 검증</li>
+            <li><strong>22~23쪽 전체 요인 해석 요약</strong> — 20개 요인 정의·특성 요약표</li>
+            <li><strong>24쪽 요인별 분석 결과 및 특징</strong> — 정량·정성 3가지 관점</li>
+            <li><strong>25~26쪽 정량분석</strong> — 트렌드를 나타내는 요인, 계절적 특성을 나타내는 요인</li>
+            <li><strong>27쪽 정량적 분석 요약</strong> — 온라인 키워드 전략의 기본 고려 3요소</li>
+            <li><strong>28~31쪽 정성분석</strong> — 여행 요인, 여행·육아용품 추가 발견, 부동산 요인</li>
+            <li><strong>32쪽 CHAPTER 4. 키워드 세부 분석</strong></li>
+            <li><strong>33~35쪽 Check Point 03</strong> — 업종별 증가·감소 키워드, 겨울 여행·비치패션, 간편식 vs 즉석식품</li>
+            <li><strong>36쪽 Check Point 04</strong> — 검색 키워드 &amp; SNS 키워드 비교 검증</li>
+            <li><strong>37쪽 CHAPTER 5. 결론</strong></li>
+            <li><strong>38쪽 결과 정리</strong> — 미세한 변화(징후) 포착과 분석 방법론 정리</li>
+            <li><strong>39쪽 분석의 한계</strong> — 검색어 트렌드 데이터를 통한 소비 패턴 분석의 한계</li>
+            <li><strong>40~41쪽 Appendix</strong> — 부록 구성요소 안내</li>
+            <li><strong>42쪽 요인 특성: 연간 추이</strong> — 20개 요인 연간 지수 추이</li>
+            <li><strong>43~64쪽 Factor 01~20 상세 데이터</strong> — 연간·월간·계절·요일 추이와 주요 키워드 증감 데이터</li>
+            <li><strong>65쪽 마지막 장</strong> — End Of Document · Contact Us</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 65쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 기간 기준으로 분석했나요?</summary>
+              <p>네이버 검색어 트렌드 데이터를 2016년 1월 1일부터 2019년 5월 31일까지(최근 3년 5개월) 모아 분석했습니다. 소비 산업을 대표하는 상품 키워드와 소비 태도 키워드 등 모두 640개 키워드를 뽑아 일간 검색 지수를 연간·월간·주간·계절 단위로 변환해 사용했습니다. 키워드 설계에는 네이버 쇼핑 카테고리와 쇼핑인사이트·광고 키워드 도구를 참고했고, 검색 추이만으로는 해석이 애매한 부분은 SNS 언급 추이와 비교했습니다. 2019년 6월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;20개 요인&#x27;은 어떻게 나눈 건가요?</summary>
+              <p>640개 키워드의 검색량 증감 추이를 피어슨 상관계수로 비교해 상관관계분석을 하고, 그 상관관계행렬을 바탕으로 요인분석(Factor Analysis)을 적용해 비슷한 계절·패턴을 가진 키워드를 20개 요인으로 묶었습니다. 분석 전에 이상치 검출(IQR 3배 기준, 키워드별 데이터 손실 2% 이내)과 데이터 정규화를 거쳤습니다. 요인은 봄/가을, 여름, 겨울, 먹거리, 명절, 뷰티, 여행, 결혼/주거, 상승·하락이 뚜렷한 요인(비신용대출·다이어트&amp;커피) 등으로 재그룹화해 해석했습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 한마디로 무엇인가요?</summary>
+              <p>뚜렷했던 계절적 특성이 점차 희미해지고 있다는 점입니다. 봄·가을 시즌은 물론 여름·겨울 시즌도 경향성이 약해지고 있고, 기존 시즌 키워드가 줄어든 자리에 겨울 여행·비치패션·간편식 같은 새 키워드가 들어오고 있습니다. 보고서는 검색 데이터가 소비자 관심의 즉시성을 보여 주지만 키워드 범위 설정, 지수화 데이터, 선행·후행 관계 파악에 한계가 있다고 스스로 밝히고 있습니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>65쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>640개 키워드 분석 설계, 20개 요인 해석, 겨울 여행·비치패션·간편식·부동산 검색 사례, 검색과 SNS 비교, Factor 01~20 상세 데이터까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/2e017f79-2ef5-40cb-8112-69262ce74723.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (65쪽 · 4.37MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="hmr-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>가정간편식(HMR) 시장 트렌드 분석 — 간편식은 왜 '즉석식품'에서 '요리'로 진화했고, 50대가 새 타깃이 됐나? (47쪽 PDF)</h3>
+                <p>2016~2019년 네이버 검색어 트렌드와 SNS 언급 데이터로 간편식 시장의 성장 요인과 연령별 타깃을 분석한 47쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="korea-credit-card-market-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>국내 신용카드 시장 현황 정리 — 2022년 신용카드 이용금액 941조·체크카드 192조, 카드사별 실적은 어떻게 달라졌나? (47쪽 PDF)</h3>
+                <p>여신금융협회·한국은행·전자공시 자료로 신용카드 시장 규모와 카드사별 실적을 정리한 47쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/seasonality-trend-bigdata-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
