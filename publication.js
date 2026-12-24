@@ -44,7 +44,8 @@
   "e161bab2-c902-4494-a738-c3650f8831a2":"/reports/naver-shopping-live-comment-analysis.html",
   "fdfd052b-59b8-41a4-a514-b1baebaeaf24":"/reports/hmr-trend-bigdata-analysis.html",
   "0cc1b907-6bf5-48f2-9b5f-eee011bdac9c":"/reports/seasonality-trend-bigdata-analysis.html",
-  "05e07ae7-b3eb-4c89-ad01-f68b15b974a1":"/reports/travel-trend-bigdata-analysis.html"
+  "05e07ae7-b3eb-4c89-ad01-f68b15b974a1":"/reports/travel-trend-bigdata-analysis.html",
+  "495b8844-2d43-4b7b-9805-a97e570d47d8":"/reports/overseas-direct-purchase-shopping-trend-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -57,6 +58,7 @@
   if(/쇼핑백과/.test(title)&&/2021|코로나|온라인쇼핑/.test(title))return "/reports/shopping-encyclopedia-trend-analysis.html";
   if(/신용카드/.test(title)&&/시장\s*현황|카드사|이용금액/.test(title))return "/reports/korea-credit-card-market-analysis.html";
   if(/여행\s*트렌드|Travel\s*Trend/i.test(title)&&/여행지|방송/.test(title))return "/reports/travel-trend-bigdata-analysis.html";
+  if(/해외\s*직구/.test(title)&&/온라인\s*쇼핑|트렌드/.test(title))return "/reports/overseas-direct-purchase-shopping-trend-analysis.html";
   if(/시즌성|Seasonality/i.test(title)&&/트렌드|분석/.test(title))return "/reports/seasonality-trend-bigdata-analysis.html";
   if(/가정간편식|HMR/.test(title)&&/트렌드|간편식/.test(title))return "/reports/hmr-trend-bigdata-analysis.html";
   if(/네이버.*쇼핑\s*라이브/.test(title)&&/댓글|가이드/.test(title))return "/reports/naver-shopping-live-comment-analysis.html";
