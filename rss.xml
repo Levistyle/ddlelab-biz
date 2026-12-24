@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 23:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 11:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[무료 AI 강의 추천] 1~2시간 제대로 따라가는 무료 AI 강의 5선, 순서대로 정주행할까? · 날 잡고 정주행 AI 강의 추천 1편</title>
+      <link>https://ddlelab.com/magazine/long-ai-free-lectures-5.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/long-ai-free-lectures-5.html</guid>
+      <pubDate>Thu, 24 Dec 2026 11:00:00 +0900</pubDate>
+      <category>무료 AI 강의 추천</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[1시간 넘는 무료 AI 강의 5편을 유튜브 공개 정보와 각 영상 설명란으로 교차 확인해 골랐습니다. 1편 Metics Media의 클로드 6단계 입문(The Ultimate Beginner’s Guide to Claude AI, 1시간 0분 48초, 2026-08-10), 2편 DeepLearningAI의 앤드류 응 AI 프롬프팅 풀코스(Full AI Prompting Course with Andrew Ng, 2시간 28분 46초, 2026-05-18), 3편 Pavan Lalwani의 Claude+Excel+Power BI 실전 워크숍(AI-Powered Data Analyst Workshop 2026, 1시간 38분 1초, 2026-11-17, 17:08부터 본편), 4편 DataCamp의 엑셀×클로드 분석(AI-Powered Data Analysis with Excel & Claude, 1시간 4분 45초, 2026-11-18, 설명란 프롬프트 5개 원문), 5편 DataCamp의 에이전틱 데이터 분석(How to Do Agentic Data Analysis, 1시간 5분 36초, 2026-07-20)까지 합계 7시간 17분 56초입니다. 5편 비교표, 강의별 설명란 챕터와 핵심 배우는 것, 실무 활용 시점과 시청 전 체크, 4편 설명란 프롬프트 5개(복사 버튼), 상황별 정주행 순서 3가지와 주말 정주행 루트, 복붙 학습 프롬프트 2종과 통합본(복사 버튼 3개), 10항목 셀프 체크리스트, 실무 사례 100 Quiz·무료 포트폴리오 진단·질문 서비스·뜰랩스토어·뜰랩 카페 안내, FAQ 8문항을 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[뜰랩의 시선] 정권 지지율은 언제, 어떻게 흔들릴까? 여론조사·보도량·댓글 데이터로 읽는 법</title>
