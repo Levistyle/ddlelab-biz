@@ -290,6 +290,31 @@
   .data-table.src-table{min-width:900px}
   .src-table th:nth-child(1),.src-table td:nth-child(1),.src-table th:nth-child(4),.src-table td:nth-child(4),.src-table th:nth-child(5),.src-table td:nth-child(5){white-space:nowrap}
   @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}.lecture-card{grid-template-columns:1fr;padding:18px}.lecture-actions{justify-content:stretch}.lecture-actions .btn{white-space:normal;width:100%;text-align:center}}
+  /* 내부 이동 동선 보강(2026-12-25): 중간 콜아웃·하단 3카드 */
+  .mag-jump{margin:32px 0 36px;padding:20px 22px 20px 20px;background:#f7f5ef;border:1px solid #dce2d9;border-left:4px solid #143d2b;border-radius:14px}
+  .article-body .mag-jump p{margin:0}
+  .article-body .mag-jump .mag-jump-eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#14684a}
+  .article-body .mag-jump .mag-jump-lead{margin:0 0 14px;font-size:15.5px;font-weight:700;line-height:1.65;color:#143d2b;word-break:keep-all}
+  .mag-jump-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mag-jump-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:13px 16px;background:#fff;border:1px solid #dce2d9;border-radius:12px;color:#143d2b;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .mag-jump-link:hover{border-color:#14684a;transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(15,46,36,.4)}
+  .mag-jump-link strong{display:block;font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#143d2b;word-break:keep-all;overflow-wrap:anywhere}
+  .mag-jump-link small{display:block;margin-top:3px;font-size:12.5px;font-weight:500;line-height:1.5;color:#5a685f;word-break:keep-all}
+  .mag-jump-arrow{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7f2ec;color:#14684a;font-size:15px;font-weight:800}
+  .mag-steps{margin:44px 0 8px;padding:26px 24px 24px;background:#f7f5ef;border:1px solid #dce2d9;border-radius:18px}
+  .article-body .mag-steps h2{margin:0 0 6px;font-size:clamp(20px,2.4vw,24px);line-height:1.4;letter-spacing:-.025em;color:#143d2b}
+  .article-body .mag-steps p{margin:0}
+  .article-body .mag-steps .mag-steps-eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#14684a}
+  .article-body .mag-steps .mag-steps-desc{margin:0 0 18px;font-size:14px;line-height:1.7;color:#4b5a52}
+  .mag-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .mag-step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:100%;padding:18px 16px 14px;background:#fff;border:1px solid #dce2d9;border-radius:14px;color:#143d2b;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .mag-step:hover{border-color:#14684a;transform:translateY(-2px);box-shadow:0 10px 22px -16px rgba(15,46,36,.45)}
+  .mag-step-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7f2ec;color:#14684a;font-size:13px;font-weight:800}
+  .mag-step-kicker{margin-top:4px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-step-title{font-size:15.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#143d2b;word-break:keep-all;overflow-wrap:anywhere}
+  .mag-step-desc{font-size:13px;line-height:1.65;color:#5a685f;word-break:keep-all}
+  .mag-step-go{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:800;color:#14684a}
+  @media(max-width:760px){.mag-jump{margin:28px 0 32px;padding:18px 16px}.mag-jump-links{grid-template-columns:1fr}.mag-jump-link{min-height:56px;padding:13px 14px}.mag-steps{margin-top:36px;padding:22px 16px 18px;border-radius:16px}.mag-steps-grid{grid-template-columns:1fr;gap:10px}.mag-step{padding:16px 16px 14px}}
 </style>
 </head>
 <body class="guide-page">
@@ -734,6 +759,27 @@
             <p class="callout-title">시청 전 체크</p>
             <p>설명란은 인터랙티브 캔버스가 미리보기(preview)로 순차 배포 중이라 아직 안 보일 수 있다고 안내해요. 코파일럿 in Excel이 필요하고, 스킬은 'Manage plugins and skills'에서 켜며, 꺼져 있으면 프롬프트에서 @멘션하면 돼요. 캔버스는 별도 시트에서 작은 웹페이지처럼 동작하고, 수식을 보거나 오른쪽 클릭으로 편집할 수 없어요. 숫자 계산을 설명해 달라거나 디자인 변경, 계산 시트 추가를 요청하는 식으로 써요.</p>
           </div>
+
+          <aside class="mag-jump" aria-label="다음으로 볼 글" data-cta="mid-jump">
+            <p class="mag-jump-eyebrow">여기서 잠깐, 다음으로 볼 글</p>
+            <p class="mag-jump-lead">3편까지 오셨다면, 이제 길게 붙어서 따라 해 볼 차례예요. 짧은 강의로 맛을 본 기능을 긴 강의로 이어 보거나, 새로 올라온 포트폴리오 문제제기 글부터 확인해 보세요.</p>
+            <div class="mag-jump-links">
+              <a class="mag-jump-link" href="long-ai-free-lectures-5.html" data-cta="mid-long-lectures">
+                <span>
+                  <strong>긴 강의로 이어 보기</strong>
+                  <small>1~2시간 제대로 따라가는 무료 AI 강의 5선 · 합계 7시간 17분 56초</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="mag-jump-link" href="portfolio-problem-statement-writing.html" data-cta="mid-portfolio-statement">
+                <span>
+                  <strong>12월 25일 11시에 올라온 포트폴리오 문제제기</strong>
+                  <small>데이터 분석 포트폴리오 '문제제기', 배경·목적·목표 쓰는 법</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
 
           <h2 id="lecture4">4편 James Blue, 데이터 분석 입문 순서는 어떻게 바뀌었나요?</h2>
           <p class="answer-lead"><strong>스프레드시트, SQL, 정제·분석, 대시보드, 파이썬, 보여 줄 프로젝트 6단계로 데이터 분석 입문 로드맵을 잡고, 각 단계에서 AI가 어려운 부분을 맡는 방식을 보여 줘요. 14분 39초예요.</strong></p>
@@ -1381,6 +1427,35 @@
               <span class="next-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+
+          <section class="mag-steps" id="next-steps" aria-labelledby="next-steps-title" data-cta="bottom-steps">
+            <p class="mag-steps-eyebrow">이 글을 읽고 나서</p>
+            <h2 id="next-steps-title">다음으로 바로 해 볼 3가지</h2>
+            <p class="mag-steps-desc">강의를 본 것으로 끝내지 말고, 오늘 10분 안에 바로 이어서 해 볼 수 있는 것 세 가지예요.</p>
+            <div class="mag-steps-grid">
+              <a class="mag-step" href="long-ai-free-lectures-5.html" data-cta="bottom-long-lectures">
+                <span class="mag-step-num">01</span>
+                <span class="mag-step-kicker">정주행 AI 강의 5선</span>
+                <span class="mag-step-title">1~2시간 제대로 따라가는 무료 AI 강의 5선</span>
+                <span class="mag-step-desc">짧은 강의로 맛을 본 기능을 긴 강의로 이어서, 합계 7시간 17분 56초 정주행해 보세요.</span>
+                <span class="mag-step-go">강의 보러 가기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="mag-step" href="../portfolio.html#diagnose" data-cta="bottom-portfolio-diagnosis">
+                <span class="mag-step-num">02</span>
+                <span class="mag-step-kicker">무료 도구</span>
+                <span class="mag-step-title">무료 포트폴리오 진단</span>
+                <span class="mag-step-desc">포트폴리오 본문을 붙여넣거나 PDF로 올리면 항목별 진단과 면접 질문까지 받아요.</span>
+                <span class="mag-step-go">무료로 진단받기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="mag-step" href="../store.html" data-cta="bottom-store">
+                <span class="mag-step-num">03</span>
+                <span class="mag-step-kicker">AI·데이터 전자책 스토어</span>
+                <span class="mag-step-title">뜰랩스토어 전자책</span>
+                <span class="mag-step-desc">바로 복붙해 쓰는 데이터 분석·AI 활용 전자책과 부록 자료를 모았어요.</span>
+                <span class="mag-step-go">스토어 둘러보기 <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
 
         </div>
       </div>

@@ -243,6 +243,40 @@
       .guide-hero-card .btn { width: 100%; text-align: center; }
     }
   </style>
+  <style>
+    /* 내부 이동 동선 보강(2026-12-25): 중간 콜아웃·하단 3카드 */
+    .mag-jump { margin: 32px 0 36px; padding: 20px 22px 20px 20px; background: #f7f5ef; border: 1px solid #dce2d9; border-left: 4px solid #143d2b; border-radius: 14px; }
+    .article-body .mag-jump p { margin: 0; }
+    .article-body .mag-jump .mag-jump-eyebrow { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #14684a; }
+    .article-body .mag-jump .mag-jump-lead { margin: 0 0 14px; font-size: 15.5px; font-weight: 700; line-height: 1.65; color: #143d2b; word-break: keep-all; }
+    .mag-jump-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mag-jump-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 13px 16px; background: #fff; border: 1px solid #dce2d9; border-radius: 12px; color: #143d2b; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .mag-jump-link:hover { border-color: #14684a; transform: translateY(-1px); box-shadow: 0 8px 18px -14px rgba(15, 46, 36, .4); }
+    .mag-jump-link strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.45; letter-spacing: -.01em; color: #143d2b; word-break: keep-all; overflow-wrap: anywhere; }
+    .mag-jump-link small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 500; line-height: 1.5; color: #5a685f; word-break: keep-all; }
+    .mag-jump-arrow { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e7f2ec; color: #14684a; font-size: 15px; font-weight: 800; }
+    .mag-steps { margin: 44px 0 8px; padding: 26px 24px 24px; background: #f7f5ef; border: 1px solid #dce2d9; border-radius: 18px; }
+    .article-body .mag-steps h2 { margin: 0 0 6px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.4; letter-spacing: -.025em; color: #143d2b; }
+    .article-body .mag-steps p { margin: 0; }
+    .article-body .mag-steps .mag-steps-eyebrow { margin: 0 0 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #14684a; }
+    .article-body .mag-steps .mag-steps-desc { margin: 0 0 18px; font-size: 14px; line-height: 1.7; color: #4b5a52; }
+    .mag-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .mag-step { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 100%; padding: 18px 16px 14px; background: #fff; border: 1px solid #dce2d9; border-radius: 14px; color: #143d2b; transition: border-color .15s, transform .15s, box-shadow .15s; }
+    .mag-step:hover { border-color: #14684a; transform: translateY(-2px); box-shadow: 0 10px 22px -16px rgba(15, 46, 36, .45); }
+    .mag-step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e7f2ec; color: #14684a; font-size: 13px; font-weight: 800; }
+    .mag-step-kicker { margin-top: 4px; font-size: 12px; font-weight: 700; color: #14684a; }
+    .mag-step-title { font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -.01em; color: #143d2b; word-break: keep-all; overflow-wrap: anywhere; }
+    .mag-step-desc { font-size: 13px; line-height: 1.65; color: #5a685f; word-break: keep-all; }
+    .mag-step-go { margin-top: auto; padding-top: 10px; font-size: 13.5px; font-weight: 800; color: #14684a; }
+    @media (max-width: 760px) {
+      .mag-jump { margin: 28px 0 32px; padding: 18px 16px; }
+      .mag-jump-links { grid-template-columns: 1fr; }
+      .mag-jump-link { min-height: 56px; padding: 13px 14px; }
+      .mag-steps { margin-top: 36px; padding: 22px 16px 18px; border-radius: 16px; }
+      .mag-steps-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mag-step { padding: 16px 16px 14px; }
+    }
+  </style>
 </head>
 <body class="guide-page">
   <a class="skip-link" href="#article">본문으로 바로가기</a>
@@ -508,6 +542,27 @@
             <li><strong>전화는 준비가 절반입니다.</strong> 받는 사람이 AI 비서가 건 전화임을 알 수 있게 시작하고, 질문은 세 개 이내로, 예약·결제·개인정보 요구가 나오면 “담당자에게 전달하겠습니다”로 멈추게 합니다. 통화 뒤에는 확인한 것·다른 것·다음 행동 세 줄로 남겨 두세요. 같은 곳에 반복해서 거는 일은 피하는 편이 예의입니다.</li>
           </ul>
 
+          <aside class="mag-jump" aria-label="함께 보면 좋은 것" data-cta="mid-jump">
+            <p class="mag-jump-eyebrow">여기서 잠깐, 함께 보면 좋은 것</p>
+            <p class="mag-jump-lead">직접 써 본 AI 무료 강의 5선도 함께 보기 — 피클에 일을 맡기기 전에, 내가 먼저 AI 도구를 손에 익히고 판단하는 감각을 연습하고 싶다면 이 두 곳부터 보세요.</p>
+            <div class="mag-jump-links">
+              <a class="mag-jump-link" href="short-ai-free-lectures-5.html" data-cta="mid-short-lectures">
+                <span>
+                  <strong>직접 써 본 AI 무료 강의 5선</strong>
+                  <small>클로드 for Excel·엑셀 코파일럿·구글 제미나이 · 10~15분 강의 5편</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="mag-jump-link" href="../quiz.html" data-cta="mid-quiz">
+                <span>
+                  <strong>실무 사례 100 Quiz</strong>
+                  <small>실제 기업·기관 100사례 × 질문 300개, 데이터를 보고 판단하는 감각을 무료로</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
+
           <h2 id="daily">일상에서는 어떤 일까지 맡길 수 있을까? 7가지 영역</h2>
           <p class="answer-lead">업무 자동화는 결국 <strong>삶의 잡무를 줄이기 위한 것</strong>입니다. 아침에 눈뜨는 순간부터 가족을 챙기는 일까지, 하루에 흩어져 있는 반복이 일곱 가지입니다.</p>
 
@@ -738,6 +793,35 @@
               <span class="next-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+
+          <section class="mag-steps" id="next-steps" aria-labelledby="next-steps-title" data-cta="bottom-steps">
+            <p class="mag-steps-eyebrow">이 글을 읽고 나서</p>
+            <h2 id="next-steps-title">다음으로 바로 해 볼 3가지</h2>
+            <p class="mag-steps-desc">피클에 무엇을 맡길지 감이 왔다면, 오늘 10분 안에 바로 이어서 해 볼 수 있는 것 세 가지예요.</p>
+            <div class="mag-steps-grid">
+              <a class="mag-step" href="short-ai-free-lectures-5.html" data-cta="bottom-short-lectures">
+                <span class="mag-step-num">01</span>
+                <span class="mag-step-kicker">무료 AI 강의 추천</span>
+                <span class="mag-step-title">틈틈이 15분 무료 AI 강의 5선</span>
+                <span class="mag-step-desc">클로드 for Excel, 엑셀 코파일럿, 구글 제미나이까지 10~15분 강의 5편, 다 봐도 64분 24초예요.</span>
+                <span class="mag-step-go">강의 보러 가기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="mag-step" href="../portfolio.html#diagnose" data-cta="bottom-portfolio-diagnosis">
+                <span class="mag-step-num">02</span>
+                <span class="mag-step-kicker">무료 도구</span>
+                <span class="mag-step-title">무료 포트폴리오 진단</span>
+                <span class="mag-step-desc">포트폴리오 본문을 붙여넣거나 PDF로 올리면 항목별 진단과 면접 질문까지 받아요.</span>
+                <span class="mag-step-go">무료로 진단받기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="mag-step" href="../store.html" data-cta="bottom-store">
+                <span class="mag-step-num">03</span>
+                <span class="mag-step-kicker">전자책 스토어</span>
+                <span class="mag-step-title">뜰랩스토어 전자책</span>
+                <span class="mag-step-desc">바로 복붙해 쓰는 데이터 분석·AI 활용 전자책과 부록 자료를 모았어요.</span>
+                <span class="mag-step-go">스토어 둘러보기 <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
 
         </div>
       </div>
