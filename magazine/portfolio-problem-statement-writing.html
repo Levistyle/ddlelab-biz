@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포트폴리오 문제제기·배경·목적·목표 쓰는 법 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="데이터 분석 포트폴리오와 보고서 서두의 배경/목적/목표, 문제제기, 접근방향, 목차를 어떻게 쓸지 정리했습니다. ‘배경/목적/목표를 쓸 수 없으면 분석도 시작할 수 없다’는 원문의 주장과 서두 6칸 작성법, 무료 예시 자료 ‘데이터 분석 예시 01’ 받는 곳, 복붙 프롬프트 4종, 10항목 체크리스트, FAQ 8문항.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/portfolio-problem-statement-writing.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까?">
+  <meta property="og:description" content="데이터 분석 포트폴리오 서두의 배경·목적·목표·문제제기·접근방향·목차 6칸을 어떻게 쓸까요? 원문의 주장과 서두 6칸 표, 무료 예시 자료 ‘데이터 분석 예시 01’, 복붙 프롬프트 4종.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/portfolio-problem-statement-writing.html">
+  <meta property="og:image" content="https://ddlelab.com/images/portfolio-problem-statement-writing-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까? | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25T11:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-25T11:00:00+09:00">
+  <meta property="article:section" content="실무 · 포트폴리오 서두">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까?">
+  <meta name="twitter:description" content="데이터 분석 포트폴리오 서두의 배경·목적·목표·문제제기·접근방향·목차 6칸을 어떻게 쓸까요? 원문의 주장과 서두 6칸 표, 무료 예시 자료 ‘데이터 분석 예시 01’, 복붙 프롬프트 4종.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/portfolio-problem-statement-writing-og.png">
+  <meta name="twitter:image:alt" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까? | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/portfolio-problem-statement-writing.html#article",
+      "headline": "[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까?",
+      "description": "데이터 분석 포트폴리오와 보고서 서두의 배경/목적/목표, 문제제기, 접근방향, 목차를 어떻게 쓸지 정리했습니다. ‘배경/목적/목표를 쓸 수 없으면 분석도 시작할 수 없다’는 원문의 주장과 서두 6칸 작성법, 무료 예시 자료 ‘데이터 분석 예시 01’ 받는 곳, 복붙 프롬프트 4종, 10항목 체크리스트, FAQ 8문항.",
+      "datePublished": "2026-12-25T11:00:00+09:00",
+      "dateModified": "2026-12-25T11:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "실무 · 포트폴리오 서두",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/portfolio-problem-statement-writing.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 포트폴리오",
+        "문제제기",
+        "배경·목적·목표",
+        "접근방향",
+        "보고서 서두",
+        "포트폴리오 작성법"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/portfolio-problem-statement-writing-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "데이터 분석 포트폴리오, 문제제기, 배경 목적 목표, 접근방향, 목차, 보고서 서두, 데이터 분석 예시 01, 데이터 분석 멘토링"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까?",
+          "item": "https://ddlelab.com/magazine/portfolio-problem-statement-writing.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "데이터 분석 포트폴리오의 '문제제기'는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서나 포트폴리오에서 왜 이 분석을 해야 하는지 문제로 세워 주는 서두 항목입니다. 현재 상태와 이상 상태의 간극을 기간과 수치로 적고, 이대로 두면 생길 영향을 붙여 “그래서 무엇을 확인할 것인가”라는 질문까지 잇습니다. 원문은 배경/목적/목표, 문제제기, 접근방향, 목차를 보고서의 “서두”에 넣는 내용으로 꼽았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배경·목적·목표는 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배경은 왜 지금 이 문제를 보는지(상황과 맥락), 목적은 이 분석으로 무엇을 정하려는지(결정과 우선순위), 목표는 어느 수준까지 확인할 것인지(분석 단위·지표·기간·판단 기준)입니다. 세 칸을 나눠 쓰면 “데이터 분석은 중요하다” 같은 비슷비슷한 문장에서 벗어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배경/목적/목표를 보고서가 완성된 뒤에 쓰면 왜 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “우리가 흔히 배경/목적/목표는 보고서가 완성되면 써야지~ 하고 미뤄두잖아요. 그리고 막상 써보면 다 비슷비슷하게만 써지죠.”라고 짚습니다. 결과 차트를 본 뒤에 쓰면 어떤 프로젝트든 “데이터를 분석한 결과 ~를 알 수 있었다” 꼴이 되기 쉽습니다. 분석 전에 세 문장으로 먼저 적어 두면 무엇을 왜 보는지가 프로젝트마다 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "접근방향과 목차는 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "접근방향에는 어떤 데이터를, 무엇을 기준으로 나눠, 무엇과 비교하고, 어디서부터 문제로 볼지(판단 기준), 어떤 순서로 볼지를 적습니다. 이 다섯 가지가 정해지면 목차는 4~6장(배경과 목적, 문제제기, 접근방향, 분석 결과, 해석, 실행 제안)으로 거의 따라 써집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'데이터 분석 예시 01' 예시 자료는 어디서 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문이 안내한 https://litt.ly/levistyle 에 접속해 '데이터 분석 예시 01' 파일을 받으면 됩니다. 2026년 12월 25일 확인 기준으로 이 페이지에 “02. 데이터 분석 예시 01_260418 · 배경/목적/목표, 문제 제기, 접근 방향 작성 Tip” 자료가 다운로드 버튼과 함께 올라와 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오에 쓸 프로젝트가 부족하면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “혹시 포폴에 쓸 프로젝트가 부족하다 하시는 분들은 예시로 작성해 놓은 내용에 대한 분석을 시도해 보셔도 좋을 것 같습니다.”라고 제안합니다. 예시가 세운 가설을 다른 기간이나 다른 업종 데이터로 검증해 보거나, 같은 문제제기 구조를 내가 관심 있는 산업에 옮겨 보는 식입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "예시 자료를 그대로 내 포트폴리오에 써도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문도 “물론 꼭 정답이라고 할 수는 없겠지만”이라고 말합니다. 예시는 정답이 아니라 참고 자료이므로 문장을 그대로 베끼지 말고, 내 프로젝트의 숫자와 기간으로 바꿔 써야 자신의 서두가 됩니다. 예시를 분석 대상으로 삼고 내 해석과 결론을 붙이는 쪽이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배경/목적/목표를 쓸 수 없으면 정말 데이터 분석을 시작할 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “그런데 저는 항상 배경/목적/목표를 작성할 수 없으면 데이터 분석도 시작할 수 없다고 주장하고 다닙니다.”라고 말합니다. 배경이 없으면 데이터 범위가, 목적이 없으면 지표가, 목표가 없으면 판단 기준이 정해지지 않아 분석이 제자리를 돌기 때문입니다. 원문은 이 부분에 대해서는 다음에 자세히 다루기로 하고, 우선 예시 자료로 직접 써 보기를 권합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .mag-flow--plain li{font-size:15px}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  .mag-letter{margin:28px 0 6px;letter-spacing:-.01em}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}}
+</style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>실무 · 포트폴리오 서두</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 포트폴리오 문제제기·배경·목적·목표</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 데이터 분석 포트폴리오 '문제제기',<br>
+배경·목적·목표부터<br>
+어떻게 쓸까?</h1>
+            <p class="lead">
+              데이터 분석 보고서나 포트폴리오를 쓰다가 배경/목적/목표, 문제제기, 접근방향, 목차에서 멈춰 본 적 있으신가요?
+              원문은 <strong>배경/목적/목표를 쓸 수 없으면 데이터 분석도 시작할 수 없다</strong>고 말합니다.
+              서두 6칸을 어떻게 구분해 쓰는지, 무료 예시 자료 <strong>'데이터 분석 예시 01'</strong>은 어디서 받는지, 복붙 프롬프트 4종과 함께 정리했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.25</span>
+              <span>읽는 시간 약 10분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#intro">데이터 분석 포트폴리오 '문제제기', 왜 쓰기 어려울까?</a></li>
+              <li><a href="#six">포트폴리오 서두에는 무엇을 쓰나? 6칸 정리</a></li>
+              <li><a href="#bpg">배경·목적·목표는 어떻게 구분해서 쓸까?</a></li>
+              <li><a href="#problem">'문제제기'는 어떻게 써야 문제로 읽힐까?</a></li>
+              <li><a href="#approach">접근방향과 목차는 어떻게 연결할까?</a></li>
+              <li><a href="#start">배경·목적·목표를 못 쓰면 왜 분석을 시작할 수 없을까?</a></li>
+              <li><a href="#example">무료 예시 자료 '데이터 분석 예시 01'은 어디서 받나?</a></li>
+              <li><a href="#project">포트폴리오에 쓸 프로젝트가 부족하다면?</a></li>
+              <li><a href="#prompt">서두 작성을 돕는 복붙 AI 프롬프트 4종</a></li>
+              <li><a href="#checklist">제출 전 셀프 체크리스트 10항목</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</a></li>
+              <li><a href="#sources">원문 안내와 참고 자료</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>핵심 주장:</strong> 원문은 “배경/목적/목표를 작성할 수 없으면 데이터 분석도 시작할 수 없다”고 말합니다. 보고서가 완성된 뒤에 서두를 쓰려고 미뤄 두면 막상 써도 다 비슷비슷해집니다.</li>
+              <li><strong>서두 6칸:</strong> 보고서와 포트폴리오 서두에는 배경, 목적, 목표, 문제제기, 접근방향, 목차가 들어갑니다. 여섯 칸이 곧 분석 설계서입니다.</li>
+              <li><strong>배경·목적·목표:</strong> 배경은 왜 지금 이 문제를 보는지, 목적은 이 분석으로 무엇을 정하려는지, 목표는 어느 수준까지 확인할 것인지로 나눠 씁니다.</li>
+              <li><strong>문제제기:</strong> 현재 상태와 이상 상태의 간극을 기간과 수치로 적고, 이대로 두면 생길 영향을 붙여 “그래서 무엇을 확인할 것인가”라는 질문까지 잇습니다.</li>
+              <li><strong>접근방향·목차:</strong> 어떤 데이터로, 무엇을 어떤 단위로 나눠, 무엇과 비교하고, 어디서부터 문제로 볼지 정하면 목차는 4~6장으로 거의 따라 써집니다.</li>
+              <li><strong>무료 예시 자료:</strong> 원문이 안내한 '데이터 분석 예시 01'은 <a href="https://litt.ly/levistyle" target="_blank" rel="noopener">litt.ly/levistyle</a>에서 받을 수 있습니다. 2026년 12월 25일 확인 기준으로 “02. 데이터 분석 예시 01_260418 · 배경/목적/목표, 문제 제기, 접근 방향 작성 Tip” 자료로 올라와 있습니다.</li>
+              <li><strong>정리 도구:</strong> 비교표 8종, 흐름 카드 4묶음 20단계, 카드 3장, 10항목 셀프 체크리스트, 복붙 프롬프트 3종과 통합본(복사 버튼 4개), FAQ 8문항.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·핵심 의도는 그대로 살렸고, 요약 카드·비교표·단계 카드·체크리스트·복붙 프롬프트·FAQ는 이해를 돕기 위해 더했습니다.</p>
+          </div>
+
+          <h2 id="intro">데이터 분석 포트폴리오 '문제제기', 왜 쓰기 어려울까?</h2>
+          <p class="answer-lead"><strong>보고서 서두는 다 쓴 보고서에 붙이는 설명문이 아니라, 무엇을 분석할지 정하는 출발점입니다. 원문은 배경/목적/목표를 쓸 수 없으면 데이터 분석도 시작할 수 없다고 짚습니다.</strong></p>
+
+          <p>데이터 분석 보고서나 포트폴리오 작성할 때 배경/목적/목표, 문제제기, 접근방향, 목차 등 작성하시기 어렵지 않으신가요?</p>
+
+          <p>혹시 필요하신 분들이 계실지 몰라 데이터 분석 보고서를 쓸 때 "서두"에 넣는 내용들에 대한 예시 자료를 만들어 봤습니다.</p>
+
+          <p>물론 꼭 정답이라고 할 수는 없겠지만 이 정도면 차고 넘친다는 수준으로 작성했으니 참고해서 보시고 도움이 되셨으면 좋겠습니다.</p>
+
+          <p>우리가 흔히 배경/목적/목표는 보고서가 완성되면 써야지~ 하고 미뤄두잖아요. 그리고 막상 써보면 다 비슷비슷하게만 써지죠.</p>
+
+          <p class="mag-quote">“그런데 저는 항상 배경/목적/목표를 작성할 수 없으면 데이터 분석도 시작할 수 없다고 주장하고 다닙니다.”</p>
+
+          <p>보고서가 다 끝난 뒤에 서두를 쓰면, 결과 차트가 이끄는 대로 문장이 만들어집니다. 어느 프로젝트든 “데이터를 분석한 결과 ~를 알 수 있었다”는 형태가 되고, 그래서 다 비슷비슷해집니다. 반대로 분석을 시작하기 전에 배경·목적·목표를 세 문장으로 먼저 적어 두면, 무엇을 왜 보는지가 프로젝트마다 달라집니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>서두를 보고서 완성 뒤에 쓰면 vs 분석 전에 먼저 쓰면</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">완성 뒤에 쓰면</th>
+                  <th scope="col">분석 전에 먼저 쓰면</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">쓰는 시점</th>
+                  <td>차트와 결과가 다 나온 뒤</td>
+                  <td>분석을 시작하기 전</td>
+                </tr>
+                <tr>
+                  <th scope="row">문장의 모양</th>
+                  <td>“~를 분석하였다”는 결과 요약</td>
+                  <td>“~를 확인하기 위해 ~를 본다”는 질문과 계획</td>
+                </tr>
+                <tr>
+                  <th scope="row">비슷비슷해지는 이유</th>
+                  <td>결과가 비슷해 보이면 서두도 비슷해짐</td>
+                  <td>프로젝트마다 질문이 달라 서두도 달라짐</td>
+                </tr>
+                <tr>
+                  <th scope="row">남는 것</th>
+                  <td>결과를 설명하는 문장</td>
+                  <td>무엇을 왜 보는지 스스로 정한 기록</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">원문의 “보고서가 완성되면 써야지~ 하고 미뤄두잖아요”라는 문장을 뜰랩이 표로 정리했습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">이 글의 핵심 질문</p>
+            <p>데이터 분석 포트폴리오와 보고서 서두의 배경/목적/목표, 문제제기, 접근방향, 목차는 각각 무엇을 쓰는 칸이고, 왜 배경/목적/목표를 못 쓰면 분석을 시작할 수 없을까요?</p>
+          </div>
+
+          <h2 id="six">포트폴리오 서두에는 무엇을 쓰나? 6칸 정리</h2>
+          <p class="answer-lead"><strong>배경, 목적, 목표, 문제제기, 접근방향, 목차는 서로 다른 질문에 답하는 칸입니다. 여섯 칸을 한 문장씩만 채워도 분석할 범위와 순서가 정해집니다.</strong></p>
+
+          <p>원문이 꼽은 서두 항목은 배경/목적/목표, 문제제기, 접근방향, 목차입니다. 뜰랩은 각 칸이 답하는 질문과 한 줄 예시를 아래처럼 정리했습니다. 예시는 설명을 돕기 위한 가상의 가게 데이터이니, 내 프로젝트의 숫자와 기간으로 바꿔 읽어 주세요.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>서두 6칸이 답하는 질문과 한 줄 예시</caption>
+              <thead>
+                <tr>
+                  <th scope="col">칸</th>
+                  <th scope="col">답하는 질문</th>
+                  <th scope="col">한 줄 예시 (뜰랩 예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">배경</th>
+                  <td>왜 지금 이 문제를 봐야 하나?</td>
+                  <td>“가게 방문자는 늘었는데 재구매율이 3개월째 떨어지고 있습니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">목적</th>
+                  <td>이 분석으로 무엇을 하려나?</td>
+                  <td>“재구매가 끊기는 지점을 찾아 단골 유지 활동의 우선순위를 정하려 합니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">목표</th>
+                  <td>어느 수준까지 확인하나?</td>
+                  <td>“첫 구매 후 30일·60일 재구매율과 재구매 상품군 상위 3개를 확인합니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">문제제기</th>
+                  <td>무엇이 문제이고 왜 중요한가?</td>
+                  <td>“첫 구매 고객의 68%가 30일 안에 다시 오지 않습니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">접근방향</th>
+                  <td>어떤 데이터로 어떻게 풀까?</td>
+                  <td>“주문 로그를 고객·상품·기간 단위로 나눠 코호트와 상품군별 재구매율을 비교합니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">목차</th>
+                  <td>보고서는 어떤 순서로 읽히나?</td>
+                  <td>“1. 배경과 목적 2. 문제제기 3. 접근방향 4. 분석 결과 5. 해석 6. 실행 제안”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>원문의 순서를 따라가면 배경·목적·목표를 먼저 쓰고, 문제제기, 접근방향, 목차로 이어집니다. 이 순서대로 한 문장씩 채우는 것만으로도 서두의 뼈대가 잡힙니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>배경</strong> · 왜 지금 이 문제를 보는지, 최근 기간의 지표 변화로 씁니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>목적</strong> · 이 분석 결과로 어떤 결정을 내리거나 무엇의 우선순위를 정하는지 씁니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>목표</strong> · 분석 단위, 지표, 기간, 판단 기준 중 무엇을 어느 수준까지 확인할지 씁니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>문제제기</strong> · 현재 상태와 이상 상태의 간극을 수치로 적고, 확인해야 할 질문으로 끝냅니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>접근방향</strong> · 어떤 데이터를 어떤 단위로 나눠 무엇과 비교하고 어떤 순서로 볼지 씁니다.</div></li>
+            <li><span class="mag-flow-num">06</span><div><strong>목차</strong> · 접근방향의 순서를 보고서 4~6장으로 옮깁니다.</div></li>
+          </ol>
+
+          <div class="callout">
+            <p class="callout-title">6칸을 채웠는지 확인하는 가장 빠른 방법</p>
+            <p>서두를 다 쓰고 나서 “그래서 무엇을, 어떤 데이터로 보겠다는 거지?”라는 질문에 바로 답할 수 있으면 서두가 갖춰진 것입니다. 답이 막히는 칸이 있다면 그 칸이 비어 있는 것입니다.</p>
+          </div>
+
+          <h2 id="bpg">배경·목적·목표는 어떻게 구분해서 쓸까?</h2>
+          <p class="answer-lead"><strong>배경은 상황과 맥락, 목적은 이 분석으로 하려는 일, 목표는 확인하려는 수준입니다. 세 칸을 구분하면 비슷비슷한 서두에서 벗어납니다.</strong></p>
+
+          <p>세 칸이 자주 뒤섞이는 이유는 모두 “왜 이 분석을 하는가”에 답하는 것처럼 보이기 때문입니다. 하지만 각 칸이 답하는 질문이 다릅니다. 아래처럼 나눠 보면 쓸 내용이 겹치지 않습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>배경·목적·목표 구분과 좋은 예·피해야 할 예</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">묻는 질문</th>
+                  <th scope="col">좋은 예</th>
+                  <th scope="col">피해야 할 예</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">배경</th>
+                  <td>지금 어떤 상황이고 왜 이 문제를 보나?</td>
+                  <td>“신규 고객 유입은 늘었지만 3개월째 재구매율이 떨어지고 있습니다.”</td>
+                  <td>“데이터 분석은 중요합니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">목적</th>
+                  <td>이 분석 결과로 무엇을 결정하나?</td>
+                  <td>“재구매가 끊기는 지점을 찾아 유지 활동의 우선순위를 정하려 합니다.”</td>
+                  <td>“재구매율을 분석합니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">목표</th>
+                  <td>어디까지 확인하면 충분한가?</td>
+                  <td>“첫 구매 후 30일·60일 재구매율과 재구매 상품군 상위 3개를 확인합니다.”</td>
+                  <td>“재구매율을 높입니다.”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">배경·목적·목표 3문장 뼈대</p>
+            <p><strong>배경</strong> · “최근 [기간] 동안 [지표]가 [수치]에서 [수치]로 [방향]했다.”<br>
+            <strong>목적</strong> · “이 분석으로 [결정할 일]의 우선순위를 정하려 한다.”<br>
+            <strong>목표</strong> · “[분석 단위]별 [지표]를 [비교 기준]과 비교해 [확인할 내용]을 확인한다.”</p>
+          </div>
+
+          <p>원문은 “우리가 흔히 배경/목적/목표는 보고서가 완성되면 써야지~ 하고 미뤄두잖아요. 그리고 막상 써보면 다 비슷비슷하게만 써지죠.”라고 말합니다. 미루지 않고 분석 전에 세 문장을 먼저 적어 두면, 결과가 나온 뒤에는 숫자와 표현만 다듬으면 됩니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 1 · 배경·목적·목표</h3>
+                <p>분석을 시작하기 전에 배경·목적·목표 세 칸을 나눠 쓰도록 요청하는 프롬프트입니다. [프로젝트 정보]만 내 상황으로 바꿔 실행하세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-bpg">너는 데이터 분석 보고서 코치야. 아래 프로젝트 정보로 보고서 서두의 배경·목적·목표를 나눠 써 줘.
+
+[프로젝트 정보]
+- 관찰한 현상:
+- 기간과 수치:
+- 이 분석으로 정하려는 일:
+- 가진 데이터:
+
+[출력 형식]
+- 배경(2문장): 최근 [기간] 동안 [지표]가 [수치]에서 [수치]로 [방향]했다.
+- 목적(1문장): 이 분석으로 [결정할 일]의 우선순위를 정하려 한다.
+- 목표(1문장): [분석 단위]별 [지표]를 [비교 기준]과 비교해 [확인할 내용]을 확인한다.
+- 세 칸이 서로 맞지 않는 부분 1가지와 고칠 방법.
+
+[규칙]
+- 내가 준 정보에 없는 숫자는 지어내지 말고 [수치 입력]으로 남겨 줘.
+- "데이터 분석은 중요하다", "다양한 분석을 하였다" 같은 어디에나 붙는 문장은 쓰지 마.
+- 목적에는 무엇을 결정하는 데 쓰는지가 들어가야 하고, 목표에는 기간·단위·지표 중 하나 이상이 들어가야 해.</pre>
+              <div class="prompt-byline">
+                <span>[프로젝트 정보]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-bpg">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="problem">'문제제기'는 어떻게 써야 문제로 읽힐까?</h2>
+          <p class="answer-lead"><strong>문제제기는 “분석했다”가 아니라 “이런 간극이 있으니 확인해야 한다”는 문장입니다. 현상, 간극, 영향, 질문 네 조각을 순서대로 붙이면 됩니다.</strong></p>
+
+          <p>원문 제목이 ‘문제제기’ 작성하는 방법인 만큼, 이 칸이 서두에서 가장 고민되는 부분입니다. 문제제기를 네 조각으로 나눠 보면 어디가 비어 있는지 금방 보입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>문제제기를 이루는 4조각</caption>
+              <thead>
+                <tr>
+                  <th scope="col">조각</th>
+                  <th scope="col">적는 내용</th>
+                  <th scope="col">예시 (뜰랩 예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">현상</th>
+                  <td>기간과 수치로 본 현재 상태</td>
+                  <td>“첫 구매 고객 1,200명 중 30일 안에 다시 주문한 고객은 384명(32%)입니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">간극</th>
+                  <td>이상 기준이나 비교 대상과의 차이</td>
+                  <td>“같은 기간 단골 고객의 재구매율 58%와 비교하면 26%p 낮습니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">영향</th>
+                  <td>이대로 두면 생기는 일</td>
+                  <td>“신규 고객 획득 비용이 유지 비용보다 3배 높아, 재구매가 없으면 광고비가 그대로 새어 나갑니다.”</td>
+                </tr>
+                <tr>
+                  <th scope="row">질문</th>
+                  <td>그래서 무엇을 확인할 것인가</td>
+                  <td>“첫 구매 후 30일 안에 재구매하지 않은 고객은 어떤 상품군에서 끊기는가?”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>같은 내용도 어디까지 숫자로 적고 질문으로 끝내느냐에 따라 문제로 읽히기도, 그냥 소감으로 읽히기도 합니다. 아래의 왼쪽 문장을 오른쪽처럼 바꿔 보세요.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>비슷비슷한 문제제기 vs 문제로 읽히는 문제제기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">비슷비슷한 문제제기</th>
+                  <th scope="col">문제로 읽히는 문제제기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>“재구매율이 낮아 문제이다.”</td>
+                  <td>“첫 구매 고객의 30일 재구매율은 32%로, 단골 고객 58%와 26%p 차이가 난다.”</td>
+                </tr>
+                <tr>
+                  <td>“고객 이탈을 분석해야 한다.”</td>
+                  <td>“30일 안에 다시 오지 않은 816명은 어떤 상품군에서 끊기는가?”</td>
+                </tr>
+                <tr>
+                  <td>“매출이 감소하고 있다.”</td>
+                  <td>“3개월 연속 매출이 월 4%씩 줄었고, 같은 기간 방문자는 12% 늘었다.”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">문제제기 한 문장 공식</p>
+            <p>“[기간] 동안 [지표]는 [수치]였는데, [비교 기준]과 비교하면 [간극]입니다. 이대로면 [영향]이 생기므로, [질문]을 확인해야 합니다.”</p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 2 · 문제제기 다듬기</h3>
+                <p>쓴 문제제기 초안을 넣으면 현상·간극·영향·질문 네 조각으로 나눠 주고, 수치를 지어내지 않은 채 완성 문장과 꼬리질문까지 만들어 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-problem">너는 데이터 분석 포트폴리오 멘토야. 아래 초안을 문제제기 문장으로 다듬어 줘.
+
+[내 문제제기 초안]
+(여기에 한두 문장을 붙여넣기)
+
+[내가 아는 수치]
+- 기간:
+- 지표와 값:
+- 비교 기준(있다면):
+
+[출력 형식]
+1. 현상: 기간과 수치로 1문장.
+2. 간극: 비교 기준과의 차이 1문장. 비교 기준이 없으면 지어내지 말고 [비교 기준 입력]으로 표시.
+3. 영향: 이대로 두면 생길 일 1문장. 추정이면 "추정"이라고 표시.
+4. 질문: 그래서 무엇을 확인할 것인지 1문장.
+5. 완성 문장: 4조각을 이은 3~4문장.
+6. 더 파보면 좋은 꼬리질문 2개.
+
+[규칙]
+- 수치를 지어내지 마. 모르는 값은 [수치 입력]으로 남겨.
+- "문제가 심각하다", "개선이 필요하다" 같은 막연한 표현은 쓰지 마.
+- 질문은 데이터로 답할 수 있는 형태(무엇이, 어디서, 어느 구간에서)로 써 줘.</pre>
+              <div class="prompt-byline">
+                <span>[내 문제제기 초안]과 [내가 아는 수치]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-problem">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="approach">접근방향과 목차는 어떻게 연결할까?</h2>
+          <p class="answer-lead"><strong>접근방향은 어떤 데이터를 어떤 단위로 나누고 무엇과 비교해 어떤 순서로 볼지 적는 칸입니다. 접근방향을 정하면 목차는 거의 따라 써집니다.</strong></p>
+
+          <p>접근방향을 쓸 때는 다섯 가지를 한 줄씩 적어 보면 편합니다. 데이터, 분석 단위, 비교 기준, 판단 기준, 분석 순서입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>접근방향에 들어갈 다섯 가지</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">적는 내용</th>
+                  <th scope="col">예시 (뜰랩 예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">데이터</th>
+                  <td>무엇을 어디까지 확보했나</td>
+                  <td>최근 12개월 주문 로그 1만 8천 건 (고객 ID·주문일·상품군·금액)</td>
+                </tr>
+                <tr>
+                  <th scope="row">분석 단위</th>
+                  <td>무엇을 기준으로 나누나</td>
+                  <td>고객(첫 구매 월별 코호트) × 상품군</td>
+                </tr>
+                <tr>
+                  <th scope="row">비교 기준</th>
+                  <td>무엇과 견주나</td>
+                  <td>단골 고객 대비, 이전 분기 대비, 상품군 간</td>
+                </tr>
+                <tr>
+                  <th scope="row">판단 기준</th>
+                  <td>어디서부터 문제로 보나</td>
+                  <td>재구매율이 전분기보다 5%p 이상 낮아지는 구간</td>
+                </tr>
+                <tr>
+                  <th scope="row">분석 순서</th>
+                  <td>어떤 차례로 확인하나</td>
+                  <td>전체 재구매율 → 월별 코호트 → 상품군별 → 끊긴 고객의 첫 구매 상품</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>문제 확인</strong> · 문제제기 문장을 다시 읽고 어떤 질문에 답해야 하는지 적습니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>데이터 확보</strong> · 질문에 답할 수 있는 데이터와 기간을 확인하고 없는 항목은 따로 적습니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>단위·비교 기준 정하기</strong> · 무엇을 기준으로 나눠 무엇과 견줄지 정합니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>순서 정하기</strong> · 앞 단계 결과가 다음 단계 질문을 정하도록 4~5단계로 나눕니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>목차로 옮기기</strong> · 순서를 보고서 4~6장 제목으로 바꿉니다.</div></li>
+          </ol>
+
+          <div class="callout">
+            <p class="callout-title">보고서 목차 예시 (4~6장)</p>
+            <p>1. <strong>배경과 목적</strong> · 지금 어떤 상황이고 무엇을 정하려는가<br>
+            2. <strong>문제제기</strong> · 무엇이 얼마나 어긋났나<br>
+            3. <strong>접근방향</strong> · 어떤 데이터를 어떤 단위로 어떻게 봤나<br>
+            4. <strong>분석 결과</strong> · 확인한 내용이 가설과 어떻게 맞거나 어긋났나<br>
+            5. <strong>해석</strong> · 왜 이런 결과가 나왔나<br>
+            6. <strong>실행 제안</strong> · 무엇을 먼저 바꿀까</p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 3 · 접근방향·목차</h3>
+                <p>완성한 문제제기와 가진 데이터를 넣으면 접근방향의 다섯 항목과 4~5단계 분석 순서, 보고서 목차를 잡아 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-approach">너는 데이터 분석 설계 코치야. 아래 문제제기와 가진 데이터를 보고 보고서의 접근방향과 목차를 잡아 줘.
+
+[문제제기]
+(여기에 완성한 문제제기 1~3문장을 붙여넣기)
+
+[가진 데이터]
+- 기간/건수:
+- 컬럼:
+
+[출력 형식]
+- 데이터: 이 질문에 답하는 데 쓸 데이터와 기간
+- 분석 단위: 무엇을 기준으로 나눌지
+- 비교 기준: 무엇과 견줄지 (이전 기간, 다른 집단, 기준선)
+- 판단 기준: 어디부터 문제로 볼지
+- 분석 순서: 4~5단계, 단계마다 확인할 질문 1줄
+- 목차: 4~6장 제목과 각 장에서 답할 질문 1줄
+- 이 데이터로 답할 수 없는 질문 1가지
+
+[규칙]
+- 가진 데이터에 없는 컬럼을 새로 만들지 마. 필요한 데이터가 있으면 "추가로 필요한 데이터"로 따로 적어 줘.
+- 분석 순서는 앞 단계 결과가 다음 단계 질문을 정하는 흐름으로 써 줘.</pre>
+              <div class="prompt-byline">
+                <span>[문제제기]와 [가진 데이터]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-approach">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="start">배경·목적·목표를 못 쓰면 왜 분석을 시작할 수 없을까?</h2>
+          <p class="answer-lead"><strong>배경이 없으면 데이터 범위가 정해지지 않고, 목적이 없으면 지표를 고를 수 없고, 목표가 없으면 결과가 좋은지 판단할 수 없습니다. 서두 6칸은 곧 분석 설계서입니다.</strong></p>
+
+          <p>원문은 “이 부분에 대해서는 다음에 자세히 다루기로 하고”라고 말하며 자세한 설명은 뒤로 미뤘습니다. 뜰랩은 서두의 각 칸이 비었을 때 분석의 어느 지점에서 막히는지 표로 정리해 보았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>서두가 비면 막히는 곳</caption>
+              <thead>
+                <tr>
+                  <th scope="col">비어 있는 칸</th>
+                  <th scope="col">막히는 곳</th>
+                  <th scope="col">그때 벌어지는 일</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">배경</th>
+                  <td>데이터 범위</td>
+                  <td>기간과 대상을 정하지 못해 데이터를 받을 때마다 다시 받습니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">목적</th>
+                  <td>지표 선택</td>
+                  <td>쓸 수 있는 지표를 닥치는 대로 넣어 차트만 늘어납니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">목표</th>
+                  <td>판단 기준</td>
+                  <td>결과가 나와도 “그래서 좋은 건가”를 답하지 못합니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">문제제기</th>
+                  <td>인사이트·실행 제안</td>
+                  <td>결론 칸이 비어 앞 단과 뒷 단이 이어지지 않습니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">접근방향</th>
+                  <td>분석 순서</td>
+                  <td>분석을 하다가 막히면 처음으로 되돌아갑니다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">목차</th>
+                  <td>보고서 흐름</td>
+                  <td>읽는 사람이 어디까지 읽었는지, 무엇을 말하는 보고서인지 알기 어렵습니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘으면 전체 열이 보입니다.</p>
+
+          <p>뜰랩 매거진 <a href="study-data-analysis-with-ai.html">「데이터 분석 공부, AI를 어떻게 활용해야 할까?」</a>에서도 “인사이트와 실행 제안이 써지지 않는 이유는 앞 단의 문제제기, 가설, 배경, 목적, 목표 같은 것들을 써 본 적이 없거나 쓸 줄 모르기 때문”이라고 짚었습니다. 원문의 “배경/목적/목표를 작성할 수 없으면 데이터 분석도 시작할 수 없다”는 말도 같은 맥락입니다.</p>
+
+          <p>그래서 원문은 보고서가 끝난 뒤에 서두를 채우는 대신, 분석을 시작하기 전에 서두부터 써 보라고 권합니다. 순서를 정리하면 아래 다섯 단계입니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>문제제기 초안</strong> · 지금 보이는 간극을 한두 문장으로 먼저 적습니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>배경·목적·목표</strong> · 세 문장으로 나눠 씁니다. 여기까지가 분석의 출발점입니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>접근방향</strong> · 데이터·분석 단위·비교 기준·판단 기준·순서를 정합니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>목차</strong> · 4~6장으로 나눠 각 장이 답할 질문을 적습니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>서두 다듬기</strong> · 분석이 끝나면 결과에 맞게 숫자와 표현만 고칩니다.</div></li>
+          </ol>
+
+          <div class="callout">
+            <p class="callout-title">서두 문장은 새로 쓰는 것이 아니라 고치는 것입니다</p>
+            <p>처음에 쓴 배경·목적·목표·문제제기는 분석이 끝난 뒤 결과에 맞게 다듬는 원고입니다. 처음부터 완벽할 필요는 없고, 분석 전에 써 두는 것 자체가 무엇을 확인할지 정하는 일입니다.</p>
+          </div>
+
+          <h2 id="example">무료 예시 자료 '데이터 분석 예시 01'은 어디서 받나?</h2>
+          <p class="answer-lead"><strong>원문은 '데이터 분석 예시 01' 파일을 litt.ly/levistyle에서 받아 보라고 안내합니다. 배경/목적/목표, 문제제기, 접근방향을 실제로 써 놓은 예시 자료입니다.</strong></p>
+
+          <p class="mag-quote">“이 부분에 대해서는 다음에 자세히 다루기로 하고 그게 어떤건지 당장 찍먹이라도 해보자 싶으신 분들은 아래 사이트 접속하셔서 '데이터 분석 예시 01' 파일을 받아 보세요.”</p>
+
+          <div class="callout">
+            <p class="callout-title">무료 예시 자료 받는 곳</p>
+            <p>원문이 안내한 주소는 <a href="https://litt.ly/levistyle" target="_blank" rel="noopener">https://litt.ly/levistyle</a> 입니다. 2026년 12월 25일 확인 기준으로 이 페이지의 자료 목록에 아래 항목들이 다운로드 버튼과 함께 올라와 있습니다.</p>
+            <ul>
+              <li><strong>02. 데이터 분석 예시 01_260418</strong> · “배경/목적/목표, 문제 제기, 접근 방향 작성 Tip” (원문이 안내한 파일)</li>
+              <li><strong>03. 캠핑시장 검색트렌드 시계열 데이터</strong> · 데이터 분석용 예시 자료</li>
+              <li><strong>04. 파이썬 주요 라이브러리 정리</strong> · 파이썬으로 데이터 분석할 때 사용되는 주요 라이브러리 정리</li>
+              <li><strong>01. 챗GPT 게임회사 데이터 생성 프롬프트</strong></li>
+            </ul>
+            <p>파일 구성과 다운로드 방식은 페이지에서 직접 확인해 주세요. 이후 자료가 바뀌었을 수 있습니다.</p>
+            <p><a href="https://litt.ly/levistyle" target="_blank" rel="noopener">예시 자료 페이지로 이동 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <p>자료를 받으면 어떤 순서로 봐야 할까요? 예시를 읽기만 하지 말고 내 프로젝트 문장으로 바꿔 보는 것이 핵심입니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>배경·목적·목표 읽기</strong> · 예시의 세 문장을 읽고 내 프로젝트의 상황·결정·수준으로 바꿔 씁니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>문제제기 바꿔치기</strong> · 예시의 문제제기에서 수치와 기간만 내 데이터로 교체합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>접근방향 비교</strong> · 예시의 접근방향과 내 데이터가 맞는지, 없는 데이터는 무엇인지 확인합니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>내 서두 완성</strong> · 내 프로젝트 서두 8~12줄을 완성합니다.</div></li>
+          </ol>
+
+          <div class="callout">
+            <p class="callout-title">예시는 정답이 아니라 참고 자료입니다</p>
+            <p>원문도 “물론 꼭 정답이라고 할 수는 없겠지만”이라고 말합니다. 예시 문장을 그대로 베끼지 말고 내 프로젝트의 숫자와 기간으로 바꿔 써야 자신의 서두가 됩니다. 예시에서 배울 것은 문장 자체가 아니라 각 칸에 무엇을 적는지의 구조입니다.</p>
+          </div>
+
+          <h2 id="project">포트폴리오에 쓸 프로젝트가 부족하다면?</h2>
+          <p class="answer-lead"><strong>원문은 포트폴리오에 쓸 프로젝트가 부족한 분들은 예시로 작성해 놓은 내용에 대한 분석을 시도해 보라고 제안합니다.</strong></p>
+
+          <p class="mag-quote">“그리고 혹시 포폴에 쓸 프로젝트가 부족하다 하시는 분들은 예시로 작성해 놓은 내용에 대한 분석을 시도해 보셔도 좋을 것 같습니다.”</p>
+
+          <p>예시 자료는 서두를 쓰는 법을 보여 주는 참고 자료이자, 그 자체로 분석할 거리이기도 합니다. 예시가 세운 문제제기와 접근방향을 반대편에서 검토해 보면 새로운 프로젝트가 됩니다.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>예시를 반례로 검증하기</h3>
+              <p>예시가 세운 가설과 문제제기가 다른 기간이나 다른 업종 데이터에서도 성립하는지 확인해 봅니다. 어긋나는 지점이 있으면 그 자체가 분석 결과가 됩니다.</p>
+              <span class="mag-task-role">다른 기간 · 다른 업종 데이터</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>다른 산업에 옮겨 보기</h3>
+              <p>예시의 문제제기 구조를 그대로 두고 내가 관심 있는 산업의 데이터와 수치로 바꿔 봅니다. 같은 구조가 어디까지 통하는지 비교하는 것도 좋은 주제입니다.</p>
+              <span class="mag-task-role">같은 구조 · 다른 산업</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>다른 데이터로 다시 풀기</h3>
+              <p>예시의 질문을 리뷰 텍스트, 검색 추이, 공공데이터처럼 다른 데이터로 풀어 봅니다. 접근방향을 다시 설계하는 연습이 됩니다.</p>
+              <span class="mag-task-role">같은 질문 · 다른 데이터</span>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">예시 자료를 내 것처럼 제출하면 안 됩니다</p>
+            <p>예시는 분석 대상이고, 내가 붙이는 해석과 결론이 내 프로젝트의 내용입니다. 예시 문장을 그대로 옮기지 말고 데이터·기간·해석을 내 것으로 바꿔 쓰세요.</p>
+          </div>
+
+          <h2 id="prompt">서두 작성을 돕는 복붙 AI 프롬프트 4종</h2>
+          <p class="answer-lead"><strong>배경·목적·목표, 문제제기, 접근방향·목차를 각각 돕는 프롬프트 3종과, 서두 6칸 전체를 한 번에 점검하는 통합본 1종을 담았습니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>복붙 프롬프트 4종 한눈에 보기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">프롬프트</th>
+                  <th scope="col">언제 쓰나</th>
+                  <th scope="col">복사 버튼</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>배경·목적·목표</td>
+                  <td>분석을 시작하기 전에 세 칸을 나눠 쓸 때</td>
+                  <td><a href="#bpg">프롬프트 1로 이동</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>문제제기 다듬기</td>
+                  <td>초안이 비슷비슷하게 느껴질 때</td>
+                  <td><a href="#problem">프롬프트 2로 이동</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>접근방향·목차</td>
+                  <td>데이터는 있는데 순서를 못 잡을 때</td>
+                  <td><a href="#approach">프롬프트 3으로 이동</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>서두 6칸 통합 점검</td>
+                  <td>서두를 다 쓴 뒤 빠진 칸이 없는지 볼 때</td>
+                  <td>아래 통합본</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>통합본은 프로젝트 정보만 넣으면 서두 6칸을 한 번에 정리해 주고, 각 항목이 원문의 예시 자료와 견줘 부족한 점을 한 줄로 붙여 줍니다. 수치를 지어내지 않고 [확인 필요]로 남기게 해 두었으니, 빈칸은 내 데이터로 채워 넣으면 됩니다.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>원문 기반 프롬프트 4 · 서두 6칸 통합 점검</h3>
+                <p>배경·목적·목표·문제제기·접근방향·목차를 한 번에 정리하고, 빠진 칸과 보완할 점을 확인합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-cover">너는 데이터 분석 포트폴리오 멘토야. 아래 내 프로젝트 정보를 바탕으로 보고서 서두 6칸을 정리해 줘.
+
+[프로젝트 정보]
+- 상황/배경(아는 만큼):
+- 하려는 일(목적):
+- 가진 데이터: (기간, 건수, 컬럼)
+- 확인하고 싶은 것:
+
+[출력 형식]
+1. 배경: 지금 어떤 상황인지 2문장. 모르는 값은 [확인 필요]로 표시.
+2. 목적: 이 분석으로 정하려는 결정 1문장.
+3. 목표: 분석 단위, 지표, 기간, 판단 기준을 포함해 1문장.
+4. 문제제기: 현상, 간극, 영향, 질문 순서로 3~4문장. 내가 준 숫자가 없으면 수치를 지어내지 말고 [수치 입력]으로 남겨 줘.
+5. 접근방향: 데이터, 분석 단위, 비교 기준, 판단 기준, 분석 순서 5줄.
+6. 목차: 4~6장 제목과 각 장에서 답할 질문 1줄.
+
+[규칙]
+- 없는 수치를 만들어 넣지 말고 [확인 필요]로 남겨 줘.
+- "데이터를 분석하였다", "중요성을 확인하였다" 같은 비슷비슷한 서두 표현은 쓰지 말고, 내 프로젝트에만 해당하는 문장으로 써 줘.
+- 각 항목 끝에 "예시 자료와 견줘 부족한 점 1가지"를 한 줄로 붙여 줘.</pre>
+              <div class="prompt-byline">
+                <span>[프로젝트 정보]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-cover">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="checklist">제출 전 셀프 체크리스트 10항목</h2>
+          <p class="answer-lead">원문의 서두 항목과 뜰랩의 보강 내용을 <strong>10개 체크 항목</strong>으로 바꿨습니다. 하나라도 ‘아니오’라면 그 항목부터 고쳐 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">서두 6칸 제출 전 셀프 체크리스트</p>
+            <ul class="mag-check-list">
+              <li>배경을 “최근 [기간] 동안 [지표]가 [방향]했다”처럼 기간과 수치로 썼다</li>
+              <li>목적에 이 분석으로 내릴 결정이나 정할 우선순위가 들어 있다</li>
+              <li>목표에 분석 단위·지표·기간·판단 기준 중 하나 이상이 들어 있다</li>
+              <li>문제제기에 현재 상태와 이상 상태의 간극이 수치로 드러난다</li>
+              <li>문제제기에 이대로 두면 생길 영향을 한 문장으로 붙였다</li>
+              <li>문제제기가 데이터로 답할 수 있는 질문으로 끝난다</li>
+              <li>접근방향에 데이터·분석 단위·비교 기준·판단 기준이 있다</li>
+              <li>목차가 4~6장으로 나뉘고 각 장이 답할 질문이 보인다</li>
+              <li>서두가 분석을 끝낸 뒤 결과에 맞게 고쳐진 상태다</li>
+              <li>“데이터 분석은 중요하다” 같은 어디에나 붙는 문장이 없다</li>
+            </ul>
+          </div>
+
+          <p>10개 중 8개 이상에 자신 있게 “예”라고 답할 수 있다면 서두가 제 역할을 하고 있는 것입니다. 답하지 못한 항목은 위의 표와 프롬프트로 하나씩 확인해 보세요.</p>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">서두를 썼다면 이제 그 서두가 실제 포트폴리오와 보고서에서 이어지는지 점검해 볼 차례입니다. 뜰랩의 무료 도구로 문제 정의·데이터 설계·해석의 균형을 확인해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 짚어 주고, 장표 제목 진단과 면접 질문까지 받아볼 수 있습니다. 로그인 없이 무료로 사용할 수 있습니다.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">실무 사례 100 Quiz</p>
+            <p>실제 기업·기관 100사례를 놓고 어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내렸는지 골라 보는 무료 퀴즈입니다. 비회원은 2문제까지 바로 풀 수 있고, 무료 회원가입하면 100가지 사례를 산업별로 골라 풀 수 있습니다.</p>
+            <p><a href="../quiz.html">실무 사례 100 Quiz 풀어보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 질문 서비스 3종</p>
+            <p>포트폴리오 서두와 문제제기를 두고 1:1로 더 묻고 싶다면, 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오·진단 결과 기반 이메일 피드백, 데이터 분석 실무 질문 심층 대답을 받아볼 수 있습니다.</p>
+            <p><a href="../questions.html">뜰랩 질문 서비스 살펴보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩스토어</p>
+            <p>데이터 분석 포트폴리오와 보고서 작성에 바로 쓰는 전자책과 부록 자료를 뜰랩스토어에서 확인할 수 있습니다. 《직장인 칼퇴 치트키: 챗GPT 데이터 분석 실무 프롬프트 100》처럼 바로 복붙해 쓰는 프롬프트 모음도 함께 살펴보세요.</p>
+            <p><a href="../store.html">뜰랩스토어 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 회원전용 무료 배포 자료 안내</p>
+            <p>데이터 분석 포트폴리오 강의와 실무 가이드북, 전자책 안내는 네이버 카페 뜰랩에서 무료로 확인하실 수 있습니다.</p>
+            <p><a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">무료 가이드북 다운로드 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="portfolio-problem-impact.html">데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a>: 문제·해결·성과·임팩트 4단 구조로 포트폴리오를 쓰는 법</li>
+              <li><a href="portfolio-3-criteria.html">차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a>: 포트폴리오가 통과하는 기준 세 가지</li>
+              <li><a href="portfolio-a-to-z-26-checklist.html">데이터 분석 포트폴리오, 무엇을 담아야 할까? A부터 Z까지 26가지 체크리스트</a>: 프로젝트 주제부터 마무리까지 26항목</li>
+              <li><a href="study-data-analysis-with-ai.html">데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트</a>: 배경·목적·목표·가설과 결론이 이어지는 흐름</li>
+            </ul>
+          </div>
+
+          <h2 id="sources">원문 안내와 참고 자료</h2>
+          <p class="answer-lead">이 글은 2026년 4월 18일 브런치에 올린 원문을 뜰랩 매거진 구성으로 다시 정리한 글입니다. 원문의 본문 내용·문장·핵심 의도는 그대로 유지했습니다.</p>
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>원문: <a href="https://brunch.co.kr/@maven/466" target="_blank" rel="noopener">데이터 분석 포트폴리오에서 '문제제기' 작성하는 방법</a> (브런치, 무료 공개)</li>
+              <li>원문이 안내한 무료 예시 자료: <a href="https://litt.ly/levistyle" target="_blank" rel="noopener">litt.ly/levistyle</a> ('데이터 분석 예시 01' 파일)</li>
+              <li>뜰랩 매거진: <a href="portfolio-problem-impact.html">데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a></li>
+              <li>뜰랩 매거진: <a href="portfolio-3-criteria.html">차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a></li>
+              <li>뜰랩 매거진: <a href="portfolio-a-to-z-26-checklist.html">데이터 분석 포트폴리오, 무엇을 담아야 할까? A부터 Z까지 26가지 체크리스트</a></li>
+              <li>뜰랩 매거진: <a href="study-data-analysis-with-ai.html">데이터 분석 공부, AI를 어떻게 활용해야 할까? 6가지 방법과 복붙 프롬프트</a></li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+              <li>뜰랩 실무 사례 100 Quiz: <a href="../quiz.html">quiz.html</a></li>
+              <li>뜰랩 질문 서비스: <a href="../questions.html">questions.html</a></li>
+              <li>뜰랩스토어: <a href="../store.html">store.html</a></li>
+              <li>뜰랩 카페 무료 자료: <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">cafe.naver.com/ddlelab</a></li>
+            </ul>
+          </div>
+          <p>원문은 “이 부분에 대해서는 다음에 자세히 다루기로 하고”라고 말하며, 배경/목적/목표를 쓸 수 없으면 데이터 분석도 시작할 수 없다는 주장의 자세한 설명은 다음 글로 미뤄 두었습니다. 이 글에서는 그 사이에 필요한 서두 6칸 작성법과 예시 자료 활용법을 정리했습니다. 서두를 쓰다 막히면 아래 문의 채널이나 뜰랩 카페를 이용해 주세요.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>데이터 분석 포트폴리오의 '문제제기'는 무엇인가요?</summary>
+              <p>보고서나 포트폴리오에서 왜 이 분석을 해야 하는지 문제로 세워 주는 서두 항목입니다. 현재 상태와 이상 상태의 간극을 기간과 수치로 적고, 이대로 두면 생길 영향을 붙여 “그래서 무엇을 확인할 것인가”라는 질문까지 잇습니다. 원문은 배경/목적/목표, 문제제기, 접근방향, 목차를 보고서의 “서두”에 넣는 내용으로 꼽았습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>배경·목적·목표는 어떻게 다른가요?</summary>
+              <p>배경은 왜 지금 이 문제를 보는지(상황과 맥락), 목적은 이 분석으로 무엇을 정하려는지(결정과 우선순위), 목표는 어느 수준까지 확인할 것인지(분석 단위·지표·기간·판단 기준)입니다. 세 칸을 나눠 쓰면 “데이터 분석은 중요하다” 같은 비슷비슷한 문장에서 벗어납니다.</p>
+            </details>
+            <details class="faq">
+              <summary>배경/목적/목표를 보고서가 완성된 뒤에 쓰면 왜 안 되나요?</summary>
+              <p>원문은 “우리가 흔히 배경/목적/목표는 보고서가 완성되면 써야지~ 하고 미뤄두잖아요. 그리고 막상 써보면 다 비슷비슷하게만 써지죠.”라고 짚습니다. 결과 차트를 본 뒤에 쓰면 어떤 프로젝트든 “데이터를 분석한 결과 ~를 알 수 있었다” 꼴이 되기 쉽습니다. 분석 전에 세 문장으로 먼저 적어 두면 무엇을 왜 보는지가 프로젝트마다 달라집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>접근방향과 목차는 어떻게 쓰나요?</summary>
+              <p>접근방향에는 어떤 데이터를, 무엇을 기준으로 나눠, 무엇과 비교하고, 어디서부터 문제로 볼지(판단 기준), 어떤 순서로 볼지를 적습니다. 이 다섯 가지가 정해지면 목차는 4~6장(배경과 목적, 문제제기, 접근방향, 분석 결과, 해석, 실행 제안)으로 거의 따라 써집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>'데이터 분석 예시 01' 예시 자료는 어디서 받나요?</summary>
+              <p>원문이 안내한 https://litt.ly/levistyle 에 접속해 '데이터 분석 예시 01' 파일을 받으면 됩니다. 2026년 12월 25일 확인 기준으로 이 페이지에 “02. 데이터 분석 예시 01_260418 · 배경/목적/목표, 문제 제기, 접근 방향 작성 Tip” 자료가 다운로드 버튼과 함께 올라와 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오에 쓸 프로젝트가 부족하면 어떻게 하나요?</summary>
+              <p>원문은 “혹시 포폴에 쓸 프로젝트가 부족하다 하시는 분들은 예시로 작성해 놓은 내용에 대한 분석을 시도해 보셔도 좋을 것 같습니다.”라고 제안합니다. 예시가 세운 가설을 다른 기간이나 다른 업종 데이터로 검증해 보거나, 같은 문제제기 구조를 내가 관심 있는 산업에 옮겨 보는 식입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>예시 자료를 그대로 내 포트폴리오에 써도 되나요?</summary>
+              <p>원문도 “물론 꼭 정답이라고 할 수는 없겠지만”이라고 말합니다. 예시는 정답이 아니라 참고 자료이므로 문장을 그대로 베끼지 말고, 내 프로젝트의 숫자와 기간으로 바꿔 써야 자신의 서두가 됩니다. 예시를 분석 대상으로 삼고 내 해석과 결론을 붙이는 쪽이 안전합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>배경/목적/목표를 쓸 수 없으면 정말 데이터 분석을 시작할 수 없나요?</summary>
+              <p>원문은 “그런데 저는 항상 배경/목적/목표를 작성할 수 없으면 데이터 분석도 시작할 수 없다고 주장하고 다닙니다.”라고 말합니다. 배경이 없으면 데이터 범위가, 목적이 없으면 지표가, 목표가 없으면 판단 기준이 정해지지 않아 분석이 제자리를 돌기 때문입니다. 원문은 이 부분에 대해서는 다음에 자세히 다루기로 하고, 우선 예시 자료로 직접 써 보기를 권합니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>서두 6칸을 썼다면, 내 포트폴리오가 그 서두를 끝까지 이어 가는지 무료로 점검해 보세요</h3>
+              <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 확인하고, 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>문제제기를 썼다면, 포트폴리오 구조부터 점검해 볼까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형과 실행 제안을 무료로 진단하고, 면접 압박 질문까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D">#데이터분석</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4">#포트폴리오</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%AC%B8%EC%A0%9C%EC%A0%9C%EA%B8%B0">#문제제기</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%AC%B8%EC%A0%9C%EC%A0%95%EC%9D%98">#문제정의</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%B3%B4%EA%B3%A0%EC%84%9C%EC%9E%91%EC%84%B1">#보고서작성</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="portfolio-problem-impact.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</h3>
+                <p>기술 목록 대신 문제·해결·성과·임팩트 4단 구조로 포트폴리오를 쓰는 법을 정리했습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="portfolio-a-to-z-26-checklist.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 데이터 분석 포트폴리오, 무엇을 담아야 할까? A부터 Z까지 26가지 체크리스트</h3>
+                <p>프로젝트 주제부터 마무리까지, 포트폴리오에 담아야 할 26항목을 점검합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 포트폴리오, 문제 정의·분석 기준·실행 제안까지 미리 점검해 보세요</h3>
+                <p>본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 장표 제목·면접 질문까지 무료로 진단합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/portfolio-problem-statement-writing">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>내 보고서와 포트폴리오, 어디가 약한지<br>같이 짚어 볼까요?</h2>
+          <p>보고서 서두와 문제제기부터 포트폴리오 프로젝트 주제 잡기까지, 취업 준비를 함께 점검합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
