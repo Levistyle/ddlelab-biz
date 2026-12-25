@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2020 앱 후기 분석 사례 — 어플리케이션(App) 후기 분석 사례: 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="구글 플레이스토어에 올라온 직방·다방·네이버부동산·호갱노노 리뷰 25,115건을 수집해 형태소 분석·N-gram·LDA 토픽 모델링으로 분석한 49쪽 무료 보고서입니다. 허위매물 15.5%(전체 1위 토픽), 부정 리뷰 10개 토픽 중 허위매물 관련 불만 50% 이상(전화 확인 포함 61.7%)을 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/app-review-analysis-case-study.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="2020 앱 후기 분석 사례 — 어플리케이션(App) 후기 분석 사례: 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF)">
+  <meta property="og:description" content="리뷰 25,115건 · 허위매물 15.5%(1위 토픽) · 부정 리뷰 허위매물 불만 50% 이상(전화 포함 61.7%) · 직방 45.4% vs 다방 39.3% · 네이버부동산 이용 불편 56.4%. 2020년 8월 기준 49쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/app-review-analysis-case-study.html">
+  <meta property="og:image" content="https://ddlelab.com/images/app-review-analysis-case-study-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2020 앱 후기 분석 사례 — 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2020 앱 후기 분석 사례 — 어플리케이션(App) 후기 분석 사례: 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF)">
+  <meta name="twitter:description" content="리뷰 25,115건 · 허위매물 15.5%(1위 토픽) · 부정 리뷰 허위매물 불만 50% 이상(전화 포함 61.7%) · 직방 45.4% vs 다방 39.3% · 네이버부동산 이용 불편 56.4%. 2020년 8월 기준 49쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/app-review-analysis-case-study-og.png">
+  <meta name="twitter:image:alt" content="2020 앱 후기 분석 사례 — 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/app-review-analysis-case-study.html#report",
+      "headline": "2020 앱 후기 분석 사례 — 어플리케이션(App) 후기 분석 사례: 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "2020 앱 후기 분석 사례",
+      "description": "구글 플레이스토어에 올라온 직방·다방·네이버부동산·호갱노노 리뷰 25,115건을 수집해 형태소 분석·N-gram·LDA 토픽 모델링으로 분석한 49쪽 무료 데이터 분석 보고서입니다. 허위매물 15.5%(전체 1위 토픽), 부정 리뷰 10개 토픽 중 허위매물 관련 불만 50% 이상(전화 확인 포함 61.7%), 앱별 불만 차이를 정리했습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-25T09:45:00+09:00",
+      "dateModified": "2026-12-25T09:45:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/app-review-analysis-case-study.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/app-review-analysis-case-study.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "앱 리뷰 분석",
+        "어플 후기 분석",
+        "구글 플레이스토어 리뷰",
+        "부동산 앱",
+        "허위매물",
+        "텍스트 분석",
+        "LDA 토픽 모델링",
+        "N-gram",
+        "VOC 분석",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/app-review-analysis-case-study-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_어플리케이션_후기_분석_사례.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/5f6825af-ccf2-4e0e-ac74-a474bcd848cc.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "2821894"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2020 앱 후기 분석 사례",
+          "item": "https://ddlelab.com/reports/app-review-analysis-case-study.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/app-review-analysis-case-study.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 49쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2020년 8월 기준으로 구글 플레이스토어에 공개된 직방·다방·네이버부동산·호갱노노 4개 부동산 앱의 리뷰를 '더보기' 100회 클릭까지 수집했습니다. 앱별로 직방 11,020건, 다방 11,124건, 네이버부동산 1,757건, 호갱노노 1,321건을 모은 뒤 중복과 불필요한 데이터를 정리해 25,115건을 분석했습니다. 2020년 8월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 한마디로 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부동산 앱 리뷰에서 허위매물이 가장 큰 불만이라는 점입니다. 전체 리뷰 10개 토픽 중 허위매물이 15.5%로 1위였고, 부정 리뷰 10개 토픽에서는 허위매물 관련 불만이 50% 이상(전화 확인 포함 61.7%)을 차지했습니다. 앱별로는 직방·다방이 허위매물, 네이버부동산이 이용 불편, 호갱노노가 기타 정보 관련에 편중됐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "토픽별 비중(%)은 어떻게 읽어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서가 LDA로 나눈 각 토픽의 비중입니다. 예를 들어 전체 리뷰에서 허위매물 토픽이 15.5%, 직방 매물 토픽이 14.5%를 차지한다는 뜻입니다. 실제 이용자 수나 시장 점유율이 아니며, 수집 기간과 정제 기준에 따라 달라질 수 있는 경향성 지표로 읽어야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>2020 앱 후기 분석 사례</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 2020 앱 후기 분석 사례</p>
+            <h1><span class="mag-series">[무료보고서]</span> 2020 앱 후기 분석 사례 — 어플리케이션(App) 후기 분석 사례: 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나?</h1>
+            <p class="lead">
+              2020년 8월, 구글 플레이스토어에 올라온 직방·다방·네이버부동산·호갱노노 4개 부동산 앱의 리뷰
+              <strong>25,115건</strong>을 모아 분석한 49쪽 보고서입니다.
+              형태소 분석, N-gram, LDA 토픽 모델링으로 리뷰를 읽고, 전체 리뷰 1위 토픽인
+              <strong>허위매물(15.5%)</strong>과 부정 리뷰의 허위매물 불만(50% 이상, 전화 확인 포함 61.7%), 앱별 불만의 차이를 정리했습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/5f6825af-ccf2-4e0e-ac74-a474bcd848cc.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (49쪽 · 2.69MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.25</span>
+              <span>PDF 49쪽 · 2.69MB</span>
+              <span>구글 플레이스토어 리뷰 25,115건</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">왜 구글 플레이스토어 리뷰를 분석 대상으로 삼았나?</a></li>
+              <li><a href="#collect">25,115건의 리뷰는 어떻게 모으고 정리했나?</a></li>
+              <li><a href="#topics">전체 리뷰에서 가장 많이 언급된 주제는 무엇인가?</a></li>
+              <li><a href="#sentiment">긍정 리뷰와 부정 리뷰는 무엇이 다른가?</a></li>
+              <li><a href="#apps">앱별로 허위매물과 불만은 어떻게 달랐나?</a></li>
+              <li><a href="#compare">직방과 다방은 왜 시간 언급에서 갈렸나?</a></li>
+              <li><a href="#use">리뷰 분석은 실제 업무에서 어떻게 쓰이나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">49쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 구글 플레이스토어에 공개된 부동산 앱 4개 리뷰 25,115건을 2020년 8월에 수집·정리한 PDF 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2020년 8월 기준 구글 플레이스토어에 공개된 직방·다방·네이버부동산·호갱노노 4개 앱의 리뷰를 모아 정리·분석한 사례입니다.</strong> 앱별로 '더보기'를 100회씩 눌러 수집한 뒤 중복과 불필요한 데이터를 정리해 최종 25,115건을 분석했습니다(직방 11,020건, 다방 11,124건, 네이버부동산 1,757건, 호갱노노 1,321건).</li>
+              <li><strong>리뷰에서 평점, 작성일, 공감수, 리뷰 내용 4가지를 수집하고 형태소 분석, N-gram, LDA 토픽 모델링을 적용했습니다.</strong> Perplexity와 Coherence 점수로 적정 토픽 수를 10개로 정했습니다.</li>
+              <li><strong>전체 리뷰에서 가장 큰 토픽은 허위매물(15.5%)이었고 직방 매물(14.5%), 다방 매물(13.1%), 이용 불만(10.6%), 후기 내용(9.5%) 순이었습니다.</strong> 보고서는 이 10개 토픽을 허위매물, 어플 기능, 매물 정보 세 가지 큰 토픽으로 묶습니다.</li>
+              <li><strong>4~5점을 긍정 리뷰, 1~3점을 부정 리뷰로 나누었습니다.</strong> 부정 리뷰 10개 토픽 중 허위매물 관련 토픽(허위매물 17.1%, 직방 허위매물 12.2%, 다방 허위매물 12.2%, 허위매물 미관리 11.0%)이 50% 이상을 차지하고, 전화 확인(9.2%)까지 더하면 61.7%였습니다.</li>
+              <li><strong>앱별로는 허위매물 비중이 직방 45.4%, 다방 39.3%로 가장 컸고, 네이버부동산은 이용 불편 56.4%, 호갱노노는 기타 정보 관련 42.9%로 달랐습니다.</strong> 직방은 허위매물과 시간 낭비 토픽이 가깝게, 다방은 시간 토픽이 허위매물과 떨어져 형성됐습니다.</li>
+              <li><strong>후반부에는 리뷰 분석을 VOC 관리, T&D 개선, 주요 타겟 구분, 이벤트·업데이트 전후 비교에 활용하는 네 가지 사례를 정리했습니다.</strong> 보고서는 리뷰가 소프트웨어 성능에 치우치는 한계를 인정하면서도 다른 데이터와 융합하면 가치가 커진다고 봅니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2020년 8월에 수집한 구글 플레이스토어 리뷰 25,115건을 바탕으로 한 분석 예시이며, 현재 시점의 앱 이용자 분포나 매출과 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">왜 구글 플레이스토어 리뷰를 분석 대상으로 삼았나?</h2>
+          <p class="answer-lead">보고서는 부동산 앱 사용자 트렌드 분석에서 한 걸음 더 나아가려고 구글 플레이스토어 리뷰를 골랐습니다. 프로필 데이터로는 앱별 평가나 불만 항목까지 보기 어려웠기 때문입니다.</p>
+
+          <p>보고서는 먼저 2020년 6월에 정리한 「부동산 어플 사용자 트렌드」 분석의 주요 내용을 되짚습니다. 어플별 사용자 수 차이 비교, 어플별 사용자 연령·성별 비교, 연관어 비교를 통한 어플별 인식 분석이 그것입니다. 보고서는 이 분석에서 사용자 프로필 데이터에 기반한 차이는 비교할 수 있었지만, 어플별 평가에 대한 분석이나 어플별로 어떤 항목을 더 중요하게 이야기하는지 분석하는 데는 한계가 있었다고 적었습니다.</p>
+
+          <p>그래서 어플에 대한 상세한 후기 분석을 위해 새롭게 접근 가능한 방법론으로 플레이스토어 리뷰 분석을 제안합니다. 첫째, 소비자가 직접 어플을 사용하면서 느낀 감정을 다른 사람과 상관없이 주도적으로 작성하는 영역이라는 점입니다. 둘째, 「플레이스토어」라는 리뷰 공간의 특성상 '서비스 만족도'에 대한 의견 비중이 높아, 소비자가 공통적으로 불만족하는 요소와 개선점을 뽑아내기 쉽다는 점입니다.</p>
+
+          <p>평점은 앱의 전체 기간 평균값이 아니라 현재 품질 평점을 별 1, 2, 3, 4, 5개 리뷰의 개수에 따라 표시되는 막대그래프를 바탕으로 계산됩니다. 보고서는 평점 및 리뷰 게시 정책도 함께 정리했습니다. 장점과 단점을 모두 포함하고, 가짜 또는 부정확한 리뷰, 반복 리뷰, 주제에서 벗어난 리뷰는 게시하지 않는다는 내용입니다.</p>
+
+          <h2 id="collect">25,115건의 리뷰는 어떻게 모으고 정리했나?</h2>
+          <p class="answer-lead">리뷰는 평점, 작성일, 공감수, 리뷰 내용 네 가지 항목으로 모았습니다. 앱별로 전체 리뷰의 '더보기'를 100회씩 눌러 수집하고, 중복과 불필요한 데이터를 정리해 최종 25,115건을 분석했습니다.</p>
+
+          <p><strong>리뷰 구성 요소 중 필요한 데이터 4가지는 평점, 작성일, 공감수, 리뷰 내용입니다.</strong> 평점은 사용자 평가가 긍정인지 부정인지 분류하는 데 쓰고, 작성일은 특정 이슈에 대한 평점 분석에, 공감수는 리뷰의 상대적 중요성과 다수 의견을 확인하는 데, 리뷰 내용은 원문 텍스트 분석의 필수 요소로 삼았습니다.</p>
+
+          <p>수집 조건은 어플별 전체 리뷰 '더보기' 100회 클릭까지입니다. 개별 어플에 접속해 리뷰 모두 보기, 관련성순 정렬, 더보기 100회 클릭 순서로 모았습니다. 수집 결과는 직방 11,020개, 다방 11,124개, 네이버부동산 1,757개, 호갱노노 1,321개였고, 후기 수집 후 중복과 불필요한 데이터를 정리해 총 25,115개 리뷰를 분석 대상으로 삼았습니다.</p>
+
+          <p><strong>분석 방법론은 형태소 분석, N-gram 분석, LDA 토픽 분석입니다.</strong> LDA를 돌리기 전에 적정 토픽 수를 찾으려고 Perplexity 점수와 Coherence 점수를 비교했습니다. Perplexity는 점수가 낮을수록 확률 모델의 예측이 정확하다는 뜻이고, Coherence는 점수가 높을수록 토픽이 의미론적으로 일관성이 있다는 뜻입니다. 보고서는 공감이 많은 리뷰에 가중치를 주었고, Perplexity는 토픽 수가 많아질수록, Coherence는 3·8·10개일 때 점수가 높아 전체 토픽을 10개로 정해 LDA를 진행했습니다.</p>
+
+          <h2 id="topics">전체 리뷰에서 가장 많이 언급된 주제는 무엇인가?</h2>
+          <p class="answer-lead">전체 리뷰에서 가장 많이 언급된 말은 '매물'과 '허위', '정보'였습니다. 10개 토픽으로 나누면 허위매물이 15.5%로 가장 컸고, 직방 매물 14.5%, 다방 매물 13.1%가 뒤를 이었습니다.</p>
+
+          <p>단순 빈도수 Top 20에서는 매물, 허위, 다방, 부동산, 직방, 정보, 사진, 전화, 검색, 편하, 편리, 원룸, 구하, 사용, 가격, 방구, 계약, 시간, 불편, 감사 순으로 나타났습니다. 단순 빈도수만으로는 보기 어려운 단어 간 관계를 보려고 두 단어씩 묶은 N-gram Top 20을 보면 허위-매물, 매물-신고, 공인-중개사, 매물-허위, 필터-기능, 매물-관리, 시간-낭비, 매물-부동산, 반려-동물, 검증-매물, 매물-전화, 편의-시설, 다방-매물, 매물-네이버, 부동산-매물 같은 조합이 상위에 올랐습니다.</p>
+
+          <p>보고서는 사용자가 허위매물에 대한 언급을 압도적으로 많이 하고, 신고·관리 정보 관련 언급이 높다고 정리합니다. LDA 10개 토픽의 비중은 아래 표와 같습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>전체 부동산 앱 사용자 후기 10개 토픽 (PDF 18쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+                  <th scope="col">토픽</th>
+                  <th scope="col">비중</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><th scope="row">허위매물</th><td><strong>15.5%</strong></td></tr>
+                <tr><td>2</td><th scope="row">직방 매물</th><td><strong>14.5%</strong></td></tr>
+                <tr><td>3</td><th scope="row">다방 매물</th><td><strong>13.1%</strong></td></tr>
+                <tr><td>4</td><th scope="row">이용 불만</th><td><strong>10.6%</strong></td></tr>
+                <tr><td>5</td><th scope="row">후기 내용</th><td><strong>9.5%</strong></td></tr>
+                <tr><td>6</td><th scope="row">어플 기능</th><td><strong>8.3%</strong></td></tr>
+                <tr><td>7</td><th scope="row">업데이트 관련</th><td><strong>7.7%</strong></td></tr>
+                <tr><td>8</td><th scope="row">업데이트 버전</th><td><strong>7.4%</strong></td></tr>
+                <tr><td>9</td><th scope="row">매물 거래 정보</th><td><strong>7.1%</strong></td></tr>
+                <tr><td>10</td><th scope="row">매물 부가 정보</th><td><strong>6.4%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 이 10개 토픽을 Coherence 점수와 비교해 허위매물, 어플 기능, 매물 정보 세 가지 큰 토픽으로 묶고, 점수별·어플별로 반복 분석해 추가 인사이트를 찾자고 제안합니다. 그 과정에서 세 가지 가정을 세웁니다. 직방 매물은 허위매물 그룹에 가깝고 다방 매물은 매물 정보에 가까울 것인가, 각 어플별 기능에 대한 언급은 차이가 있을까, 어플별로 언급되는 중요 키워드는 다를까.</p>
+
+          <h2 id="sentiment">긍정 리뷰와 부정 리뷰는 무엇이 다른가?</h2>
+          <p class="answer-lead">구글 플레이스토어 리뷰는 5점 만점 별점으로 1점 단위 평가입니다. 보고서는 4점 이상을 긍정 리뷰, 3점 이하를 부정 리뷰로 나눴습니다.</p>
+
+          <p><strong>긍정·부정 리뷰 모두에서 허위매물 관련 언급이 압도적으로 많았습니다.</strong> 다만 긍정 리뷰에서는 어플의 검색 기능과 매물 정보 관련 내용이 중요했고, 부정 리뷰에서는 허위매물 외에 부동산·중개사 관련 문제도 높은 비중을 차지했습니다. 연관어 분석을 통해서는 편리하지만 전화로 확인해야 하고, 업데이트 때 문제가 생긴다는 점을 확인했다고 적었습니다.</p>
+
+          <p><strong>긍정 리뷰는 12개 토픽으로 나뉩니다.</strong> 직방 매물(12.4%)이 가장 컸고 직방 이용(9.8%), 다방 검증 매물(9.6%), 아파트·원룸(8.8%), 어플 기능(8.7%), 어플 필터 기능(8.5%), 어플 편의성(7.5%), 유용·도움(7.3%), 어플 정보 및 추천(7.3%), 다방 이용(7.2%), 다방 추천(6.7%), 매물 정보(6.3%)가 이어집니다. PC 1과 PC 2를 기준으로 다방은 편리·편의성 쪽에, 직방은 어플 안의 매물 정보 쪽에 연관이 높았습니다.</p>
+
+          <p><strong>부정 리뷰는 10개 토픽입니다.</strong> 허위매물 17.1%, 직방 허위매물 12.2%, 다방 허위매물 12.2%, 허위매물 미관리 11.0%를 합치면 절반을 넘고, 전화 확인(9.2%)까지 더하면 61.7%입니다. 나머지는 어플 기능 관련(9.8%), 공인 중개사 관련(8.1%), 업데이트 불편(7.7%), 업데이트 오류(7.2%), 개인 정보 관련(5.5%)입니다.</p>
+
+          <p>보고서는 부동산 앱이 허위매물 관리를 필수로 해야 하고, 업데이트 때 각종 기능의 사용과 편의성을 유지해야 한다고 정리합니다. 부동산 거래라는 이벤트와 관련해 개인정보 제공에 민감한 소비자도 있다는 점도 짚었습니다. 참고로 23쪽의 안내 문구는 부정 리뷰 토픽 수를 7개로 적고 있지만, 25쪽 차트와 분석은 10개 토픽으로 제시합니다. 이 페이지는 차트 기준인 10개를 따랐습니다.</p>
+
+          <h2 id="apps">앱별로 허위매물과 불만은 어떻게 달랐나?</h2>
+          <p class="answer-lead">리뷰 수가 비슷한 직방과 다방을 중심으로 앱별 차이를 비교했습니다. 앱별 토픽 비중을 보면 허위매물은 직방·다방, 이용 불편은 네이버부동산, 기타 정보는 호갱노노에서 두드러집니다.</p>
+
+          <p>같은 조건으로 리뷰를 수집했지만 앱마다 수집된 리뷰 수 차이가 컸습니다. 보고서는 리뷰 수가 비슷한 직방(11,020개)과 다방(11,124개)을 중심으로 업체별 차이를 분석하고, 네이버부동산(1,757개)과 호갱노노(1,321개)도 개별 분석했습니다.</p>
+
+          <p>어플별 N-gram 빈도수 분석에서는 허위매물을 제외하고 다방은 필터 기능과 검증 매물 관련 리뷰가, 직방은 중개사 관련 리뷰가 높았습니다. 네이버부동산은 업데이트 관련 불편 사항 리뷰가 많았고, 호갱노노는 거래 정보 관련 리뷰가 우위였습니다.</p>
+
+          <p>어플별 토픽 수는 다방·직방이 11개, 네이버부동산·호갱노노가 10개입니다. 직방은 허위매물 관련 토픽이 전체의 45.4%를 차지하고 필터·검색 기능 관련 리뷰가 한 영역을 형성했습니다. 다방은 허위매물 관련 토픽이 왼쪽 영역을, 긍정 리뷰는 오른쪽 아래 영역을 형성했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>앱별 리뷰 수와 토픽 비중 (PDF 11쪽·35쪽 기준 · 2020년 8월 수집)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">앱</th>
+                  <th scope="col">수집 리뷰</th>
+                  <th scope="col">허위매물</th>
+                  <th scope="col">편리·편의</th>
+                  <th scope="col">이용 불편</th>
+                  <th scope="col">업데이트</th>
+                  <th scope="col">기타</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">직방</th><td>11,020</td><td><strong>45.4%</strong></td><td>25.7%</td><td>14.5%</td><td>6.4%</td><td>8.0%</td></tr>
+                <tr><th scope="row">다방</th><td>11,124</td><td><strong>39.3%</strong></td><td>21.7%</td><td>12.7%</td><td>6.4%</td><td>19.9%</td></tr>
+                <tr><th scope="row">네이버부동산</th><td>1,757</td><td><strong>19.5%</strong></td><td>0.0%</td><td>56.4%</td><td>9.6%</td><td>14.5%</td></tr>
+                <tr><th scope="row">호갱노노</th><td>1,321</td><td><strong>16.1%</strong></td><td>12.4%</td><td>18.4%</td><td>10.2%</td><td>42.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>네이버부동산은 전체 후기에서 업데이트 관련 불만이 주로 언급됐습니다. 보고서는 우측 영역에 업데이트·사용 관련 불편 사항이, 좌측 영역에 매물 관련 정보가 형성되고 다른 앱 대비 주택·빌라 검색 언급이 특징이라고 적었습니다. 호갱노노는 실제 거래 정보를 제공하는 앱 특성상 우측에 각종 정보 영역이 형성되고, 회원가입 시 오류 관련 리뷰는 좌측에 독립적인 영역을 이뤘습니다.</p>
+
+          <p>앱별 키워드 차이도 드러납니다. 직방에서만 언급된 키워드는 아파트, 중개사, 전세, 반려동물, 옵션, 안심 등이고, 다방에서만 언급된 키워드는 원룸, 이사, 도움, 유용, 시간 등입니다.</p>
+
+          <h2 id="compare">직방과 다방은 왜 시간 언급에서 갈렸나?</h2>
+          <p class="answer-lead">직방과 다방의 LDA 토픽을 겹쳐 보면 가장 큰 차이가 시간 관련 언급 토픽(다방 10번, 직방 7번)에서 나타납니다. 직방에서는 시간 토픽이 허위매물과 붙어 있고, 다방에서는 떨어져 있습니다.</p>
+
+          <p>다방은 시간 언급 토픽이 허위매물과 떨어져 형성됐고, 직방은 시간 언급 토픽이 허위매물과 가깝게 형성됐습니다. 보고서는 직방에서 허위매물로 인한 시간 낭비 리뷰가 많을 가능성이 높다고 해석합니다.</p>
+
+          <p>키워드를 직접 비교해 보면 다방 10번 토픽에는 편리와 함께 시간 낭비, 시간 절약이 함께 언급됩니다. 반면 직방 7번 토픽에는 허위, 낭비, 광고, 짜증 같은 부정 키워드가 등장합니다. 보고서는 이를 근거로 직방 사용자가 허위매물에 더 부정적으로 반응한다고 봅니다.</p>
+
+          <p>또 직방은 10번(로그인 정보 관련)과 11번(업데이트 관련) 토픽의 관계가 높았습니다. 업데이트 후 정보를 보기 위해 로그인이 필요한 상황에 대한 불편이 감지됐고, 개인정보 수집에 부정적인 소비자도 다수 확인됐습니다.</p>
+
+          <p>두 앱의 고객상도 갈립니다. 직방의 주요 고객은 아파트·전세처럼 상대적으로 비용이 큰 부동산 중개 서비스를 찾는 고객이고, 다방의 주요 고객은 상대적으로 작은 규모의 이사를 앞두고 시간을 절약하려는 고객입니다.</p>
+
+          <h2 id="use">리뷰 분석은 실제 업무에서 어떻게 쓰이나?</h2>
+          <p class="answer-lead">보고서 마지막 장은 리뷰 분석 결과를 실제 업무에 옮기는 네 가지 활용법(VOC 관리, T&D 개선, 타겟 구분과 기능 개선, 이벤트·업데이트 전후 비교)을 정리합니다.</p>
+
+          <ol>
+            <li><strong>VOC 관리</strong>: 다방과 직방은 허위매물 관리, 네이버부동산은 UI 개선, 호갱노노는 기타 VOC 관리가 우선 과제라는 식으로 앱별 우선순위를 나눌 수 있습니다.</li>
+            <li><strong>T&amp;D 개선 및 관리</strong>: 직방이 앱스토어에 노출한 "이용자분들의 편의를 위해 허위매물 관리 기능을 강화하였습니다"라는 문구를 사례로 듭니다. 리뷰에서 불만이 큰 항목을 개선했다고 알리는 문구로 연결된다는 것입니다.</li>
+            <li><strong>주요 타겟 구분 및 기능 개선</strong>: 직방은 아파트·전세·중개사·반려동물·옵션과, 다방은 원룸·이사·시간과 연결해 타겟별 기능을 다듬을 수 있다고 봅니다.</li>
+            <li><strong>이벤트·업데이트 전후 비교 분석</strong>: 앱 설치 건수 추이에 맞춰 2019년과 2020년 리뷰의 항목별 비중을 비교했습니다. 아래 표처럼 네트워크 오류와 업데이트 관련 불만은 줄고, 디자인·실행 속도·결제 문제·콘텐츠 언급은 늘었습니다.</li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2019년과 2020년 리뷰 항목별 비중 (PDF 47쪽 기준 · 앱 설치 건수 추이와 비교)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">2019년</th>
+                  <th scope="col">2020년</th>
+                  <th scope="col">변화</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">디자인</th><td>12.5%</td><td><strong>22.5%</strong></td><td>+10.0%P</td></tr>
+                <tr><th scope="row">실행 속도</th><td>9.0%</td><td><strong>14.0%</strong></td><td>+5.0%P</td></tr>
+                <tr><th scope="row">네트워크 오류</th><td>26.4%</td><td><strong>16.4%</strong></td><td>-10.0%P</td></tr>
+                <tr><th scope="row">업데이트</th><td>32.6%</td><td><strong>17.6%</strong></td><td>-15.0%P</td></tr>
+                <tr><th scope="row">결제 문제</th><td>9.5%</td><td><strong>17.5%</strong></td><td>+8.0%P</td></tr>
+                <tr><th scope="row">콘텐츠</th><td>10.0%</td><td><strong>12.0%</strong></td><td>+2.0%P</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Closing remarks에서 보고서는 앱 리뷰가 소프트웨어 성능에 대한 의견이 다수일 수밖에 없어 분석에 한계가 있다고 인정합니다. 그러면서도 최근 소비자 접점에서 활발하게 사용되는 만큼 시장 전반을 알 수 있는 다른 데이터와 융합해 분석한다면 가치가 배가되고, 실제 이용 고객의 평가이므로 단기 운영 전략에 적극 반영될 여지가 높다고 마무리합니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p>보고서의 데이터 기준과 한계를 먼저 짚어 둡니다. 첫째, 2020년 8월 3일 기준으로 구글 플레이스토어에 공개된 직방·다방·네이버부동산·호갱노노 4개 앱의 리뷰를 모은 것입니다. 둘째, 어플별 '더보기' 100회 클릭까지 수집한 표본이라 앱의 전체 리뷰를 대표하지는 않습니다. 셋째, 긍정·부정 구분은 5점 만점에서 4점 이상과 3점 이하로 나눈 보고서의 기준입니다. 넷째, 토픽별 비중은 LDA 결과를 보고서가 정리한 값으로, 수집 기간과 정제 방식에 따라 달라질 수 있습니다. 다섯째, 23쪽 안내 문구에는 부정 리뷰 토픽이 7개로 적혀 있으나 25쪽 차트와 분석은 10개 토픽입니다. 이 페이지는 차트 기준을 따랐습니다. 여섯째, 리뷰 분석 결과를 실제 이용자 분포나 매출로 바로 옮겨 읽으면 안 됩니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+
+          <h2 id="toc">49쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽과 본문 47쪽, 마지막 연락처 1쪽으로 모두 <strong>49쪽</strong>입니다. PART 01 데이터 수집 및 정리, PART 02 전체 리뷰 데이터 분석, PART 03 긍정·부정 리뷰 데이터 분석, PART 04 어플별 데이터 분석, PART 05 다방·직방 어플 비교, PART 06 어플 후기 분석의 활용 순서로 이어집니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong>: 한글 텍스트(TEXT) 분석을 활용한 구글 플레이스토어 『리뷰』 분석 방법 소개. 뜰랩(ddlelab) 락업</li>
+            <li><strong>2쪽 배경</strong>: 앞선 「부동산 어플 사용자 트렌드」 분석 내용 게시와 참고 URL</li>
+            <li><strong>3쪽 부동산 어플 사용자 트렌드 주요 내용</strong>: 어플별 사용자 수 비교, 연령·성별 비교, 연관어 비교를 통한 인식 분석</li>
+            <li><strong>4쪽 기존 분석에서의 아쉬움</strong>: 프로필 데이터로는 앱별 평가와 중요 항목 분석에 한계 → 후기 분석 방법론 구축</li>
+            <li><strong>5쪽 왜 플레이스토어 리뷰인가?</strong>: 소비자가 주도적으로 작성하는 영역, 서비스 만족도 의견 비중이 높음</li>
+            <li><strong>6쪽 구글 플레이스토어 평점 및 리뷰</strong>: 현재 품질 평점 계산 방식과 평점·리뷰 게시 정책 요약</li>
+            <li><strong>7쪽 PART 01 데이터 수집 및 정리</strong>: 리뷰 데이터를 모아 정리하는 단계</li>
+            <li><strong>8쪽 어플 후기 데이터 구조</strong>: 수집할 필요 데이터 4가지: 평점, 작성일, 공감수, 리뷰 내용</li>
+            <li><strong>9쪽 수집 태그 확인</strong>: 어플 후기 수집에 필요한 태그를 확인한 뒤 자체 수집</li>
+            <li><strong>10쪽 어플 후기 수집 조건</strong>: 개별 어플 접속 → 리뷰 모두 보기 → 관련성순 정렬 → 더보기 100회 클릭</li>
+            <li><strong>11쪽 후기 수집 결과</strong>: 직방 11,020개, 다방 11,124개, 네이버부동산 1,757개, 호갱노노 1,321개 → 정리 후 25,115개 분석</li>
+            <li><strong>12쪽 PART 02 전체 리뷰 데이터 분석</strong>: 수집한 전체 리뷰를 한 덩어리로 분석</li>
+            <li><strong>13쪽 분석 개요</strong>: 부동산 어플 공통 언급 사항, 긍정/부정 리뷰 차이, 업체별 차이 세 가지 질문</li>
+            <li><strong>14쪽 분석 방법론 소개</strong>: 형태소 분석, N-gram 분석, LDA 분석 등으로 후기 원문을 정리</li>
+            <li><strong>15쪽 전체 리뷰 Frequency Top 20·N-gram Top 20</strong>: 매물·허위·정보 관련 언급이 많고, 허위-매물 조합이 압도적</li>
+            <li><strong>16쪽 Perplexity Score·Coherence Score 비교</strong>: 적정 토픽 수를 확인하는 두 점수의 의미·용도·한계</li>
+            <li><strong>17쪽 적정 토픽 수 10개 선정</strong>: Perplexity는 토픽이 많을수록, Coherence는 3·8·10개일 때 점수가 높음</li>
+            <li><strong>18쪽 10개 토픽 분석 결과</strong>: 허위매물 15.5%, 직방 매물 14.5%, 다방 매물 13.1% 순</li>
+            <li><strong>19쪽 3가지 큰 토픽과 추가 가정</strong>: 허위매물·어플 기능·매물 정보로 묶고 점수별·어플별 반복 분석 제안</li>
+            <li><strong>20쪽 PART 03 긍정/부정 리뷰 데이터 분석</strong>: 별점을 기준으로 리뷰를 나눠 분석</li>
+            <li><strong>21쪽 긍정/부정 사용자 후기 분석</strong>: 4점 이상 긍정 리뷰, 3점 이하 부정 리뷰로 분류</li>
+            <li><strong>22쪽 긍정·부정 N-gram Top 20</strong>: 긍정은 검색 기능·매물 정보, 부정은 허위매물·부동산·중개사 관련</li>
+            <li><strong>23쪽 긍정·부정 토픽 수 확인</strong>: 긍정 리뷰 12개, 부정 리뷰는 안내 문구 기준 7개(25쪽 차트 기준 10개)</li>
+            <li><strong>24쪽 긍정 후기 12개 토픽 분석</strong>: 직방 매물 12.4%가 가장 높고 다방은 편리·편의성 쪽, 직방은 매물 정보 쪽</li>
+            <li><strong>25쪽 부정 후기 10개 토픽 분석</strong>: 허위매물 관련 불만이 50% 이상(전화 확인 포함 61.7%)</li>
+            <li><strong>26쪽 중간 요약</strong>: 허위매물은 부동산 앱 평가에 매우 큰 부분, 업데이트·오류 관련 부정 평가 영향이 큼</li>
+            <li><strong>27쪽 PART 04 어플별 데이터 분석</strong>: 앱별로 리뷰를 나눠 분석</li>
+            <li><strong>28쪽 어플별 리뷰 분석</strong>: 4개 앱 25,115개 리뷰 수집, 리뷰 수가 비슷한 직방·다방 중심으로 비교</li>
+            <li><strong>29쪽 어플별 N-gram 빈도수 분석</strong>: 다방은 필터·검증 매물, 직방은 중개사, 네이버부동산은 업데이트 불편, 호갱노노는 거래 정보</li>
+            <li><strong>30쪽 어플별 LDA 토픽 분석</strong>: 다방·직방 11개 토픽, 네이버부동산·호갱노노 10개 토픽</li>
+            <li><strong>31쪽 직방 어플 LDA 토픽 분석</strong>: 허위매물 관련 토픽이 전체의 45.4%, 필터·검색 기능 관련 리뷰가 한 영역</li>
+            <li><strong>32쪽 다방 어플 LDA 토픽 분석</strong>: 허위매물 관련 토픽이 왼쪽 영역, 긍정 리뷰는 오른쪽 아래 영역</li>
+            <li><strong>33쪽 네이버부동산 어플 LDA 토픽 분석</strong>: 업데이트·사용 관련 불편 사항이 주로 언급, 주택·빌라 검색이 특징</li>
+            <li><strong>34쪽 호갱노노 어플 LDA 토픽 분석</strong>: 거래 정보 특성상 우측에 각종 정보 영역, 회원가입 오류는 좌측 독립 영역</li>
+            <li><strong>35쪽 어플별 분석 요약</strong>: 직방·다방 허위매물 45.4%·39.3%, 네이버부동산 이용 불편 56.4%, 호갱노노 기타 42.9%</li>
+            <li><strong>36쪽 PART 05 다방/직방 어플 비교</strong>: 리뷰 수가 비슷한 두 앱의 LDA 결과 교차 비교</li>
+            <li><strong>37쪽 LDA 분석을 활용한 업체 분석</strong>: 가장 큰 차이는 시간 관련 언급 토픽(다방 10번, 직방 7번)</li>
+            <li><strong>38쪽 시간 언급 토픽 위치 비교</strong>: 다방은 허위매물과 떨어져, 직방은 허위매물과 가깝게 형성</li>
+            <li><strong>39쪽 다방 10번 vs 직방 7번 토픽 키워드</strong>: 다방은 편리·시간 낭비·시간 절약, 직방은 허위·낭비·광고·짜증</li>
+            <li><strong>40쪽 직방 로그인·업데이트 토픽</strong>: 업데이트 후 로그인 필요 불편, 개인정보 수집 관련 부정 반응</li>
+            <li><strong>41쪽 직방·다방 주요 키워드 차이</strong>: 직방은 아파트·중개사·전세·반려동물·옵션·안심, 다방은 원룸·이사·도움·유용·시간</li>
+            <li><strong>42쪽 LDA 분석을 활용한 업체 간 비교</strong>: 직방은 아파트·전세 등 고비용 중개 서비스 고객, 다방은 작은 규모 이사로 시간을 아끼려는 고객</li>
+            <li><strong>43쪽 PART 06 어플 후기 분석의 활용</strong>: 리뷰 분석 결과를 업무에 적용하는 네 가지 방법</li>
+            <li><strong>44쪽 어플 리뷰 분석의 활용 1: VOC 관리</strong>: 다방·직방 허위매물 관리, 네이버부동산 UI 개선, 호갱노노 기타 VOC 관리</li>
+            <li><strong>45쪽 어플 리뷰 분석의 활용 2: T&amp;D 개선 및 관리</strong>: 허위매물 관리 기능을 강화했다는 앱스토어 문구 사례</li>
+            <li><strong>46쪽 어플 리뷰 분석의 활용 3: 주요 타겟 구분 및 기능 개선</strong>: 아파트·전세·중개사와 원룸·이사·시간 등 타겟별 키워드</li>
+            <li><strong>47쪽 어플 리뷰 분석의 활용 4: 이벤트·업데이트 전후 비교 분석</strong>: 2019년과 2020년 리뷰 항목별 비중 변화</li>
+            <li><strong>48쪽 Closing remarks</strong>: 리뷰 분석의 한계와 다른 데이터와의 융합 분석 가치</li>
+            <li><strong>49쪽 마지막 장</strong>: E.O.D · 관련 문의 (Website, eMAIL)</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 49쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2020년 8월 기준으로 구글 플레이스토어에 공개된 직방·다방·네이버부동산·호갱노노 4개 부동산 앱의 리뷰를 &#x27;더보기&#x27; 100회 클릭까지 수집했습니다. 앱별로 직방 11,020건, 다방 11,124건, 네이버부동산 1,757건, 호갱노노 1,321건을 모은 뒤 중복과 불필요한 데이터를 정리해 25,115건을 분석했습니다. 2020년 8월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 한마디로 무엇인가요?</summary>
+              <p>부동산 앱 리뷰에서 허위매물이 가장 큰 불만이라는 점입니다. 전체 리뷰 10개 토픽 중 허위매물이 15.5%로 1위였고, 부정 리뷰 10개 토픽에서는 허위매물 관련 불만이 50% 이상(전화 확인 포함 61.7%)을 차지했습니다. 앱별로는 직방·다방이 허위매물, 네이버부동산이 이용 불편, 호갱노노가 기타 정보 관련에 편중됐습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>토픽별 비중(%)은 어떻게 읽어야 하나요?</summary>
+              <p>보고서가 LDA로 나눈 각 토픽의 비중입니다. 예를 들어 전체 리뷰에서 허위매물 토픽이 15.5%, 직방 매물 토픽이 14.5%를 차지한다는 뜻입니다. 실제 이용자 수나 시장 점유율이 아니며, 수집 기간과 정제 기준에 따라 달라질 수 있는 경향성 지표로 읽어야 합니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>49쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>리뷰 25,115건 수집과 정리, 전체 리뷰 10개 토픽, 긍정 리뷰 12개·부정 리뷰 10개 토픽, 앱별 N-gram·LDA 분석, 직방과 다방의 시간 토픽 비교, 네 가지 업무 활용법까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/5f6825af-ccf2-4e0e-ac74-a474bcd848cc.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (49쪽 · 2.69MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="baemin-review-perception-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>리뷰 데이터로 알아보는 '배달의 민족' 인식 변화 분석 — 2020년, 별점은 왜 꺾였을까? (46쪽 PDF)</h3>
+                <p>2010~2022년 배달의민족 리뷰를 Box-plot·Welch t-test·TF-IDF·LDA로 비교한 46쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="naver-shopping-live-comment-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>네이버 쇼핑 라이브 소비자 댓글 분석 가이드 — 라이브커머스 댓글, 어떻게 모으고 무엇을 알려주나? (47쪽 PDF)</h3>
+                <p>방송 755개를 모니터링해 53개 방송의 댓글 원문을 정보탐색형·구매 후기형·소통형으로 나눠 분석한 47쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/app-review-analysis-case-study">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

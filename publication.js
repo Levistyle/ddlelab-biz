@@ -46,7 +46,8 @@
   "0cc1b907-6bf5-48f2-9b5f-eee011bdac9c":"/reports/seasonality-trend-bigdata-analysis.html",
   "05e07ae7-b3eb-4c89-ad01-f68b15b974a1":"/reports/travel-trend-bigdata-analysis.html",
   "495b8844-2d43-4b7b-9805-a97e570d47d8":"/reports/overseas-direct-purchase-shopping-trend-analysis.html",
-  "749fcaa8-94b8-4d82-a542-e12a4a2e2250":"/reports/new-year-goal-bigdata-analysis.html"
+  "749fcaa8-94b8-4d82-a542-e12a4a2e2250":"/reports/new-year-goal-bigdata-analysis.html",
+  "c2a23482-510d-426d-8afb-19a8e72b4506":"/reports/app-review-analysis-case-study.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -61,6 +62,7 @@
   if(/여행\s*트렌드|Travel\s*Trend/i.test(title)&&/여행지|방송/.test(title))return "/reports/travel-trend-bigdata-analysis.html";
   if(/해외\s*직구/.test(title)&&/온라인\s*쇼핑|트렌드/.test(title))return "/reports/overseas-direct-purchase-shopping-trend-analysis.html";
   if(/새해\s*목표/.test(title)&&/2020|트렌드|지난\s*10년/.test(title))return "/reports/new-year-goal-bigdata-analysis.html";
+  if(/앱\s*후기|어플\s*후기|앱\s*리뷰/.test(title)&&/분석\s*사례|플레이\s*스토어/.test(title))return "/reports/app-review-analysis-case-study.html";
   if(/시즌성|Seasonality/i.test(title)&&/트렌드|분석/.test(title))return "/reports/seasonality-trend-bigdata-analysis.html";
   if(/가정간편식|HMR/.test(title)&&/트렌드|간편식/.test(title))return "/reports/hmr-trend-bigdata-analysis.html";
   if(/네이버.*쇼핑\s*라이브/.test(title)&&/댓글|가이드/.test(title))return "/reports/naver-shopping-live-comment-analysis.html";
