@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스마트스토어 재고·시즌 광고 예산 배분 기준 | 데이터 분석가의 시선 · 뜰랩</title>
+  <meta name="description" content="스마트스토어 시즌 광고 예산을 재고와 함께 배분하는 방법입니다. 재고 일수(DOI)·리드타임·안전재고로 발주 여유일과 시즌 소진율을 구하는 식, D-29·D-7·피크·종료 후 네 구간의 예산 배분표, 잔여 재고 일수별 감속·중지 판정표, 품절 손실과 재고 회전 Before→After, 복붙 AI 프롬프트 2종을 가상 스토어 수치로 담았습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/guides/smartstore-inventory-season-budget-guide.html">
+  <link rel="stylesheet" href="../styles.css?v=20261219a">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석가의 시선] 스마트스토어 재고·시즌 광고 예산 배분, 언제 늘리고 언제 멈출까?">
+  <meta property="og:description" content="재고 일수(DOI) = 가용 재고 ÷ 일평균 판매량. 리드타임·안전재고로 발주 여유일을 구하고, D-29·D-7·피크·종료 후로 시즌 광고 예산을 나눠 품절 임박 상품의 광고를 감속하는 기준을 가상 스토어 수치로 담았습니다.">
+  <meta property="og:url" content="https://ddlelab.com/guides/smartstore-inventory-season-budget-guide.html">
+  <meta property="og:image" content="https://ddlelab.com/images/smartstore-inventory-season-budget-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="재고 일수로 광고를 켜고 끈다 — 품절 임박은 감속, 재고 남으면 예산 이동 | 뜰랩(ddlelab)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:modified_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석가의 시선] 스마트스토어 재고·시즌 광고 예산 배분, 언제 늘리고 언제 멈출까?">
+  <meta name="twitter:description" content="재고 일수(DOI)와 리드타임으로 발주 데드라인을 구하고, 시즌 피크 전·중·후 예산 배분과 품절 임박 상품의 광고 감속 기준을 가상 스토어 수치로 계산했습니다.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/smartstore-inventory-season-budget-og.png">
+  <meta name="twitter:image:alt" content="재고 일수로 광고를 켜고 끈다 — 품절 임박은 감속, 재고 남으면 예산 이동 | 뜰랩(ddlelab)">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/guides/smartstore-inventory-season-budget-guide.html#article",
+      "headline": "[데이터 분석가의 시선] 스마트스토어 재고·시즌 광고 예산 배분, 언제 늘리고 언제 멈출까?",
+      "description": "스마트스토어 시즌 광고 예산을 재고와 함께 배분하는 방법. 재고 일수(DOI) = 가용 재고 ÷ 일평균 판매량, 발주 여유일 = 재고 일수 − 리드타임 − 안전일수, 시즌 소진율 = 남은 시즌 예상 수요 ÷ 가용 재고를 구하고, D-29~D-8·D-7~D-1·피크·종료 후 네 구간의 예산 배분표와 잔여 재고 일수별 감속·중지 판정표, 품절 손실과 재고 회전 Before→After, 복붙 AI 프롬프트 2종을 가상의 스마트스토어 '포근살림' 상품 3개 수치로 담았습니다.",
+      "datePublished": "2026-12-25T10:00:00+09:00",
+      "dateModified": "2026-12-25T10:00:00+09:00",
+      "inLanguage": "ko",
+      "mainEntityOfPage": "https://ddlelab.com/guides/smartstore-inventory-season-budget-guide.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "스마트스토어 재고 관리",
+        "재고 일수",
+        "시즌 광고 예산 배분",
+        "리드타임",
+        "안전재고"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/smartstore-inventory-season-budget-og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "인사이트",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "스마트스토어 재고·시즌 광고 예산 배분, 언제 늘리고 언제 멈출까?",
+          "item": "https://ddlelab.com/guides/smartstore-inventory-season-budget-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "재고 일수(DOI)는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가용 재고를 일평균 판매량으로 나눕니다. 가용 재고는 현재고에 입고 예정을 더하고 불량·행사 예약 재고를 뺀 값이고, 일평균 판매량은 최근 14일 판매량을 14로 나눈 값입니다. 재고 120개, 최근 14일 판매 84개면 일평균 6개, 재고 일수는 20일입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리드타임과 안전재고는 며칠로 잡아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "리드타임은 발주한 날부터 입고·검수가 끝난 날까지 실제로 걸린 일수를 공급처별로 적습니다. 안전재고는 피크 예상 일판매량에 안전일수를 곱해 잡고, 안전일수는 보통 5~7일에서 시작합니다. 지난 시즌 배송 지연이나 품절이 잦았던 상품은 7~10일로 늘립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시즌 광고 예산은 언제 늘리고 언제 줄이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "피크 4주 전부터 8일 전 사이에 15% 정도로 키워드와 소재를 검증하고, 피크 7일 전부터 30%, 피크 기간에 40%로 올립니다. 피크가 지나면 15%로 줄여 재고가 남은 상품에만 씁니다. 늘리는 기준은 예산 소진률 90% 이상과 손익분기 ROAS를 넘긴 정도, 줄이는 기준은 잔여 재고 일수 3일 미만입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "품절이 임박한 상품은 광고를 바로 꺼야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "바로 끄지 않고 단계를 둡니다. 잔여 재고 일수가 2~3일이면 입찰가를 20% 낮추는 감속, 1~2일이면 일반·자동 키워드를 끄고 브랜드 키워드만 남기고, 1일 미만이거나 품절이면 전체 광고를 끕니다. 한 번에 끄면 시즌이 끝난 뒤 검색 순위를 회복하는 데 시간이 걸립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "재고가 너무 많이 남을 것 같으면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시즌 소진율(남은 시즌 예상 수요 ÷ 가용 재고)이 100% 미만이면 추가 발주를 멈추고, 시즌 전과 피크에는 증액하지 않습니다. 대신 피크가 지난 뒤의 예산을 그 상품에만 몰아 소진 속도를 올립니다. 시즌 초부터 과잉 재고 상품에만 할인 광고를 붙이면 정작 품절 임박 상품의 예산을 빼앗습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 대행 비용과 기간은 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "재고·시즌 광고 분석 대행과 맞춤 대시보드 제작은 50만~100만 원대에서 SKU 수와 기간에 따라 견적을 정합니다. 작업 기간은 보통 2~4주이고, 판매자센터 주문·재고 내려받기 파일과 공급처 리드타임표가 있으면 시작합니다. 재고 일수·발주 여유일 기준표만 세팅하는 3회 패키지는 15만 원입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">인사이트</a>
+          <span aria-hidden="true">/</span>
+          <strong>스마트스토어·자사몰</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="eyebrow">업종별 실전 가이드 · 스마트스토어·자사몰</p>
+            <h1><span class="mag-series">[데이터 분석가의 시선]</span>스마트스토어 재고·시즌 광고 예산 배분,<br>언제 늘리고 언제 멈출까?</h1>
+            <p class="lead">
+              시즌 광고는 예산을 얼마나 쓰느냐보다, 재고가 있는 상품에 그 예산이 꽂히느냐가 결과를 가릅니다.
+              재고 일수와 리드타임으로 발주 데드라인을 먼저 계산하고, 피크 전·중·후에 예산을 나눠
+              품절 임박 상품의 광고를 감속하는 순서를 가상의 스마트스토어 상품 3개로 계산해 보았습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.25</span>
+              <span>읽는 시간 약 14분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#doi">재고 일수·리드타임·안전재고 계산법</a></li>
+              <li><a href="#season">시즌 피크 전·중·후 예산 배분</a></li>
+              <li><a href="#stop">품절 임박 상품 감속·중지 판정</a></li>
+              <li><a href="#change">재고 회전·품절 손실 Before→After</a></li>
+              <li><a href="#prompt">복붙 AI 프롬프트 2종</a></li>
+              <li><a href="#limit">혼자 하면 막히는 지점</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap">
+        <div class="article-body">
+
+          <div class="article-notice">
+            <p class="article-notice-title">이 글은 가상 스토어 수치로 계산한 예시입니다</p>
+            <p>
+              이 글에 나오는 스마트스토어 '포근살림'과 상품 3개, 시즌 판매량·재고 수치는 계산 원리를 설명하려고 만든 가상의 예시입니다.
+              실제 스토어의 매출이나 재고 성과가 아니며, 수익을 보장하지 않습니다.
+            </p>
+            <p>
+              기준일은 11월 2일, 시즌 피크는 12월 1일부터 7일까지로 두었습니다. 결제·플랫폼 수수료 4%, 반품률 2~3%, 안전일수 5일 같은 값은
+              2026년 12월 기준으로 흔히 쓰이는 범위를 단순화한 가정입니다. 실제 값은 판매자센터 정산 내역과 공급처 계약 조건에 따라 다르므로,
+              본인 스토어의 숫자로 같은 계산을 다시 해 보시길 권합니다.
+            </p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>재고가 버티는 날은 재고 일수(DOI) = 가용 재고 ÷ 일평균 판매량으로 먼저 셉니다.</strong> 여기서 리드타임과 안전일수를 빼면 <strong>발주 여유일</strong>이 나오고, 이 값이 0보다 작으면 지금 발주해도 늦습니다.</li>
+              <li><strong>시즌 광고 예산 360만 원을 D-29~D-8 15%, D-7~D-1 29%, 피크 39%, 종료 후 17%로 나눕니다.</strong> 하루 예산은 2만 5,000원에서 피크 20만 원까지 오르고, 품절 기간에는 광고를 꺼서 덜 씁니다.</li>
+              <li><strong>피크 기간에는 매일 아침 잔여 재고 일수를 계산합니다.</strong> 2~3일이면 입찰을 20% 낮추는 감속, 1일 미만이면 광고를 끄고 예산을 재고가 남은 상품으로 옮깁니다.</li>
+              <li><strong>같은 360만 원, 같은 수요 곡선에서 품절로 놓친 판매는 183개에서 15개로, 광고 후 공헌이익은 632만 원에서 896만 원으로 늘었습니다.</strong></li>
+            </ul>
+            <p class="key-note">이 글의 스토어('포근살림')와 상품 3개 수치는 모두 이해를 돕기 위한 가상의 예시입니다. 매출이나 광고 수익을 보장하지 않습니다.</p>
+          </div>
+
+          <h2 id="doi">재고가 며칠 버티는지, 재고 일수로 어떻게 계산하나요?</h2>
+          <p class="answer-lead">가용 재고를 일평균 판매량으로 나눈 <strong>재고 일수(DOI)</strong>로 셉니다. 여기서 리드타임과 안전일수를 빼면 <strong>발주 여유일</strong>이 나오고, 이 값이 0보다 작으면 지금 발주해도 이미 늦은 것입니다.</p>
+          <p>재고를 '많다·적다'로만 보면 판단이 흔들립니다. 어떤 상품은 하루 3개가 나가고 어떤 상품은 하루 12개가 나가는데, 두 상품에 같은 잣대를 대면 안 되기 때문입니다. 같은 재고 120개라도 잘 나가는 상품은 10일 만에 동나고 안 나가는 상품은 석 달을 버팁니다. 그래서 남은 재고를 '지금 속도로 팔면 며칠치인지'로 바꿔서 봅니다. 이 값이 재고 일수(DOI, Days of Inventory)입니다.</p>
+          <p>재고 일수만으로는 부족합니다. 공급처에서 입고되기까지 리드타임이 있고, 배송이 늦어지거나 주문이 갑자기 몰릴 때를 대비하는 안전재고가 따로 있기 때문입니다. 시즌 상품은 여기에 하나가 더 붙습니다. 같은 재고라도 피크에는 하루에 나가는 양이 1.8배로 늘어나서, 평소 기준으로 20일치가 피크에는 11일치밖에 되지 않습니다. 그래서 평시 재고 일수와 피크 기준 재고 일수를 나눠 계산합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>재고·발주를 계산하는 식 (A 극세사 전기요 1인용 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구하는 값</th>
+                  <th scope="col">식</th>
+                  <th scope="col">예 (A 전기요)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">일평균 판매량</th>
+                  <td>최근 14일 판매량 ÷ 14</td>
+                  <td>84 ÷ 14 = 6.0개</td>
+                </tr>
+                <tr>
+                  <th scope="row">가용 재고</th>
+                  <td>현재고 + 입고 예정 − 불량·행사 예약</td>
+                  <td>120 + 0 − 0 = 120개</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">재고 일수(DOI)</th>
+                  <td>가용 재고 ÷ 일평균 판매량</td>
+                  <td>120 ÷ 6.0 = 20.0일</td>
+                </tr>
+                <tr>
+                  <th scope="row">피크 예상 일판매</th>
+                  <td>일평균 판매량 × 피크 수요 배수(1.8)</td>
+                  <td>6.0 × 1.8 = 10.8개</td>
+                </tr>
+                <tr>
+                  <th scope="row">피크 기준 재고 일수</th>
+                  <td>가용 재고 ÷ 피크 예상 일판매</td>
+                  <td>120 ÷ 10.8 = 11.1일</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">발주 여유일</th>
+                  <td>재고 일수 − 리드타임 − 안전일수</td>
+                  <td>20.0 − 12 − 5 = +3일</td>
+                </tr>
+                <tr>
+                  <th scope="row">발주점</th>
+                  <td>일평균 판매량 × (리드타임 + 안전일수)</td>
+                  <td>6.0 × 17 = 102개</td>
+                </tr>
+                <tr>
+                  <th scope="row">남은 시즌 예상 수요</th>
+                  <td>일평균 판매량 × 남은 구간 수요 배수 합(60.5일)</td>
+                  <td>6.0 × 60.5 = 363개</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">시즌 소진율</th>
+                  <td>남은 시즌 예상 수요 ÷ 가용 재고</td>
+                  <td>363 ÷ 120 = 303%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>수요 배수는 지난 시즌 같은 기간의 일평균 판매량을 최근 14일 평균과 견줘서 구합니다. 지난 시즌 피크 7일의 일평균이 피크 전 4주보다 1.8배였다면 이번 시즌 피크 배수도 1.8로 두는 식입니다. 지난 시즌 기록이 없으면 카테고리 검색량 추이나 작년 같은 달 판매 지수로 대신 채우고, 첫 시즌이라면 보수적으로 낮게 잡습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>시즌 구간별 수요 배수 (가상 스토어, 최근 14일 일평균 = 1.0)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구간</th>
+                  <th scope="col">날짜 (가상)</th>
+                  <th scope="col">일수</th>
+                  <th scope="col">수요 배수</th>
+                  <th scope="col">A 전기요 일판매</th>
+                  <th scope="col">이 구간의 특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">D-29 ~ D-8</th>
+                  <td>11월 2일 ~ 11월 23일</td>
+                  <td>22일</td>
+                  <td>1.0배</td>
+                  <td>6.0개</td>
+                  <td>평시와 같음. 반응을 보고 발주를 결정하는 구간</td>
+                </tr>
+                <tr>
+                  <th scope="row">D-7 ~ D-1</th>
+                  <td>11월 24일 ~ 11월 30일</td>
+                  <td>7일</td>
+                  <td>1.3배</td>
+                  <td>7.8개</td>
+                  <td>검색이 먼저 움직임. 마지막 발주 데드라인</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">피크</th>
+                  <td>12월 1일 ~ 12월 7일</td>
+                  <td>7일</td>
+                  <td>1.8배</td>
+                  <td>10.8개</td>
+                  <td>수요가 가장 큰 구간. 품절이 나면 그대로 손실</td>
+                </tr>
+                <tr>
+                  <th scope="row">종료 후</th>
+                  <td>12월 8일 ~ 12월 31일</td>
+                  <td>24일</td>
+                  <td>0.7배</td>
+                  <td>4.2개</td>
+                  <td>수요가 꺾임. 과잉 재고 소진 구간</td>
+                </tr>
+                <tr>
+                  <th scope="row">합계</th>
+                  <td>11월 2일 ~ 12월 31일</td>
+                  <td>60일</td>
+                  <td>60.5일</td>
+                  <td>363개</td>
+                  <td>22×1.0 + 7×1.3 + 7×1.8 + 24×0.7 = 60.5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">최근 14일 평균을 쓰는 이유</p>
+            <p>7일 판매량은 주말·평일이나 하루짜리 기획전에 따라 두 배씩 흔들립니다. 한 달 판매량은 시즌이 시작된 뒤 이미 움직인 수요가 섞입니다. 14일이면 요일 두 번을 고르게 담으면서도 최근 흐름을 반영하므로, 재고 일수의 기준으로 무난합니다. 최근 14일 판매 수치는 판매자센터의 판매 리포트에서 상품별로 내려받아 쓸 수 있습니다.</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>발주 여유일 기준표 (재고 일수 − 리드타임 − 안전일수)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">발주 여유일</th>
+                  <th scope="col">상태</th>
+                  <th scope="col">발주 판단</th>
+                  <th scope="col">광고 판단</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">+7일 이상</th>
+                  <td>여유</td>
+                  <td>주간 점검 때 다시 봅니다. 시즌 소진율이 100% 미만이면 추가 발주를 넣지 않습니다</td>
+                  <td>시즌 소진율이 100% 이상이고 재고가 피크를 버티면 증액 후보</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">+1일 ~ +7일</th>
+                  <td>정상</td>
+                  <td>이번 주 점검에서 발주합니다</td>
+                  <td>유지. 증액은 재고가 도착한 뒤에 결정합니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">0일 ~ −7일</th>
+                  <td>늦음</td>
+                  <td>오늘 발주합니다. 입고까지 한 번은 품절이 날 수 있습니다</td>
+                  <td>증액 중지. 입고 전 품절 기간에는 감속을 준비합니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">−7일 미만</th>
+                  <td>많이 늦음</td>
+                  <td>대체 공급처(리드타임이 짧은 곳)나 예약 판매를 함께 검토합니다</td>
+                  <td>증액 중지. 품절 예상 기간이 길면 판매가·쿠폰으로 속도를 조절합니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>가상의 스토어 '포근살림'이 겨울 방한·난방용품 34개를 파는 상황을 가정하겠습니다. 11월 2일 아침에 성격이 다른 세 상품을 골라 위 식을 그대로 넣어 보았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>11월 2일(D-29) 세 상품의 재고·발주 진단 (가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col">A 극세사 전기요 1인용</th>
+                  <th scope="col">B 무선 온열장갑</th>
+                  <th scope="col">C 온열 슬리퍼</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">판매가 · 건당 공헌이익</th>
+                  <td>42,900원 · 17,644원 (41.1%)</td>
+                  <td>32,800원 · 16,013원 (48.8%)</td>
+                  <td>24,900원 · 9,994원 (40.1%)</td>
+                </tr>
+                <tr>
+                  <th scope="row">최근 14일 판매 (10/19~11/1)</th>
+                  <td>84개</td>
+                  <td>42개</td>
+                  <td>70개</td>
+                </tr>
+                <tr>
+                  <th scope="row">일평균 판매량</th>
+                  <td>6.0개</td>
+                  <td>3.0개</td>
+                  <td>5.0개</td>
+                </tr>
+                <tr>
+                  <th scope="row">가용 재고</th>
+                  <td>120개</td>
+                  <td>300개</td>
+                  <td>85개</td>
+                </tr>
+                <tr>
+                  <th scope="row">재고 일수(DOI)</th>
+                  <td>20.0일</td>
+                  <td>100.0일</td>
+                  <td>17.0일</td>
+                </tr>
+                <tr>
+                  <th scope="row">리드타임 · 안전일수</th>
+                  <td>12일 · 5일</td>
+                  <td>7일 · 5일</td>
+                  <td>20일 · 5일</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">발주 여유일</th>
+                  <td><strong>+3일</strong></td>
+                  <td>+88일</td>
+                  <td><strong>−8일</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">피크 예상 일판매 (1.8배)</th>
+                  <td>10.8개</td>
+                  <td>5.4개</td>
+                  <td>9.0개</td>
+                </tr>
+                <tr>
+                  <th scope="row">피크 기준 재고 일수</th>
+                  <td>11.1일</td>
+                  <td>55.6일</td>
+                  <td>9.4일</td>
+                </tr>
+                <tr>
+                  <th scope="row">남은 시즌 예상 수요</th>
+                  <td>363개</td>
+                  <td>182개</td>
+                  <td>303개</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">시즌 소진율</th>
+                  <td>303%</td>
+                  <td><strong>60.5%</strong></td>
+                  <td>356%</td>
+                </tr>
+                <tr>
+                  <th scope="row">판정</th>
+                  <td>정상 · 이번 주 발주</td>
+                  <td>여유 · 추가 발주 금지</td>
+                  <td>늦음 · 즉시 발주, 입고까지 감속</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>전기요는 120개가 20일치라 한 달을 버티지 못합니다. 발주 여유일이 +3일이니 이번 주 안에 발주하면 피크 전에 도착합니다. 슬리퍼는 17일치밖에 없는데 리드타임이 20일이라, 11월 2일에 바로 발주해도 입고 전에 사흘가량이 빕니다. 온열장갑은 100일치가 있어서 넉넉해 보이지만, 남은 시즌에 팔릴 양이 182개뿐이라 300개 중 119개는 시즌이 끝나도 남습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">재고가 남는 상품은 발주보다 소진 계획이 먼저입니다</p>
+            <p>온열장갑은 발주 여유일이 +88일로 여유가 넘쳐 보여도, 시즌 소진율이 60.5%라 추가 발주를 넣으면 그대로 이월 재고가 됩니다. 소진율이 100% 미만이면 발주를 멈추고, 그 대신 피크가 지난 뒤(12월 8일 이후)의 광고 예산을 이 상품에만 몰아 소진 속도를 올립니다. 실제로 그렇게 해서 12월 8일부터 31일 사이 일판매가 2.1개에서 3.0개로 늘었고, 이월 재고가 119개에서 97개로 줄었습니다.</p>
+          </div>
+
+          <h2 id="season">시즌 피크 전·중·후, 광고 예산은 어떻게 나누나요?</h2>
+          <p class="answer-lead">피크까지 남은 날에 따라 <strong>D-29~D-8 15%, D-7~D-1 29%, 피크 39%, 종료 후 17%</strong>로 나눕니다. 피크에 가장 많이 싣되, 그 전 두 구간에서 어느 상품과 키워드에 실을지 먼저 검증해 두는 구조입니다.</p>
+          <p>시즌 광고를 60일 내내 같은 금액으로 돌리면 두 가지가 어긋납니다. 피크 전에는 클릭이 모자라 반응이 좋은 키워드를 가려내지 못하고, 피크가 지나면 재고가 남은 상품과 동난 상품에 똑같이 돈이 나갑니다. 지난 시즌 가상 스토어가 그랬습니다. 360만 원을 60일 동안 하루 6만 원씩 똑같이 썼고, 주력 상품이 품절된 12월 1일에도 광고는 그대로 나갔습니다.</p>
+          <p>이번 시즌에는 같은 360만 원을 네 구간으로 나눴습니다. 구간 예산을 일수로 나눈 하루 예산이 그 구간에 쓸 수 있는 금액입니다. 피크 하루 예산은 20만 원으로, 피크 전 초기(2만 5,000원)의 여덟 배가 됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>시즌 구간별 광고 예산 배분표 (총 360만 원, 가상 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구간</th>
+                  <th scope="col">날짜 · 일수</th>
+                  <th scope="col">예산 (비중)</th>
+                  <th scope="col">하루 예산</th>
+                  <th scope="col">이 구간의 목표</th>
+                  <th scope="col">재고 조건</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">D-29 ~ D-8</th>
+                  <td>11월 2일 ~ 11월 23일 · 22일</td>
+                  <td>55만 원 (15.3%)</td>
+                  <td>2만 5,000원</td>
+                  <td>반응 좋은 키워드·소재 찾기. 클릭 100회가 쌓인 키워드만 피크 후보로 남깁니다</td>
+                  <td>발주 여유일이 0 이상이고 피크 기준 재고 일수 14일 이상인 상품만 신규 캠페인을 켭니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">D-7 ~ D-1</th>
+                  <td>11월 24일 ~ 11월 30일 · 7일</td>
+                  <td>105만 원 (29.2%)</td>
+                  <td>15만 원</td>
+                  <td>검증된 키워드에 집중하고, 피크 시간대(저녁 8시~11시)에 예산 비중을 높입니다</td>
+                  <td>피크 7일 예상 판매 + 안전재고가 피크 직전 재고 이하인 상품만 증액합니다</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">피크</th>
+                  <td>12월 1일 ~ 12월 7일 · 7일</td>
+                  <td>140만 원 (38.9%)</td>
+                  <td>20만 원</td>
+                  <td>재고 회전이 최우선. 매일 아침 잔여 재고 일수를 확인해 품절 임박 상품을 감속합니다</td>
+                  <td>잔여 재고 일수 2일 미만은 증액 금지, 1일 미만은 광고를 끄고 예산을 옮깁니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">종료 후</th>
+                  <td>12월 8일 ~ 12월 31일 · 24일</td>
+                  <td>60만 원 (16.7%)</td>
+                  <td>2만 5,000원</td>
+                  <td>남은 재고 소진. 품절 상품 광고는 끄고, 재고가 남은 상품에만 집행합니다</td>
+                  <td>남은 시즌 예상 수요보다 재고가 많은(시즌 소진율 100% 미만) 상품</td>
+                </tr>
+                <tr>
+                  <th scope="row">합계</th>
+                  <td>11월 2일 ~ 12월 31일 · 60일</td>
+                  <td>360만 원</td>
+                  <td>평균 6만 원</td>
+                  <td>지난 시즌에는 같은 360만 원을 60일 내내 하루 6만 원씩 균등하게 썼습니다</td>
+                  <td>상품별 배분: 피크 전·중은 A 45% · B 25% · C 30%, 종료 후는 B 100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">D-7에 '피크를 버티는 재고'를 숫자 한 줄로 확인합니다</p>
+            <p>피크 7일을 버티려면 피크 예상 일판매 × 7일 + 안전재고가 있어야 합니다. 전기요는 10.8개 × 7일 + 54개 = 130개가 필요했고 12월 1일 아침 재고는 133개였습니다. 슬리퍼는 63개 + 45개 = 108개가 필요했고 125개, 온열장갑은 65개가 필요했는데 207개가 남아 있었습니다. 세 상품이 피크를 버틸 재고를 갖췄는지 이 한 줄로 확인하고 나서 증액을 결정합니다.</p>
+          </div>
+
+          <p>발주는 예산과 달리 날짜가 정해져 있습니다. 피크가 시작되기 전에 입고되려면 리드타임만큼 앞당겨 발주해야 하고, 시즌이 끝나기 전에 팔아 치우려면 마지막 입고일을 정해 두어야 합니다. 마지막 입고일을 시즌 종료 사흘 전인 12월 28일로 잡으면 검수와 입고 지연을 위한 여유가 남습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>상품별 마지막 발주일 (가상)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col">리드타임</th>
+                  <th scope="col">피크 전 마지막 발주일 (11월 30일 입고)</th>
+                  <th scope="col">시즌 중 마지막 발주일 (12월 28일 입고)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A 극세사 전기요</th>
+                  <td>12일</td>
+                  <td>11월 18일</td>
+                  <td>12월 16일</td>
+                </tr>
+                <tr>
+                  <th scope="row">B 무선 온열장갑</th>
+                  <td>7일</td>
+                  <td>11월 23일</td>
+                  <td>12월 21일</td>
+                </tr>
+                <tr>
+                  <th scope="row">C 온열 슬리퍼</th>
+                  <td>20일</td>
+                  <td>11월 10일</td>
+                  <td>12월 8일</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 날짜를 넘기면 피크 전에는 도착하지 않거나, 도착해도 시즌이 끝나기 전에 팔 시간이 없습니다. 리드타임이 20일인 슬리퍼는 피크 전 마지막 발주일이 11월 10일이고, 시즌 중 마지막 발주일도 12월 8일이라 시즌 후반에는 아예 발주를 넣지 않는 편이 맞습니다.</p>
+
+          <h2 id="stop">품절이 임박한 상품, 광고는 언제 줄이고 언제 멈추나요?</h2>
+          <p class="answer-lead">피크 기간에는 매일 아침 <strong>잔여 재고 일수 = 그날 아침 가용 재고 ÷ 그날 예상 판매량</strong>을 계산해서, 2~3일이면 입찰을 20% 낮추는 감속, 1일 미만이면 광고를 끄고 예산을 다른 상품으로 옮깁니다.</p>
+          <p>시즌 한복판에서 광고를 끄는 결정은 아깝습니다. 그런데 품절된 상품의 광고는 클릭만 사고 전환을 만들지 못합니다. 지난 시즌 이 스토어는 품절 기간에도 광고를 계속 돌려 60만 3,000원을 전환이 없는 클릭에 썼습니다. 광고를 줄이고 끄는 기준을 숫자로 정해 두면 피크 한복판에서도 판단이 빠릅니다.</p>
+          <p>그날 예상 판매량은 일평균 판매량에 그 구간의 수요 배수를 곱한 값입니다. 피크인 12월 1일부터 7일까지는 최근 14일 일평균의 1.8배라서, 전기요는 하루 10.8개, 슬리퍼는 9.0개가 나갈 것으로 봅니다. 아침에 재고에서 불량·예약을 빼고 그 숫자로 나누면 오늘 쓸 수 있는 날수가 나옵니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>잔여 재고 일수별 광고 감속·중지 판정표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">잔여 재고 일수 (그날 아침)</th>
+                  <th scope="col">단계</th>
+                  <th scope="col">광고 조치</th>
+                  <th scope="col">남는 예산은</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">7일 이상</th>
+                  <td>정상</td>
+                  <td>유지합니다. 예산 소진률이 90% 이상이고 손익분기 ROAS를 넘겼으면 20% 증액을 검토합니다</td>
+                  <td>그대로</td>
+                </tr>
+                <tr>
+                  <th scope="row">3일 이상 7일 미만</th>
+                  <td>주의</td>
+                  <td>증액을 멈추고 신규 키워드와 자동입찰을 끕니다</td>
+                  <td>그대로</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">2일 이상 3일 미만</th>
+                  <td>감속</td>
+                  <td>입찰가를 20% 낮추고 쿠폰·기획전 배너를 내립니다</td>
+                  <td>재고가 여유 있는 상품으로</td>
+                </tr>
+                <tr>
+                  <th scope="row">1일 이상 2일 미만</th>
+                  <td>강감속</td>
+                  <td>일반·자동 키워드를 끄고 브랜드·상품명 키워드만 남깁니다</td>
+                  <td>70%를 다른 상품으로</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">1일 미만 · 품절</th>
+                  <td>중지</td>
+                  <td>광고를 모두 끄고, 상품을 '일시품절'로 바꿔 재입고 알림을 답니다</td>
+                  <td>100% 다른 상품으로</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>피크 나흘째인 12월 4일 아침에 스토어 34개 상품 중 다섯 개를 그대로 옮겨 보면 이렇게 판정됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>12월 4일 아침 점검표 (가상 수치, 피크 나흘째)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">아침 가용 재고</th>
+                  <th scope="col">그날 예상 판매</th>
+                  <th scope="col">잔여 재고 일수</th>
+                  <th scope="col">단계</th>
+                  <th scope="col">그날 조치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A 극세사 전기요</th>
+                  <td>101개</td>
+                  <td>10.8개</td>
+                  <td>9.4일</td>
+                  <td>정상</td>
+                  <td>유지</td>
+                </tr>
+                <tr>
+                  <th scope="row">B 무선 온열장갑</th>
+                  <td>190개</td>
+                  <td>5.4개</td>
+                  <td>35.2일</td>
+                  <td>정상</td>
+                  <td>유지. 재고가 남는 상품이라 증액은 하지 않습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">C 온열 슬리퍼</th>
+                  <td>98개</td>
+                  <td>9.0개</td>
+                  <td>10.9일</td>
+                  <td>정상</td>
+                  <td>유지</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">D 온열 무릎담요</th>
+                  <td>26개</td>
+                  <td>11개</td>
+                  <td><strong>2.4일</strong></td>
+                  <td><strong>감속</strong></td>
+                  <td>입찰 20% 하향, 자동입찰·쿠폰 중지, 남는 예산은 A로 이동</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">E USB 발열조끼</th>
+                  <td>4개</td>
+                  <td>5개</td>
+                  <td><strong>0.8일</strong></td>
+                  <td><strong>중지</strong></td>
+                  <td>광고 OFF, '일시품절' 표시, 남은 예산을 A로 이동</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">감속은 입찰 하향부터, 한 번에 끄지 않습니다</p>
+            <p>품절 임박 상품의 광고를 바로 끄면 그동안 쌓인 노출과 키워드 반응이 시즌 뒤에 돌아오는 데 시간이 걸립니다. 그래서 순서를 입찰가 20% 하향, 자동입찰·신규 키워드 OFF, 일반 키워드 OFF, 전체 OFF로 둡니다. 브랜드·상품명 키워드는 이미 스토어를 찾아온 사람이 누르는 광고라 마지막까지 남기고, 입고일이 확정된 상품은 '일시품절' 대신 출고 예정일 안내로 바꿔 대기 수요를 잡습니다.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">입고가 늦는 상품은 광고를 끄기 전에 속도를 줄입니다</p>
+            <p>온열 슬리퍼처럼 지금 발주해도 입고까지 20일이 걸리는 상품은 피크 전에 품절을 피하기 어렵습니다. 이 스토어는 11월 2일에 바로 발주해 11월 22일에 입고됐고, 그 사이 11월 19일부터 21일까지 사흘 동안 품절이 생겼습니다. 이 사흘 동안 슬리퍼 광고를 꺼서 하루 7,500원씩 2만 2,500원을 아꼈습니다. 품절이 길게 예상된다면 입고 전까지 쿠폰을 끄고 판매가를 조금 올려 하루 판매 속도를 늦추는 쪽이, 광고로 재고를 태워 버리는 것보다 낫습니다.</p>
+          </div>
+
+          <h2 id="change">재고 회전과 품절 손실은 규칙을 적용하면 어떻게 달라지나요?</h2>
+          <p class="answer-lead">같은 360만 원, 같은 수요 곡선으로 계산해 보면 <strong>품절로 놓친 판매는 183개에서 15개로, 광고 후 공헌이익은 632만 원에서 896만 원으로</strong> 늘어납니다. 광고 매출만이 아니라 남는 돈과 재고 회전이 함께 좋아집니다.</p>
+          <p>지난 시즌(가상, 2025년 겨울)에는 360만 원을 60일 내내 하루 6만 원씩 똑같이 썼습니다. 전기요와 슬리퍼가 품절된 기간에도 광고는 그대로 돌아갔고, 반대로 온열장갑은 300개를 들여놓고 119개가 남았습니다. 상품별로 나눠 보면 이렇습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>지난 시즌 상품별 성과 (Before, 가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col">판매 수량</th>
+                  <th scope="col">품절로 놓친 판매</th>
+                  <th scope="col">품절 일수 (그중 피크)</th>
+                  <th scope="col">광고비</th>
+                  <th scope="col">품절 기간 광고비</th>
+                  <th scope="col">기말 재고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A 극세사 전기요</th>
+                  <td>286개</td>
+                  <td>77개</td>
+                  <td>10일 (1일)</td>
+                  <td>162만 원</td>
+                  <td>29만 7,000원</td>
+                  <td>14개</td>
+                </tr>
+                <tr>
+                  <th scope="row">B 무선 온열장갑</th>
+                  <td>182개</td>
+                  <td>0개</td>
+                  <td>0일 (0일)</td>
+                  <td>90만 원</td>
+                  <td>0원</td>
+                  <td>119개</td>
+                </tr>
+                <tr>
+                  <th scope="row">C 온열 슬리퍼</th>
+                  <td>196개</td>
+                  <td>106개</td>
+                  <td>16일 (4일)</td>
+                  <td>108만 원</td>
+                  <td>30만 6,000원</td>
+                  <td>9개</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">합계</th>
+                  <td>664개</td>
+                  <td>183개</td>
+                  <td>26일 (5일)</td>
+                  <td>360만 원</td>
+                  <td>60만 3,000원</td>
+                  <td>142개</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>지난 시즌 전기요는 11월 21일에 나가 떨어져 다음 날부터 12월 1일까지, 슬리퍼는 11월 18일에 떨어져 다음 날부터 12월 4일까지 팔지 못했습니다. 피크 첫날인 12월 1일에는 세 상품 중 두 상품이 품절이었습니다. 12월 2일에 전기요가, 12월 5일에 슬리퍼가 입고된 뒤에야 판매가 다시 돌아왔습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>이번 시즌에 바꾼 것 (Before → After)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">바꾼 것</th>
+                  <th scope="col">지난 시즌 (Before)</th>
+                  <th scope="col">이번 시즌 (After)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">발주 기준</th>
+                  <td>시즌 전에 한 번에 발주하고 이후에는 주문이 들어올 때만 확인</td>
+                  <td>매주 월요일 발주 여유일(재고 일수 − 리드타임 − 안전일수)이 3일 이하이면 발주</td>
+                </tr>
+                <tr>
+                  <th scope="row">과잉 점검</th>
+                  <td>없음. 온열장갑 300개를 그대로 보유</td>
+                  <td>시즌 소진율이 100% 미만이면 추가 발주 금지</td>
+                </tr>
+                <tr>
+                  <th scope="row">예산 배분</th>
+                  <td>60일 균등, 하루 6만 원</td>
+                  <td>15.3% → 29.2% → 38.9% → 16.7%, 하루 2만 5,000원 → 15만 원 → 20만 원 → 2만 5,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">품절 대응</th>
+                  <td>재고가 없어도 광고 유지</td>
+                  <td>잔여 재고 일수가 1일 미만이면 광고 OFF, 2~3일이면 감속</td>
+                </tr>
+                <tr>
+                  <th scope="row">종료 후</th>
+                  <td>세 상품에 계속 균등하게 집행</td>
+                  <td>재고가 남은 온열장갑에만 집중(하루 2만 5,000원)</td>
+                </tr>
+                <tr>
+                  <th scope="row">아침 점검</th>
+                  <td>주문 알림만 확인</td>
+                  <td>피크 기간 매일 아침 잔여 재고 일수와 단계 계산</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>이 규칙을 그대로 적용해 같은 수요 곡선과 같은 360만 원 예산으로 다시 돌린 결과가 아래입니다. 전기요는 11월 9일에, 슬리퍼는 11월 2일에 발주했고, 슬리퍼 입고 전 사흘을 빼면 품절이 생기지 않았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>이번 시즌 상품별 성과 (After, 가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col">판매 수량</th>
+                  <th scope="col">품절로 놓친 판매</th>
+                  <th scope="col">품절 일수 (그중 피크)</th>
+                  <th scope="col">광고비</th>
+                  <th scope="col">품절 기간 광고비</th>
+                  <th scope="col">기말 재고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A 극세사 전기요</th>
+                  <td>363개</td>
+                  <td>0개</td>
+                  <td>0일 (0일)</td>
+                  <td>135만 원</td>
+                  <td>0원</td>
+                  <td>17개</td>
+                </tr>
+                <tr>
+                  <th scope="row">B 무선 온열장갑</th>
+                  <td>203개</td>
+                  <td>0개</td>
+                  <td>0일 (0일)</td>
+                  <td>135만 원</td>
+                  <td>0원</td>
+                  <td>97개</td>
+                </tr>
+                <tr>
+                  <th scope="row">C 온열 슬리퍼</th>
+                  <td>288개</td>
+                  <td>15개</td>
+                  <td>3일 (0일)</td>
+                  <td>87만 7,500원</td>
+                  <td>0원</td>
+                  <td>7개</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">합계</th>
+                  <td>854개</td>
+                  <td>15개</td>
+                  <td>3일 (0일)</td>
+                  <td>357만 7,500원</td>
+                  <td>0원</td>
+                  <td>121개</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>지난 시즌과 이번 시즌 비교 (가상 수치)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">지표</th>
+                  <th scope="col">지난 시즌 (Before)</th>
+                  <th scope="col">이번 시즌 (After)</th>
+                  <th scope="col">변화</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">시즌 매출</th>
+                  <td>2,311만 9,400원</td>
+                  <td>2,940만 2,300원</td>
+                  <td>+628만 2,900원 (+27.2%)</td>
+                </tr>
+                <tr>
+                  <th scope="row">시즌 공헌이익</th>
+                  <td>991만 9,374원</td>
+                  <td>1,253만 3,683원</td>
+                  <td>+261만 4,309원 (+26.4%)</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">광고 후 공헌이익 (공헌이익 − 광고비)</th>
+                  <td>631만 9,374원</td>
+                  <td>895만 6,183원</td>
+                  <td><strong>+263만 6,809원 (+41.7%)</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">품절로 놓친 판매</th>
+                  <td>183개</td>
+                  <td>15개</td>
+                  <td>−168개</td>
+                </tr>
+                <tr>
+                  <th scope="row">품절 기간 광고비</th>
+                  <td>60만 3,000원</td>
+                  <td>0원</td>
+                  <td>−60만 3,000원</td>
+                </tr>
+                <tr>
+                  <th scope="row">기말 재고</th>
+                  <td>142개</td>
+                  <td>121개</td>
+                  <td>−21개</td>
+                </tr>
+                <tr>
+                  <th scope="row">재고 회전율 (60일, 판매 ÷ 평균 재고)</th>
+                  <td>2.24회</td>
+                  <td>2.61회</td>
+                  <td>+0.37회</td>
+                </tr>
+                <tr>
+                  <th scope="row">재고 회전일수</th>
+                  <td>26.8일</td>
+                  <td>23.0일</td>
+                  <td>−3.8일</td>
+                </tr>
+                <tr class="row-total">
+                  <th scope="row">재고 소진율 (판매 ÷ 전체 공급량)</th>
+                  <td>82.5%</td>
+                  <td>87.6%</td>
+                  <td>+5.1%p</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>매출은 628만 원 늘었는데 광고비는 오히려 2만 2,500원 줄었습니다. 슬리퍼가 품절된 사흘 동안 광고를 꺼서 아낀 금액입니다. 광고 후 공헌이익은 41.7% 늘었고, 재고 회전율은 2.24회에서 2.61회로 올랐습니다. 평균 재고는 296개에서 327개로 오히려 늘었는데도 회전이 빨라진 것은, 품절로 멈춰 있던 판매가 살아났기 때문입니다. 재고를 덜 사서 매출을 줄이는 대신, 있던 재고가 제때 팔리게 만든 결과입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">2주 뒤에도 매출이 아니라 세 숫자로 봅니다</p>
+            <p>피크가 끝난 12월 8일에 ① 품절 일수(목표 0일) ② 품절 기간 광고비(목표 0원) ③ 남은 재고의 12월 안 소진율(목표 85% 이상)을 확인합니다. 매출만 보면 재고를 더 쌓아서 키운 매출인지, 품절을 줄여 키운 매출인지 구분하지 못합니다.</p>
+          </div>
+
+          <h2 id="prompt">이 계산을 AI에게 한 번에 맡길 수 있나요?</h2>
+          <p class="answer-lead">판매량·재고·리드타임 표를 붙여넣으면 <strong>재고 일수와 발주 여유일, 구간별 광고 예산과 감속 판정</strong>까지 계산해 줍니다. 판매자센터와 공급처 화면은 AI가 볼 수 없으므로, 최근 14일 판매량과 입고 예정일은 직접 표에 넣어야 합니다.</p>
+          <p>아래 프롬프트 두 개를 이어서 쓰면 됩니다. 첫 번째는 상품별 재고 일수·발주 여유일·시즌 소진율을 계산하고, 두 번째는 시즌 예산 배분과 피크 기간 아침 점검표를 만듭니다. 상품명과 숫자는 실제 값으로 바꾸고, 거래처 이름이나 단가처럼 밖으로 내면 안 되는 내용은 지우세요.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>재고 일수·발주 여유일 계산 프롬프트</h3>
+                <p>최근 14일 판매량과 재고·리드타임을 넣으면 상품별 발주 판정과 마지막 발주일을 계산합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-doi-check">너는 이커머스 재고와 광고를 함께 봐 온 데이터 분석가야.
+아래 표는 내 스마트스토어의 겨울 시즌 상품 재고 현황이야.
+상품마다 재고 일수(DOI), 발주 여유일, 시즌 소진율을 계산해줘.
+
+[공통 가정]
+- 기준일: 2026-11-02 / 시즌 피크: 2026-12-01 ~ 12-07 / 시즌 종료: 2026-12-31
+- 남은 구간별 수요 배수
+  11-02~11-23: 1.0 / 11-24~11-30: 1.3 / 12-01~12-07: 1.8 / 12-08~12-31: 0.7
+- 안전일수: 5일 (공급처·상품에 따라 바꿔서 입력)
+- 가용 재고 = 현재고 + 입고 예정 - 불량·행사 예약
+
+[상품 표]
+상품명, 최근 14일 판매량, 현재고, 입고 예정(수량·날짜), 불량·예약, 리드타임(일)
+(예) 극세사 전기요 1인용, 84, 120, 0, 0, 12
+(예) 무선 온열장갑, 42, 300, 0, 0, 7
+(예) 온열 슬리퍼, 70, 85, 0, 0, 20
+
+[해줄 일]
+1. 상품별로 일평균 판매량, 재고 일수, 피크 예상 일판매량, 피크 기준 재고 일수,
+   발주 여유일(재고 일수 - 리드타임 - 안전일수), 남은 시즌 예상 수요, 시즌 소진율을 표로 계산해줘.
+2. 발주 여유일 기준으로 '여유 / 정상(이번 주 발주) / 늦음(즉시 발주) / 많이 늦음'을 판정하고,
+   시즌 소진율이 100% 미만이면 '추가 발주 금지'를 붙여줘.
+3. 상품별로 피크 전 마지막 발주일(피크 첫날 전날 입고)과 시즌 중 마지막 발주일(12-31 입고)을 계산해줘.
+4. 발주가 늦어 품절이 예상되는 상품은 품절 예상일과 기간(일), 그 기간에 놓칠 판매 수량을 계산해줘.
+5. 표에 없는 값은 추정하지 말고 '확인 필요'로 남겨줘. 매출이나 수익을 보장하는 표현은 쓰지 마.
+
+[출력 형식]
+- 상품별 재고·발주 판정 표
+- 시즌 소진율과 과잉 재고 경고
+- 마지막 발주일 표(피크 전 / 시즌 중)
+- 품절 예상 상품의 품절 예상일·기간·놓칠 판매량</pre>
+              <div class="prompt-byline">
+                <span>표의 열 이름과 수요 배수는 우리 스토어 판매 리포트에 맞게 바꿔 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-doi-check">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 계산한 재고 일수는 표에 넣은 숫자가 틀리면 그대로 틀립니다. 최근 14일 판매량과 입고 예정일을 판매자센터·공급처 화면에서 확인한 값으로 바꾼 뒤 다시 계산하세요.
+            </p>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>시즌 광고 예산 배분·감속 판정 프롬프트</h3>
+                <p>총 예산과 피크 날짜, 상품별 재고를 넣으면 구간별 예산표와 매일 아침 감속 판정표를 만듭니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-season-budget">너는 스마트스토어 시즌 광고를 직접 운영해 본 마케터야.
+아래 조건으로 시즌 광고 예산 배분표와 매일 아침 감속 판정표를 만들어줘.
+
+[조건]
+- 총 시즌 광고 예산: 3,600,000원
+- 기준일: 2026-11-02 / 피크: 2026-12-01 ~ 12-07 / 시즌 종료: 2026-12-31
+- 구간: D-29~D-8(11-02~11-23, 22일) / D-7~D-1(11-24~11-30, 7일) / 피크(12-01~12-07, 7일) / 종료 후(12-08~12-31, 24일)
+- 구간별 예산 비중: 약 15% / 30% / 40% / 15%
+- 상품별 하루 예산 배분(피크 전·중): A 45% / B 25% / C 30%  (실제 비중으로 바꿔 쓸 것)
+
+[상품별 현재 상태]
+상품명, 피크 예상 일판매량, 현재 가용 재고, 리드타임, 시즌 소진율
+(예) 극세사 전기요 1인용, 10.8, 120, 12, 303%
+(예) 무선 온열장갑, 5.4, 300, 7, 60.5%
+(예) 온열 슬리퍼, 9.0, 85, 20, 356%
+
+[해줄 일]
+1. 구간별 예산(원, 비중)과 하루 예산을 표로 계산해줘.
+2. 상품별로 지금 켜야 할 캠페인과 피해야 할 캠페인을 재고 조건과 함께 한 줄씩 적어줘.
+3. 피크 기간 매일 아침 점검표 양식을 만들어줘.
+   열: SKU / 아침 가용 재고 / 그날 예상 판매 / 잔여 재고 일수 / 단계 / 그날 조치
+   단계 기준: 7일 이상 정상 / 3~7일 주의 / 2~3일 감속 / 1~2일 강감속 / 1일 미만·품절 중지
+4. 예시로 12월 4일 아침 수치(전기요 101, 슬리퍼 98, 무릎담요 26, 발열조끼 4)를 넣어
+   감속·중지 판정과 남는 예산을 어느 상품으로 옮길지 적어줘.
+5. 표에 없는 값은 추정하지 말고 '확인 필요'로 남겨줘. 매출 상승을 보장하는 표현은 쓰지 마.
+
+[출력 형식]
+- 구간별 예산 배분 표
+- 상품별 캠페인 ON/OFF 판단
+- 매일 아침 점검표 양식과 12월 4일 예시
+- 예산 이동 한 줄 제안</pre>
+              <div class="prompt-byline">
+                <span>총 예산과 피크 날짜는 우리 스토어의 시즌 일정에 맞게 바꿔 넣으면 됩니다.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-season-budget">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 짠 예산 배분은 재고 숫자만 본 결과입니다. 상품 사진·후기·경쟁 상품의 품절 소식처럼 표에 없는 맥락은 사람이 확인해서, 판정이 어긋나는 상품만 손으로 고치세요.
+            </p>
+          </div>
+
+          <p>재고가 돌아가는 만큼 남는 돈을 따지는 식은 <a href="smartstore-ad-contribution-profit-guide.html">[데이터 분석가의 시선] 스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까?</a>에 정리해 두었습니다. 유입과 전환을 먼저 점검하려면 <a href="smartstore-conversion-review-guide.html">방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</a>을, 마진율을 바꿔 가며 계산해 보려면 <a href="/margin-calculator.html">배달앱 손익 계산기</a>의 3번 탭 '광고비·ROAS 손익'을 이어서 보시면 됩니다.</p>
+
+          <h2 id="limit">혼자 하면 어디서 막히나요?</h2>
+          <p class="answer-lead">판매자센터 판매량과 재고, 공급처 리드타임이 서로 다른 화면에 있어서 한 표로 합치는 단계, 그리고 피크 기간에 매일 아침 같은 계산을 반복하는 단계에서 멈춥니다.</p>
+          <ul class="article-list">
+            <li><strong>최근 14일 판매량·현재고·입고 예정일이 서로 다른 메뉴에 있습니다.</strong> 판매 리포트, 상품 관리, 입고 예정을 상품 단위로 맞춰 붙이면 그것만으로 반나절이 걸립니다.</li>
+            <li><strong>리드타임은 공급처마다 다릅니다.</strong> 품절과 지연이 실제로 얼마나 생겼는지 기록이 없으면 안전일수를 5일로 잡을지 10일로 잡을지 판단할 근거가 없습니다.</li>
+            <li><strong>시즌 수요 배수는 지난 시즌 일별 판매 데이터가 있어야 계산됩니다.</strong> 작년에 시즌을 돌리지 않았거나 광고를 껐다 켰다 했다면 검색량 추이나 카테고리 지수로 대신 추정해야 합니다.</li>
+            <li><strong>피크가 시작되면 매일 아침 재고 ÷ 그날 예상 판매를 계산해야 하는데, 손으로 하면 이틀에 한 번은 빠집니다.</strong> 빠진 날에 품절 임박 상품의 광고가 그대로 나갑니다.</li>
+          </ul>
+          <p>이 네 지점을 대신 정리하는 것이 분석 대행과 지표 세팅입니다. 상품별 재고 일수·발주 여유일 표를 만들고, 시즌 구간별 예산 배분표와 매일 아침 감속 판정 시트를 붙이고, 바꾼 날짜와 결과를 기록하는 형식을 고정합니다.</p>
+
+          <div class="offer-box">
+            <p class="eyebrow">분석 대행 · 재고·광고 지표 세팅</p>
+            <h2>50만~100만 원대, SKU 수와 기간에 따라 견적을 정합니다</h2>
+            <p>판매자센터 주문·재고 내려받기 파일과 공급처 리드타임표가 있으면 시작합니다. 작업 기간은 보통 2~4주이고, 결과는 표와 대시보드, 해석 미팅으로 전달합니다. 재고 일수·발주 여유일 기준표만 세팅하려면 15만 원 3회 패키지로 진행합니다.</p>
+            <ul class="offer-list">
+              <li>상품별 재고 일수·발주 여유일·시즌 소진율 표(리드타임·안전일수 반영)</li>
+              <li>시즌 구간별 광고 예산 배분표와 하루 예산 계산(마지막 발주일 포함)</li>
+              <li>품절 임박 감속·중지 판정표와 피크 기간 매일 아침 점검 시트</li>
+              <li>지난 시즌 대비 품절 손실·재고 회전 Before→After 계산</li>
+              <li>주간 재고·광고 대시보드(루커 스튜디오)와 해석 미팅 1회</li>
+            </ul>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 대행·세팅 문의</a>
+              <a class="btn btn-ghost" href="mailto:datapd@ddlelab.com?subject=%5B%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%20%EC%9E%AC%EA%B3%A0%C2%B7%EC%8B%9C%EC%A6%8C%20%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D">이메일로 자료 범위 보내기</a>
+            </div>
+            <p class="offer-note">광고 입찰 운영 대행, 상세페이지 제작, 발주·물류 대행은 포함하지 않습니다. 고객 이름·연락처·카드 정보는 받지 않습니다.</p>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>재고 일수(DOI)는 어떻게 계산하나요?</summary>
+              <p>가용 재고를 일평균 판매량으로 나눕니다. 가용 재고는 현재고에 입고 예정을 더하고 불량·행사 예약 재고를 뺀 값이고, 일평균 판매량은 최근 14일 판매량을 14로 나눈 값입니다. 재고 120개, 최근 14일 판매 84개면 일평균 6개, 재고 일수는 20일입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>리드타임과 안전재고는 며칠로 잡아야 하나요?</summary>
+              <p>리드타임은 발주한 날부터 입고·검수가 끝난 날까지 실제로 걸린 일수를 공급처별로 적습니다. 안전재고는 피크 예상 일판매량에 안전일수를 곱해 잡고, 안전일수는 보통 5~7일에서 시작합니다. 지난 시즌 배송 지연이나 품절이 잦았던 상품은 7~10일로 늘립니다.</p>
+            </details>
+            <details class="faq">
+              <summary>시즌 광고 예산은 언제 늘리고 언제 줄이나요?</summary>
+              <p>피크 4주 전부터 8일 전 사이에 15% 정도로 키워드와 소재를 검증하고, 피크 7일 전부터 30%, 피크 기간에 40%로 올립니다. 피크가 지나면 15%로 줄여 재고가 남은 상품에만 씁니다. 늘리는 기준은 예산 소진률 90% 이상과 손익분기 ROAS를 넘긴 정도, 줄이는 기준은 잔여 재고 일수 3일 미만입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>품절이 임박한 상품은 광고를 바로 꺼야 하나요?</summary>
+              <p>바로 끄지 않고 단계를 둡니다. 잔여 재고 일수가 2~3일이면 입찰가를 20% 낮추는 감속, 1~2일이면 일반·자동 키워드를 끄고 브랜드 키워드만 남기고, 1일 미만이거나 품절이면 전체 광고를 끕니다. 한 번에 끄면 시즌이 끝난 뒤 검색 순위를 회복하는 데 시간이 걸립니다.</p>
+            </details>
+            <details class="faq">
+              <summary>재고가 너무 많이 남을 것 같으면 어떻게 하나요?</summary>
+              <p>시즌 소진율(남은 시즌 예상 수요 ÷ 가용 재고)이 100% 미만이면 추가 발주를 멈추고, 시즌 전과 피크에는 증액하지 않습니다. 대신 피크가 지난 뒤의 예산을 그 상품에만 몰아 소진 속도를 올립니다. 시즌 초부터 과잉 재고 상품에만 할인 광고를 붙이면 정작 품절 임박 상품의 예산을 빼앗습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 대행 비용과 기간은 얼마나 되나요?</summary>
+              <p>재고·시즌 광고 분석 대행과 맞춤 대시보드 제작은 50만~100만 원대에서 SKU 수와 기간에 따라 견적을 정합니다. 작업 기간은 보통 2~4주이고, 판매자센터 주문·재고 내려받기 파일과 공급처 리드타임표가 있으면 시작합니다. 재고 일수·발주 여유일 기준표만 세팅하는 3회 패키지는 15만 원입니다.</p>
+            </details>
+          </div>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4">#스마트스토어</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%9E%AC%EA%B3%A0%EA%B4%80%EB%A6%AC">#재고관리</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%8B%9C%EC%A6%8C%EA%B4%91%EA%B3%A0">#시즌광고</a>
+            <a class="article-tag" href="/magazine.html?tag=%EA%B4%91%EA%B3%A0%EB%B9%84">#광고비</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%92%88%EC%A0%88">#품절</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%9D%B4%EC%BB%A4%EB%A8%B8%EC%8A%A4">#이커머스</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>다음에 볼 글</h2>
+            <a class="next-card" href="smartstore-ad-contribution-profit-guide.html">
+              <div>
+                <span class="chip chip-static">업종별 가이드 · 스마트스토어·자사몰</span>
+                <h3>[데이터 분석가의 시선] 스마트스토어 광고비·공헌이익 점검, ROAS 몇 %부터 손해일까?</h3>
+                <p>판매가에서 원가·수수료·배송비·포장비·반품 기대비용을 빼 공헌이익과 손익분기 ROAS를 구하고, 같은 ROAS 350%에서도 흑자와 적자가 갈리는 상품 3개 비교, 키워드·캠페인별 OFF·유지·증액 기준과 Before→After를 가상 스토어 수치로 담았습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="smartstore-conversion-review-guide.html">
+              <div>
+                <span class="chip chip-static">업종별 가이드 · 스마트스토어·자사몰</span>
+                <h3>방문자는 있는데 결제가 안 될 때 — 30분 만에 보는 유입·전환·리뷰·재구매 점검</h3>
+                <p>매출을 방문 수·구매전환율·객단가 세 조각으로 나눠 움직인 조각을 먼저 가리고, 유입 경로별 전환과 상품별 조회 대비 결제, 최근 90일 리뷰, 30·60·90일 재주문율을 30분 순서로 확인합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/margin-calculator.html">
+              <div>
+                <span class="chip chip-static">무료 계산기</span>
+                <h3>건당 마진과 광고 손익분기 ROAS 계산하기</h3>
+                <p>판매가·원가·수수료·배달비를 넣으면 건당 마진과 손익분기 ROAS, 클릭당 최대 광고비 상한을 계산합니다. 3번 탭 '광고비·ROAS 손익'이 광고비 가이드와 같은 식입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../reports/case-01-ecommerce.html">
+              <div>
+                <span class="chip chip-static">실무 보고서 · 무료</span>
+                <h3>할인 행사로 매출은 올랐는데, 왜 단골은 떠났을까?</h3>
+                <p>매출 +17.9% 뒤에 공헌이익 -15.7%, 60일 재구매율 14.1%. 고객 구성·재구매 시점·공헌이익 세 기준으로 다시 읽은 보고서와 연습용 CSV를 받을 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/quiz.html">
+              <div>
+                <span class="chip chip-static">실무 퀴즈 · 무료</span>
+                <h3>실무 사례 100 Quiz로 데이터 감각 점검하기</h3>
+                <p>광고·매출·재고처럼 숫자가 갈리는 실제 기업·기관 사례 100개를 고르고 한 줄 이유까지 적는 무료 퀴즈입니다. 비회원은 2문제, 회원은 100문제를 풀 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/store.html">
+              <div>
+                <span class="chip chip-static">뜰랩스토어</span>
+                <h3>전자책·질문 서비스로 다음 단계 이어가기</h3>
+                <p>공헌이익·마진 정리를 위한 실무 전자책 3종과 1:1 질문·피드백 서비스 3종을 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="/store-diagnosis.html#cases">
+              <div>
+                <span class="chip chip-static">무료 진단</span>
+                <h3>5문항으로 우리 가게 매출·리뷰 상태 점검하기</h3>
+                <p>업종과 고민을 고르면 지금 손봐야 할 3가지와 AI에 붙여넣을 맞춤 프롬프트를 정리해 줍니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="guides/smartstore-inventory-season-budget-guide">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리합니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>우리 스토어 재고로<br>같이 계산해 보세요</h2>
+          <p>판매자센터 주문·재고 내려받기 파일 한 개면 충분합니다. 지금 단계에 맞는 다음 순서를 정리해 드립니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 상담하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="/store-diagnosis.html#diagnosis">
+            <span class="contact-label">무료 자가진단</span>
+            <span class="contact-action">5문항 1분 진단 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인 매출·리뷰 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="/solutions.html#tools">무료 도구</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/consulting.html#packages">가격·산출물</a>
+        <a href="/consulting.html#service">상담·분석</a>
+        <a href="/store-diagnosis.html#cases">사례·인사이트</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>진단 결과는 참고 자료이며 매출·성과를 보장하지 않습니다. 이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>이 글의 스토어와 수치는 이해를 돕기 위한 가상의 예시입니다. 리드타임과 수수료율, 시즌 수요는 판매 조건과 시점에 따라 달라집니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <script>
+    /* 프롬프트 복사 버튼: 이 페이지는 매거진 스크립트를 불러오지 않으므로 같은 동작만 따로 둡니다. */
+    (function () {
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return new Promise(function (resolve, reject) {
+              fallbackCopy(text) ? resolve() : reject(new Error("copy failed"));
+            });
+          });
+        }
+        return new Promise(function (resolve, reject) {
+          fallbackCopy(text) ? resolve() : reject(new Error("copy failed"));
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest(".copy-btn[data-copy-target]") : null;
+        if (!btn) return;
+        var target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) return;
+        if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+        var original = btn.getAttribute("data-label");
+        copyText(target.textContent).then(function () {
+          btn.textContent = "복사됨 ✓";
+          btn.classList.add("is-copied");
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.classList.remove("is-copied");
+          }, 2200);
+        }).catch(function () {
+          btn.textContent = "직접 선택해 주세요";
+          setTimeout(function () { btn.textContent = original; }, 2400);
+        });
+      });
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
