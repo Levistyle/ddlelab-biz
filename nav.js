@@ -68,7 +68,7 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
 });
 
 (function () {
-  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","솔루션"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
+  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","무료 도구"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
   const path=location.pathname;
   const section=path.startsWith("/magazine/")||path==="/issues.html"?"/magazine.html"
     :path.startsWith("/reports/case-")?"/data-library.html"

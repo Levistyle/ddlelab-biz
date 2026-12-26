@@ -9,7 +9,7 @@
 - RSS: https://ddlelab.com/rss.xml
 - 문의: 카카오톡 오픈채팅 https://open.kakao.com/o/shuRn7Zi · 이메일 datapd@ddlelab.com
 - 운영 주체: 뜰랩(ddlelab)
-- 사이트 안내: 소개 https://ddlelab.com/about.html · 교육 https://ddlelab.com/education.html · 솔루션 https://ddlelab.com/solutions.html · 실무 사례 100 Quiz https://ddlelab.com/quiz.html · 뜰랩스토어 https://ddlelab.com/store.html · 인사이트 https://ddlelab.com/magazine.html · 컨설팅 https://ddlelab.com/consulting.html · 질문 서비스 https://ddlelab.com/questions.html · 문의 https://ddlelab.com/contact.html
+- 사이트 안내: 소개 https://ddlelab.com/about.html · 교육 https://ddlelab.com/education.html · 무료 도구 https://ddlelab.com/solutions.html · 실무 사례 100 Quiz https://ddlelab.com/quiz.html · 뜰랩스토어 https://ddlelab.com/store.html · 인사이트 https://ddlelab.com/magazine.html · 컨설팅 https://ddlelab.com/consulting.html · 질문 서비스 https://ddlelab.com/questions.html · 문의 https://ddlelab.com/contact.html
 - 사이트 성격: 빌드 도구 없는 정적 사이트. 무료 도구는 모두 브라우저 안에서만 계산하며 입력값을 서버로 전송하거나 저장하지 않습니다.
 
 ## 콘텐츠 시리즈
