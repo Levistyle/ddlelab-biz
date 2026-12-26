@@ -60,11 +60,11 @@
   if(/재난지원금/.test(title)&&/소비\s*행태/.test(title))return "/reports/disaster-relief-consumption-analysis.html";
   if(/배달의\s*민족|배달의민족/.test(title)&&/인식\s*변화/.test(title))return "/reports/baemin-review-perception-analysis.html";
   if(/맥모닝/.test(title)&&/빅데이터|분석/.test(title))return "/reports/mcmorning-bigdata-analysis.html";
-  if(/쇼핑백과/.test(title)&&/2021|코로나|온라인쇼핑/.test(title))return "/reports/shopping-encyclopedia-trend-analysis.html";
+  if(/쇼핑백과/.test(title)&&/코로나|온라인\s*쇼핑|클릭/.test(title))return "/reports/shopping-encyclopedia-trend-analysis.html";
   if(/신용카드/.test(title)&&/시장\s*현황|카드사|이용금액/.test(title))return "/reports/korea-credit-card-market-analysis.html";
   if(/여행\s*트렌드|Travel\s*Trend/i.test(title)&&/여행지|방송/.test(title))return "/reports/travel-trend-bigdata-analysis.html";
   if(/해외\s*직구/.test(title)&&/온라인\s*쇼핑|트렌드/.test(title))return "/reports/overseas-direct-purchase-shopping-trend-analysis.html";
-  if(/새해\s*목표/.test(title)&&/2020|트렌드|지난\s*10년/.test(title))return "/reports/new-year-goal-bigdata-analysis.html";
+  if(/새해\s*목표/.test(title)&&/트렌드|지난\s*10년/.test(title))return "/reports/new-year-goal-bigdata-analysis.html";
   if(/앱\s*후기|어플\s*후기|앱\s*리뷰/.test(title)&&/분석\s*사례|플레이\s*스토어/.test(title))return "/reports/app-review-analysis-case-study.html";
   if(/시즌성|Seasonality/i.test(title)&&/트렌드|분석/.test(title))return "/reports/seasonality-trend-bigdata-analysis.html";
   if(/가정간편식|HMR/.test(title)&&/트렌드|간편식/.test(title))return "/reports/hmr-trend-bigdata-analysis.html";
