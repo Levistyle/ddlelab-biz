@@ -9,9 +9,19 @@
     <description>가게의 숫자와 일의 구조를 데이터로 읽는 웹 매거진. 소상공인 매출·리뷰 실무, 취준생 포트폴리오, DART 사업보고서·재무제표 분석 아티클을 올립니다.</description>
     <language>ko</language>
     <copyright>© 2026 뜰랩 비즈</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 11:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:00:00 +0900</lastBuildDate>
     <generator>뜰랩 비즈 정적 편집</generator>
     <ttl>720</ttl>
+
+    <item>
+      <title>[데이터 분석 멘토링] 데이터 분석 포트폴리오 주제, '고객 행동'에서 시작해 10단계로 어떻게 잡을까?</title>
+      <link>https://ddlelab.com/magazine/portfolio-analysis-topic-selection.html</link>
+      <guid isPermaLink="true">https://ddlelab.com/magazine/portfolio-analysis-topic-selection.html</guid>
+      <pubDate>Sat, 26 Dec 2026 11:00:00 +0900</pubDate>
+      <category>데이터 분석 멘토링</category>
+      <dc:creator>뜰랩(ddlelab) 편집</dc:creator>
+      <description><![CDATA[데이터 분석 포트폴리오 주제를 어떻게 잡아야 할지 막막하신가요? 원문은 “분석 주제를 찾을 때 가만히 앉아서 생각만 하니까 안 나오는 거에요. 내가 분석하고 싶은 분야에 대한 이해가 먼저입니다.”라고 말합니다. 고객 행동(산업 특성)에서 시작해 분석 주제, 문제 정의 방향, 주요 데이터, 필요 컬럼, 핵심 지표, 활용 가능 분석 기법, 의사 결정 연결·실행 제안, 프로젝트 제목, 면접 질문 포인트까지 이어지는 10단계 순서와, ‘종합쇼핑몰 이커머스’ 사례(필요 컬럼 6개·핵심 지표 6개·면접 질문 포인트·‘저기...내일부터 출근 가능하세요? ㅋㅋㅋㅋ’), 산업별 5개씩 정리한 11개 산업 55개 주제표(장보기 이커머스 5개·종합쇼핑몰 이커머스 1개 발췌 포함), 원문에 붙은 영상(레비스탈 유튜브), 오픈채팅방 안내, 복붙 AI 프롬프트 3종과 10단계 통합본(복사 버튼 4개), 10항목 셀프 체크리스트, 무료 포트폴리오 진단·실무 사례 100 Quiz·질문 서비스·뜰랩스토어·뜰랩 카페 안내, FAQ 8문항을 포함합니다.]]></description>
+    </item>
 
     <item>
       <title>[데이터 분석 멘토링] 데이터 분석 포트폴리오 '문제제기', 배경·목적·목표·접근방향은 어떻게 쓸까?</title>
