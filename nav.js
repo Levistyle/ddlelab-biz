@@ -68,12 +68,12 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
 });
 
 (function () {
-  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","솔루션"],["/quiz.html","실무 퀴즈"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
+  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","솔루션"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
   const path=location.pathname;
   const section=path.startsWith("/magazine/")||path==="/issues.html"?"/magazine.html"
     :path.startsWith("/reports/case-")?"/data-library.html"
     :path.startsWith("/reports/")?"/free-reports.html"
-    :path.startsWith("/guides/")?"/solutions.html"
+    :path.startsWith("/guides/")||path==="/quiz.html"?"/solutions.html"
     :path.startsWith("/store/")||path==="/store-1000.html"||path==="/store-10000.html"?"/store.html":"";
   for(const row of document.querySelectorAll(".site-header .header-inner")){
     const desktop=row.querySelector(".site-nav");
