@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2022 드림카(Dream Car) 희망 인식 분석 — &#x27;살 수 없는 차&#x27;에서 &#x27;사고 싶은 차&#x27;로, 2013~2021 드림카 언급은 어떻게 바뀌었나? (53쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2013~2021년 SNS &#x27;드림카&#x27; 언급량과 소비 지표, 연관어 순위 40위, 연간 브랜드 언급 순위를 분석한 53쪽 무료 보고서입니다. &#x27;드림카&#x27; 연간 언급량은 2013년 1,848건에서 2021년 4,791건으로, &#x27;현실+드림카&#x27;는 257건에서 456건으로 늘었고 전체 드림카 언급 중 &#x27;현실&#x27; 동반 비중은 12.2%에서 8.7%로 낮아졌습니다. 드림카 브랜드 언급 순위에서 제네시스는 2013년 10위에서 2020년 3위·2021년 4위로 올랐습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/dream-car-bigdata-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="2022 드림카(Dream Car) 희망 인식 분석 — &#x27;살 수 없는 차&#x27;에서 &#x27;사고 싶은 차&#x27;로, 2013~2021 드림카 언급은 어떻게 바뀌었나? (53쪽 PDF)">
+  <meta property="og:description" content="&#x27;드림카&#x27; 언급 1,848→4,791건(2013→2021) · &#x27;현실+드림카&#x27; 257→456건 · 브랜드 순위 제네시스 10위→3위 · 연관어 기능→감성 · 2022년 4월 기준 53쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/dream-car-bigdata-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/dream-car-bigdata-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2022 드림카(Dream Car) 희망 인식 분석 — &#x27;살 수 없는 차&#x27;에서 &#x27;사고 싶은 차&#x27;로, 2013~2021 드림카 언급은 어떻게 바뀌었나? (53쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-26">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2022 드림카(Dream Car) 희망 인식 분석 — &#x27;살 수 없는 차&#x27;에서 &#x27;사고 싶은 차&#x27;로, 2013~2021 드림카 언급은 어떻게 바뀌었나? (53쪽 PDF)">
+  <meta name="twitter:description" content="&#x27;드림카&#x27; 언급 1,848→4,791건(2013→2021) · &#x27;현실+드림카&#x27; 257→456건 · 브랜드 순위 제네시스 10위→3위 · 연관어 기능→감성 · 2022년 4월 기준 53쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/dream-car-bigdata-analysis-og.png">
+  <meta name="twitter:image:alt" content="2022 드림카(Dream Car) 희망 인식 분석 — &#x27;살 수 없는 차&#x27;에서 &#x27;사고 싶은 차&#x27;로, 2013~2021 드림카 언급은 어떻게 바뀌었나? (53쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/dream-car-bigdata-analysis.html#report",
+      "headline": "2022 드림카(Dream Car) 희망 인식 분석 — '살 수 없는 차'에서 '사고 싶은 차'로, 2013~2021 드림카 언급은 어떻게 바뀌었나? (53쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "2022 드림카(Dream Car) 희망 인식 분석",
+      "description": "2013~2021년 SNS '드림카' 언급량과 소비 지표, 연관어 순위 40위, 연간 브랜드 언급 순위를 분석한 53쪽 무료 데이터 분석 보고서입니다. '드림카' 연간 언급량 1,848건(2013)→4,791건(2021), '현실+드림카' 257건→456건, 비중 12.2%→8.7%, 드림카 브랜드 언급 순위에서 제네시스 10위(2013)→3위(2020)·4위(2021)를 정리했습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-26T15:45:00+09:00",
+      "dateModified": "2026-12-26T15:45:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/dream-car-bigdata-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/dream-car-bigdata-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "드림카",
+        "Dream Car",
+        "현실적 드림카",
+        "자동차",
+        "SNS 분석",
+        "연관어 분석",
+        "브랜드 언급 순위",
+        "제네시스",
+        "현대자동차",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/dream-car-bigdata-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_드림카_빅데이터_분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/9b3c95f0-dc0d-4e14-ba9c-8c5b935d8901.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "4272157"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2022 드림카(Dream Car) 희망 인식 분석",
+          "item": "https://ddlelab.com/reports/dream-car-bigdata-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/dream-car-bigdata-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 53쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2022년 4월 1일 기준입니다. 2013~2021년 SNS '드림카' 연간 언급량과 '현실+드림카' 언급량, 소비자물가지수·소비자심리지수, SNS '사고싶다·갖고싶다'와 '사다·구입·구매·결제' 언급량, 2013~2021년 드림카 연관어 순위 40위, 드림카 연간 브랜드 언급 순위 1~10위를 담았습니다. 2022년 4월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'현실적 드림카'는 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "꿈에서나 볼 수 있는 차가 아니라, 현실에서 살 수 있다고 생각하는 차를 가리키는 표현입니다. 보고서는 SNS에 '제 현실 드림카는요..'처럼 쓰이는 '현실(적) 드림카'라는 말을 따로 추려 2013~2021년 언급량을 세었고, 2021년 워드클라우드에서 '현실적', '가능하다', '꿈꾸다' 같은 단어가 함께 나오는 것을 짚었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 한마디로 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 '드림카'가 현실의 실현 가능한 세계로 들어오는 순간 새롭게 고려되는(Consideration Set에 유입되는) 브랜드가 나타나며, 그 자리에 현대의 제네시스가 서 있기 시작했다고 봅니다. 다만 아직은 '현실적 드림카'로서의 영향인지, Wannabe Dream Car로 가는 교두보인지는 좀 더 지켜봐야 한다고 선을 긋습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>2022 드림카(Dream Car) 희망 인식 분석</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 2022 드림카(Dream Car) 희망 인식 분석</p>
+            <h1><span class="mag-series">[무료보고서]</span> 2022 드림카(Dream Car) 희망 인식 분석 — '살 수 없는 차'에서 '사고 싶은 차'로, 2013~2021 드림카 언급은 어떻게 바뀌었나?</h1>
+            <p class="lead">
+              2022년 4월, 2013~2021년 SNS의 '드림카' 언급 데이터와 소비 지표를 함께 놓고 본 53쪽 보고서입니다.
+              SNS '드림카' 연간 언급량은 <strong>2013년 1,848건에서 2021년 4,791건</strong>으로 늘었고,
+              같은 기간 '현실+드림카'는 <strong>257건에서 456건</strong>으로 늘었지만 전체에서 차지하는 비중은 12.2%에서 8.7%로 낮아졌습니다.
+              연관어 순위 40위와 드림카 연간 브랜드 순위를 따라가며 '드림카'라는 단어가 어디로 움직였는지, 제네시스가 그 사이 어디에 섰는지 정리했습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/9b3c95f0-dc0d-4e14-ba9c-8c5b935d8901.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (53쪽 · 4.07MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.26</span>
+              <span>PDF 53쪽 · 4.07MB</span>
+              <span>2022년 4월 기준 SNS·소비 지표·연관어 데이터</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">왜 9년치 '드림카' 데이터를 다시 펼쳐 봤나?</a></li>
+              <li><a href="#trend">2013~2021년 SNS '드림카' 언급량은 어떻게 변했나?</a></li>
+              <li><a href="#realistic">'현실적 드림카'는 얼마나 늘었고, 무엇이 그 변화를 이끌었나?</a></li>
+              <li><a href="#keywords">연관어 순위 40위는 무엇을 보여주나?</a></li>
+              <li><a href="#brand">드림카 연간 브랜드 순위에서 제네시스는 어디까지 올랐나?</a></li>
+              <li><a href="#genesis">제네시스는 어떻게 '드림카'의 후보가 됐나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">53쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2022년 4월 1일 기준으로 작성된 SNS·소비 지표·연관어 데이터 분석 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2022년 4월 1일 기준, 2013~2021년 SNS의 '드림카' 언급량과 소비 지표, 연관어 순위, 브랜드 언급 순위를 함께 분석한 53쪽 보고서입니다.</strong> 드림카가 꿈의 차로 남아 있는지, 현실로 내려오고 있는지를 9년치 데이터로 따라갑니다.</li>
+              <li><strong>SNS '드림카' 연간 언급량은 2013년 1,848건에서 2021년 4,791건으로 2.6배 늘었습니다.</strong> 줄어든 해는 2014년(-2.3%)과 2018년(-6.7%)뿐이고, 2017년(+24.4%)과 2020년(+61.7%), 2021년(+19.6%)에 가파르게 올랐습니다.</li>
+              <li><strong>'현실+드림카' 언급량은 2013년 257건에서 2021년 456건으로 늘었지만, 전체 '드림카' 언급에서 차지하는 비중은 12.2%에서 8.7%로 낮아졌습니다.</strong> 보고서는 이 엇갈림을 소비자물가지수·소비자심리지수·SNS 언급량과 맞대어 봅니다.</li>
+              <li><strong>2020년은 '드림카' 언급이 61.7% 늘어난 해이면서 소비자심리지수가 11.0% 하락한 해였습니다.</strong> 반대로 '사고싶다·갖고싶다' 언급은 2017년과 2020년에 각각 5.1%, 31.3% 늘어 '드림카' 언급이 늘어난 시점과 겹쳤습니다. 보고서는 이를 Proportion Effect로 정리합니다.</li>
+              <li><strong>2013~2021년 연관어 순위 40위를 보면 기능·경제성 중심의 단어에서 구매·관리·감성 쪽으로 관심이 옮겨 갑니다.</strong> 2020~2021년에는 중고·신차·현금 같은 단어가 상위권에 들어오고, '제네시스'가 2020년 34위, 2021년 32위에 이름을 올렸습니다.</li>
+              <li><strong>드림카 연간 브랜드 언급 순위에서 제네시스는 2013년 10위에서 2020년 3위, 2021년 4위로 올랐습니다.</strong> 같은 기간 페라리·람보르기니·벤틀리 같은 브랜드는 순위가 내려갔습니다.</li>
+              <li><strong>보고서는 제네시스가 '드림카'의 후보가 된 배경을 브랜드 포트폴리오와 브랜드 확장(Brand Extension)으로 풀어냅니다.</strong> 그랜저·쏘나타·아반떼의 소비자를 한 단계씩 위로 옮기고, 제네시스는 아우디·벤츠·BMW와 경쟁하게 하는 그림입니다. 이 보고서의 다음 편이 제네시스 브랜드만 따로 다룬 「2022 제네시스 브랜드 위상 분석」입니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2022년 4월 작성 기준 SNS·소비 지표·연관어 데이터를 바탕으로 한 분석 예시이며, 현재 시점의 드림카 인식이나 자동차 시장과 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">왜 9년치 '드림카' 데이터를 다시 펼쳐 봤나?</h2>
+          <p class="answer-lead">보고서는 "여러분의 '드림-카'는 무엇인가요?"라는 질문에서 시작합니다. 꿈에서나 볼 수 있는 자동차를 뜻하던 '드림카'가 어느 순간 "제 현실 드림카는요.."라는 말로 바뀌었고, 보고서는 이 변화를 2013~2021년 데이터로 확인해 보기로 합니다.</p>
+
+          <p>보고서는 먼저 Pinterest에서 '드림카'로 찾을 수 있는 초호화·희소 차량 이미지를 보여 줍니다. 손끝 어딘가에서조차 닿지 못할, 그야말로 꿈에서나 볼 수 있는 자동차이고, "이럴 때는 정말 아가들이 부러울 때도 있죠… (좋겠다, 너는 내가 사줘서..)"라는 농담을 건넵니다.</p>
+
+          <p>그런데 요즘은 "현실(적) 드림카"로 얘기하는 분들이 꽤 많아졌다고 합니다. SNS에서 "드림카면 드림카지.. 현실적인 드림카…는 또 뭐냐.."라고 묻고, "제 현실 드림카는요.."처럼 쓰는 사람들이 늘었다는 것입니다. 보고서는 이 표현을 그냥 넘기지 않습니다. 아무것도 아니면 그런거지만 꽤 중요할 수도 있는 이야기라며, '드림카'라는 단어가 어떤 차를 가리키는지가 아니라 그 단어를 쓰는 소비자의 인식이 언제, 어느 쪽으로 움직였는지를 보겠다고 말합니다.</p>
+
+          <h2 id="trend">2013~2021년 SNS '드림카' 언급량은 어떻게 변했나?</h2>
+          <p class="answer-lead">SNS 채널의 '드림카' 연간 언급량은 2013년 1,848건에서 2021년 4,791건으로 2.6배 늘었습니다. 꺾인 해는 2014년(-2.3%)과 2018년(-6.7%)뿐이고, 2017년(+24.4%)과 2020년(+61.7%), 2021년(+19.6%)에 가파르게 올랐습니다.</p>
+
+          <p>보고서는 2013~2021년 '드림카' 연간 언급량을 보면 증가하는 구간이 딱 두 군데, 2017년과 2020년 이후라고 짚습니다. 2013년 1,848건에서 2016년 2,088건까지는 완만하게 움직이다가 2017년에 2,597건으로 24.4% 늘었고, 2018년에 잠시 2,422건으로 내려갔습니다. 그리고 2020년에 4,006건(전년 대비 +61.7%), 2021년에 4,791건(+19.6%)으로 다시 크게 올랐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2013~2021년 SNS '드림카'·'현실+드림카' 연간 언급량 (PDF 8·12·13쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">'드림카' 언급량</th>
+                  <th scope="col">전년 대비</th>
+                  <th scope="col">'현실+드림카' 언급량</th>
+                  <th scope="col">전년 대비</th>
+                  <th scope="col">전체 중 비중</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013</th><td><strong>1,848</strong></td><td>—</td><td>257</td><td>—</td><td><strong>12.2%</strong></td></tr>
+                <tr><th scope="row">2014</th><td><strong>1,806</strong></td><td>-2.3%</td><td>201</td><td>-21.8%</td><td><strong>10.0%</strong></td></tr>
+                <tr><th scope="row">2015</th><td><strong>1,915</strong></td><td>+6.0%</td><td>250</td><td>+24.4%</td><td><strong>11.5%</strong></td></tr>
+                <tr><th scope="row">2016</th><td><strong>2,088</strong></td><td>+9.0%</td><td>301</td><td>+20.4%</td><td><strong>12.6%</strong></td></tr>
+                <tr><th scope="row">2017</th><td><strong>2,597</strong></td><td>+24.4%</td><td>358</td><td>+18.9%</td><td><strong>12.1%</strong></td></tr>
+                <tr><th scope="row">2018</th><td><strong>2,422</strong></td><td>-6.7%</td><td>306</td><td>-14.5%</td><td><strong>11.2%</strong></td></tr>
+                <tr><th scope="row">2019</th><td><strong>2,478</strong></td><td>+2.3%</td><td>324</td><td>+5.9%</td><td><strong>11.6%</strong></td></tr>
+                <tr><th scope="row">2020</th><td><strong>4,006</strong></td><td>+61.7%</td><td>460</td><td>+42.0%</td><td><strong>10.3%</strong></td></tr>
+                <tr><th scope="row">2021</th><td><strong>4,791</strong></td><td>+19.6%</td><td>456</td><td>-0.9%</td><td><strong>8.7%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 다만 매년 특정 시점에 일관되게 언급량이 늘어나는 것은 아니라고 덧붙입니다. 월별로 쪼개 보면 시즌이나 신차가 나오는 시점에 따라 들쭉날쭉하기 때문에, 연간 합계보다 더 뾰족한 부분이 있다는 것입니다. 그래서 '드림카' 전체가 아니라 '현실+드림카'로 데이터를 좁혀서도 2013~2021년 월별 추이를 놓고 봅니다. 보고서는 "'현실+드림카'로 데이터를 좁혀 보면 데이터의 진폭이 더 크게 느껴집니다"라고 말합니다.</p>
+
+          <h2 id="realistic">'현실적 드림카'는 얼마나 늘었고, 무엇이 그 변화를 이끌었나?</h2>
+          <p class="answer-lead">'현실+드림카' 언급량은 2013년 257건에서 2021년 456건으로 늘었지만, 전체 '드림카' 언급에서 차지하는 비중은 2013년 12.2%에서 2021년 8.7%로 오히려 낮아졌습니다. 보고서는 이 엇갈림을 소비 지표와 맞대어 봅니다.</p>
+
+          <p>보고서는 2017년과 2020년 이후에 언급량이 늘었다면 그 사이에 원인이 있을 것이라 보고, 통계지수와 SNS 언급량을 함께 놓고 비교합니다. 통계지수 쪽은 소비자물가지수와 소비자심리지수, SNS 언급량 쪽은 '사고싶다·갖고싶다'와 '사다·구입·구매·결제'입니다.</p>
+
+          <p>소비자물가지수(2015=100)는 2013년 93.0에서 2021년 102.5로 꾸준히 올랐습니다. 2016년 대비로는 2017년에 1.9%, 2019년 대비로는 2020년에 0.5% 올랐습니다. 보고서는 물가지수가 일관되게 오르는 지표라 '드림카' 언급량의 급등락을 설명하기는 어렵다고 봅니다.</p>
+
+          <p>소비자심리지수는 2013년 104에서 2017년 106으로 오른 해(2016년 대비 6.4% 증가)에 '드림카' 언급도 늘었지만, 2020년에는 11.0% 하락한 해에 '드림카' 언급이 61.7% 늘었습니다. 보고서는 소비자심리지수가 아니라 '사고싶다·갖고싶다' 언급을 눈여겨봅니다. 이 언급은 2017년 5.1%, 2020년 31.3% 늘어 '드림카' 언급이 늘어난 시점과 겹쳤고, '사다·구입·구매·결제' 언급도 2017년 6.6%, 2020년 11.6% 늘었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연도별 증가율 비교: '드림카' vs 통계지수 vs SNS 언급량 (PDF 19쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">항목</th>
+<th scope="col">2014년</th><th scope="col">2015년</th><th scope="col">2016년</th><th scope="col">2017년</th><th scope="col">2018년</th><th scope="col">2019년</th><th scope="col">2020년</th><th scope="col">2021년</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>SNS 언급량</td><th scope="row">드림카</th><td>-2.3%</td><td>6.0%</td><td>9.0%</td><td>24.4%</td><td>-6.7%</td><td>2.3%</td><td>61.7%</td><td>19.6%</td></tr>
+                <tr><td>SNS 언급량</td><th scope="row">'현실+드림카'</th><td>-21.8%</td><td>24.4%</td><td>20.4%</td><td>18.9%</td><td>-14.5%</td><td>5.9%</td><td>42.0%</td><td>-0.9%</td></tr>
+                <tr><td>통계지수</td><th scope="row">소비자물가지수</th><td>1.3%</td><td>0.7%</td><td>0.9%</td><td>1.9%</td><td>1.5%</td><td>0.4%</td><td>0.5%</td><td>2.5%</td></tr>
+                <tr><td>통계지수</td><th scope="row">소비자심리지수</th><td>2.4%</td><td>-3.1%</td><td>-3.4%</td><td>6.4%</td><td>-1.9%</td><td>-4.9%</td><td>-11.0%</td><td>17.0%</td></tr>
+                <tr><td>SNS 언급량</td><th scope="row">'사고싶다·갖고싶다'</th><td>11.2%</td><td>11.4%</td><td>16.5%</td><td>5.1%</td><td>-16.4%</td><td>1.0%</td><td>31.3%</td><td>2.8%</td></tr>
+                <tr><td>SNS 언급량</td><th scope="row">'사다·구입·구매·결제'</th><td>16.4%</td><td>15.0%</td><td>15.6%</td><td>6.6%</td><td>-3.1%</td><td>12.5%</td><td>11.6%</td><td>1.4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2013~2021년 소비자물가지수·소비자심리지수·SNS 언급량 (PDF 15~18쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">소비자물가지수 (2015=100)</th>
+                  <th scope="col">소비자심리지수</th>
+                  <th scope="col">'사고싶다·갖고싶다' (단위 1,000)</th>
+                  <th scope="col">'사다·구입·구매·결제' (단위 1,000)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013</th><td>93.0</td><td>104</td><td>1,811</td><td>13,213</td></tr>
+                <tr><th scope="row">2014</th><td>94.2</td><td>106</td><td>2,013</td><td>15,386</td></tr>
+                <tr><th scope="row">2015</th><td>94.9</td><td>103</td><td>2,242</td><td>17,687</td></tr>
+                <tr><th scope="row">2016</th><td>95.8</td><td>100</td><td>2,612</td><td>20,439</td></tr>
+                <tr><th scope="row">2017</th><td>97.6</td><td>106</td><td>2,744</td><td>21,783</td></tr>
+                <tr><th scope="row">2018</th><td>99.1</td><td>104</td><td>2,294</td><td>21,107</td></tr>
+                <tr><th scope="row">2019</th><td>99.5</td><td>99</td><td>2,318</td><td>23,749</td></tr>
+                <tr><th scope="row">2020</th><td>100.0</td><td>88</td><td>3,043</td><td>26,512</td></tr>
+                <tr><th scope="row">2021</th><td>102.5</td><td>103</td><td>3,128</td><td>26,894</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 이 비교를 "Proportion Effect"라고 이름 붙입니다. 차트에서 2020년 '드림카' 증가율(61.7%)은 소비자심리지수(-11.0%)와 반대 방향으로 솟고, '사고싶다' 증가율(31.3%)은 '드림카'와 비슷한 모양으로 움직입니다. 보고서가 뽑은 결론은 두 가지입니다. 소비자심리지수가 증가하면 '드림카' 언급량이 어느 정도 높아지기는 하지만, 오히려 감소하는데 '사고싶다'는 언급이 증가하면 더 '드림카'를 외친다는 것입니다.</p>
+
+          <h2 id="keywords">연관어 순위 40위는 무엇을 보여주나?</h2>
+          <p class="answer-lead">2013년 5위에 올랐던 '연비'처럼 기능·경제성과 관련된 단어는 순위가 내려가고, 2020~2021년에는 '제네시스'가 34위와 32위로 30위권에 들어옵니다. 보고서는 이 흐름에서 드림카가 현실의 실현 가능한 세계로 들어오는 순간 새롭게 고려되는 브랜드가 생긴다고 봅니다.</p>
+
+          <p>보고서는 2013~2021년 해마다 '드림카' 연관어 순위를 40위까지 매깁니다. 2013년 1~10위는 자동차, 디자인, 모델, 엔진, 연비, 가격, 포르쉐, 느낌, 사진, 주행이었고, 2021년 1~10위는 벤츠, 모델, 구매, 고민, 포르쉐, 가격, 주행, 운전, 디자인, 자동차입니다. 10년 가까이 상위권에 자리를 지킨 가격·모델·디자인·주행 사이로 구매·고민·운전·벤츠가 들어온 셈입니다.</p>
+
+          <p>보고서는 해마다 달라지는 순위를 훑으며 몇 가지를 짚습니다. 초기에는 연비, 엔진, 사진, 느낌처럼 차 자체의 성능과 정보를 찾는 단어가 많았다면, 해가 갈수록 구매·고민·오너·중고·현금·신차·후기처럼 사고팔고 관리하는 과정의 단어가 늘어납니다. 2020~2021년에는 중고, 신차, 현금 같은 단어가 상위권에 들어오고, '제네시스'가 2020년 34위, 2021년 32위에 이름을 올립니다.</p>
+
+          <p>보고서는 이 흐름을 이렇게 풉니다. '드림카'라도 그냥 무작정 '실현'할 수는 없으니 현실성을 따져 보게 되고, 그러니까 중고와 신차 사이에서 고민하게 된다는 것입니다. 게다가 최근에는 중고 시장이 점점 더 확대되며 '능히 살 수 있는 환경'을 시장의 변화가 제공해 주고 있습니다. 보고서는 판타지 속의 드림카가 아닌 도달 가능한 드림카를 얻을 수 있는 방법을 고민하고 실현하는 단계에서 드림카의 브랜드가 달라지겠냐고 묻습니다.</p>
+
+          <p>2021년 순위를 놓고 보고서는 "왜 갑자기 제네시스가 드림카 순위에 들어왔을까?" 하고 짚습니다. 수입 브랜드의 스포츠카가 대체제로 정평이 나 있는 '스팅어'가 한때 반짝하고 감소한 반면, 새롭게 등장한 브랜드가 있다는 것입니다. 드림카가 현실의 실현 가능한 세계로 진입하는 순간 새롭게 고려군(Consideration Set)에 유입된 브랜드가 수입 브랜드가 아니라 국내 브랜드, 즉 '제네시스'라는 점이 꽤 주목할 만하다고 보고서는 적습니다.</p>
+
+          <h2 id="brand">드림카 연간 브랜드 순위에서 제네시스는 어디까지 올랐나?</h2>
+          <p class="answer-lead">2013년 10위로 처음 10위권에 들어온 제네시스는 2015~2018년 7~8위를 지나 2020년 3위, 2021년 4위에 올랐습니다. 같은 기간 페라리·람보르기니·벤틀리 같은 브랜드는 순위가 내려갔습니다.</p>
+
+          <p>보고서는 [참고]로 2013~2021년 드림카 연간 브랜드 언급 순위 1~10위를 정리했습니다. 1위는 해마다 벤츠와 포르쉐가 번갈아 차지했습니다. 제네시스는 2013년 10위로 이름을 올린 뒤 2014년 10위권 밖으로 밀렸다가, 2015년 8위, 2016년 7위, 2017년 7위, 2018년 10위, 2019년 10위권 밖, 2020년 3위, 2021년 4위를 기록했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2013~2021년 드림카 연간 브랜드 언급 순위 1~10위 (PDF 49쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+<th scope="col">2013</th><th scope="col">2014</th><th scope="col">2015</th><th scope="col">2016</th><th scope="col">2017</th><th scope="col">2018</th><th scope="col">2019</th><th scope="col">2020</th><th scope="col">2021</th>
+                </tr>
+              </thead>
+              <tbody>
+<tr><th scope="row">1위</th><td>포르쉐</td><td>AMG</td><td>아우디</td><td>벤츠</td><td>벤츠</td><td>포르쉐</td><td>벤츠</td><td>벤츠</td><td>벤츠</td></tr>
+<tr><th scope="row">2위</th><td>페라리</td><td>포르쉐</td><td>벤츠</td><td>포르쉐</td><td>포르쉐</td><td>벤츠</td><td>AMG</td><td>포르쉐</td><td>포르쉐</td></tr>
+<tr><th scope="row">3위</th><td>벤츠</td><td>벤츠</td><td>포르쉐</td><td>아우디</td><td>기아</td><td>아우디</td><td>포르쉐</td><td><strong>제네시스</strong></td><td>아우디</td></tr>
+<tr><th scope="row">4위</th><td>아우디</td><td>폭스바겐</td><td>폭스바겐</td><td>재규어</td><td>AMG</td><td>쉐보레</td><td>기아</td><td>기아</td><td><strong>제네시스</strong></td></tr>
+<tr><th scope="row">5위</th><td>폭스바겐</td><td>페라리</td><td>페라리</td><td>AMG</td><td>페라리</td><td>기아</td><td>쉐보레</td><td>아우디</td><td>페라리</td></tr>
+<tr><th scope="row">6위</th><td>람보르기니</td><td>아우디</td><td>쉐보레</td><td>쉐보레</td><td>아우디</td><td>페라리</td><td>현대</td><td>쉐보레</td><td>기아</td></tr>
+<tr><th scope="row">7위</th><td>AMG</td><td>람보르기니</td><td>벤틀리</td><td><strong>제네시스</strong></td><td><strong>제네시스</strong></td><td>BMW</td><td>페라리</td><td>현대</td><td>테슬라</td></tr>
+<tr><th scope="row">8위</th><td>재규어</td><td>쉐보레</td><td><strong>제네시스</strong></td><td>현대</td><td>현대</td><td>AMG</td><td>아우디</td><td>테슬라</td><td>쉐보레</td></tr>
+<tr><th scope="row">9위</th><td>현대</td><td>현대</td><td>포드</td><td>폭스바겐</td><td>BMW</td><td>현대</td><td>카브리올레</td><td>페라리</td><td>BMW</td></tr>
+<tr><th scope="row">10위</th><td><strong>제네시스</strong></td><td>벤틀리</td><td>AMG</td><td>기아</td><td>람보르기니</td><td><strong>제네시스</strong></td><td>파나메라</td><td>AMG</td><td>볼보</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 이 표를 "페라리, 람보르기니, 벤틀리 등 브랜드 순위 하락, 제네시스 브랜드 순위 상승"으로 요약합니다. 2021년 1~10위는 벤츠, 포르쉐, 아우디, 제네시스, 페라리, 기아, 테슬라, 쉐보레, BMW, 볼보로, 2013년에는 이름이 없던 테슬라와 볼보가 들어오고 람보르기니와 벤틀리는 빠졌습니다.</p>
+
+          <h2 id="genesis">제네시스는 어떻게 '드림카'의 후보가 됐나?</h2>
+          <p class="answer-lead">보고서는 제네시스 이전까지 현대자동차의 대표 차종이 그랜저·쏘나타·아반떼 세 개였고, 제네시스는 별도의 고가 라인업(Brand Extension)으로 출발했다고 봅니다. 이어서 세 차종의 소비자를 한 단계씩 위로 옮기고 제네시스가 수입 브랜드와 경쟁하는 Product Portfolio를 설명합니다.</p>
+
+          <p>보고서는 먼저 "제네시스 이전에는 동사의 그랜저 모델이 대표적인 대형 세단이었다"고 말합니다. 그랜저는 부자들을, 쏘나타는 중산층을, 아반떼는 사회초년생을 목표로 한 차종이었습니다. 제네시스는 이 세 차종과 별도로 고가 라인업을 만들었고, 보고서는 그 이유로 Image Upgrade와 글로벌 시장에서의 소위 "먹히는" 브랜드를 만드는 것을 꼽습니다.</p>
+
+          <p>그렇다면 기존 브랜드의 역할을 다시 정리해야 합니다. 그랜저를 쏘나타 아래로 내리면 쏘나타와 서로 잡아먹는 카니벌라이제이션(Cannibalization)이 생기고, 아반떼를 맨 끝으로 내리면 아반떼의 기존 소비자가 함께 떠날 수 있습니다. 그래서 보고서는 아반떼의 기존 소비자를 쏘나타로, 쏘나타의 기존 소비자를 그랜저로 이동시키고, 제네시스는 자기 잠식을 하지 않으면서 아우디·벤츠·BMW 같은 수입차 브랜드와 경쟁하게 하는 그림을 그립니다.</p>
+
+          <p>보고서는 이 그림에서 제네시스가 "자사 브랜드와의 자기 잠식이 없으면서 새로운 Line up 구축"을 맡는다고 정리합니다. 현대가 그토록 바랐던 Product Portfolio가 이렇게 완성되는 것이고, 이 경우 제네시스의 경쟁사는 당연히 아우디, 벤츠, BMW 같은 전통 고가 브랜드가 되며, 그들이 바라보는 지점은 Dream Car, 즉 소비자의 Wannabe Brand입니다.</p>
+
+          <p>그러니 돌아가서 제네시스가 '드림카' 연관 순위에 진입했다는 것은 실로 엄청난 수확일 수밖에 없습니다. 다만 보고서는 아직까지는 '현실적 드림카'로서의 Needs 영향인지, Wannabe Dream Car로까지 진입하기 위한 교두보인지는 좀 더 지켜보면 재미있을 것 같다고 선을 긋습니다.</p>
+
+          <p>보고서는 이어서 무엇이 소비자의 마음에 새로운 바람을 불어넣었는지 구매 고려 요소(Key Buying Factor)를 봅니다. 기능적 요소가 진열되어 있던 자리에 마음·느낌·감성 같은 감성적 요소가 들어오고 있다는 것입니다. 그리고 "누구의 허락을 얻어야 할까요? 구입 고려 시점에 가장 큰 Barrier Factor는 무엇일까요?"라고 묻고, 조사해 본 바는 대부분 '와이프'였다고 적습니다. 그래서 소비 타깃과 커뮤니케이션 타깃이 다르게 잡힌다는 이야기로 이어집니다.</p>
+
+          <p>보고서는 마무리하며 '드림카'와 '현실적 소비' 사이에 '현실적 드림카'라는 New Market이 만들어지고 있고, 제네시스 브랜드가 이제는 그 Position에 서서히 안착하고 있는 것 같다고 정리합니다. 이 보고서의 마지막 장에는 다음 분석으로 제네시스 브랜드를 조금 더 다뤄볼 예정이라는 예고가 붙어 있는데, 그 후속편이 뜰랩 무료보고서 17호 「2022 제네시스 브랜드 위상 분석」입니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p>보고서의 데이터 기준과 한계를 먼저 짚어 둡니다. 첫째, 2022년 4월 1일에 정리한 데이터 분석 예시 자료이며 현재 시점의 트렌드를 반영하지 않습니다. 둘째, '드림카'와 '현실+드림카' 언급량은 SNS 채널 기준이고 2013년부터 2021년까지만 비교하므로 그 이전이나 이후 흐름은 알 수 없습니다. 셋째, 연관어 순위는 해마다 상위 40개 단어만 정리되어 있어 이 페이지에는 1~10위 위주로 인용했습니다. 넷째, 브랜드 순위는 10위까지만 공개되어 있어 10위권 밖(2014년·2019년의 제네시스 등)의 순위는 확인할 수 없습니다. 다섯째, 소비자심리지수는 6개 주요 개별지수를 표준화해 합성한 지수이고, 지수 값은 보고서 차트에 표시된 정수 기준으로 옮겼습니다. 여섯째, '와이프'라는 Barrier Factor는 보고서가 "조사해 본 바로는"이라고 적은 정성적 진술이며 별도 수치가 제시되지 않았습니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+
+          <h2 id="toc">53쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽과 본문 51쪽(SNS 언급량 추이, 소비 지표 비교, 연도별 연관어 순위, 제네시스 브랜드 포트폴리오), 마지막 연락처 1쪽으로 모두 <strong>53쪽</strong>입니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong>: 2022 드림카(Dream Car) 희망 인식 분석. 뜰랩(ddlelab) 표지·락업</li>
+            <li><strong>2쪽 도입</strong>: 여러분의 &#x27;드림-카&#x27;는 무엇인가요?</li>
+            <li><strong>3쪽 Pinterest</strong>: 손끝에서도 닿지 못할, 꿈에서나 볼 수 있는 자동차</li>
+            <li><strong>4쪽</strong>: 이럴 때는 정말 아가들이 부러울 때도 있죠</li>
+            <li><strong>5쪽 &#x27;현실(적) 드림카&#x27;</strong>: 2013~2021 &#x27;현실(적) 드림카&#x27; 언급량 추이와 2021년 워드클라우드</li>
+            <li><strong>6쪽</strong>: &#x27;현실(적) 드림카&#x27;로 얘기하는 분들이 꽤 많아졌다는 것</li>
+            <li><strong>7쪽 챕터</strong>: 아무것도 아니면 그런거지만 꽤 중요할 수도 있는 이야기</li>
+            <li><strong>8쪽 SNS 연간 언급량</strong>: 2013~2021 &#x27;드림카&#x27; 연간 언급량과 증감률, 2017·2020년 급증</li>
+            <li><strong>9쪽 월별 추이 ①</strong>: 2013~2017년 월별 &#x27;드림카&#x27; 언급 추이</li>
+            <li><strong>10쪽 월별 추이 ②</strong>: &#x27;현실+드림카&#x27;로 좁혀 본 2013~2017년 월별 추이</li>
+            <li><strong>11쪽 월별 추이 ③</strong>: 2018~2021년 월별 추이</li>
+            <li><strong>12쪽 비중</strong>: &#x27;드림카&#x27; &amp; &#x27;현실+드림카&#x27; 연간 언급 비중</li>
+            <li><strong>13쪽 정리</strong>: 연도별 언급량·비중·증가율 정리 표</li>
+            <li><strong>14쪽 전환</strong>: 2017년과 2020년 이후 늘었다면, 그 원인을 찾아보자</li>
+            <li><strong>15쪽 소비자물가지수</strong>: 2015=100 기준 2013~2021년 소비자물가지수</li>
+            <li><strong>16쪽 소비자심리지수</strong>: 2013~2021년 소비자심리지수와 언급량 비교</li>
+            <li><strong>17쪽 사고싶다</strong>: &#x27;사고싶다·갖고싶다&#x27; 언급량 추이(단위 1,000)</li>
+            <li><strong>18쪽 사다</strong>: &#x27;사다·구입·구매·결제&#x27; 언급량 추이(단위 1,000)</li>
+            <li><strong>19쪽 증가율 비교</strong>: 드림카·현실+드림카·통계지수·SNS 언급량 증가율 비교표</li>
+            <li><strong>20쪽 Proportion Effect</strong>: 무언가를 사고 싶다는 마음과 드림카 언급 시점 비교 차트</li>
+            <li><strong>21쪽 전환</strong>: 연도별로 어떤 얘기들이 오갔는지 키워드로 보기</li>
+            <li><strong>22쪽 2013년</strong>: 2013년 드림카 언급 연관어 순위(1~40위)</li>
+            <li><strong>23쪽 2014년</strong>: 2014년 연관어 순위</li>
+            <li><strong>24쪽 2015년</strong>: 2015년 연관어 순위</li>
+            <li><strong>25쪽 2016년</strong>: 2016년 연관어 순위</li>
+            <li><strong>26쪽 2017년</strong>: 2017년 연관어 순위</li>
+            <li><strong>27쪽 2018년</strong>: 2018년 연관어 순위</li>
+            <li><strong>28쪽 2019년</strong>: 2019년 연관어 순위</li>
+            <li><strong>29쪽 2020년</strong>: 2020년 연관어 순위</li>
+            <li><strong>30쪽 순위 변화 ①</strong>: 2013~2021 연관어 순위 변화표, 중고·신차 고민과 도달 가능한 드림카</li>
+            <li><strong>31쪽 순위 변화 ②</strong>: 2020~2021년 순위에 등장한 &#x27;제네시스&#x27;와 고려군(Consideration Set)</li>
+            <li><strong>32쪽 전환</strong>: 잠깐, 제네시스가 어떤 브랜드인가요?</li>
+            <li><strong>33쪽 그랜저</strong>: 제네시스 이전, 현대의 대표적인 대형 세단 그랜저</li>
+            <li><strong>34쪽 대표 차종 3개</strong>: 그랜저·쏘나타·아반떼, 각기 다른 목표 고객</li>
+            <li><strong>35쪽 Brand Extension</strong>: 별도의 고가 라인업 제네시스와 Image Upgrade</li>
+            <li><strong>36쪽 카니벌라이제이션</strong>: 그랜저의 역할 재정립과 Cannibalization 문제</li>
+            <li><strong>37쪽 오징어게임 001</strong>: 아반떼를 맨 끝으로 내릴 수는 없다</li>
+            <li><strong>38쪽 아반떼→쏘나타</strong>: 아반떼의 기존 소비자들을 쏘나타로 이동</li>
+            <li><strong>39쪽 쏘나타→그랜저</strong>: 쏘나타의 기존 소비자들을 그랜저로 이동</li>
+            <li><strong>40쪽 타사 경쟁</strong>: 제네시스는 자기 잠식이 아닌 수입차 브랜드와 경쟁</li>
+            <li><strong>41쪽 Product Portfolio</strong>: 원하는 Product Portfolio의 완성</li>
+            <li><strong>42쪽 역할</strong>: Product Portfolio 상에서 제네시스의 역할</li>
+            <li><strong>43쪽 경쟁사</strong>: 제네시스의 경쟁사, 아우디·벤츠·BMW</li>
+            <li><strong>44쪽 Wannabe Brand</strong>: Dream Car, Wannabe Brand</li>
+            <li><strong>45쪽 수확</strong>: 제네시스가 &#x27;드림카&#x27; 언급 순위에 진입한 것의 의미</li>
+            <li><strong>46쪽 예고</strong>: 다음 분석에서는 제네시스 브랜드를 조금 더 다룹니다</li>
+            <li><strong>47쪽 Key Buying Factor</strong>: 무엇이 소비자의 마음에 새로운 바람을 불어넣었나</li>
+            <li><strong>48쪽 Barrier Factor</strong>: 구매 고려 시 가장 큰 Barrier Factor &#x27;와이프&#x27;</li>
+            <li><strong>49쪽 [참고]</strong>: 2013~2021 드림카 연간 브랜드 언급 순위</li>
+            <li><strong>50쪽 마무리</strong>: &#x27;현실적 드림카&#x27;라는 New Market과 제네시스의 Position</li>
+            <li><strong>51쪽</strong>: Who can solve the next PUZZLE?</li>
+            <li><strong>52쪽</strong>: show me your strength</li>
+            <li><strong>53쪽 마지막 장</strong>: End Of Document · Contact Us</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 53쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2022년 4월 1일 기준입니다. 2013~2021년 SNS &#x27;드림카&#x27; 연간 언급량과 &#x27;현실+드림카&#x27; 언급량, 소비자물가지수·소비자심리지수, SNS &#x27;사고싶다·갖고싶다&#x27;와 &#x27;사다·구입·구매·결제&#x27; 언급량, 2013~2021년 드림카 연관어 순위 40위, 드림카 연간 브랜드 언급 순위 1~10위를 담았습니다. 2022년 4월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;현실적 드림카&#x27;는 무슨 뜻인가요?</summary>
+              <p>꿈에서나 볼 수 있는 차가 아니라, 현실에서 살 수 있다고 생각하는 차를 가리키는 표현입니다. 보고서는 SNS에 &#x27;제 현실 드림카는요..&#x27;처럼 쓰이는 &#x27;현실(적) 드림카&#x27;라는 말을 따로 추려 2013~2021년 언급량을 세었고, 2021년 워드클라우드에서 &#x27;현실적&#x27;, &#x27;가능하다&#x27;, &#x27;꿈꾸다&#x27; 같은 단어가 함께 나오는 것을 짚었습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 한마디로 무엇인가요?</summary>
+              <p>보고서는 &#x27;드림카&#x27;가 현실의 실현 가능한 세계로 들어오는 순간 새롭게 고려되는(Consideration Set에 유입되는) 브랜드가 나타나며, 그 자리에 현대의 제네시스가 서 있기 시작했다고 봅니다. 다만 아직은 &#x27;현실적 드림카&#x27;로서의 영향인지, Wannabe Dream Car로 가는 교두보인지는 좀 더 지켜봐야 한다고 선을 긋습니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>53쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>2013~2021년 '드림카'·'현실+드림카' 언급량과 소비자물가지수·소비자심리지수·SNS 언급량 비교, Proportion Effect 차트, 연도별 연관어 순위 40위, 드림카 연간 브랜드 언급 순위, 제네시스의 Product Portfolio와 Barrier Factor까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/9b3c95f0-dc0d-4e14-ba9c-8c5b935d8901.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (53쪽 · 4.07MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="genesis-brand-status-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF)</h3>
+                <p>이 보고서의 다음 편. 2011~2022년 '드림카' 브랜드 순위와 2021년 5월 커뮤니티 데이터를 SNA·TF-IDF·LDA·브랜드 래더링으로 분석한 56쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="chuseok-gift-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>2019 추석선물 트렌드 분석 — 프리미엄·실용·가성비로 갈린 추석선물, 추석 5주 전부터 시작되는 구매 패턴 (25쪽 PDF)</h3>
+                <p>2019년 7~8월 언론기사와 네이버 검색트렌드·SNS 언급 데이터로 추석선물 트렌드를 정리한 25쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/dream-car-bigdata-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
