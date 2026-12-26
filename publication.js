@@ -48,7 +48,8 @@
   "495b8844-2d43-4b7b-9805-a97e570d47d8":"/reports/overseas-direct-purchase-shopping-trend-analysis.html",
   "749fcaa8-94b8-4d82-a542-e12a4a2e2250":"/reports/new-year-goal-bigdata-analysis.html",
   "c2a23482-510d-426d-8afb-19a8e72b4506":"/reports/app-review-analysis-case-study.html",
-  "f8e147bc-821b-427a-945d-40825295b74f":"/reports/chuseok-gift-trend-bigdata-analysis.html"
+  "f8e147bc-821b-427a-945d-40825295b74f":"/reports/chuseok-gift-trend-bigdata-analysis.html",
+  "0e451155-37cf-4c87-81fa-2c6496824c5a":"/reports/genesis-brand-status-bigdata-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -68,6 +69,7 @@
   if(/가정간편식|HMR/.test(title)&&/트렌드|간편식/.test(title))return "/reports/hmr-trend-bigdata-analysis.html";
   if(/네이버.*쇼핑\s*라이브/.test(title)&&/댓글|가이드/.test(title))return "/reports/naver-shopping-live-comment-analysis.html";
   if(/설화수|쇼핑라이브/.test(title)&&/댓글\s*분석|라이브쇼핑/.test(title))return "/reports/seolhwasoo-shopping-live-comment-analysis.html";
+  if(/제네시스/.test(title)&&/브랜드\s*위상|Brand\s*Status/i.test(title))return "/reports/genesis-brand-status-bigdata-analysis.html";
   if(/추석\s*선물/.test(title)&&/추석선물|프리미엄|가성비/.test(title))return "/reports/chuseok-gift-trend-bigdata-analysis.html";
   if(/추석/.test(title)&&/언급량|추석\+여행/.test(title))return "/reports/chuseok-trend-bigdata-analysis.html";
   return "";

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="현대자동차 제네시스 브랜드의 위상을 SNS·커뮤니티 언급 데이터와 네이버 검색 트렌드로 분석한 56쪽 무료 보고서입니다. 2011~2022년 &#x27;드림카&#x27; 브랜드 순위와 &#x27;현대&#x27; 동반 언급 비중(2018년 48.6% → 2019년 이후 15.1%), 2021년 5월 커뮤니티 데이터를 SNA·TF-IDF·LDA·브랜드 래더링으로 분석한 결과와 G70·G80·G90·GV60·GV70·GV80 차종별 속성 비중을 정리했습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF)">
+  <meta property="og:description" content="드림카 4위(2019~2021) · &#x27;현대&#x27; 동반 언급 48.6%→15.1% · LDA 프리미엄 브랜드 인식 32.2% · 기능 52.6% vs 감성 47.4% · GV80·G80 중심 Core Area. 2022년 4월 기준 56쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/genesis-brand-status-bigdata-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:modified_time" content="2026-12-26">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF)">
+  <meta name="twitter:description" content="드림카 4위(2019~2021) · &#x27;현대&#x27; 동반 언급 48.6%→15.1% · LDA 프리미엄 브랜드 인식 32.2% · 기능 52.6% vs 감성 47.4% · GV80·G80 중심 Core Area. 2022년 4월 기준 56쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/genesis-brand-status-bigdata-analysis-og.png">
+  <meta name="twitter:image:alt" content="2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html#report",
+      "headline": "2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "2022 제네시스 브랜드 위상 분석",
+      "description": "현대자동차 제네시스 브랜드의 위상을 SNS·커뮤니티 언급 데이터와 네이버 검색 트렌드로 분석한 56쪽 무료 데이터 분석 보고서입니다. 2011~2022년 '드림카' 브랜드 순위, '현대' 동반 언급 비중 48.6%→15.1%, 2021년 5월 커뮤니티 데이터를 SNA·TF-IDF·LDA·브랜드 래더링으로 분석한 결과와 G70·G80·G90·GV60·GV70·GV80 차종별 속성 비중을 정리했습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-26T09:55:00+09:00",
+      "dateModified": "2026-12-26T09:55:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "제네시스",
+        "현대자동차",
+        "브랜드 위상",
+        "Brand Status",
+        "SNS 분석",
+        "소셜 네트워크 분석",
+        "SNA",
+        "TF-IDF",
+        "LDA",
+        "브랜드 래더링",
+        "GV80",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/genesis-brand-status-bigdata-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_제네시스_브랜드_위상_빅데이터_분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/16737431-049d-49e2-9917-1cb73f0ad067.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "4879204"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2022 제네시스 브랜드 위상 분석",
+          "item": "https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/genesis-brand-status-bigdata-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 56쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2022년 4월 기준입니다. 2011~2022년 SNS '드림카' 언급 브랜드 순위, 2011~2021년 SNS 언급량(제네시스·현대 동반 언급, 흉기차), 2016~2022년 3월 네이버 검색 트렌드(연령별·성별 검색 지수, GV80 검색 키워드)를 살펴보고, SNA·TF-IDF·LDA·브랜드 래더링 분석에는 2021년 5월 커뮤니티 언급 데이터 한 달치를 사용했습니다. 2022년 4월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'브랜드 위상(Brand Status)'은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 Status를 '위치와 상태'로 풀고, 그 주어가 소비자라고 설명합니다. 소비자에게 인식된, 이미 자리 잡은 위치와 상태를 뜻하며, 소비자 인식의 결과를 기반으로 브랜드의 위치를 정의하는 과정으로 봅니다. 브랜드의 Status를 본다는 것은 그만큼 위치가 변했다고 판단되기 때문이라고 적었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 한마디로 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 제네시스의 성과를 세 가지로 요약합니다. 현대자동차와의 인식 분리에 성공했다는 것, 수입 브랜드와의 경쟁에서 우위를 점한 부분이 꽤 많다는 것, 그리고 그 모든 것이 성능 중심이 아닌 디자인 중심이며 소비자의 감성적인 부분을 충족시키면서 성장했다는 것입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">솔루션 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">솔루션</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>2022 제네시스 브랜드 위상 분석</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 2022 제네시스 브랜드 위상 분석</p>
+            <h1><span class="mag-series">[무료보고서]</span> 2022 제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나?</h1>
+            <p class="lead">
+              2022년 4월, SNS·커뮤니티 언급 데이터와 네이버 검색 트렌드로 현대자동차 제네시스 브랜드의 위상을 분석한 56쪽 보고서입니다.
+              2011~2022년 '드림카' 언급 브랜드 순위에서 제네시스는 <strong>2019~2021년 4위</strong>를 유지했고,
+              '제네시스' 언급량 가운데 '현대'가 함께 언급된 비중은 <strong>2018년 48.6%에서 2019년 이후 평균 15.1%</strong>로 줄었습니다.
+              2021년 5월 커뮤니티 데이터 한 달치를 SNA·TF-IDF·LDA·브랜드 래더링으로 분석해 핵심 인식 구조와 차종별(G70~GV80) 반응을 정리했습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/16737431-049d-49e2-9917-1cb73f0ad067.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (56쪽 · 4.65MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.26</span>
+              <span>PDF 56쪽 · 4.65MB</span>
+              <span>2022년 4월 기준 SNS·커뮤니티·검색 데이터</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">왜 '브랜드 위상(Brand Status)'을 분석했나?</a></li>
+              <li><a href="#dreamcar">2011~2022년 '드림카' 순위에서 제네시스는 어디까지 올랐나?</a></li>
+              <li><a href="#separation">제네시스는 언제부터 '현대자동차'와 분리돼 인식됐나?</a></li>
+              <li><a href="#who">누가 제네시스를 검색하고, GV80은 어떻게 소비됐나?</a></li>
+              <li><a href="#sna">SNA로 본 제네시스 인식의 두 영역은 무엇인가?</a></li>
+              <li><a href="#tfidf">TF-IDF로 본 제네시스의 핵심 키워드는?</a></li>
+              <li><a href="#lda">LDA 토픽과 브랜드 래더링은 무엇을 말하나?</a></li>
+              <li><a href="#reaction">소비자 반응은 기능적일까, 감성적일까?</a></li>
+              <li><a href="#segments">차종별 브랜드 위상은 어떻게 다른가?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">56쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2022년 4월 기준으로 작성된 SNS·커뮤니티·네이버 검색 데이터 분석 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2022년 4월 기준, '드림카' 언급 브랜드 순위(2011~2022)와 SNS 언급량, 네이버 검색 트렌드로 현대자동차 제네시스 브랜드의 위상을 분석한 56쪽 보고서입니다.</strong> 1장은 브랜드 전체의 위상, 2장은 G70·G80·G90·GV60·GV70·GV80 여섯 차종을 나눠 봅니다.</li>
+              <li><strong>2011년 이후 '드림카' 언급 브랜드 순위에 제네시스는 2016년 처음 5위로 진입해 2019~2021년 4위를 유지했습니다.</strong> 2022년에는 5위였고, 2018년에는 5위권 밖이었습니다.</li>
+              <li><strong>'제네시스' 전체 SNS 언급량 대비 '현대'가 함께 언급된 비중은 2018년 48.6%를 정점으로 2019~2021년 평균 15.1%까지 줄었습니다.</strong> 보고서는 제네시스를 '현대자동차'와 분리해 인식하는 정도가 강해졌다는 의미로 봅니다.</li>
+              <li><strong>본격 분석에는 2021년 5월 커뮤니티 언급 데이터 한 달치를 썼습니다.</strong> SNA에서는 밀도가 높은 Core Area(GV80·G80 중심, 수입차와 경쟁)와 Extension Area(국내 브랜드와 가성비·가심비 비교)가 나뉘었습니다.</li>
+              <li><strong>LDA 토픽은 프리미엄 브랜드 인식 32.2%, 고급스러운 디자인 호감 26.6%, GV80 구입 고민 23.3%, 전기차 관심 17.9%였습니다.</strong> 브랜드 래더링에서는 디자인 요소에서 파생된 이미지가 강한 반면, 기능적 편익과 기반 속성의 다양성은 약점으로 꼽혔습니다.</li>
+              <li><strong>소비자 반응은 구체적 평가 70.3% 대 단순 언급 29.7%, 기능적 측면 52.6% 대 감성적 측면 47.4%로 갈렸습니다.</strong> 감성적 측면에서는 Korea Luxury 43.0%·존예 32.1%가, 기능적 측면에서는 내구성 27.3%·주행능력 15.7%가 컸습니다.</li>
+              <li><strong>2장에서는 여섯 차종의 언급량 추이와 속성별 비중을 정리했습니다.</strong> G70·G80·G90·GV70은 디자인이, GV60은 성능이, GV80은 디자인과 품질이 가장 큰 비중을 차지했습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2022년 4월에 정리한 SNS·커뮤니티·검색 데이터를 바탕으로 한 분석 예시이며, 현재 시점의 브랜드 인식이나 판매와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">왜 '브랜드 위상(Brand Status)'을 분석했나?</h2>
+          <p class="answer-lead">보고서는 먼저 '브랜드 위상(Brand Status)'이라는 말을 풀어 봅니다. 소비자에게 인식된 위치와 상태, 즉 소비자 인식의 결과를 기반으로 브랜드의 위치를 정의하는 과정이라는 설명입니다.</p>
+
+          <p>Status를 우리말로 옮기면 '위상', 한자로 풀이하면 '위치와 상태'입니다. 보고서는 여기서 한 가지를 더 짚습니다. 위치와 상태의 '주어'가 중요하다는 점입니다. 즉 '소비자에게' 인식되는, 이미 자리 잡은 위치와 상태라는 것입니다.</p>
+
+          <p>어원으로 보면 'Stat'은 일어서다, 세우다 등의 뜻을 가집니다. 이 어원을 쓰는 말로 Status는 조각상, Stature는 신장·키, State는 상태·국가·정부, Statistics는 통계가 있습니다. 보고서는 브랜드의 Status를 본다는 것이 그만큼 위치가 변했다고 판단되기 때문이라고 적었습니다.</p>
+
+          <h2 id="dreamcar">2011~2022년 '드림카' 순위에서 제네시스는 어디까지 올랐나?</h2>
+          <p class="answer-lead">2011년 이후 SNS에서 '드림카'로 언급된 브랜드 순위에 제네시스는 2016년 처음으로 순위권(5위)에 들어왔고, 2019~2021년에는 4위를 유지했습니다.</p>
+
+          <p>연도별 1위는 2011·2012년 벤츠, 2013·2014년 포르쉐, 2015년 아우디, 2016·2017년 벤츠, 2018년 포르쉐, 2019~2022년 벤츠였습니다. 제네시스는 2016·2017년 5위, 2019~2021년 4위, 2022년 5위에 올랐고 2018년에는 5위권 밖이었습니다.</p>
+
+          <p>보고서는 제네시스 브랜드가 2003년 단일 차종 브랜드로 시작해 2015년 독립 럭셔리 브랜드(Brand Extension)로 론칭했고, 이후 G80과 G90(EQ900), G70 등을 출시하며 소비자에게 수입차 못지않은 호감을 끌어내 국내 럭셔리 브랜드로 자리 잡은 것이 주효했다고 봅니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연도별 '드림카' 언급 브랜드 1위와 제네시스 순위 (PDF 4쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">'드림카' 1위 브랜드</th>
+                  <th scope="col">제네시스 순위</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2011</th><td>벤츠</td><td><strong>순위권 밖</strong></td></tr>
+                <tr><th scope="row">2012</th><td>벤츠</td><td><strong>순위권 밖</strong></td></tr>
+                <tr><th scope="row">2013</th><td>포르쉐</td><td><strong>순위권 밖</strong></td></tr>
+                <tr><th scope="row">2014</th><td>포르쉐</td><td><strong>순위권 밖</strong></td></tr>
+                <tr><th scope="row">2015</th><td>아우디</td><td><strong>순위권 밖</strong></td></tr>
+                <tr><th scope="row">2016</th><td>벤츠</td><td><strong>5위</strong></td></tr>
+                <tr><th scope="row">2017</th><td>벤츠</td><td><strong>5위</strong></td></tr>
+                <tr><th scope="row">2018</th><td>포르쉐</td><td><strong>순위권 밖</strong></td></tr>
+                <tr><th scope="row">2019</th><td>벤츠</td><td><strong>4위</strong></td></tr>
+                <tr><th scope="row">2020</th><td>벤츠</td><td><strong>4위</strong></td></tr>
+                <tr><th scope="row">2021</th><td>벤츠</td><td><strong>4위</strong></td></tr>
+                <tr><th scope="row">2022</th><td>벤츠</td><td><strong>5위</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>2016~2022년 주요 브랜드의 네이버 검색량 추이를 보면 2018년 'BMW 화재' 이슈에 대한 관심이 워낙 높아, 이 기간을 뺀 나머지에서는 브랜드 간 지표 변별력이 낮게 나타났습니다. 그래서 보고서는 BMW를 과감하게 빼고 다시 분석했습니다.</p>
+
+          <p>BMW를 제외하면 제네시스 검색량은 꾸준히 우상향했습니다. 제네시스 검색량은 주로 신모델이 출시되는 시점에 커졌고, 그중에서도 2020년 1월에 출시한 GV80에 대한 관심이 가장 높았습니다. 2017년 9월 G70, 2018년 8월 G80, 2020년 12월 GV70의 출시 시점도 차트에 표시되어 있습니다. 각 출시 시점의 브랜드 연관어를 보면 '디자인'에 대한 긍정적 평가가 조금씩 높아지는 것을 확인할 수 있습니다.</p>
+
+          <h2 id="separation">제네시스는 언제부터 '현대자동차'와 분리돼 인식됐나?</h2>
+          <p class="answer-lead">'제네시스' 전체 언급량 대비 '현대'가 함께 언급된 비중은 2018년 48.6%로 가장 높았다가, 2019년 이후 평균 15.1%로 줄었습니다.</p>
+
+          <p>보고서는 기업 브랜드인 '현대자동차'가 제네시스 브랜드에 미치는 영향력을 판단하려고, SNS에서의 제네시스 전체 언급량 대비 '현대' 동반 언급량 추이를 비교했습니다. 2018년 G80 출시 시점에 '현대' 동반 언급량이 가장 많았고 전체의 48.6%를 차지했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>'제네시스' 언급량 대비 '제네시스+현대' 동반 언급 비중 (PDF 10쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">기간</th>
+                  <th scope="col">기간 평균</th>
+                  <th scope="col">연도별 비중</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2011~2014</th><td><strong>24.4%</strong></td><td>2011년 28.1% · 2012년 22.4% · 2013년 21.0% · 2014년 26.1%</td></tr>
+                <tr><th scope="row">2015</th><td><strong>20.4%</strong></td><td>2015년 20.4%</td></tr>
+                <tr><th scope="row">2016~2018</th><td><strong>33.1%</strong></td><td>2016년 20.3% · 2017년 30.5% · 2018년 48.6%</td></tr>
+                <tr><th scope="row">2019~2021</th><td><strong>15.1%</strong></td><td>2019년 16.3% · 2020년 16.5% · 2021년 12.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>기간별 평균으로 보면 2011~2014년 24.4%였던 비중이 2016~2018년에는 33.1%로 높아졌습니다. 2019년 이후 최근까지는 평균 15.1%로 이전의 절반 이하로 줄었습니다. 보고서는 이를 제네시스를 '현대자동차'와 분리해 인식하는 정도가 강해졌다는 의미로 해석합니다.</p>
+
+          <p>같은 기간 현대자동차에 늘 따라다니던 '흉기차' 언급량 추이도 함께 봤습니다. '흉기차' 언급량은 2017년 이후 급감했다가 2019년을 기점으로 반등했습니다. 보고서는 제네시스가 G80을 출시하며 승승장구하던 시점에 제네시스에 대한 긍정적 여론이 '흉기차'라는 오명을 일부 상쇄시켰을 수도 있다고 적었습니다. 다만 상관성을 선명하게 확인한 것은 아니라 가설로서 추정해 볼 수 있는 정도라고 선을 그었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2013~2021년 '흉기차' 연간 언급량 (SNS 전체 채널 · PDF 11쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">'흉기차' 연간 언급량</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013</th><td>1,862</td></tr>
+                <tr><th scope="row">2014</th><td>4,020</td></tr>
+                <tr><th scope="row">2015</th><td>3,283</td></tr>
+                <tr><th scope="row">2016</th><td>3,954</td></tr>
+                <tr><th scope="row">2017</th><td>4,074</td></tr>
+                <tr><th scope="row">2018</th><td>2,547</td></tr>
+                <tr><th scope="row">2019</th><td>1,794</td></tr>
+                <tr><th scope="row">2020</th><td>3,066</td></tr>
+                <tr><th scope="row">2021</th><td>4,245</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="who">누가 제네시스를 검색하고, GV80은 어떻게 소비됐나?</h2>
+          <p class="answer-lead">연령별 검색 지수는 전 연령대에서 고르게 올랐고, 2019~2020년에는 10대 증가율이 두드러졌습니다. 성별로 나누면 여성층의 증가세가 뚜렷했습니다.</p>
+
+          <p>2016~2021년 연령별 '제네시스' 네이버 검색 지수 추이를 보면 전반적으로 고르게 높아지는 가운데 10대의 증가율이 고무적이었습니다. 2019~2020년으로 넘어오며 10대의 검색 증가율이 다른 연령대보다 크게 나타난 것이 특징입니다. 2020~2021년 상승폭은 50대가 가장 높았습니다.</p>
+
+          <p>보고서는 각 연령대별로 데이터를 따로 추출한 것이므로 검색 지수가 높다고 검색량이 많은 것은 아니라고 주의를 붙였습니다. 성별로 나누면 여성층의 증가세가 확연히 뚜렷했는데, 전체 검색량은 남성층이 더 많겠으나 최근 여성층의 관심 증가는 긍정적인 신호로 판단했습니다.</p>
+
+          <p>GV80은 브랜드가 아니라 모델명만으로도 검색되는지 봤습니다. 2019~2022년 3월 'GV80' 검색 키워드 추이를 보면 '제네시스 GV80'처럼 브랜드를 붙여 검색하는 비중이 높지만, '제네시스'를 빼고 'GV80'으로만 검색하는 비중도 일정하게 유지됐습니다. 2021년 이후에는 평균 49% 수준이었고 최근에는 54%까지 올랐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연령별 'GV80' 단독 검색 비중 (2021년 이후 평균 · PDF 22쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연령대</th>
+                  <th scope="col">2021년 이후 비중</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">10대</th><td><strong>38%</strong></td></tr>
+                <tr><th scope="row">20대</th><td><strong>61%</strong></td></tr>
+                <tr><th scope="row">30대</th><td><strong>65%</strong></td></tr>
+                <tr><th scope="row">40대</th><td><strong>37%</strong></td></tr>
+                <tr><th scope="row">50대</th><td><strong>20%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>연령별로 쪼개면 20~30대에서 'GV80'만으로 검색하는 비중이 다른 연령대보다 높았습니다. 보고서는 20~30대층에서 '제네시스 GV80'보다 'GV80'으로 검색하는 비중이 높다는 것이 모델 브랜드의 파워가 20~30대에서 높아지고 있다는 의미라고 풀었습니다.</p>
+
+          <h2 id="sna">SNA로 본 제네시스 인식의 두 영역은 무엇인가?</h2>
+          <p class="answer-lead">제네시스 브랜드 언급을 사회연결망분석(SNA)으로 그려 보면, 밀도가 높은 Core Area와 밀도가 낮은 Extension Area로 나뉩니다. 제네시스는 단독으로 언급될 때보다 개별 차종과 함께 언급될 때 밀도가 높았습니다.</p>
+
+          <p>자동차에 대한 SNS 언급은 '커뮤니티' 채널이 가장 유용하다고 보고, 보고서는 2021년 '제네시스' 커뮤니티 월별 언급량 추이를 확인했습니다. 2021년 월별 언급량은 1월 3,418건에서 10월 4,085건 사이에서 움직였고, 그중 언급량이 높았던 5월을 본격 분석에 썼습니다. 데이터 규모는 한 달치입니다.</p>
+
+          <p>SNA는 SNS 원문에서 자주 언급된 키워드(노드) 사이의 관계를 선으로 표현해, 개별 키워드의 의미가 아니라 네트워크 전체 구조를 이해하게 해 주는 방법입니다. 보고서는 연결정도(Degree), 근접성(Closeness), 밀도(Density) 세 가지를 중심으로 봤습니다. 연결정도는 중심 단어가 몇 개의 단어와 연결되어 있는지, 근접성은 중심 단어와 다른 단어 사이의 거리, 밀도는 키워드 사이에 얼마나 많은 관계가 맺혀 있는지를 뜻합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>SNA 결과: Core Area와 Extension Area (PDF 18·23·24·25쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">영역</th>
+                  <th scope="col">특징</th>
+                  <th scope="col">주요 키워드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Core Area</th><td>밀도가 높은 영역. GV80·G80을 중심으로 벤츠·아우디·BMW·렉서스·포르쉐 등 수입차 브랜드와 경쟁 관계. "고급스러운 디자인"과 "성능"에 대한 긍정 평가가 밀접하게 형성</td><td>GV80, G80, G90, GV70, G70, 벤츠, 아우디, BMW, 렉서스, 포르쉐, 외제차, A6</td></tr>
+                <tr><th scope="row">Extension Area</th><td>밀도가 낮은 외연. 국내 다양한 차종과 가성비·가심비 차원에서 비교 언급. 아우디 A6, 벤틀리, 3시리즈, 인피니티, 캐딜락, 폭스바겐 등과도 일부 비교</td><td>국내 브랜드 차종, 아우디 A6, 벤틀리, 3시리즈, 인피니티, 캐딜락, 폭스바겐</td></tr>
+                <tr><th scope="row">기타 키워드</th><td>대중이 제네시스를 바라보는 시각이 투영. 브랜드만으로 타는 사람의 이미지를 "성공한 사람들의 여유"로 각인. 고성능·드라이빙 만족·정숙성 등 긍정 평가 요소 다수</td><td>부자, 성공, 여유, 강남, 인기, 매력, 고성능, 드라이빙 만족, 정숙성</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 각 키워드 간 위치를 기준으로 수입차와의 핵심 경쟁 요소를 살펴보면, 성능 대비 'Premium Image'가 크게 영향을 미치는 것으로 추정된다고 적었습니다. 또한 제네시스 브랜드가 '제네시스' 단독으로 언급될 때보다 '개별 차종(Seg)'과 함께 언급될 때 밀도가 높아진다는 점을 들어, 패밀리 브랜드보다 개별 차종의 브랜드 파워, 이른바 '지명도'가 커지고 있음을 보여준다고 해석했습니다.</p>
+
+          <h2 id="tfidf">TF-IDF로 본 제네시스의 핵심 키워드는?</h2>
+          <p class="answer-lead">TF-IDF 분석에서는 기능적 측면(자율주행·옵션), 디자인(헤드램프·전면 그릴), Premium·Luxury 이미지, 벤츠·아우디·렉서스와의 경쟁 관계가 상위에 올랐습니다.</p>
+
+          <p>TF-IDF(Term Frequency-Inverse Document Frequency)는 특정 문서 안에서 단어가 얼마나 자주 나오는지(TF)와 전체 문서에서 얼마나 흔한 단어인지(DF)의 역수를 곱해, 어떤 단어가 얼마나 빈번하게, 어떤 조합으로 등장하는지 보여주는 기법입니다. 여기서 상위에 오른 키워드는 문서에서 중요하다는 뜻입니다.</p>
+
+          <p>가장 먼저 눈에 띄는 것은 자율주행 등 기능적 측면에 대한 관심이었습니다. 자율주행, 옵션, 크루즈 컨트롤, 고속주행, 슈팅브레이크 등 수입차 대비 가성비 있게 "신문물"을 접할 수 있다는 점이 가장 큰 매력으로 언급됐습니다.</p>
+
+          <p>기능성 외에 가장 큰 매력 포인트는 "디자인"이었습니다. 헤드램프와 전면 그릴 등 디자인에 대한 긍정 평가가 또 하나의 주된 구매 욕구로 나타났습니다. 이어서 Premium, Luxury처럼 고가 수입 브랜드와 견줄 만한 차별화된 이미지가 형성되고 있었고, 벤츠·아우디·렉서스 등과 심리적 경쟁 관계가 존재했습니다.</p>
+
+          <p>보고서는 수입차 브랜드와 견주어 고민한다는 것 자체가 최근의 가장 큰 수확일 수 있으며, 일부는 수입차 브랜드를 가지기 어려운 상황에서 가성비적인 대체제로 만족하는 것으로 나타났다고 정리했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>TF-IDF 상위 키워드 묶음과 보고서 해석 (PDF 28~31쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">묶음</th>
+                  <th scope="col">주요 키워드</th>
+                  <th scope="col">보고서 해석</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">기능</th><td>자율주행, 옵션, 크루즈 컨트롤, 고속주행, 슈팅브레이크</td><td>수입차 대비 가성비 있게 "신문물"을 접할 수 있다는 점</td></tr>
+                <tr><th scope="row">디자인</th><td>헤드램프, 전면 그릴</td><td>디자인에 대한 긍정 평가가 주된 구매 욕구 포인트</td></tr>
+                <tr><th scope="row">이미지</th><td>Premium, Luxury</td><td>고가 수입 브랜드와 견줄 만한 차별화된 이미지 형성</td></tr>
+                <tr><th scope="row">경쟁</th><td>벤츠, 아우디, 렉서스</td><td>심리적 경쟁 관계, 가성비 대체제로 만족하는 경우도 있음</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="lda">LDA 토픽과 브랜드 래더링은 무엇을 말하나?</h2>
+          <p class="answer-lead">LDA로 나눈 4개 토픽 가운데 프리미엄 브랜드 인식이 32.2%로 가장 컸습니다. 브랜드 래더링에서는 디자인에서 파생된 이미지가 강한 반면, 기능적 편익과 기반 속성의 다양성은 약하다는 진단이 나왔습니다.</p>
+
+          <p>LDA(Latent Dirichlet allocation)는 원문이 어떤 주제들로 구성되어 있는지 파악하는 확률적 토픽 모델입니다. 개별 토픽에 포함된 단어의 분포와 종류를 보고 주제의 의미를 정리했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>LDA 4개 토픽과 비중 (PDF 33쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">토픽</th>
+                  <th scope="col">이름</th>
+                  <th scope="col">비중</th>
+                  <th scope="col">주요 키워드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><th scope="row">프리미엄 브랜드 인식</th><td><strong>32.2%</strong></td><td>벤츠·아우디·렉서스·외제차·프리미엄·할인·중고·서비스</td></tr>
+                <tr><td>2</td><th scope="row">고급스러운 디자인 호감</th><td><strong>26.6%</strong></td><td>디자인·옵션·느낌·실내·고급·그랜저·공간</td></tr>
+                <tr><td>3</td><th scope="row">GV80 구입 고민</th><td><strong>23.3%</strong></td><td>가격·GV80·고민·SUV·스포츠·부자·타이어</td></tr>
+                <tr><td>4</td><th scope="row">전기차 관심(early adopter)</th><td><strong>17.9%</strong></td><td>전기차·현기·세단·SUV·젠쿱·상태·간지</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 제네시스 브랜드에 대한 니즈가 비교적 선명하게 분리된다고 보면서도, 아직은 브랜드 이미지 평가가 "진행 중"이라는 점을 감안해야 한다고 덧붙였습니다. 다만 대체로 프리미엄 브랜드로서의 입지는 공고히 하는 중이라고 평가했습니다.</p>
+
+          <p>이어서 Brand Laddering(브랜드 래더링)이라는 정성적 방법으로 접근했습니다. 소비자가 느끼는 것을 속성(Attribute) → 기능적 편익(Functional Benefit) → 감성적 편익(Emotional Benefit) → 고객 가치(Customer Value) 단계로 나눠 보는 방식입니다.</p>
+
+          <p>정리하면 디자인 요소에서 파생된 이미지가 강하게 형성된 반면, 기능성 요소에서 파생된 가치는 미미했습니다. 감성적 편익에서는 디자인에 대한 만족과 수입차 대비 긍정적 평가가 주를 이뤘고, 고급스러움과 프리미엄 이미지를 소비자가 자발적으로 만들어 가고 있었습니다. 기능적 편익은 다양하게 언급됐지만 디자인 대비 소소한 수준이었고, 보고서는 기반이 되는 '속성'이 다양하지 않은 것을 향후 개선해야 할 영역으로 꼽았습니다.</p>
+
+          <h2 id="reaction">소비자 반응은 기능적일까, 감성적일까?</h2>
+          <p class="answer-lead">소비자 언급의 70.3%가 브랜드·차종에 대한 구체적 평가였고, 그 안에서 기능적 측면이 52.6%, 감성적 측면이 47.4%로 거의 반반이었습니다.</p>
+
+          <p>보고서는 소비자 원문을 분석가 판단에 따라 정성적으로 쪼개 구조화했습니다. 차종 단순 비교나 기사 공유, 자체 결함이 아닌 사회적 사고 이슈처럼 자발적 의견이 없는 언급을 '단순 언급'(29.7%)으로, 브랜드와 차종에 대한 구체적 비교와 기능적·감성적 편익 등 세부 평가를 '구체적 평가'(70.3%)로 나눴습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기능적 측면(52.6%)의 유형과 비중 (PDF 42쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">유형</th>
+                  <th scope="col">비중</th>
+                  <th scope="col">설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">내구성</th><td><strong>27.3%</strong></td><td>튼튼함, 안전성에 대한 평가</td></tr>
+                <tr><th scope="row">주행능력</th><td><strong>15.7%</strong></td><td>마력·토크 등 주행능력 언급</td></tr>
+                <tr><th scope="row">기술력</th><td><strong>11.8%</strong></td><td>차량 기술력 관련 평가(예: 2019년식 G70 3D 클러스터)</td></tr>
+                <tr><th scope="row">사후관리</th><td><strong>10.4%</strong></td><td>A/S의 편리함 비교</td></tr>
+                <tr><th scope="row">옵션</th><td><strong>10.2%</strong></td><td>옵션의 강점 비교(예: GV70 파노라마 선루프)</td></tr>
+                <tr><th scope="row">결함 언급</th><td><strong>9.5%</strong></td><td>결함 여부 언급(예: GV80 엔진 떨림)</td></tr>
+                <tr><th scope="row">공간/크기</th><td><strong>5.5%</strong></td><td>차체 면적·크기</td></tr>
+                <tr><th scope="row">유지비</th><td><strong>3.9%</strong></td><td>유지비 비교</td></tr>
+                <tr><th scope="row">기본 장치</th><td><strong>3.5%</strong></td><td>기본 탑재 장치 평가</td></tr>
+                <tr><th scope="row">스마트키</th><td><strong>2.3%</strong></td><td>스마트키 성능·디자인</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>기능적 측면에서는 튼튼한 내구성과 편리한 장치 아이템이 호평을 받았습니다. 시승 경험이 있는 소비자를 중심으로 기능적 측면을 언급했고, 내구성과 주행능력에서는 안정성이, 기술력·옵션·기본 장치에서는 편리함이 강조됐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>감성적 측면(47.4%)의 유형과 비중 (PDF 43쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">유형</th>
+                  <th scope="col">비중</th>
+                  <th scope="col">설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Korea Luxury</th><td><strong>43.0%</strong></td><td>브랜드 밸류·아이덴티티, 프리미엄 이미지</td></tr>
+                <tr><th scope="row">존예</th><td><strong>32.1%</strong></td><td>차량 형상·색상·광택 등 외부·내부 디자인 미적 평가</td></tr>
+                <tr><th scope="row">실용성</th><td><strong>13.3%</strong></td><td>승차감·착좌감, 중년층에 걸맞는 이미지</td></tr>
+                <tr><th scope="row">인기 편승</th><td><strong>6.9%</strong></td><td>다수의 소비자 선택을 따르는 평가</td></tr>
+                <tr><th scope="row">나름의 가성비</th><td><strong>4.2%</strong></td><td>가격 대비 브랜드 이미지</td></tr>
+                <tr><th scope="row">오히려 희소성</th><td><strong>0.5%</strong></td><td>희소성에 가치를 두는 평가</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>감성적 측면에서는 Korea Luxury(43.0%)와 존예(32.1%)가 컸습니다. 보고서는 제네시스가 수입 프리미엄 브랜드와 경쟁 관계로 인식되기 시작했고, 국산차의 강점으로 여겨졌던 가성비에 대한 관심은 상대적으로 저조했다고 적었습니다. 차량 중 강한 브랜드 파워를 가진 독일 3사(벤츠·BMW·아우디)와 비교하는 언급도 다수 나왔습니다.</p>
+
+          <p>참고로 보고서 본문 한 곳은 상세 언급 비중을 71.9%로 적고 있으나, 같은 쪽 차트와 다른 정리에서는 70.3%로 제시합니다. 이 페이지는 차트 기준인 70.3%를 따랐습니다.</p>
+
+          <h2 id="segments">차종별 브랜드 위상은 어떻게 다른가?</h2>
+          <p class="answer-lead">2장에서는 G70·G80·G90·GV60·GV70·GV80 여섯 차종의 커뮤니티 언급량 추이와 속성별 언급 비중을 정리했습니다. 2020년 G80 풀체인지와 GV80 출시 시점에 관심이 가장 크게 늘었습니다.</p>
+
+          <p>2017~2021년 차종별 커뮤니티 언급량을 보면 신차와 풀체인지 모델이 나올 때마다 언급량이 늘었습니다. 2020년에는 G80 풀체인지 모델과 제네시스 최초의 대형 SUV인 GV80에 가장 폭발적인 관심이 형성됐습니다.</p>
+
+          <p>차종별 연관어는 가격·디자인·서비스·성능·품질 다섯 유형으로 나눠 분석했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>차종별 연관어 5가지 유형과 연관 키워드 (PDF 46쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">요인</th>
+                  <th scope="col">요인 설명</th>
+                  <th scope="col">연관 키워드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">가격</th><td>차량에 드는 유지비용·견적 등 가격에 대해 소비자가 표현하는 키워드</td><td>가격, 계산, 보험료, 수리비, 예산</td></tr>
+                <tr><th scope="row">디자인</th><td>차량의 형상, 모양, 색상, 광택 등 미적 특징에 대해 소비자가 표현하는 키워드</td><td>디자인, 컬러, 유광, 전면부, 느낌</td></tr>
+                <tr><th scope="row">서비스</th><td>온라인·매장에서 소비자가 서비스에 관해 느끼는 바를 표현한 키워드</td><td>서비스, 교체, 딜러, 블루핸즈, 시승</td></tr>
+                <tr><th scope="row">성능</th><td>차량의 기능과 관련된 기술 사양에 대해 소비자가 표현하는 키워드</td><td>연비, 주행거리, 사양, 디지털, 스포츠모드</td></tr>
+                <tr><th scope="row">품질</th><td>차량 자체가 가진 고유 특성을 바탕으로 완전성에 대해 소비자가 표현하는 키워드</td><td>뒷좌석, 안전성, 소음, 리콜, 정숙성</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>차종별 속성 언급 비중 (2020~2021년 커뮤니티 · PDF 47~52쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">차종</th>
+                  <th scope="col">디자인</th>
+                  <th scope="col">성능</th>
+                  <th scope="col">가격</th>
+                  <th scope="col">품질</th>
+                  <th scope="col">서비스</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">G70</th><td><strong>34.3%</strong></td><td>26.6%</td><td>17.3%</td><td>15.1%</td><td>6.8%</td></tr>
+                <tr><th scope="row">G80</th><td><strong>34.5%</strong></td><td>26.8%</td><td>11.6%</td><td>17.3%</td><td>9.8%</td></tr>
+                <tr><th scope="row">G90</th><td><strong>46.3%</strong></td><td>24.4%</td><td>7.3%</td><td>15.4%</td><td>6.4%</td></tr>
+                <tr><th scope="row">GV60</th><td><strong>23.0%</strong></td><td>41.5%</td><td>12.6%</td><td>8.9%</td><td>14.0%</td></tr>
+                <tr><th scope="row">GV70</th><td><strong>30.1%</strong></td><td>29.3%</td><td>15.4%</td><td>29.3%</td><td>10.6%</td></tr>
+                <tr><th scope="row">GV80</th><td><strong>26.4%</strong></td><td>18.8%</td><td>19.0%</td><td>21.6%</td><td>14.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>PDF 51쪽의 GV70 비중은 디자인 30.1%, 성능 29.3%, 가격 15.4%, 품질 29.3%, 서비스 10.6%로, 원문 표기 합계가 100%를 넘습니다. 이 페이지는 원문 표기를 그대로 옮겼으므로 순위와 대략적인 크기만 참고하시길 권합니다.</p>
+
+          <ol>
+            <li><strong>G70</strong>: 스포티한 디자인과 스포츠 모드에서의 주행 재미가 젊은 세대 중심으로 긍정 반응을 얻었습니다. '작고 재밌는 차'로 인식되며 좁은 차체와 승차감에 대한 부정 반응을 상쇄했습니다. 디자인 34.3%, 성능 26.6%.</li>
+            <li><strong>G80</strong>: 제네시스 전 차종 가운데 가장 높은 관심을 받으며 대표 차종으로 인식됐습니다. '사장님·대기업 간부 차량' 등 성공적인 사회적 지위를 표현하는 아이템으로 간주됐습니다. 디자인 34.5%, 성능 26.8%.</li>
+            <li><strong>G90</strong>: 타 차종 대비 언급량이 낮았고, 희소가치가 큰 '넘사벽차'로 인식돼 대중적 수요가 제한적이었습니다. S클래스·7시리즈·A8과 견주는 글도 나왔습니다. 디자인 46.3%, 성능 24.4%.</li>
+            <li><strong>GV60</strong>: 첫 순수 전기차 전용 모델로 성능과 정부 보조금에 관심이 모였습니다. 디자인에 대한 부정 반응이 다수 있었지만 시승 후기에서 긍정 반응도 나왔습니다. 성능 41.5%, 디자인 23.0%.</li>
+            <li><strong>GV70</strong>: 고성능 엔진과 스포티한 디자인이 1인 가구 중심으로 취향을 저격했습니다. 같은 브랜드 G80과 BMW X3와의 비교 언급이 많았습니다. 디자인 30.1%, 성능 29.3%.</li>
+            <li><strong>GV80</strong>: 중후한 디자인과 다양한 기능성이 인정을 받았습니다. 비싼 가격에 대한 부담감도 언급됐지만 웅장한 디자인과 탁월한 충격 흡수 능력이 호평을 받았고, 타이거 우즈 전복 사고 이후 안전성에도 긍정 평가가 늘었습니다. 디자인 26.4%, 품질 21.6%.</li>
+          </ol>
+
+          <p>보고서는 55쪽 결론에서 제네시스 브랜드의 성과를 세 가지로 요약합니다. 현대자동차와의 인식 분리에 성공했다는 것, 수입 브랜드와의 경쟁에서 우위를 점한 부분이 꽤 많다는 것, 그리고 그 모든 것이 성능 중심이 아닌 디자인 중심이며 소비자의 감성적인 부분을 충족시키면서 성장했다는 것입니다. 한 달치 데이터로 얻은 결과이지만 여러 기법의 결과가 일맥상통했고, 기초 데이터 분석 결과와도 크게 다르지 않았다고 마무리합니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p>보고서의 데이터 기준과 한계를 먼저 짚어 둡니다. 첫째, 2022년 4월에 정리한 데이터 분석 예시 자료이며 현재 시점의 트렌드를 반영하지 않습니다. 둘째, SNA·TF-IDF·LDA·브랜드 래더링 분석은 2021년 5월 커뮤니티 언급 데이터 한 달치만 사용했으므로 계절이나 이벤트에 따른 차이가 섞여 있을 수 있습니다. 셋째, '드림카' 순위는 2018년 제네시스가 5위권 밖이었고, 보고서 본문은 2019~2021년 4위권 유지로 요약합니다. 넷째, 네이버 검색 지수는 연령대별로 따로 추출한 값이라 지수가 높다고 검색량이 많다고 단정하면 안 됩니다. 다섯째, 상세 언급 비중은 차트 기준 70.3%와 본문 표기 71.9%가 섞여 있어 차트 기준을 따랐고, PDF 51쪽 GV70 속성 비중은 합계가 100%를 넘는 원문 표기를 그대로 옮겼습니다. 여섯째, '흉기차' 언급과 제네시스 긍정 여론의 관계는 보고서 스스로 가설 수준이라고 밝힙니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+
+          <h2 id="toc">56쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽과 본문 54쪽(CHAPTER 01 브랜드 위상 분석, CHAPTER 02 차종별 분석), 마지막 연락처 1쪽으로 모두 <strong>56쪽</strong>입니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong>: 현대자동차 제네시스 Brand Status Analysis. 뜰랩(ddlelab) 락업</li>
+            <li><strong>2쪽 STATUS</strong>: 브랜드 위상(Brand Status)의 뜻: 소비자에게 인식된 위치와 상태</li>
+            <li><strong>3쪽 CHAPTER 01</strong>: Genesis Brand Status Analysis</li>
+            <li><strong>4쪽 DREAM CAR</strong>: 2011~2022년 &#x27;드림카&#x27; 언급 브랜드 순위, 2016년 첫 5위 진입</li>
+            <li><strong>5쪽 검색량 추이</strong>: 2016~2022년 주요 브랜드 검색량 추이와 2018년 BMW 화재 이슈</li>
+            <li><strong>6쪽 BMW 제외 추이</strong>: 제네시스 검색량 우상향, 2020년 1월 GV80 출시 시점 최고 관심</li>
+            <li><strong>7쪽 출시 시점별 연관어</strong>: 모델 출시 시점마다 &#x27;디자인&#x27; 긍정 평가 상승</li>
+            <li><strong>8쪽 연령별 검색 지수</strong>: 2016~2021년 연령별 &#x27;제네시스&#x27; 네이버 검색 지수 추이</li>
+            <li><strong>9쪽 성별 검색 추이</strong>: 연령·성별 검색 지수, 여성층 증가세 뚜렷</li>
+            <li><strong>10쪽 &#x27;현대&#x27; 동반 언급</strong>: &#x27;제네시스+현대&#x27; 언급 비중 48.6%(2018) → 15.1%(2019~2021 평균)</li>
+            <li><strong>11쪽 &#x27;흉기차&#x27; 언급량</strong>: 2013~2021년 &#x27;흉기차&#x27; 연간 언급량 추이</li>
+            <li><strong>12쪽 가설</strong>: &#x27;흉기차&#x27; 오명과 제네시스 긍정 여론의 관계를 가설로 제시</li>
+            <li><strong>13쪽 분석 기법 도입</strong>: 다양한 분석 기법을 위한 데이터 선별</li>
+            <li><strong>14쪽 커뮤니티 언급량</strong>: 2021년 &#x27;제네시스&#x27; 커뮤니티 월별 언급량 추이, 2021년 5월 선정</li>
+            <li><strong>15쪽 데이터 규모</strong>: 분석에 활용한 데이터는 한 달치</li>
+            <li><strong>16쪽 기법 01 SNA</strong>: 사회연결망분석(Social Network Analysis) 소개</li>
+            <li><strong>17쪽 SNA 세 가지 지표</strong>: 연결정도(Degree)·근접성(Closeness)·밀도(Density)</li>
+            <li><strong>18쪽 Core/Extension Area</strong>: 밀도에 따라 나뉜 두 그룹, 차종과 함께 언급될 때 밀도가 높음</li>
+            <li><strong>19쪽 GV80 검색 키워드</strong>: 2019~2022년 3월 &#x27;GV80&#x27; 단독 검색 비중 일정하게 유지</li>
+            <li><strong>20쪽 GV80 검색 비중</strong>: 2021년 이후 평균 49%, 최근 54%</li>
+            <li><strong>21쪽 연령별 GV80 검색</strong>: 20~30대는 &#x27;GV80&#x27; 단독 검색 비중이 높음</li>
+            <li><strong>22쪽 연령별 비중</strong>: 10대 38%·20대 61%·30대 65%·40대 37%·50대 20%</li>
+            <li><strong>23쪽 Core Area Zoom-Up</strong>: GV80·G80 중심 수입차 경쟁, Premium Image</li>
+            <li><strong>24쪽 Extension Area</strong>: 국내 브랜드와 가성비·가심비 비교, 아우디 A6·벤틀리 등</li>
+            <li><strong>25쪽 기타 키워드</strong>: 부자·성공·여유·강남·인기·매력, 고성능·드라이빙 만족·정숙성</li>
+            <li><strong>26쪽 기법 02 TF-IDF</strong>: 키워드 중요도 분석 소개</li>
+            <li><strong>27쪽 TF-IDF 결과</strong>: 다양한 키워드 조합 도출</li>
+            <li><strong>28쪽 TF-IDF 기능</strong>: 자율주행·옵션·크루즈 컨트롤·고속주행·슈팅브레이크</li>
+            <li><strong>29쪽 TF-IDF 디자인</strong>: 헤드램프·전면 그릴 등 디자인 긍정 평가</li>
+            <li><strong>30쪽 TF-IDF Premium</strong>: Premium·Luxury 이미지 형성</li>
+            <li><strong>31쪽 TF-IDF 경쟁</strong>: 벤츠·아우디·렉서스와 심리적 경쟁 관계</li>
+            <li><strong>32쪽 기법 03 LDA</strong>: 잠재 디리클레 할당(Latent Dirichlet allocation) 소개</li>
+            <li><strong>33쪽 LDA 4개 토픽</strong>: 프리미엄 브랜드 인식 32.2% 외 3개 토픽</li>
+            <li><strong>34쪽 Brand Laddering</strong>: 속성 → 기능적·감성적 편익 → 가치</li>
+            <li><strong>35쪽 래더링 ①</strong>: 디자인 요소에서 파생된 이미지가 강하게 형성</li>
+            <li><strong>36쪽 래더링 ② 감성적 편익</strong>: 고급스러움·프리미엄 이미지를 자발적으로 생성</li>
+            <li><strong>37쪽 래더링 ③ 기능적 편익</strong>: 디자인 대비 소소한 수준</li>
+            <li><strong>38쪽 래더링 ④ 속성</strong>: 다양한 Attribute의 부재가 향후 개선 영역</li>
+            <li><strong>39쪽 정성적 구조화</strong>: 소비자 원문을 분석가 판단으로 쪼개 정리</li>
+            <li><strong>40쪽 Consumer Reaction</strong>: 구체적 평가 70.3% vs 단순 언급 29.7%</li>
+            <li><strong>41쪽 기능/감성</strong>: 기능적 측면 52.6% vs 감성적 측면 47.4%</li>
+            <li><strong>42쪽 기능적 측면</strong>: 내구성 27.3%·주행능력 15.7% 등 10개 유형</li>
+            <li><strong>43쪽 감성적 측면</strong>: Korea Luxury 43.0%·존예 32.1% 등 6개 유형</li>
+            <li><strong>44쪽 CHAPTER 02</strong>: Each “Seg” Brand Status Analysis</li>
+            <li><strong>45쪽 차종별 언급량</strong>: 2017~2021년 차종별 커뮤니티 언급량 변화</li>
+            <li><strong>46쪽 연관어 5가지 유형</strong>: 가격·디자인·서비스·성능·품질</li>
+            <li><strong>47쪽 G70</strong>: 젊은층 중심 스포츠 감성 인기, 디자인 34.3%</li>
+            <li><strong>48쪽 G80</strong>: 성공적인 사회적 지위 표현, 디자인 34.5%</li>
+            <li><strong>49쪽 G90</strong>: 하이엔드급 이미지, 접근성 낮아 관심 저조</li>
+            <li><strong>50쪽 GV60</strong>: 순수 전기차 성능·보조금 관심, 성능 41.5%</li>
+            <li><strong>51쪽 GV70</strong>: 고성능 엔진·스포티 디자인, 디자인 30.1%</li>
+            <li><strong>52쪽 GV80</strong>: 중후한 디자인과 기능성 인정, 디자인 26.4%</li>
+            <li><strong>53쪽 Seg Summary 01</strong>: 출시 시점을 중심으로 관심 급증</li>
+            <li><strong>54쪽 Seg Summary 02</strong>: 성능·디자인 대체로 만족, GV80 전반적 긍정 평가</li>
+            <li><strong>55쪽 결론</strong>: 제네시스 브랜드의 세 가지 성과</li>
+            <li><strong>56쪽 마지막 장</strong>: End Of Document · Contact Us</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 56쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2022년 4월 기준입니다. 2011~2022년 SNS &#x27;드림카&#x27; 언급 브랜드 순위, 2011~2021년 SNS 언급량(제네시스·현대 동반 언급, 흉기차), 2016~2022년 3월 네이버 검색 트렌드(연령별·성별 검색 지수, GV80 검색 키워드)를 살펴보고, SNA·TF-IDF·LDA·브랜드 래더링 분석에는 2021년 5월 커뮤니티 언급 데이터 한 달치를 사용했습니다. 2022년 4월에 정리한 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;브랜드 위상(Brand Status)&#x27;은 무슨 뜻인가요?</summary>
+              <p>보고서는 Status를 &#x27;위치와 상태&#x27;로 풀고, 그 주어가 소비자라고 설명합니다. 소비자에게 인식된, 이미 자리 잡은 위치와 상태를 뜻하며, 소비자 인식의 결과를 기반으로 브랜드의 위치를 정의하는 과정으로 봅니다. 브랜드의 Status를 본다는 것은 그만큼 위치가 변했다고 판단되기 때문이라고 적었습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 한마디로 무엇인가요?</summary>
+              <p>보고서는 제네시스의 성과를 세 가지로 요약합니다. 현대자동차와의 인식 분리에 성공했다는 것, 수입 브랜드와의 경쟁에서 우위를 점한 부분이 꽤 많다는 것, 그리고 그 모든 것이 성능 중심이 아닌 디자인 중심이며 소비자의 감성적인 부분을 충족시키면서 성장했다는 것입니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>56쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>'드림카' 순위와 '현대' 동반 언급 비중, 연령·성별 검색 지수, SNA Core/Extension Area, TF-IDF와 LDA 4개 토픽, 브랜드 래더링, 기능·감성 반응 비중, 여섯 차종의 속성별 비중까지 모두 들어 있습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/16737431-049d-49e2-9917-1cb73f0ad067.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (56쪽 · 4.65MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="chuseok-gift-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>2019 추석선물 트렌드 분석 — 프리미엄·실용·가성비로 갈린 추석선물, 추석 5주 전부터 시작되는 구매 패턴 (25쪽 PDF)</h3>
+                <p>2019년 7~8월 언론기사와 네이버 검색트렌드·SNS 언급 데이터로 추석선물 트렌드를 정리한 25쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="app-review-analysis-case-study.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>2020 앱 후기 분석 사례 — 어플리케이션(App) 후기 분석 사례: 구글 플레이스토어 리뷰 25,115건은 부동산 앱의 무엇을 말해주나? (49쪽 PDF)</h3>
+                <p>부동산 앱 리뷰 25,115건을 형태소 분석·N-gram·LDA로 분석한 49쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/genesis-brand-status-bigdata-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
