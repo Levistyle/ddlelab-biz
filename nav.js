@@ -108,6 +108,29 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
   }
 })();
 
+// 상세 페이지 공유 버튼(링크 복사 · 공유하기): 이 파일 하나로 share.css·share.js를 불러옵니다.
+// magazine·reports·guides·store 상세와 admin 글 템플릿(생성 글은 /magazine/{slug}.html)에만 적용합니다.
+(function () {
+  const path = location.pathname;
+  const detail = /^\/(magazine|reports|guides|store)\/[a-z0-9-]+\.html$/.test(path) || path === "/admin/article-template.html";
+  if (!detail) return;
+  const v = "20261227a";
+  if (!document.querySelector('link[data-ddle-share]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/share.css?v=" + v;
+    css.setAttribute("data-ddle-share", "css");
+    document.head.append(css);
+  }
+  if (!document.querySelector('script[data-ddle-share]')) {
+    const script = document.createElement("script");
+    script.src = "/share.js?v=" + v;
+    script.async = true;
+    script.setAttribute("data-ddle-share", "js");
+    document.head.append(script);
+  }
+})();
+
 // 푸터 메뉴에 뜰랩스토어 링크를 고르게 넣습니다. (정적 링크가 이미 있으면 건너뜁니다)
 (function () {
   const boxes=document.querySelectorAll(".site-footer .footer-links");
