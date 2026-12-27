@@ -114,7 +114,7 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
   const path = location.pathname;
   const detail = /^\/(magazine|reports|guides|store)\/[a-z0-9-]+\.html$/.test(path) || path === "/admin/article-template.html";
   if (!detail) return;
-  const v = "20261227a";
+  const v = "20261227b";
   if (!document.querySelector('link[data-ddle-share]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
