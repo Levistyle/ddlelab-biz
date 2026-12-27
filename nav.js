@@ -68,11 +68,10 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
 });
 
 (function () {
-  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","무료 도구"],["/store.html","뜰랩스토어"],["/free-reports.html","무료보고서"],["/data-library.html","데이터 저장소"],["/online-courses.html","온라인 강의"]];
+  const menu=[["/about.html","소개"],["/magazine.html","뜰랩 매거진"],["/solutions.html","무료 도구"],["/store.html","뜰랩스토어"],["/reports-data.html","보고서·데이터"],["/online-courses.html","온라인 강의"]];
   const path=location.pathname;
   const section=path.startsWith("/magazine/")||path==="/issues.html"?"/magazine.html"
-    :path.startsWith("/reports/case-")?"/data-library.html"
-    :path.startsWith("/reports/")?"/free-reports.html"
+    :path.startsWith("/reports/")||path==="/free-reports.html"||path==="/data-library.html"?"/reports-data.html"
     :path.startsWith("/guides/")||path==="/quiz.html"?"/solutions.html"
     :path.startsWith("/store/")||path==="/store-1000.html"||path==="/store-10000.html"?"/store.html":"";
   for(const row of document.querySelectorAll(".site-header .header-inner")){
@@ -90,6 +89,22 @@ document.querySelectorAll(".site-header .header-inner").forEach(row=>{
         panel.append(link);
       }
     }
+  }
+
+  // Report and dataset pages share one entry in the site's footer navigation.
+  for (const links of document.querySelectorAll('.footer-nav[aria-label="푸터 사이트 메뉴"] .footer-links')) {
+    const categoryLinks = Array.from(links.querySelectorAll('a')).filter(link =>
+      link.pathname === "/free-reports.html" || link.pathname === "/data-library.html"
+    );
+    const existing = links.querySelector('a[href="/reports-data.html"]');
+    if (!existing && categoryLinks.length) {
+      const first = categoryLinks.shift();
+      first.href = "/reports-data.html";
+      first.textContent = "보고서·데이터";
+      first.removeAttribute("aria-current");
+      if (section === "/reports-data.html") first.setAttribute("aria-current", "location");
+    }
+    categoryLinks.forEach(link => link.remove());
   }
 })();
 

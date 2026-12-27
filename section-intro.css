@@ -45,6 +45,10 @@
   transition:background-color .18s, border-color .18s, transform .18s;
 }
 .sol-jump:hover{background:rgba(247,245,239,.13);border-color:var(--sol-lime);transform:translateY(-2px)}
+.section-intro .sol-jump[aria-current="page"] {
+  border-color: var(--sol-lime);
+  background: rgba(211,235,187,.16);
+}
 .sol-jump:focus-visible{outline:3px solid var(--sol-lime);outline-offset:3px}
 .sol-jump-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#a9c3b3}
 .sol-jump strong{font-size:19px;line-height:1.4;letter-spacing:-.02em}
