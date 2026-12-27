@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석 보고서 예시] 침실인테리어 빅데이터 분석 — &#x27;집콕&#x27; 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나? (40쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2019년 1월~2020년 7월 SNS·커뮤니티 &#x27;침실&#x27;·&#x27;집콕&#x27; 언급량과 침실인테리어 연관어, 침실 가구(매트리스·침대·옷장·화장대) 검색·SNS 반응, 연령별 수요 변화를 2020년 9월 기준으로 분석한 40쪽 무료 보고서입니다. &#x27;침실&#x27; 주간 언급량은 2019년 평균 70.9건에서 2020년 1~7월 평균 125.1건으로 약 1.8배 늘었고, &#x27;공간&#x27; 키워드는 2020년 2분기 침실인테리어 연관어 18위(632건)까지 올랐습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 보고서 예시] 침실인테리어 빅데이터 분석 — &#x27;집콕&#x27; 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나? (40쪽 PDF)">
+  <meta property="og:description" content="&#x27;침실&#x27; 주간 언급 70.9→125.1건(2019→2020년 1~7월) · &#x27;공간&#x27; 연관어 2019년 1분기 28위→2020년 2분기 18위(632건) · 차박매트 +420%·허리에 좋은 매트리스 +186% · 2020년 9월 기준 40쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/bedroom-interior-bigdata-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="침실인테리어 빅데이터 분석 — &#x27;집콕&#x27; 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나? (40쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 보고서 예시] 침실인테리어 빅데이터 분석 — &#x27;집콕&#x27; 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나? (40쪽 PDF)">
+  <meta name="twitter:description" content="&#x27;침실&#x27; 주간 언급 70.9→125.1건(2019→2020년 1~7월) · &#x27;공간&#x27; 연관어 2019년 1분기 28위→2020년 2분기 18위(632건) · 차박매트 +420%·허리에 좋은 매트리스 +186% · 2020년 9월 기준 40쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/bedroom-interior-bigdata-analysis-og.png">
+  <meta name="twitter:image:alt" content="침실인테리어 빅데이터 분석 — &#x27;집콕&#x27; 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나? (40쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html#report",
+      "headline": "[데이터 분석 보고서 예시] 침실인테리어 빅데이터 분석 — '집콕' 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나? (40쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "[데이터 분석 보고서 예시] 침실인테리어 빅데이터 분석",
+      "description": "2019년 1월~2020년 7월 SNS·커뮤니티 '침실'·'집콕' 언급량과 침실인테리어 연관어, 침실 가구(매트리스·침대·옷장·화장대) 검색·SNS 반응, 연령별 수요 변화를 정리한 40쪽 무료 데이터 분석 보고서입니다. '침실' 주간 언급량 70.9건(2019년 평균)→125.1건(2020년 1~7월 평균), '공간' 연관어 2019년 1분기 28위→2020년 2분기 18위(632건), 차박매트 +420%·허리에 좋은 매트리스 +186%, 가구/인테리어 클릭지수 40대가 30대·50대가 20대 추월을 담았습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-27T15:52:00+09:00",
+      "dateModified": "2026-12-27T15:52:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "침실인테리어",
+        "침실",
+        "홈인테리어",
+        "Multi-Zone",
+        "멀티존",
+        "매트리스",
+        "침대",
+        "옷장",
+        "화장대",
+        "SNS 언급량",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/bedroom-interior-bigdata-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_침실인테리어_빅데이터_분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/adc565f6-5ea4-4d44-abb0-6f658b255034.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "4331635"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 보고서 예시] 침실인테리어 빅데이터 분석",
+          "item": "https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/bedroom-interior-bigdata-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 40쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2020년 9월 작성 기준입니다. 2019년 1월 1일~2020년 7월 19일 SNS·커뮤니티의 '집콕'·'침실' 주간 언급량과 침실인테리어 연관어, 2019년 1월~2020년 6월(일부 7월) 네이버 검색트렌드·쇼핑인사이트 지수, 2020년 7월 21일 기준 네이버 광고 키워드 증감율, 2018~2020년 연령별 클릭지수를 담았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'Multi-Zone'은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "침실을 잠만 자는 공간이 아니라 취미·홈트·운동(Activity Zone), 업무·근무·재택(Working Zone), 휴식(Healing Zone)을 함께 하는 공간으로 나눠 쓰는 흐름을 말합니다. 보고서는 코로나19 이후 집에서 보내는 시간이 길어지며 침실 안에서 활동 범위를 넓히려는 수요가 커졌다고 정리했습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 39쪽 Summary에서 세 가지로 정리합니다. 침실 공간의 역할이 다양한 활동이 가능한 Multi-Zone으로 바뀌고 있고, 침실 가구 수요가 큰 폭으로 늘며 온라인 가구 시장의 주요 소비층이 4050 세대로 옮겨 가고 있으며, 가구 선택의 주요 고려 요소는 '공간 활용', '가구 간의 조화', '기능성'이라는 것입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>침실인테리어 빅데이터 분석 (2020.09)</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 침실인테리어 빅데이터 분석 (2020년 9월 작성)</p>
+            <h1><span class="mag-series">[데이터 분석 보고서 예시]</span> 침실인테리어 빅데이터 분석 — '집콕' 이후 침실은 어떻게 멀티존으로 바뀌었고, 침실 가구에서 소비자는 무엇을 찾았나?</h1>
+            <p class="lead">
+              2020년 9월, 2019년 1월~2020년 7월 SNS·커뮤니티의 '집콕'·'침실' 언급 데이터와 침실인테리어 연관어, 침실 가구(매트리스·침대·옷장·화장대) 검색·SNS 반응, 연령별 클릭지수를 정리한 40쪽 보고서입니다.
+              '침실' 주간 언급량은 <strong>2019년 평균 70.9건에서 2020년 1~7월 평균 125.1건</strong>으로 약 1.8배 늘었고,
+              '공간' 키워드는 <strong>2020년 2분기 침실인테리어 연관어 18위(632건)</strong>까지 올랐습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/adc565f6-5ea4-4d44-abb0-6f658b255034.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (40쪽 · 4.13MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.27</span>
+              <span>PDF 40쪽 · 4.13MB</span>
+              <span>2020년 9월 기준 SNS 언급량·침실 가구 검색·연령별 수요</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">왜 코로나19 이후 '침실'을 다시 들여다봤나?</a></li>
+              <li><a href="#trend">'집콕' 이후 '침실' SNS 언급량은 어떻게 변했나?</a></li>
+              <li><a href="#space">'공간 활용'은 왜 키워드가 됐고, 침실은 어떤 세 영역으로 나뉘었나?</a></li>
+              <li><a href="#products">공간을 나누려는 수요는 어떤 제품으로 나타났나?</a></li>
+              <li><a href="#keywords">침실 가구별로 검색이 늘어난 키워드는 무엇인가?</a></li>
+              <li><a href="#mood">'분위기(느낌&amp;컬러)'와 원목·패브릭은 어떻게 소비로 이어졌나?</a></li>
+              <li><a href="#age">2018~2020년 침실 가구 소비의 주도권은 어느 연령대로 옮겨 갔나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">40쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 과거 시점의 데이터를 분석한 예시 자료, 즉 과거 분석 사례입니다. 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2020년 9월 기준으로 작성된 SNS·커뮤니티 '집콕'·'침실' 언급 데이터와 네이버 검색·쇼핑 데이터 분석 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2020년 9월 기준, 2019년 1월~2020년 7월 SNS의 '집콕'·'침실' 언급량과 침실인테리어 연관어, 침실 가구 검색·SNS 반응, 연령별 클릭지수를 세 개 PART로 정리한 40쪽 보고서입니다.</strong> 침실이 '잠만 자는 공간'에서 하루 종일 머무는 멀티존(Multi-Zone)으로 바뀌는 흐름을 따라갑니다.</li>
+              <li><strong>'집콕' 주간 언급량은 2019년 평균 265.3건에서 2020년 1~7월 평균 2,423.5건으로 약 9.1배 늘었고, '침실'은 같은 기간 70.9건에서 125.1건으로 약 1.8배 늘었습니다.</strong> '침실' 언급이 가장 많았던 주는 2020년 4월 첫째 주(4/5 기준) 175건, '집콕'은 2020년 2월 넷째 주 6,411건이었습니다.</li>
+              <li><strong>침실인테리어 SNS 연관어에서 '공간'은 2019년 1분기 28위(372건)에서 2020년 2분기 18위(632건)로 올랐습니다.</strong> 2019년 4분기에는 상위 40위에 들지 못했습니다.</li>
+              <li><strong>보고서는 침실의 활용을 Activity Zone(취미·홈트·운동), Working Zone(업무·근무·재택), Healing Zone(휴식) 세 영역으로 나눠 설명합니다.</strong> 공간을 나누는 수요는 가벽·파티션과 수납형 가구로 이어져, 파티션·수납침대 검색지수는 2020년 3월 100(최고)을 기록했습니다.</li>
+              <li><strong>침실 가구 검색은 '기능성'과 '분위기' 쪽 키워드가 함께 올랐습니다.</strong> 매트리스는 차박매트 +420%·단단한매트리스 +189%·허리에좋은매트리스 +186%, 침대는 어린이수납침대 +74%·한샘모션베드 +50%, 옷장은 미닫이장농 +79%·작은방붙박이장 +74%, 화장대는 거울받침대 +78%·서랍콘솔 +52%였습니다.</li>
+              <li><strong>감성어에서는 '화이트'(12,827건)와 '다양한'(11,196건)이 1·2위였고, 2018~2020년 '가구/인테리어' 카테고리 클릭지수에서는 40대가 30대를, 50대가 20대를 추월했습니다.</strong> 소비 순위는 30대&gt;40대&gt;20대&gt;50대&gt;60대에서 40대&gt;30대&gt;50대&gt;20대&gt;60대로 바뀌었습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2020년 9월 작성 기준 SNS·커뮤니티 언급 데이터와 네이버 검색·쇼핑 데이터를 바탕으로 한 분석 예시이며, 현재 시점의 인테리어 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">왜 코로나19 이후 '침실'을 다시 들여다봤나?</h2>
+          <p class="answer-lead">보고서는 2020년 코로나19로 집에 있는 시간이 길어지면서 SNS의 '집콕' 언급이 급증했고, 그만큼 침실에 대한 관심도 함께 올랐다는 데서 출발합니다. 표지에는 "Multi-Zone으로 진화 중인 침실"이라는 한 줄이 놓여 있습니다.</p>
+
+          <p>전체 40쪽은 세 개 PART로 나뉩니다. PART 01은 침실에 대한 거시적 활용 트렌드(5~15쪽), PART 02는 침실 가구에 대한 세부 인식 탐색(16~34쪽), PART 03은 연령별 수요 변화 추이 점검(35~38쪽)이고, 39쪽 Summary와 40쪽 연락처로 마무리됩니다. 3쪽에는 "인테리어 시장에 대한 소비자 인식 변화 탐색"이라는 리포트 제목이 놓여 있습니다.</p>
+
+          <p>분석 축은 두 가지입니다. 하나는 SNS·커뮤니티에서 '침실'이 어떤 단어와 함께 등장하는지(소셜메트릭스 기반 언급량·연관어·감성어), 다른 하나는 네이버 검색트렌드와 쇼핑인사이트에서 침실 가구 검색·클릭이 어떻게 움직였는지입니다. 두 축을 나란히 놓고 "침실 안에서 사람들이 무엇을 하려 하고, 그 수요가 어떤 제품으로 나타나는지"를 차트와 표로 보여줍니다.</p>
+
+          <h2 id="trend">'집콕' 이후 '침실' SNS 언급량은 어떻게 변했나?</h2>
+          <p class="answer-lead">2019년 1월 1일~2020년 7월 19일 주간 언급량을 보면, '집콕'은 2019년 평균 265.3건에서 2020년 1~7월 평균 2,423.5건으로 약 9.1배 늘었고, '침실'은 70.9건에서 125.1건으로 약 1.8배 늘었습니다. '집콕'이 정점을 지난 뒤에도 '침실' 언급은 2019년 수준을 웃도는 상태를 유지했습니다.</p>
+
+          <p>5쪽 차트는 '집콕'과 '침실'의 주간 언급량을 겹쳐 보여줍니다. '집콕'은 2019년 내내 118~614건 사이에서 움직이다가 2020년 1월부터 오르기 시작해 2월 넷째 주(2/23 기준) 6,411건으로 정점을 찍었고, 3월에는 다섯 주 내내 4,400건을 넘었습니다. 이후 4월 3,694건, 5월 2,254건, 6월 1,169건, 7월 1,155건으로 내려옵니다.</p>
+
+          <p>'침실'은 2019년에 48~109건 사이에 머물렀습니다. 2020년에는 1월 73~104건, 2월 77~131건, 3월 119~151건으로 오르고 4월 첫째 주(4/5 기준) 175건으로 최고를 기록했습니다. '집콕' 언급이 줄기 시작한 5~7월에도 '침실'은 114~164건을 오가며 2019년의 두 배 안팎에 머물렀고, 7월 첫째·둘째 주에는 다시 159건·164건으로 올랐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2019년 vs 2020년 1~7월 SNS '집콕'·'침실' 주간 언급량 비교 (PDF 5~7쪽 차트 값 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">2019년 (1~12월, 53주)</th>
+                  <th scope="col">2020년 1~7월 (28주)</th>
+                  <th scope="col">변화</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">'집콕' 주간 평균</th><td>265.3건</td><td><strong>2,423.5건</strong></td><td>약 9.1배</td></tr>
+                <tr><th scope="row">'집콕' 최고 주</th><td>614건 (2019.12.22)</td><td><strong>6,411건</strong> (2020.02.23)</td><td>—</td></tr>
+                <tr><th scope="row">'집콕' 최저 주</th><td>118건 (2019.08.25)</td><td>187건 (2020.01.12)</td><td>—</td></tr>
+                <tr><th scope="row">'침실' 주간 평균</th><td>70.9건</td><td><strong>125.1건</strong></td><td>약 1.8배</td></tr>
+                <tr><th scope="row">'침실' 최고 주</th><td>109건 (2019.07.14)</td><td><strong>175건</strong> (2020.04.05)</td><td>—</td></tr>
+                <tr><th scope="row">'침실' 최저 주</th><td>48건 (2019.09.08)</td><td>73건 (2020.01.19)</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>주별 평균은 차트의 81개 주간 값(2019년 53주, 2020년 28주)을 평균 낸 값입니다. 5쪽은 '집콕' 급증을, 6쪽은 '집콕'과 '침실'이 함께 오르는 구간을, 7쪽은 '집콕'이 줄어든 뒤에도 '침실' 관심이 유지되는 구간을 각각 강조해 보여줍니다.</p>
+
+          <h2 id="space">'공간 활용'은 왜 키워드가 됐고, 침실은 어떤 세 영역으로 나뉘었나?</h2>
+          <p class="answer-lead">최근 1년(2019.07.20~2020.07.20) 침실인테리어 SNS 연관어를 보면 '공간'에 대한 언급이 눈에 띄게 늘었습니다. 보고서는 침실을 Activity Zone, Working Zone, Healing Zone 세 영역으로 나눠 설명합니다.</p>
+
+          <p>9~10쪽은 침실인테리어 연관어 상위 30위를 분기별로 비교합니다. 2019년에는 '인테리어', '침실', '집꾸미기', '침대'가 1~4위를 지켰고, '공간'은 2019년 1분기 28위(372건), 2분기 27위(431건), 3분기 25위(293건)에 머물다가 4분기에는 상위 40위 밖으로 밀렸습니다. 그런데 2020년 1분기 26위(326건)로 다시 올라오고, 2020년 2분기에는 18위 632건으로 뛰어오릅니다. 상위 30위 안에서 가장 높은 순위이자 가장 많은 건수입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>침실인테리어 SNS 연관어 '공간'의 분기별 순위·건수 (PDF 10·17쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">분기</th>
+                  <th scope="col">'공간' 순위</th>
+                  <th scope="col">건수</th>
+                  <th scope="col">같은 분기 1위 (건수)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2019년 1분기</th><td>28위</td><td>372</td><td>인테리어 (3,009)</td></tr>
+                <tr><th scope="row">2019년 2분기</th><td>27위</td><td>431</td><td>인테리어 (3,022)</td></tr>
+                <tr><th scope="row">2019년 3분기</th><td>25위</td><td>293</td><td>인테리어 (2,347)</td></tr>
+                <tr><th scope="row">2019년 4분기</th><td>순위권 밖</td><td>—</td><td>인테리어 (2,786)</td></tr>
+                <tr><th scope="row">2020년 1분기</th><td>26위</td><td>326</td><td>인테리어 (2,709)</td></tr>
+                <tr><th scope="row">2020년 2분기</th><td><strong>18위</strong></td><td><strong>632</strong></td><td>인테리어 (3,624)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 그 이유를 이렇게 풀어냅니다. 기존에는 침실이 주로 잠을 자는 방으로 인식됐는데, 코로나19로 낯선 재택근무를 경험하면서 일을 하거나 여가를 보내는 등 더 많은 시간을 침실에서 보내게 됐고, 그 경험을 바탕으로 공간 활용을 넓히려는 수요가 단기간에 커졌다는 것입니다.</p>
+
+          <p>11~12쪽은 최근 침실의 용도를 세 가지로 나눕니다. <strong>Activity Zone</strong>은 취미·홈트·운동을 침실 안으로 들인 경우(#멀티룸, #방에서 홈트), <strong>Working Zone</strong>은 침실 안에 업무 공간을 따로 두는 경우(#방안 업무 공간, #방에서 일하기), <strong>Healing Zone</strong>은 잠만 자기보다 하루 종일 머무는 휴식 공간으로 기대가 커진 경우(#소중한 내 방, #나만의 공간)입니다. 보고서는 이를 "잠만자는 공간에서 하루 종일도 머무를 수 있는 《Multi-Zone》으로 전환 중"이라고 요약합니다. 12쪽에는 SNS에 올라온 실제 활용 사례 문구가 함께 실려 있습니다.</p>
+
+          <h2 id="products">공간을 나누려는 수요는 어떤 제품으로 나타났나?</h2>
+          <p class="answer-lead">공간 분리를 위한 가벽·파티션과, 좁아진 공간에서 수납을 늘리려는 수납형 가구에 대한 관심이 함께 커졌습니다. 검색지수는 파티션과 수납침대 모두 2020년 3월에 최고값 100을 기록했습니다.</p>
+
+          <p>13쪽에는 네 개의 차트가 나란히 놓입니다. 왼쪽 위는 '침실 + 가벽/파티션' SNS 언급량(2019.08~2020.07), 오른쪽 위는 '침실 + 수납' SNS 언급량, 왼쪽 아래는 '가벽, 파티션' 네이버 검색지수(2019.01~2020.06), 오른쪽 아래는 '수납형침대' 검색지수입니다. 두 SNS 언급량 차트는 2019년 하반기에는 낮게 움직이다가 2020년 3~4월에 뚜렷하게 올라선 뒤에도 2019년 수준보다 높은 자리를 지킵니다.</p>
+
+          <p>검색지수 차트의 값은 최고점을 100으로 둔 상대 지수입니다. 파티션은 2019년 9월 55.1에서 2020년 3월 100으로, 가벽은 2019년 5월 7.9에서 2020년 3월 20.6으로 올랐습니다. 수납침대는 2019년 5월 49.4에서 2020년 3월 100으로, 수납형침대(프레임)는 2019년 4월 17.7에서 2020년 3월 35.2로 올랐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>가벽·파티션·수납형 침대 검색지수 (PDF 13쪽 차트 값 기준, 최고 100 상대 지수)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">검색어</th>
+                  <th scope="col">2019년 1월</th>
+                  <th scope="col">최저 (시점)</th>
+                  <th scope="col">최고 (시점)</th>
+                  <th scope="col">2020년 6월</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">파티션</th><td>68.5</td><td>55.1 (2019.09)</td><td><strong>100</strong> (2020.03)</td><td>82.0</td></tr>
+                <tr><th scope="row">가벽</th><td>10.0</td><td>7.9 (2019.05)</td><td>20.6 (2020.03)</td><td>16.5</td></tr>
+                <tr><th scope="row">수납침대</th><td>73.3</td><td>49.4 (2019.05)</td><td><strong>100</strong> (2020.03)</td><td>77.8</td></tr>
+                <tr><th scope="row">수납형침대</th><td>26.1</td><td>17.7 (2019.04)</td><td>35.2 (2020.03)</td><td>24.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="keywords">침실 가구별로 검색이 늘어난 키워드는 무엇인가?</h2>
+          <p class="answer-lead">2019년 상반기 대비 2020년 상반기 검색량이 크게 늘어난 키워드를 가구별로 보면, 매트리스는 '차박매트'(+420%)와 '단단한 매트리스'(+189%), 침대는 '어린이수납침대'(+74%)와 '한샘모션베드'(+50%), 옷장은 '미닫이장농'(+79%)과 '작은방붙박이장'(+74%), 화장대는 '거울받침대'(+78%)와 '서랍콘솔'(+52%)이 앞줄에 섰습니다.</p>
+
+          <p>22쪽에 따르면 네이버 광고시스템 키워드 도구에서 [침대, 매트리스, 옷장, 붙박이, 화장대] 관련 월간 검색량 상위 500개 키워드 가운데, 전년 3월 동기간 대비 검색량이 증가한 키워드는 422개(82%)였습니다. 보고서는 이를 두고 "전반적인 수요 증가 시점"이라고 짚습니다. 21쪽의 포털 검색트렌드 차트에서도 침대·매트리스·옷장·화장대 검색량은 2020년 3월 들어 전반적으로 크게 올랐습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>침실 가구별 주요 검색 증가 키워드 — 전년 상반기 대비 올해 상반기 증감율 (PDF 23·26·30·32쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">가구</th>
+                  <th scope="col">1위</th>
+                  <th scope="col">2위</th>
+                  <th scope="col">3위</th>
+                  <th scope="col">그 밖의 증가 키워드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">매트리스</th><td>차박매트 <strong>+420%</strong></td><td>단단한매트리스 <strong>+189%</strong></td><td>허리에좋은매트리스 +186%</td><td>허리매트리스 +139%, 하드매트리스 +86%, 딱딱한매트리스 +83%</td></tr>
+                <tr><th scope="row">침대</th><td>어린이수납침대 <strong>+74%</strong></td><td>한샘모션베드 +50%</td><td>자동침대 +48%</td><td>모션베드 +46%, 수납침대 +33%, 퀸수납침대 +25%, 싱글수납침대 +24%</td></tr>
+                <tr><th scope="row">옷장</th><td>미닫이장농 <strong>+79%</strong></td><td>작은방붙박이장 +74%</td><td>붙박이장슬라이딩 +73%</td><td>슬라이딩틈새장 +72%, 스타일러붙박이장 +56%, 안방붙박이장 +54%, 슬라이드장롱 +47%, 한샘붙박이장 +41%, 붙박이장 +39%</td></tr>
+                <tr><th scope="row">화장대</th><td>거울받침대 <strong>+78%</strong></td><td>서랍콘솔 +52%</td><td>콘솔 +32%</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>매트리스 — "숙면"과 "허리"</strong>. 23~25쪽은 매트리스의 세 키워드(하드 매트리스, 허리에 좋은 매트리스, 차박 전용 매트리스)를 나눠 봅니다. SNS에서는 '수면'과 '허리'가 공통으로 등장하고, 신생아 침대·허리 통증·캠핑·차박 등 사용 맥락에 따라 수요가 갈립니다. 25쪽의 SNS 감성어 표를 2018년 7월~2019년 7월과 2019년 7월~2020년 7월로 비교하면 '좋다' 894→1,253건, '푹신하다' 200→340건, '허리 아프다' 99→200건, '단단한' 57→166건, '딱딱하다' 73→98건으로 늘고, '탄탄하다'는 93→71건으로 줄었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>매트리스 SNS 감성어 — 전년 동기간 대비 (PDF 25쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">감성어</th>
+                  <th scope="col">2018년 7월~2019년 7월</th>
+                  <th scope="col">2019년 7월~2020년 7월</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">좋다</th><td>894</td><td><strong>1,253</strong></td></tr>
+                <tr><th scope="row">편하다</th><td>220</td><td>451</td></tr>
+                <tr><th scope="row">푹신하다</th><td>200</td><td>340</td></tr>
+                <tr><th scope="row">허리 아프다</th><td>99</td><td><strong>200</strong></td></tr>
+                <tr><th scope="row">단단한</th><td>57</td><td>166</td></tr>
+                <tr><th scope="row">딱딱하다</th><td>73</td><td>98</td></tr>
+                <tr><th scope="row">탄탄하다</th><td>93</td><td>71</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>침대 — 수납 기능과 모션 기능</strong>. 26~27쪽은 수납형 침대와 모션베드를 봅니다. 수납형 침대는 아이방·좁은방의 공간 활용을, 모션베드는 허리 건강과 수면 자세의 편안함을 고려하는 수요입니다. 28쪽은 소비자가 매트리스와 침대(프레임)를 구분해 고려하며, 매트리스는 수면·허리, 침대 프레임은 소재(원목·친환경)와 아기·청소 같은 맥락에서 이야기된다고 정리합니다. 29쪽에 따르면 2017~2020년 네이버 검색지수에서 매트리스 연평균은 26.9에서 58.6으로, 침대프레임은 18.1에서 34.1로, 침대는 59.8에서 86.7로 올랐습니다.</p>
+
+          <p><strong>옷장 — 붙박이장과 슬라이딩 장롱</strong>. 30~31쪽은 공간 활용과 인테리어 일체감을 주는 붙박이장, 문이 미끄러지며 열리는 슬라이딩 장롱에 대한 검색·SNS 반응을 담았습니다. 검색지수는 붙박이장이 2020년 3월 100, 슬라이드장롱이 2020년 5월 100으로 최고를 기록했습니다. <strong>화장대 — 분위기와 포인트 디자인</strong>. 32~33쪽은 서랍콘솔과 거울받침대에 대해 분위기·스타일·취향·포인트 같은 언급이 다른 가구보다 많다고 짚습니다.</p>
+
+          <h2 id="mood">'분위기(느낌&amp;컬러)'와 원목·패브릭은 어떻게 소비로 이어졌나?</h2>
+          <p class="answer-lead">침실인테리어 SNS 연관어에서는 '분위기(느낌&amp;컬러)'와 관련된 단어가 크게 늘었습니다. 침실 감성어 1위는 '화이트'(12,827건), 2위는 '다양한'(11,196건)이었고, 원목과 함께 많이 언급된 품목은 '침대'(471건)였습니다.</p>
+
+          <p>17~18쪽은 침실인테리어 연관어 상위 40위의 변화를 보여줍니다. 2020년 2분기에는 '분위기', '느낌', '컬러', '원목', '패브릭', '베개', '커튼' 같은 단어가 상위권에 새로 들어왔습니다. 보고서는 쉽게 분위기를 바꿀 수 있는 침구·커튼 같은 패브릭 제품으로 분위기를 연출하고, 가구는 원목 소재로 전체적인 분위기를 맞추는 방식으로 읽습니다.</p>
+
+          <p>20쪽의 감성어 표(2019.07.12~2020.07.12, '침실+인테리어')에서는 화이트 12,827건, 다양한 11,196건, 예쁜 4,529건, 좋은 3,804건, 그레이 2,427건, 좋다 2,345건, 가능하다 2,301건, 편안한 2,031건, 깔끔한 1,722건, 부드러운 1,579건 순이었습니다. 19쪽에서 '침실+원목' 동반 언급 품목은 침대 471건, 조명 178건, 테이블 161건, 식탁 107건, 의자 106건, 선반 90건, 수납장 83건, 프레임 80건, 협탁·소파 75건, 화장대 74건 순으로 이어졌고, 식물·화분(34·17건)도 눈에 띕니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>'침실+원목' 동반 언급 상위 품목과 '침실+인테리어' 감성어 상위 (PDF 19~20쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+                  <th scope="col">'침실+원목' 동반 언급 품목</th>
+                  <th scope="col">건수</th>
+                  <th scope="col">'침실+인테리어' 감성어</th>
+                  <th scope="col">건수</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>침대</td><td><strong>471</strong></td><td>화이트</td><td><strong>12,827</strong></td></tr>
+                <tr><th scope="row">2</th><td>조명</td><td>178</td><td>다양한</td><td><strong>11,196</strong></td></tr>
+                <tr><th scope="row">3</th><td>테이블</td><td>161</td><td>예쁜</td><td>4,529</td></tr>
+                <tr><th scope="row">4</th><td>식탁</td><td>107</td><td>좋은</td><td>3,804</td></tr>
+                <tr><th scope="row">5</th><td>의자</td><td>106</td><td>그레이</td><td>2,427</td></tr>
+                <tr><th scope="row">6</th><td>선반</td><td>90</td><td>좋다</td><td>2,345</td></tr>
+                <tr><th scope="row">7</th><td>수납장</td><td>83</td><td>가능하다</td><td>2,301</td></tr>
+                <tr><th scope="row">8</th><td>프레임</td><td>80</td><td>편안한</td><td>2,031</td></tr>
+                <tr><th scope="row">9</th><td>협탁·소파</td><td>75</td><td>깔끔한</td><td>1,722</td></tr>
+                <tr><th scope="row">10</th><td>화장대</td><td>74</td><td>부드러운</td><td>1,579</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="age">2018~2020년 침실 가구 소비의 주도권은 어느 연령대로 옮겨 갔나?</h2>
+          <p class="answer-lead">2018년 1월 1일~2020년 6월 30일 네이버 쇼핑인사이트 클릭지수에서 '가구/인테리어' 카테고리는 40대가 30대를 추월하고 50대가 20대를 추월했습니다. 같은 경향은 '침대', '장롱/붙박이장' 세부 카테고리에서도 확인됩니다.</p>
+
+          <p>36~37쪽 차트는 '가구/인테리어' 전체와 '침대', '장롱/붙박이장' 카테고리의 클릭지수를 10대부터 60대까지 나눠 보여줍니다. 38쪽은 그 결과를 세대별 순위로 정리합니다. 30대&gt;40대&gt;20대&gt;50대&gt;60대이던 순위가 40대&gt;30대&gt;50대&gt;20대&gt;60대로 바뀌었고, 보고서는 2019년부터 변화 조짐이 보이다가 2020년 코로나19 영향으로 4050 세대의 온라인 수요가 늘며 30대와 20대를 앞지르게 된 현상으로 해석합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>가구·인테리어 소비 세대별 순위 변화 (PDF 38쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">변화 전</th>
+                  <th scope="col">변화 후</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">세대별 가구 소비 순위</th><td>30대 &gt; 40대 &gt; 20대 &gt; 50대 &gt; 60대</td><td><strong>40대 &gt; 30대 &gt; 50대 &gt; 20대 &gt; 60대</strong></td></tr>
+                <tr><th scope="row">주요 변화</th><td>—</td><td>40대가 30대 추월, 50대가 20대 추월</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p>보고서의 기준과 한계를 먼저 짚어 둡니다. 첫째, 2020년 9월에 정리한 데이터 분석 예시 자료이며 현재 시점의 인테리어 트렌드를 반영하지 않습니다. 둘째, 조사마다 기준 기간이 다릅니다. '집콕'·'침실' SNS 언급량은 2019년 1월 1일~2020년 7월 19일(일부 차트 7월 20일), 침실인테리어 연관어·감성어는 2019년 7월~2020년 7월, 네이버 검색트렌드는 2019년 1월~2020년 6월(일부 7월), 네이버 광고 키워드 증감율은 2020년 7월 21일 기준입니다.</p>
+
+          <p>셋째, 13쪽의 검색지수 차트와 29쪽의 2017~2020 검색지수는 최고점을 100으로 둔 상대 지수이므로 절대 검색량으로 읽으면 안 됩니다. 10·17쪽 연관어 표는 분기별 상위 30위(17쪽은 40위까지)만 실려 있어, '공간'이 2019년 4분기 순위권 밖이었다는 서술은 이 표 범위 안에서의 판단입니다. 넷째, 가구별 검색 키워드 증감율은 네이버 광고시스템 키워드 도구 기준으로, 검색어마다 기준이 되는 상위 키워드 묶음이 다릅니다.</p>
+
+          <p>다섯째, 보고서 스스로도 해석에 주의를 붙입니다. 14쪽은 최근의 변화 양상이 "아직 트렌드로 단정짓기에는 무리가 있어 해석 상의 주의가 필요"하다고 적었고, 15쪽은 특정 공간의 멀티 활용이 공간의 기존 역할보다 소비자의 생활 태도에 따라 달라질 수 있다고 짚습니다. 이 페이지의 표와 수치는 PDF 차트·표의 값을 그대로 옮긴 것이며, 평균 등 계산값은 차트 데이터에서 직접 계산했습니다.</p>
+
+          <h2 id="toc">40쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지·프롤로그 3쪽, PART 01(거시적 활용 트렌드) 12쪽, PART 02(침실 가구 세부 인식) 19쪽, PART 03(연령별 수요 변화) 4쪽, Summary와 연락처 2쪽으로 모두 <strong>40쪽</strong>입니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong>: Multi-Zone으로 진화 중인 침실</li>
+            <li><strong>2쪽 프롤로그</strong>: 집에 대한 이야기, 두 번째는 침실에 대한 달라진 인식 변화</li>
+            <li><strong>3쪽 리포트 타이틀</strong>: 인테리어 시장에 대한 소비자 인식 변화 탐색</li>
+            <li><strong>4쪽 PART 01</strong>: 침실에 대한 거시적 활용 트렌드</li>
+            <li><strong>5~7쪽 SNS 언급량 추이</strong>: 2019~2020 '집콕'·'침실' SNS 언급량 추이 (주간)</li>
+            <li><strong>8쪽</strong>: 강제적 '집콕'이 거주 공간 관심 증가의 기폭제로</li>
+            <li><strong>9~10쪽 '공간' 키워드</strong>: 침실인테리어 SNS 연관어와 분기별 상위 30위 표</li>
+            <li><strong>11쪽 Multi-Zone</strong>: Activity·Working·Healing Zone 세 영역</li>
+            <li><strong>12쪽</strong>: [참고] SNS상에서의 Multi-Zone 활용 사례</li>
+            <li><strong>13쪽</strong>: 가벽/파티션·수납형 가구 언급량과 검색지수 4개 차트</li>
+            <li><strong>14쪽</strong>: PART 01 요약</li>
+            <li><strong>15쪽</strong>: 공간의 멀티 활용은 생활 태도에 따라 달라질 수 있다는 점</li>
+            <li><strong>16쪽 PART 02</strong>: 침실 가구에 대한 세부 인식 탐색</li>
+            <li><strong>17~18쪽 연관어 변화</strong>: '분위기(느낌&amp;컬러)'와 패브릭·원목</li>
+            <li><strong>19쪽 원목 품목</strong>: '침실+원목' 동반 언급 주요 품목</li>
+            <li><strong>20쪽 감성어</strong>: '침실+인테리어' 감성어 60개</li>
+            <li><strong>21~22쪽 검색트렌드</strong>: 2020년 3월 검색량 증가와 광고 키워드 422개(82%)</li>
+            <li><strong>23~25쪽 매트리스</strong>: 주요 검색 증가 키워드, SNS 언급 내용, 감성어 비교</li>
+            <li><strong>26~29쪽 침대</strong>: 수납형 침대·모션베드, 매트리스와 프레임 구분, 2017~2020 검색지수</li>
+            <li><strong>30~31쪽 옷장</strong>: 붙박이장·슬라이딩 장롱 검색 키워드와 SNS 반응</li>
+            <li><strong>32~33쪽 화장대</strong>: 서랍콘솔·거울받침대 검색 키워드와 SNS 반응</li>
+            <li><strong>34쪽 침실 가구별 관심 요약</strong>: 침대·매트리스·옷장·화장대의 주요 고려 요소</li>
+            <li><strong>35쪽 PART 03</strong>: 연령별 수요 변화 추이 점검</li>
+            <li><strong>36~38쪽 연령별 클릭지수</strong>: 가구/인테리어·침대·장롱/붙박이장 클릭지수와 세대별 순위 변화</li>
+            <li><strong>39쪽 Summary</strong>: 코로나19 이후 침실 공간의 역할 변화 정리</li>
+            <li><strong>40쪽 마지막 장</strong>: End Of Document · Contact Us</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 40쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2020년 9월 작성 기준입니다. 2019년 1월 1일~2020년 7월 19일 SNS·커뮤니티의 &#x27;집콕&#x27;·&#x27;침실&#x27; 주간 언급량과 침실인테리어 연관어, 2019년 1월~2020년 6월(일부 7월) 네이버 검색트렌드·쇼핑인사이트 지수, 2020년 7월 21일 기준 네이버 광고 키워드 증감율, 2018~2020년 연령별 클릭지수를 담았습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;Multi-Zone&#x27;은 무슨 뜻인가요?</summary>
+              <p>침실을 잠만 자는 공간이 아니라 취미·홈트·운동(Activity Zone), 업무·근무·재택(Working Zone), 휴식(Healing Zone)을 함께 하는 공간으로 나눠 쓰는 흐름을 말합니다. 보고서는 코로나19 이후 집에서 보내는 시간이 길어지며 침실 안에서 활동 범위를 넓히려는 수요가 커졌다고 정리했습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 무엇인가요?</summary>
+              <p>보고서는 39쪽 Summary에서 세 가지로 정리합니다. 침실 공간의 역할이 다양한 활동이 가능한 Multi-Zone으로 바뀌고 있고, 침실 가구 수요가 큰 폭으로 늘며 온라인 가구 시장의 주요 소비층이 4050 세대로 옮겨 가고 있으며, 가구 선택의 주요 고려 요소는 &#x27;공간 활용&#x27;, &#x27;가구 간의 조화&#x27;, &#x27;기능성&#x27;이라는 것입니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>40쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>2019~2020년 '집콕'·'침실' SNS 언급량, 침실인테리어 연관어 '공간'의 부상, Multi-Zone 세 영역, 가구별 검색 증가 키워드, 감성어와 연령별 클릭지수까지 40쪽으로 정리했습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/adc565f6-5ea4-4d44-abb0-6f658b255034.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (40쪽 · 4.13MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="first-car-purchase-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>첫차 구매 분석 — '첫차' SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF)</h3>
+                <p>2013~2021년 SNS·커뮤니티 '첫차' 연간·월간 언급량과 국내차·수입차 고려 비중, 차종별 고려 비중을 분석한 9쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="dream-car-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>드림카(Dream Car) 희망 인식 분석 — '살 수 없는 차'에서 '사고 싶은 차'로 (53쪽 PDF)</h3>
+                <p>2013~2021년 SNS '드림카' 연간 언급량과 소비 지표, 연관어 순위, 드림카 연간 브랜드 언급 순위를 분석한 53쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/bedroom-interior-bigdata-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
