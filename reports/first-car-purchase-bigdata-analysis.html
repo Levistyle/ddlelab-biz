@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석 보고서 예시] 첫차 구매 분석 — &#x27;첫차&#x27; SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2013~2021년 SNS·커뮤니티 &#x27;첫차&#x27; 언급량과 국내차·수입차 고려 비중, 차종별 고려 비중을 분석한 9쪽 무료 보고서입니다. &#x27;첫차&#x27; 연간 언급량은 2013년 12,177건에서 2021년 25,653건으로 약 2.1배 늘었고, 2021년 첫차 수요자의 국내차 고려 비중은 95.6%로 수입차(4.4%)를 크게 앞섰습니다. 2021년 국내차는 중형 54.2%·SUV 17.6%, 수입차는 SUV 43.1%·중형 34.0%로 차종 구성이 갈렸습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 보고서 예시] 첫차 구매 분석 — &#x27;첫차&#x27; SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF)">
+  <meta property="og:description" content="&#x27;첫차&#x27; 언급 12,177→25,653건(2013→2021) · 2015년 +32.8%·2020년 +24.3% · 2021년 국내차 고려 95.6% vs 수입차 4.4% · 국내차 중형 54.2%·수입차 SUV 43.1% · 2022년 4월 기준 9쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/first-car-purchase-bigdata-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="첫차 구매 분석 — &#x27;첫차&#x27; SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-27">
+  <meta property="article:modified_time" content="2026-12-27">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 보고서 예시] 첫차 구매 분석 — &#x27;첫차&#x27; SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF)">
+  <meta name="twitter:description" content="&#x27;첫차&#x27; 언급 12,177→25,653건(2013→2021) · 2015년 +32.8%·2020년 +24.3% · 2021년 국내차 고려 95.6% vs 수입차 4.4% · 국내차 중형 54.2%·수입차 SUV 43.1% · 2022년 4월 기준 9쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/first-car-purchase-bigdata-analysis-og.png">
+  <meta name="twitter:image:alt" content="첫차 구매 분석 — &#x27;첫차&#x27; SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html#report",
+      "headline": "[데이터 분석 보고서 예시] 첫차 구매 분석 — '첫차' SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나? (9쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "[데이터 분석 보고서 예시] 첫차 구매 분석",
+      "description": "2013~2021년 SNS·커뮤니티 '첫차' 언급량과 국내차·수입차 고려 비중, 차종별 고려 비중을 정리한 9쪽 무료 데이터 분석 보고서입니다. '첫차' 연간 언급량 12,177건(2013)→25,653건(2021), 2015년 +32.8%·2020년 +24.3%, 2021년 국내차 고려 95.6%·수입차 4.4%, 국내차 중형 54.2%·SUV 17.6%, 수입차 SUV 43.1%·중형 34.0%를 담았습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-27T09:45:00+09:00",
+      "dateModified": "2026-12-27T09:45:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "첫차",
+        "첫차 구매",
+        "초년생 첫차",
+        "자동차",
+        "국내차",
+        "수입차",
+        "SUV",
+        "전기차",
+        "SNS 언급량",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/first-car-purchase-bigdata-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_첫차_구매_분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/b34466d6-ca64-46e5-9ab6-516a638750f6.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "1489418"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 보고서 예시] 첫차 구매 분석",
+          "item": "https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/first-car-purchase-bigdata-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 9쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2022년 4월 작성 기준입니다. 2013~2021년 SNS·커뮤니티의 '첫차' 연간·월간 언급량, 첫차 수요자의 국내차·수입차 고려 비중(2013~2021년), 차종별 고려 비중, 2021년 국내차·수입차 차종 구성을 담았습니다. 4쪽 월간 차트는 2022년 3월까지 값이 이어집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'고려 비중'은 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "첫차를 고르는 수요자가 어떤 차급·차종을 검토 대상으로 언급했는지 그 비중을 본 것입니다. 6쪽은 국내차와 수입차로 나눈 고려 비중, 7쪽은 중형·SUV·소형/경형·대형·전기차·스포츠 6개 차종의 연도별 추이, 8쪽은 2021년 국내차·수입차 각각의 차종 구성을 보여줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 보고서의 결론은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 별도의 결론 문단 없이 차트 여덟 개로만 정리돼 있습니다. 차트를 따라가면 '첫차' 언급량은 2013년 12,177건에서 2021년 25,653건으로 약 2.1배 늘었고, 국내차 고려 비중은 2013년 94.8%에서 2021년 95.6%로 94~98%대를 유지했습니다. 2021년 국내차는 중형이 54.2%로 절반을 넘었고, 수입차는 SUV가 43.1%로 가장 큰 비중을 차지했습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>첫차 구매 분석 (2022.04)</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 첫차 구매 분석 (2022년 4월 작성)</p>
+            <h1><span class="mag-series">[데이터 분석 보고서 예시]</span> 첫차 구매 분석 — '첫차' SNS 언급량은 어떻게 변했고, 첫차 수요자는 어떤 차를 고려했나?</h1>
+            <p class="lead">
+              2022년 4월, 2013~2021년 SNS·커뮤니티의 '첫차' 언급 데이터와 첫차 수요자의 국내차·수입차 고려 비중, 차종별 고려 비중을 정리한 9쪽 보고서입니다.
+              '첫차' 연간 언급량은 <strong>2013년 12,177건에서 2021년 25,653건</strong>으로 약 2.1배 늘었고,
+              2021년 첫차 수요자의 국내차 고려 비중은 <strong>95.6%</strong>로 수입차(4.4%)를 크게 앞섰습니다.
+              국내차는 중형 54.2%·SUV 17.6%, 수입차는 SUV 43.1%·중형 34.0%로 차종 구성이 갈렸습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/b34466d6-ca64-46e5-9ab6-516a638750f6.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (9쪽 · 1.42MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.27</span>
+              <span>PDF 9쪽 · 1.42MB</span>
+              <span>2022년 4월 기준 SNS 언급량·국내/수입·차종별 고려 비중</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">왜 9년치 '첫차' 언급 데이터를 모았나?</a></li>
+              <li><a href="#annual">2013~2021년 '첫차' 연간 언급량은 어떻게 변했나?</a></li>
+              <li><a href="#monthly">월별로 보면 어느 달에 '첫차' 언급이 많았나?</a></li>
+              <li><a href="#domestic">첫차 수요자는 국내차와 수입차 중 무엇을 고려했나?</a></li>
+              <li><a href="#type">차종별로는 어떤 차를 고려했나?</a></li>
+              <li><a href="#mix">2021년 국내차와 수입차는 차종 구성이 어떻게 다른가?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">9쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 과거 시점의 데이터를 분석한 예시 자료, 즉 과거 분석 사례입니다. 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2022년 4월 기준으로 작성된 SNS·커뮤니티 '첫차' 언급 데이터 분석 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2022년 4월 기준, 2013~2021년 SNS·커뮤니티의 '첫차' 언급량과 첫차 수요자의 국내차·수입차 고려 비중, 차종별 고려 비중을 차트 여덟 개로 정리한 9쪽 보고서입니다.</strong> '첫차'라는 말이 9년 동안 얼마나 늘었고, 어느 차종 쪽으로 움직였는지를 따라갑니다.</li>
+              <li><strong>'첫차' 연간 언급량은 2013년 12,177건에서 2021년 25,653건으로 약 2.1배 늘었습니다.</strong> 2015년 18,098건(전년 대비 +32.8%)과 2020년 25,772건(+24.3%)에 크게 올랐고, 2018년(-6.9%)과 2019년(-5.3%)에는 줄었습니다.</li>
+              <li><strong>월별로는 2021년 7월이 2,415건으로 가장 많고 2013년 1월이 852건으로 가장 적었습니다.</strong> 해마다 최다 월이 3월·6월·7월·8월·10월·11월·12월로 갈려, 특정 계절에 몰리는 모습은 보이지 않습니다.</li>
+              <li><strong>2021년 첫차 수요자의 국내차 고려 비중은 95.6%, 수입차는 4.4%였습니다.</strong> 국내차 비중은 2013년 94.8%에서 2017년·2019년 98.5%까지 올랐고, 2020년 94.1%로 내려갔다가 2021년 95.6%로 다시 올랐습니다.</li>
+              <li><strong>차종별로는 중형이 9년 내내 가장 많았고, 대형은 141건(2013년)에서 970건(2021년)으로 꾸준히 늘었습니다.</strong> SUV는 2020년 2,397건을 정점으로 2021년 1,779건으로 줄었고, 전기차는 2017년 455건 이후 2020년 218건까지 내려갔다가 2021년 249건으로 반등했습니다.</li>
+              <li><strong>2021년 국내차는 중형 54.2%·SUV 17.6%·소형/경형 15.1%, 수입차는 SUV 43.1%·중형 34.0%·대형 11.7% 순으로 구성이 갈렸습니다.</strong> 수입차의 전기차 비중은 8.4%로 국내차(2.3%)보다 높았습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2022년 4월 작성 기준 SNS·커뮤니티 '첫차' 언급 데이터를 바탕으로 한 분석 예시이며, 현재 시점의 첫차 구매 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">왜 9년치 '첫차' 언급 데이터를 모았나?</h2>
+          <p class="answer-lead">표지에는 '첫차'를 부르는 다섯 가지 말이 놓여 있습니다. 초년생 첫차, 인생 첫차, 첫차 구매, 생애 첫차, 첫차 추천입니다. 2쪽에는 "2013 ~ 2021 SNS 커뮤니티 내 '첫차' 언급 내용 추적 결과"라는 한 줄이 이 보고서의 범위를 정리합니다.</p>
+
+          <p>보고서는 2013년부터 2021년까지 아홉 해 동안 SNS·커뮤니티에 '첫차'라는 말이 얼마나 등장했는지, 그 언급이 국내차와 수입차, 그리고 어떤 차종 쪽으로 움직였는지를 차트 여덟 개로 풀어냅니다. 3쪽에서 연간 흐름을 보고, 4쪽과 5쪽에서 월별 흐름을 확인한 뒤, 6쪽부터 8쪽까지 국내차·수입차 고려 비중과 차종별 고려 비중, 2021년의 차종 구성을 차례로 놓는 순서입니다.</p>
+
+          <p>별도의 해설 문단 없이 차트와 제목만으로 구성돼 있고, 마지막 9쪽은 연락처 안내입니다. 이 페이지에서는 각 차트가 보여주는 숫자를 표로 옮기고, 차트에서 읽어야 할 지점을 짧게 정리했습니다.</p>
+
+          <h2 id="annual">2013~2021년 '첫차' 연간 언급량은 어떻게 변했나?</h2>
+          <p class="answer-lead">SNS·커뮤니티의 '첫차' 연간 언급량은 2013년 12,177건에서 2021년 25,653건으로 약 2.1배 늘었습니다. 2015년 18,098건(전년 대비 +32.8%)과 2020년 25,772건(+24.3%)에 크게 올랐고, 2018년(-6.9%)과 2019년(-5.3%)에는 줄었습니다.</p>
+
+          <p>3쪽 차트는 막대로 연간 언급량을, 선으로 전년 대비 증가율을 함께 그립니다. 2014년 13,629건(+11.9%)으로 시작해 2015년에 4,469건이 늘어 가장 큰 증가율(32.8%)을 기록했고, 2016년 21,600건(+19.4%)과 2017년 23,520건(+8.9%)까지 오른 뒤 2018년 21,892건, 2019년 20,741건으로 두 해 연속 내려갔습니다.</p>
+
+          <p>다시 올라선 해는 2020년입니다. 2019년보다 5,031건 늘어난 25,772건으로, 2013~2021년 가운데 가장 많은 해가 됐습니다. 2021년은 25,653건으로 2020년보다 119건(-0.5%) 적어, 두 해가 거의 같은 수준에서 멈췄습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2013~2021년 SNS·커뮤니티 '첫차' 연간 언급량과 전년 대비 증가율 (PDF 3쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">'첫차' 언급량</th>
+                  <th scope="col">전년 대비</th>
+                  <th scope="col">증감(건)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013</th><td><strong>12,177</strong></td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">2014</th><td>13,629</td><td>+11.9%</td><td>+1,452</td></tr>
+                <tr><th scope="row">2015</th><td><strong>18,098</strong></td><td><strong>+32.8%</strong></td><td>+4,469</td></tr>
+                <tr><th scope="row">2016</th><td>21,600</td><td>+19.4%</td><td>+3,502</td></tr>
+                <tr><th scope="row">2017</th><td>23,520</td><td>+8.9%</td><td>+1,920</td></tr>
+                <tr><th scope="row">2018</th><td>21,892</td><td>-6.9%</td><td>-1,628</td></tr>
+                <tr><th scope="row">2019</th><td>20,741</td><td>-5.3%</td><td>-1,151</td></tr>
+                <tr><th scope="row">2020</th><td><strong>25,772</strong></td><td><strong>+24.3%</strong></td><td>+5,031</td></tr>
+                <tr><th scope="row">2021</th><td><strong>25,653</strong></td><td>-0.5%</td><td>-119</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="monthly">월별로 보면 어느 달에 '첫차' 언급이 많았나?</h2>
+          <p class="answer-lead">2013년 1월부터 2021년 12월까지 108개월 가운데 '첫차' 언급이 가장 많은 달은 2021년 7월(2,415건)이었고, 가장 적은 달은 2013년 1월(852건)이었습니다. 해마다 언급이 몰린 달은 3월·6월·7월·8월·10월·11월·12월로 달라서, 특정 계절에 쏠리는 모습은 보이지 않습니다.</p>
+
+          <p>4쪽 차트는 2013년부터 2021년까지의 월간 언급량을 한 줄로 이어 보여줍니다. 2013년에 852~1,226건이던 월간 언급은 2015년에 1,293~1,770건으로 올라섰고, 2016년부터는 모든 달이 1,550건을 넘었습니다. 5쪽에는 같은 데이터를 연도별로 나눠 9개 차트로 다시 그렸습니다. 연도마다 가장 많았던 달과 가장 적었던 달을 표로 옮기면 아래와 같습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연도별 '첫차' 월간 언급량 최다·최소 월 (PDF 4~5쪽 차트 값 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">최다 월</th>
+                  <th scope="col">최다 언급량</th>
+                  <th scope="col">최소 월</th>
+                  <th scope="col">최소 언급량</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013</th><td>8월</td><td>1,226</td><td>1월</td><td>852</td></tr>
+                <tr><th scope="row">2014</th><td>6월</td><td>1,261</td><td>2월</td><td>953</td></tr>
+                <tr><th scope="row">2015</th><td>10월</td><td>1,770</td><td>2월</td><td>1,293</td></tr>
+                <tr><th scope="row">2016</th><td>12월</td><td>2,012</td><td>1월</td><td>1,550</td></tr>
+                <tr><th scope="row">2017</th><td>6월</td><td>2,209</td><td>12월</td><td>1,692</td></tr>
+                <tr><th scope="row">2018</th><td>8월</td><td>2,061</td><td>4월</td><td>1,688</td></tr>
+                <tr><th scope="row">2019</th><td>11월</td><td>2,213</td><td>9월</td><td>1,527</td></tr>
+                <tr><th scope="row">2020</th><td>3월</td><td>2,335</td><td>2월</td><td>1,774</td></tr>
+                <tr><th scope="row">2021</th><td><strong>7월</strong></td><td><strong>2,415</strong></td><td>12월</td><td>1,696</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>최다 월을 이어 보면 2013년 8월, 2014년 6월, 2015년 10월, 2016년 12월, 2017년 6월, 2018년 8월, 2019년 11월, 2020년 3월, 2021년 7월입니다. 2015년 10월(1,770건)과 2019년 11월(2,213건)처럼 가을·겨울에 꼭짓점이 선 해가 있는가 하면, 2020년 3월(2,335건)과 2021년 7월(2,415건)처럼 봄·여름에 정점이 온 해도 있습니다.</p>
+
+          <p>한 가지 덧붙이면, 4쪽 월간 차트는 2022년 1월(1,891건)·2월(1,658건)·3월(1,763건)까지 값이 이어집니다. 다만 3쪽 연간 합계와 5쪽 연도별 차트는 2021년까지이므로, 2022년 1~3월 값은 연간 집계에는 들어가지 않았습니다.</p>
+
+          <h2 id="domestic">첫차 수요자는 국내차와 수입차 중 무엇을 고려했나?</h2>
+          <p class="answer-lead">2021년 첫차 수요자의 국내차 고려 비중은 95.6%, 수입차는 4.4%로 국내차 쪽이 압도적으로 높았습니다. 2013년부터 2021년까지 국내차 비중은 94~98%대를 벗어나지 않았습니다.</p>
+
+          <p>6쪽 왼쪽 도넛 차트는 2021년의 국내차 95.6%와 수입차 4.4%를 보여주고, 오른쪽 막대 차트는 같은 값을 2013년부터 해마다 쌓아 올립니다. 국내차 비중은 2013년 94.8%에서 2015년 96.8%, 2016년 98.0%로 오르며 2017년과 2019년에 98.5%로 가장 높았습니다. 수입차 비중이 가장 컸던 해는 2014년과 2020년의 5.9%였고, 2020년 국내차 비중은 94.1%로 9년 가운데 가장 낮았습니다.</p>
+
+          <p>2021년에는 2020년보다 수입차 비중이 1.5%포인트 줄고 국내차 비중이 95.6%로 다시 올라섰습니다. 2013년(94.8%)과 견주면 9년 사이 국내차 쪽으로 기운 정도는 0.8%포인트입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2013~2021년 첫차 수요자 국내차·수입차 고려 비중 (PDF 6쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">국내차</th>
+                  <th scope="col">수입차</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2013</th><td>94.8%</td><td>5.2%</td></tr>
+                <tr><th scope="row">2014</th><td>94.1%</td><td>5.9%</td></tr>
+                <tr><th scope="row">2015</th><td>96.8%</td><td>3.2%</td></tr>
+                <tr><th scope="row">2016</th><td>98.0%</td><td>2.0%</td></tr>
+                <tr><th scope="row">2017</th><td>98.5%</td><td>1.5%</td></tr>
+                <tr><th scope="row">2018</th><td>98.0%</td><td>2.0%</td></tr>
+                <tr><th scope="row">2019</th><td>98.5%</td><td>1.5%</td></tr>
+                <tr><th scope="row">2020</th><td>94.1%</td><td>5.9%</td></tr>
+                <tr><th scope="row">2021</th><td><strong>95.6%</strong></td><td><strong>4.4%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="type">차종별로는 어떤 차를 고려했나?</h2>
+          <p class="answer-lead">중형이 9년 내내 가장 많았습니다. 2013년 2,311건에서 2021년 5,078건으로 늘었고, 대형은 2014년 132건으로 소폭 줄었다가 이후 매년 늘어 2021년 970건이 됐습니다. SUV는 2014년 658건에서 2015년 1,977건으로 뛰어 2020년 2,397건까지 올랐다가 2021년 1,779건으로 내려왔습니다.</p>
+
+          <p>7쪽 왼쪽 차트는 중형·SUV·소형/경형·대형·전기차·스포츠 여섯 차종의 연도별 추이를 한 화면에 담고, 오른쪽 차트는 대형·전기차·스포츠 세 차종만 따로 확대해 보여줍니다. 대형·전기차·스포츠는 값이 작아 왼쪽 차트에서는 바닥 가까이 붙어 있어, 오른쪽 차트로 변화를 읽도록 나눠 놓은 것입니다.</p>
+
+          <p>차종마다 움직임이 갈립니다. 소형/경형은 2013년 502건에서 2016년 926건까지 늘었다가 2019년 855건으로 내려앉은 뒤 2020년 1,213건, 2021년 1,376건으로 다시 올랐습니다. 전기차는 2016년 239건으로 본격적으로 등장해 2017년 455건에 정점을 찍고 2020년 218건까지 줄었다가 2021년 249건으로 반등했습니다. 스포츠는 2017년 102건이 가장 많았고 2021년에는 74건이었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>첫차 수요자 차 종류별 고려 비중 — 2013~2021년 연도별 값 (PDF 7쪽 차트 값 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">차종</th>
+                  <th scope="col">2013</th><th scope="col">2014</th><th scope="col">2015</th><th scope="col">2016</th><th scope="col">2017</th><th scope="col">2018</th><th scope="col">2019</th><th scope="col">2020</th><th scope="col">2021</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">중형</th><td><strong>2,311</strong></td><td>2,267</td><td>3,361</td><td>5,000</td><td>5,051</td><td>3,991</td><td>3,680</td><td>5,208</td><td><strong>5,078</strong></td></tr>
+                <tr><th scope="row">SUV</th><td>520</td><td>658</td><td>1,977</td><td>2,104</td><td>2,280</td><td>2,034</td><td>1,891</td><td><strong>2,397</strong></td><td>1,779</td></tr>
+                <tr><th scope="row">소형/경형</th><td>502</td><td>622</td><td>846</td><td>926</td><td>1,023</td><td>907</td><td>855</td><td>1,213</td><td>1,376</td></tr>
+                <tr><th scope="row">대형</th><td>141</td><td>132</td><td>145</td><td>268</td><td>487</td><td>562</td><td>658</td><td>856</td><td>970</td></tr>
+                <tr><th scope="row">전기차</th><td>0</td><td>1</td><td>0</td><td>239</td><td><strong>455</strong></td><td>399</td><td>329</td><td>218</td><td>249</td></tr>
+                <tr><th scope="row">스포츠</th><td>0</td><td>3</td><td>4</td><td>6</td><td>102</td><td>90</td><td>77</td><td>86</td><td>74</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>숫자의 크기로 보면, 보고서가 다루는 '첫차 수요자의 고려 비중'은 중형과 SUV, 그다음이 소형/경형과 대형 순이고 전기차와 스포츠는 수백 건대 이하에 머뭅니다. 2013년에는 전기차와 스포츠가 각각 0건, 0건이었고 2014년에도 전기차 1건, 스포츠 3건에 그쳤습니다.</p>
+
+          <h2 id="mix">2021년 국내차와 수입차는 차종 구성이 어떻게 다른가?</h2>
+          <p class="answer-lead">2021년 국내차는 중형이 54.2%로 절반을 넘었고 SUV 17.6%, 소형/경형 15.1%, 대형 10.1%가 뒤를 이었습니다. 수입차는 SUV가 43.1%로 가장 많고 중형 34.0%, 대형 11.7%, 전기차 8.4% 순이었습니다.</p>
+
+          <p>8쪽에는 2021년의 국내차와 수입차를 각각 도넛 차트로 그려 차종 구성을 나란히 놓았습니다. 국내차는 중형(54.2%)이 절반을 넘고 SUV(17.6%)와 소형/경형(15.1%)이 뒤를 받칩니다. 수입차는 순서가 달라 SUV(43.1%)가 가장 크고 중형(34.0%)이 2위, 나머지가 대형·전기차·스포츠로 나뉩니다.</p>
+
+          <p>두 구성에서 특히 차이가 나는 항목은 SUV와 전기차입니다. SUV 비중은 수입차가 43.1%로 국내차(17.6%)의 두 배가 넘고, 전기차 비중도 수입차 8.4%로 국내차(2.3%)보다 세 배 이상 큽니다. 반대로 중형은 국내차 54.2%가 수입차(34.0%)보다 20%포인트가량 높고, 소형/경형(국내차 15.1%)과 스포츠(국내차 0.7%·수입차 2.9%)도 국내차 쪽에서 두드러집니다. 수입차 도넛 차트에는 소형/경형 항목이 따로 없습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2021년 첫차 수요자 국내차·수입차 차종 구성 (PDF 8쪽 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">차종</th>
+                  <th scope="col">국내차</th>
+                  <th scope="col">수입차</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">중형</th><td><strong>54.2%</strong></td><td>34.0%</td></tr>
+                <tr><th scope="row">SUV</th><td>17.6%</td><td><strong>43.1%</strong></td></tr>
+                <tr><th scope="row">소형/경형</th><td>15.1%</td><td>—</td></tr>
+                <tr><th scope="row">대형</th><td>10.1%</td><td>11.7%</td></tr>
+                <tr><th scope="row">전기차</th><td>2.3%</td><td>8.4%</td></tr>
+                <tr><th scope="row">스포츠</th><td>0.7%</td><td>2.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p>보고서의 기준과 한계를 먼저 짚어 둡니다. 첫째, 2022년 4월에 정리한 데이터 분석 예시 자료이며 현재 시점의 트렌드를 반영하지 않습니다. 둘째, '첫차' 언급량은 SNS·커뮤니티 채널 기준이고 2013년부터 2021년까지만 비교하므로, 그 이전이나 이후의 흐름은 알 수 없습니다.</p>
+
+          <p>셋째, 4쪽 월간 차트에는 2022년 1~3월 값까지 그려져 있지만 3쪽 연간 합계와 5쪽 연도별 차트는 2021년까지입니다. 연간 수치와 2022년 값을 섞어 읽지 않도록 주의해야 합니다.</p>
+
+          <p>넷째, 국내차·수입차 고려 비중과 차종별 고려 비중은 보고서 차트에 제시된 값이며, 조사 대상·표본·수집 방법은 보고서에 따로 적혀 있지 않습니다. 다섯째, 7쪽 차종별 차트는 값 라벨 없이 선으로만 그려져 있어 이 페이지의 차종별 표는 차트 데이터 값을 그대로 옮긴 것입니다. 차종 구분(중형·SUV·소형/경형·대형·전기차·스포츠)도 보고서가 쓴 분류를 따랐고, 차급을 나눈 기준은 보고서에 설명돼 있지 않습니다.</p>
+
+          <h2 id="toc">9쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p class="answer-lead">표지 1쪽, 분석 개요 1쪽, 차트 6쪽, 마지막 연락처 1쪽으로 모두 <strong>9쪽</strong>입니다.</p>
+          <ol>
+            <li><strong>1쪽 표지</strong>: 초년생 첫차 · 인생 첫차 · 첫차 구매 · 생애 첫차 · 첫차 추천. 뜰랩(ddlelab) 표지·락업</li>
+            <li><strong>2쪽 분석 개요</strong>: 2013~2021 SNS 커뮤니티 내 '첫차' 언급 내용 추적 결과</li>
+            <li><strong>3쪽 연간 언급량</strong>: 2013~2021 '첫차' 연간 언급량과 전년 대비 증가율</li>
+            <li><strong>4쪽 월간 언급량</strong>: 2013~2021 '첫차' 월간 언급량 추이</li>
+            <li><strong>5쪽 연도별 월간 추이</strong>: 2013~2021년 연도별 월간 차트 9개</li>
+            <li><strong>6쪽 국내/수입 고려 비중</strong>: 2021년 국내 95.6%·수입 4.4%와 2013~2021년 연도별 비중</li>
+            <li><strong>7쪽 차종별 고려 비중</strong>: 중형·SUV·소형/경형·대형·전기차·스포츠 2013~2021년 추이</li>
+            <li><strong>8쪽 차종 구성</strong>: 2021년 국내차·수입차 도넛 차트</li>
+            <li><strong>9쪽 마지막 장</strong>: End Of Document · Contact Us</li>
+          </ol>
+          <p>표지·본문·마지막 장 연락처까지 모두 뜰랩(ddlelab) 기준으로 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 9쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2022년 4월 작성 기준입니다. 2013~2021년 SNS·커뮤니티의 &#x27;첫차&#x27; 연간·월간 언급량, 첫차 수요자의 국내차·수입차 고려 비중(2013~2021년), 차종별 고려 비중, 2021년 국내차·수입차 차종 구성을 담았습니다. 4쪽 월간 차트는 2022년 3월까지 값이 이어집니다.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;고려 비중&#x27;은 무슨 뜻인가요?</summary>
+              <p>첫차를 고르는 수요자가 어떤 차급·차종을 검토 대상으로 언급했는지 그 비중을 본 것입니다. 6쪽은 국내차와 수입차로 나눈 고려 비중, 7쪽은 중형·SUV·소형/경형·대형·전기차·스포츠 6개 차종의 연도별 추이, 8쪽은 2021년 국내차·수입차 각각의 차종 구성을 보여줍니다.</p>
+            </details>
+            <details class="faq">
+              <summary>이 보고서의 결론은 무엇인가요?</summary>
+              <p>보고서는 별도의 결론 문단 없이 차트 여덟 개로만 정리돼 있습니다. 차트를 따라가면 &#x27;첫차&#x27; 언급량은 2013년 12,177건에서 2021년 25,653건으로 약 2.1배 늘었고, 국내차 고려 비중은 2013년 94.8%에서 2021년 95.6%로 94~98%대를 유지했습니다. 2021년 국내차는 중형이 54.2%로 절반을 넘었고, 수입차는 SUV가 43.1%로 가장 큰 비중을 차지했습니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>9쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>2013~2021년 '첫차' 연간·월간 언급량, 첫차 수요자의 국내차·수입차 고려 비중, 차종별 고려 비중, 2021년 국내차·수입차 차종 구성까지 차트 여덟 개로 정리했습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/b34466d6-ca64-46e5-9ab6-516a638750f6.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (9쪽 · 1.42MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="dream-car-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>드림카(Dream Car) 희망 인식 분석 — '살 수 없는 차'에서 '사고 싶은 차'로 (53쪽 PDF)</h3>
+                <p>2013~2021년 SNS '드림카' 연간 언급량과 소비 지표, 연관어 순위, 드림카 연간 브랜드 언급 순위를 분석한 53쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="genesis-brand-status-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>제네시스 브랜드 위상 분석 — 드림카 4위에 오른 제네시스, 소비자는 어떤 브랜드로 보고 있나? (56쪽 PDF)</h3>
+                <p>2011~2022년 '드림카' 브랜드 순위와 2021년 5월 커뮤니티 데이터를 SNA·TF-IDF·LDA·브랜드 래더링으로 분석한 56쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/first-car-purchase-bigdata-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
