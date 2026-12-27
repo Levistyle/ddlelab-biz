@@ -247,7 +247,19 @@
     titleLink.removeAttribute("class");
     titleLink.textContent=item.title;
     title.replaceChildren(titleLink);
-    card.append(cardTag("유튜브 강의"));
+    const thumbnailLink = link.cloneNode();
+    thumbnailLink.className = "publication-course-thumbnail";
+    thumbnailLink.setAttribute("aria-label", item.title + " 유튜브에서 보기 (새 탭)");
+    const thumbnail = document.createElement("img");
+    thumbnail.alt = "";
+    thumbnail.width = 320;
+    thumbnail.height = 180;
+    thumbnail.loading = "lazy";
+    thumbnail.decoding = "async";
+    thumbnail.addEventListener("error", () => thumbnailLink.remove(), { once: true });
+    thumbnail.src = "https://i.ytimg.com/vi/" + item.video_id + "/mqdefault.jpg";
+    thumbnailLink.append(thumbnail);
+    card.append(thumbnailLink, cardTag("유튜브 강의"));
    }else if(section==="datasets"){
     card.append(cardTag("실습용 "+item.file_path.split(".").pop().toUpperCase()));
    }
