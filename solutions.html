@@ -204,34 +204,64 @@
 .sol-directory {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
   gap: 20px;
   padding-block: clamp(24px, 5vw, 52px) 24px;
 }
-.sol-list-panel {
-  padding: clamp(16px, 2.6vw, 28px);
-  border: 1px solid var(--sol-line);
-  border-radius: 20px;
-  background: #fff;
+.sol-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
   overflow-wrap: anywhere;
-}
-.sol-list-panel, .sol-list-group {
   scroll-margin-top: 90px;
 }
-.sol-list-panel h2 {
-  margin: 0 0 12px;
+.sol-column-title {
+  margin: 0;
   font-size: clamp(20px, 2.1vw, 25px);
   line-height: 1.4;
   color: var(--sol-ink);
 }
-.sol-list-group + .sol-list-group {
-  margin-top: 24px;
+.sol-list-panel {
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--sol-line);
+  border-radius: 20px;
+  background: #fff;
+  scroll-margin-top: 90px;
 }
-.sol-list-group h3 {
-  margin: 0;
-  padding-block: 8px;
-  font-size: 15px;
+.sol-list-panel h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
   color: var(--sol-accent);
+}
+.sol-list-scroll {
+  min-block-size: 0;
+  max-block-size: var(--sol-three-items, 17rem);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #758e80 #edf3ee;
+}
+.sol-list-scroll:focus-visible {
+  outline: 2px solid var(--sol-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.sol-page .sol-list-scroll a:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 741px) {
+  .sol-career-panel, .sol-career-panel .sol-list-scroll {
+    flex: 1;
+  }
+  .sol-career-panel {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  .sol-career-panel .sol-list-scroll {
+    contain: size;
+    max-block-size: none;
+  }
 }
 .sol-links {
   margin: 0;
@@ -336,107 +366,115 @@
   </section>
 
   <div class="sol-wrap sol-directory">
-    <section class="sol-list-panel" id="career-tools" aria-labelledby="career-title">
-      <h2 id="career-title">취준생 직장인 활용 도구</h2>
-      <ul class="sol-links" role="list">
-        <li>
-          <a href="/quiz.html">
-            <span class="sol-link-title">데이터 분석 실무 퀴즈 (기업·기관 사례 100개)</span>
-            <span class="sol-link-description">기업·기관 사례 100개를 풀며 어떤 데이터를 보고 어떻게 판단할지 연습합니다.</span>
-            <span class="sol-link-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="/portfolio.html#diagnose">
-            <span class="sol-link-title">데이터 분석 포트폴리오 문서 진단</span>
-            <span class="sol-link-description">PDF·본문·링크를 넣으면 보완할 문장과 예시, 예상 면접 질문 5개를 확인할 수 있습니다.</span>
-            <span class="sol-link-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="/portfolio.html#pf-quiz-start">
-            <span class="sol-link-title">데이터 분석 포트폴리오 10문항 자가진단</span>
-            <span class="sol-link-description">문서 제출 없이 문제 정의, 지표 선택, 결과 해석 등을 직접 점검합니다.</span>
-            <span class="sol-link-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ul>
+    <section class="sol-column" id="career-tools" aria-labelledby="career-title">
+      <h2 class="sol-column-title" id="career-title">취준생 직장인 활용 도구</h2>
+      <div class="sol-list-panel sol-career-panel">
+        <div class="sol-list-scroll" role="region" aria-labelledby="career-title" tabindex="0">
+          <ul class="sol-links" role="list">
+            <li>
+              <a href="/quiz.html">
+                <span class="sol-link-title">데이터 분석 실무 퀴즈 (기업·기관 사례 100개)</span>
+                <span class="sol-link-description">기업·기관 사례 100개를 풀며 어떤 데이터를 보고 어떻게 판단할지 연습합니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/portfolio.html#diagnose">
+                <span class="sol-link-title">데이터 분석 포트폴리오 문서 진단</span>
+                <span class="sol-link-description">PDF·본문·링크를 넣으면 보완할 문장과 예시, 예상 면접 질문 5개를 확인할 수 있습니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/portfolio.html#pf-quiz-start">
+                <span class="sol-link-title">데이터 분석 포트폴리오 10문항 자가진단</span>
+                <span class="sol-link-description">문서 제출 없이 문제 정의, 지표 선택, 결과 해석 등을 직접 점검합니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="sol-list-panel" id="store-tools" aria-labelledby="store-title">
-      <h2 id="store-title">소기업 소상공인 활용 도구</h2>
-      <div class="sol-list-group" id="tools">
-        <h3>진단·계산기</h3>
-        <ul class="sol-links" role="list">
-          <li>
-            <a href="/store-diagnosis.html">
-              <span class="sol-link-title">가게 매출·기록·리뷰 관리 5문항 자가진단</span>
-              <span class="sol-link-description">다섯 문항에 답하면 우리 가게에서 먼저 개선할 항목 3가지를 확인할 수 있습니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/margin-calculator.html">
-              <span class="sol-link-title">배달앱 주문 마진·할인·광고 손익 계산기</span>
-              <span class="sol-link-description">주문 한 건에 실제로 얼마가 남는지, 할인과 광고는 어느 수준부터 이익인지 계산합니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/loyalty-calculator.html">
-              <span class="sol-link-title">브랜드 인지도부터 구매·추천까지 전환율 계산기</span>
-              <span class="sol-link-description">단계별 고객 수를 넣으면 고객이 가장 많이 이탈하는 구간을 확인할 수 있습니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
+    <section class="sol-column" id="store-tools" aria-labelledby="store-title">
+      <h2 class="sol-column-title" id="store-title">소기업 소상공인 활용 도구</h2>
+      <div class="sol-list-panel" id="tools">
+        <h3 id="diagnostics-title">진단·계산기</h3>
+        <div class="sol-list-scroll" role="region" aria-labelledby="diagnostics-title" tabindex="0">
+          <ul class="sol-links" role="list">
+            <li>
+              <a href="/store-diagnosis.html">
+                <span class="sol-link-title">가게 매출·기록·리뷰 관리 5문항 자가진단</span>
+                <span class="sol-link-description">다섯 문항에 답하면 우리 가게에서 먼저 개선할 항목 3가지를 확인할 수 있습니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/margin-calculator.html">
+                <span class="sol-link-title">배달앱 주문 마진·할인·광고 손익 계산기</span>
+                <span class="sol-link-description">주문 한 건에 실제로 얼마가 남는지, 할인과 광고는 어느 수준부터 이익인지 계산합니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/loyalty-calculator.html">
+                <span class="sol-link-title">브랜드 인지도부터 구매·추천까지 전환율 계산기</span>
+                <span class="sol-link-description">단계별 고객 수를 넣으면 고객이 가장 많이 이탈하는 구간을 확인할 수 있습니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="sol-list-group">
-        <h3>운영 가이드·사례</h3>
-        <ul class="sol-links" role="list">
-          <li>
-            <a href="/guides/smartstore-conversion-review-guide.html">
-              <span class="sol-link-title">스마트스토어 방문자 대비 구매율 점검 가이드</span>
-              <span class="sol-link-description">유입 경로와 상품별 구매율을 비교해 방문이 결제로 이어지지 않는 지점을 찾습니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/guides/restaurant-cafe-review-profit.html">
-              <span class="sol-link-title">음식점·카페 배달 주문 마진과 리뷰 분석 가이드</span>
-              <span class="sol-link-description">수수료·할인·원가를 뺀 실제 마진을 확인하고 리뷰에서 개선할 점을 찾습니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/guides/beauty-service-retention-guide.html">
-              <span class="sol-link-title">미용실 예약 취소와 고객 재방문 점검 가이드</span>
-              <span class="sol-link-description">예약 기록으로 당일 취소, 노쇼, 30·60·90일 재방문율을 점검합니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/guides/smartstore-ad-contribution-profit-guide.html">
-              <span class="sol-link-title">스마트스토어 상품별 광고 손익분기점 가이드</span>
-              <span class="sol-link-description">원가·수수료·배송비를 반영해 상품별로 광고비를 어디까지 써도 되는지 판단합니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/guides/smartstore-inventory-season-budget-guide.html">
-              <span class="sol-link-title">스마트스토어 재고·시즌 광고 예산 운영 가이드</span>
-              <span class="sol-link-description">남은 재고와 입고에 걸리는 시간을 보고 광고 예산을 늘리거나 멈출 시점을 정합니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/reports/case-02-local-store.html">
-              <span class="sol-link-title">배달 별점이 올라도 재주문이 줄어든 매장 사례</span>
-              <span class="sol-link-description">동네 식당의 주문·리뷰 데이터를 통해 별점이 좋아져도 단골이 줄 수 있는 이유를 살펴봅니다.</span>
-              <span class="sol-link-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
+      <div class="sol-list-panel">
+        <h3 id="guides-title">운영 가이드·사례</h3>
+        <div class="sol-list-scroll" role="region" aria-labelledby="guides-title" tabindex="0">
+          <ul class="sol-links" role="list">
+            <li>
+              <a href="/guides/smartstore-conversion-review-guide.html">
+                <span class="sol-link-title">스마트스토어 방문자 대비 구매율 점검 가이드</span>
+                <span class="sol-link-description">유입 경로와 상품별 구매율을 비교해 방문이 결제로 이어지지 않는 지점을 찾습니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/guides/restaurant-cafe-review-profit.html">
+                <span class="sol-link-title">음식점·카페 배달 주문 마진과 리뷰 분석 가이드</span>
+                <span class="sol-link-description">수수료·할인·원가를 뺀 실제 마진을 확인하고 리뷰에서 개선할 점을 찾습니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/guides/beauty-service-retention-guide.html">
+                <span class="sol-link-title">미용실 예약 취소와 고객 재방문 점검 가이드</span>
+                <span class="sol-link-description">예약 기록으로 당일 취소, 노쇼, 30·60·90일 재방문율을 점검합니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/guides/smartstore-ad-contribution-profit-guide.html">
+                <span class="sol-link-title">스마트스토어 상품별 광고 손익분기점 가이드</span>
+                <span class="sol-link-description">원가·수수료·배송비를 반영해 상품별로 광고비를 어디까지 써도 되는지 판단합니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/guides/smartstore-inventory-season-budget-guide.html">
+                <span class="sol-link-title">스마트스토어 재고·시즌 광고 예산 운영 가이드</span>
+                <span class="sol-link-description">남은 재고와 입고에 걸리는 시간을 보고 광고 예산을 늘리거나 멈출 시점을 정합니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="/reports/case-02-local-store.html">
+                <span class="sol-link-title">배달 별점이 올라도 재주문이 줄어든 매장 사례</span>
+                <span class="sol-link-description">동네 식당의 주문·리뷰 데이터를 통해 별점이 좋아져도 단골이 줄 수 있는 이유를 살펴봅니다.</span>
+                <span class="sol-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>
@@ -447,6 +485,29 @@
     <a href="/contact.html">문의하기</a>
   </nav>
 </main>
+
+<script>
+  // Size each scrolling list to its first three rows without truncating text.
+  for (const region of document.querySelectorAll('.sol-list-scroll')) {
+    const list = region.querySelector('.sol-links');
+    const rows = Array.from(list.children).slice(0, 3);
+    if (!rows.length) continue;
+
+    const updateLimit = () => {
+      const height = rows[rows.length - 1].getBoundingClientRect().bottom - list.getBoundingClientRect().top;
+      region.style.setProperty('--sol-three-items', Math.ceil(height) + 'px');
+    };
+
+    updateLimit();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(updateLimit);
+      rows.forEach(row => observer.observe(row));
+    } else {
+      window.addEventListener('resize', updateLimit);
+      document.fonts?.ready.then(updateLimit);
+    }
+  }
+</script>
 
 <footer class="site-footer public-footer">
   <div class="wrap footer-inner">
