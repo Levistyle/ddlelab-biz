@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 분석 포트폴리오 자가진단 프롬프트 100점 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="데이터 분석 포트폴리오를 AI 면접관에게 자가진단 받는 프롬프트입니다. 지원 직무 연관성·문제 정의·지표와 판단 기준·분석 과정·해석 깊이·실행 제안 등 10개 항목을 각 10점 만점(총점 100점)으로 평가하고, 평가 등급 5단계, 대표 문제 패턴 12가지, 먼저 고칠 장표 5개, 해석 부족 결과 5단 구조, 예상 면접 질문 4종류, 제출 전 수정 계획 3단계, 원문 프롬프트 전문과 보강 프롬프트 3종, 셀프 체크리스트 10항목, FAQ 8문항.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/portfolio-self-diagnosis-prompt.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?">
+  <meta property="og:description" content="데이터 분석 포트폴리오를 AI 면접관에게 자가진단 받는 프롬프트. 10개 항목 × 10점 = 100점 만점, 평가 등급 5단계, 문제 패턴 12가지, 먼저 고칠 장표 5개, 예상 면접 질문 4종류, 셀프 체크리스트 10항목.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/portfolio-self-diagnosis-prompt.html">
+  <meta property="og:image" content="https://ddlelab.com/images/portfolio-self-diagnosis-prompt-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면? | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-28T11:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-28T11:00:00+09:00">
+  <meta property="article:section" content="실무 · 데이터 분석 포트폴리오 자가진단 프롬프트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?">
+  <meta name="twitter:description" content="데이터 분석 포트폴리오를 AI 면접관에게 자가진단 받는 프롬프트. 10개 항목 × 10점 = 100점 만점, 평가 등급 5단계, 문제 패턴 12가지, 먼저 고칠 장표 5개, 예상 면접 질문 4종류, 셀프 체크리스트 10항목.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/portfolio-self-diagnosis-prompt-og.png">
+  <meta name="twitter:image:alt" content="[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면? | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/portfolio-self-diagnosis-prompt.html#article",
+      "headline": "[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?",
+      "description": "데이터 분석 포트폴리오를 AI 면접관에게 자가진단 받는 프롬프트입니다. 지원 직무 연관성·문제 정의·지표와 판단 기준·분석 과정·해석 깊이·실행 제안 등 10개 항목을 각 10점 만점(총점 100점)으로 평가하고, 평가 등급 5단계, 대표 문제 패턴 12가지, 먼저 고칠 장표 5개, 해석 부족 결과 5단 구조, 예상 면접 질문 4종류, 제출 전 수정 계획 3단계, 원문 프롬프트 전문과 보강 프롬프트 3종, 셀프 체크리스트 10항목, FAQ 8문항.",
+      "datePublished": "2026-12-28T11:00:00+09:00",
+      "dateModified": "2026-12-28T11:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "실무 · 데이터 분석 포트폴리오 자가진단 프롬프트",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/portfolio-self-diagnosis-prompt.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 포트폴리오",
+        "포트폴리오 자가진단 프롬프트",
+        "AI 면접관",
+        "10개 항목 100점",
+        "문제 정의",
+        "실행 제안"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/portfolio-self-diagnosis-prompt-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "데이터 분석 포트폴리오, 포트폴리오 자가진단 프롬프트, AI 면접관, 10개 항목 100점, 문제 정의, 분석 기준, 해석, 실행 제안, 면접 질문, 데이터 분석 멘토링"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?",
+          "item": "https://ddlelab.com/magazine/portfolio-self-diagnosis-prompt.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 프롬프트는 어떤 AI에, 어떻게 넣으면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 특정 AI를 지정하지 않고 “직접 만든 PPT나 PDF 파일을 업로드하고 아래 문장(프롬프트)을 그대로 입력하세요”라고만 안내합니다. PPT나 PDF 파일을 올릴 수 있는 AI 대화창에 이 글의 원문 프롬프트 전문을 복사해 붙여넣고, 내가 만든 PPT나 PDF 파일을 함께 첨부하면 됩니다. 원문은 “AI가 어떤 말을 해줄지 모르기 때문에.. 무료 운세 보는 마음으로 보세요”라고 덧붙입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "총점 100점은 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문 프롬프트는 “다음 10개 항목을 각각 10점 만점으로 평가해 주세요”라고 적고, ‘한눈에 보는 종합 진단’에 “총점 : 100점 만점”을 적게 합니다. 10개 항목 × 10점 = 100점 구조이고, 항목별 점수는 ‘항목별 점수표’에서 점수·핵심 문제·수정 우선순위와 함께 표로 정리됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "평가 기준 10개 항목은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 지원 직무 및 산업과의 연관성 ② 문제 정의의 명확성 ③ 지표와 판단 기준의 타당성 ④ 분석 과정의 논리성 ⑤ 결과 해석의 깊이 ⑥ 비즈니스 실행 제안 ⑦ 프로젝트 요약과 핵심 메시지 ⑧ 본인 기여도와 역량 증명 ⑨ 문서의 가독성과 시각적 전달력 ⑩ 면접 활용 가능성입니다. 항목마다 원문이 정한 체크 질문이 따로 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "평가 등급은 어떻게 나뉘나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문 기준은 90~100점 제출 경쟁력이 매우 높은 수준, 80~89점 강점이 분명하지만 일부 보완이 필요한 수준, 70~79점 기본 구조는 있으나 차별성이 부족한 수준, 60~69점 분석 결과는 있으나 설득력이 부족한 수준, 59점 이하 전면적인 구조 수정이 필요한 수준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI가 “확인할 수 없음”이라고 표시하는 것은 왜인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문 프롬프트는 “포트폴리오에 실제로 적혀 있는 내용만 근거로 판단하세요. 문서에서 확인할 수 없는 내용은 임의로 추측하지 말고 반드시 “확인할 수 없음”이라고 표시해 주세요”라고 정해 두었습니다. 요약본이나 캡처 대신 페이지가 그대로 보이는 원본 PPT나 PDF를 올리면 근거를 더 많이 잡을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "점수가 낮게 나오면 무엇부터 고쳐야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문 프롬프트는 항목마다 점수·현재 상태·잘된 점·문제점·수정 방법·수정 예시를 쓰게 하고, 결과로 ‘가장 먼저 수정해야 할 장표 5개’와 ‘제출 전 수정 계획’을 받게 되어 있습니다. 수정 계획은 ① 반드시 수정할 내용, ② 수정하면 경쟁력이 높아지는 내용, ③ 시간 여유가 있을 때 보완할 내용 3단계이고, 항목별 점수표의 수정 우선순위 1순위(제출 전에 반드시 수정)와 같은 순서로 보시면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원문 프롬프트는 어디서 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 글의 ‘원문 자가진단 프롬프트 전문’ 절에 브런치 원문의 프롬프트를 한 글자도 줄이지 않고 그대로 옮겼고, 복사 버튼으로 바로 복사할 수 있습니다. 원문은 2026년 8월 6일 브런치에 무료로 공개된 글 《데이터 분석 포트폴리오 자가진단 프롬프트》(brunch.co.kr/@maven/550)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원문의 “무료 운세 보는 마음으로 보세요”는 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “주로 제가 진단하는 내용들은 거의 들어 있지만 / AI가 어떤 말을 해줄지 모르기 때문에.. 무료 운세 보는 마음으로 보세요. ㅋㅋㅋ / 써 보시고 괜찮으면 댓글로 후기 부탁 드립니다~”라고 적습니다. AI가 돌려주는 점수와 문장을 정답처럼 받아들이기보다, 내 포트폴리오를 다시 보게 하는 힌트로 가볍게 참고하라는 뜻입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-task-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .mag-video .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #dce2d9;background:#0f2e24}
+  .mag-video .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  .mag-letter{margin:28px 0 6px;letter-spacing:-.01em}
+  .mag-principles{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-principles li{position:relative;padding-left:24px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-principles li::before{content:"•";position:absolute;left:2px;top:0;color:#14684a;font-weight:800}
+  .prompt-block--mag .prompt-head h3{font-size:17px}
+  @media(max-width:960px){.mag-task-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:760px){.mag-task-grid,.mag-task-grid--4{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}}
+</style>
+</head>
+<body class="guide-page" data-series="mentoring">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>실무 · 데이터 분석 포트폴리오 자가진단 프롬프트</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 데이터 분석 포트폴리오 자가진단 프롬프트</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 데이터 분석 포트폴리오 자가진단,<br>
+AI 면접관에게 10개 항목 100점 만점<br>
+평가를 받는다면?</h1>
+            <p class="lead">
+              “내 포트폴리오가 경쟁력이 있을까?”, “내 포트폴리오를 평가한다면?”
+              이런 궁금증을 가진 분들을 위해 원문은 <strong>[데이터 분석 포트폴리오 자가진단 프롬프트]</strong>를 만들었습니다.
+              <strong>‘문제 정의’, ‘분석 기준’, ‘해석’, ‘실행 제안’, ‘문서 가독성’, ‘면접 활용도’</strong>까지 폭넓게 진단하는
+              원문 프롬프트 전문을 그대로 복사해, AI 면접관에게 10개 항목 100점 만점으로 내 포트폴리오를 점검해 보세요.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.28</span>
+              <span>읽는 시간 약 12분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#intro">내 데이터 분석 포트폴리오, AI 면접관에게 자가진단 받으면 어떨까?</a></li>
+              <li><a href="#how">자가진단 프롬프트, 어떻게 쓰면 될까?</a></li>
+              <li><a href="#prompt">원문 자가진단 프롬프트 전문 (그대로 복사해 붙여넣기)</a></li>
+              <li><a href="#result">AI 면접관의 평가 결과는 어떤 순서로 돌아올까?</a></li>
+              <li><a href="#criteria">평가 기준 10개 항목은 무엇이고, 각각 무엇을 볼까?</a></li>
+              <li><a href="#score">총점 100점 만점, 평가 등급은 어떻게 나뉠까?</a></li>
+              <li><a href="#patterns">포트폴리오의 대표적인 문제 패턴 12가지는?</a></li>
+              <li><a href="#slides">가장 먼저 수정해야 할 장표 5개는 어떻게 고칠까?</a></li>
+              <li><a href="#interpret">해석이 부족한 분석 결과와 실행 제안은 어떻게 다시 쓸까?</a></li>
+              <li><a href="#onepage">프로젝트별 1장 요약안에는 무엇이 들어갈까?</a></li>
+              <li><a href="#interview">예상 면접 질문 4종류와 질문별 점검 3가지는?</a></li>
+              <li><a href="#plan">제출 전 수정 계획 3단계와 최종 판단 5가지는?</a></li>
+              <li><a href="#principles">AI 면접관이 지켜야 할 중요한 평가 원칙 10가지</a></li>
+              <li><a href="#prompt-plus">자가진단 뒤에 이어서 쓸 보강 프롬프트 3종</a></li>
+              <li><a href="#checklist">제출 전 셀프 체크리스트 10항목</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</a></li>
+              <li><a href="#sources">원문 안내와 참고 자료</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>핵심:</strong> 원문은 “내 포트폴리오가 경쟁력이 있을까?”, “내 포트폴리오를 평가한다면?”이라는 궁금증을 가진 분들을 위해 [데이터 분석 포트폴리오 자가진단 프롬프트]를 만들었습니다. 원문은 “단순 점수 평가가 아니라 ‘문제 정의’, ‘분석 기준’, ‘해석’, ‘실행 제안’, ‘문서 가독성’, ‘면접 활용도’까지 폭넓게 진단 가능해요”라고 말합니다.</li>
+              <li><strong>사용법:</strong> 원문은 “직접 만든 PPT나 PDF 파일을 업로드하고 아래 문장(프롬프트)을 그대로 입력하세요”라고 안내합니다. 특정 AI를 지정하지는 않습니다. 원문은 “AI가 어떤 말을 해줄지 모르기 때문에.. 무료 운세 보는 마음으로 보세요”라고 덧붙입니다.</li>
+              <li><strong>평가 대상 3가지:</strong> ① 포트폴리오 전체 구성 ② 프로젝트별 분석 내용 ③ PPT 또는 PDF 문서의 전달력과 가독성.</li>
+              <li><strong>평가 기준 10개 항목 × 10점:</strong> 지원 직무 및 산업과의 연관성, 문제 정의의 명확성, 지표와 판단 기준의 타당성, 분석 과정의 논리성, 결과 해석의 깊이, 비즈니스 실행 제안, 프로젝트 요약과 핵심 메시지, 본인 기여도와 역량 증명, 문서의 가독성과 시각적 전달력, 면접 활용 가능성. 10개 항목 × 10점 = 총점 100점 만점입니다.</li>
+              <li><strong>평가 등급 5단계:</strong> 90~100점 제출 경쟁력이 매우 높은 수준, 80~89점 강점이 분명하지만 일부 보완이 필요한 수준, 70~79점 기본 구조는 있으나 차별성이 부족한 수준, 60~69점 분석 결과는 있으나 설득력이 부족한 수준, 59점 이하 전면적인 구조 수정이 필요한 수준.</li>
+              <li><strong>평가 결과 10개 블록:</strong> 한눈에 보는 종합 진단 → 항목별 점수표 → 대표 문제 패턴 12가지 → 가장 먼저 수정해야 할 장표 5개 → 해석이 부족한 분석 결과 → 실행 제안 개선 → 프로젝트별 1장 요약안 → 예상 면접 질문 4종류 → 제출 전 수정 계획 3단계 → 최종 판단 5가지.</li>
+              <li><strong>진단 형식 6가지:</strong> 항목마다 점수(10점 만점), 현재 상태, 잘된 점, 문제점, 수정 방법, 수정 예시를 쓰고, 근거가 되는 페이지 번호나 장표 제목을 함께 적습니다.</li>
+              <li><strong>정리 도구:</strong> 원문 프롬프트 전문(복사 버튼)과 보강 프롬프트 3종(복사 버튼 3개), 비교표 17종, 흐름 카드, 10항목 셀프 체크리스트, FAQ 8문항.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·프롬프트 전문은 그대로 살렸고, 요약 카드·비교표·흐름 카드·체크리스트·보강 프롬프트·FAQ는 이해를 돕기 위해 더했습니다.</p>
+          </div>
+
+          <h2 id="intro">내 데이터 분석 포트폴리오, AI 면접관에게 자가진단 받으면 어떨까?</h2>
+          <p class="answer-lead"><strong>원문은 “내 포트폴리오가 경쟁력이 있을까?”, “내 포트폴리오를 평가한다면?”이라는 궁금증에서 출발해 [데이터 분석 포트폴리오 자가진단 프롬프트]를 만들었습니다. 단순 점수 평가가 아니라 여섯 영역을 폭넓게 진단합니다.</strong></p>
+
+          <p>“내 포트폴리오가 경쟁력이 있을까?”</p>
+          <p>“내 포트폴리오를 평가한다면?”</p>
+          <p>이런 궁금증을 가진 분들을 위해<br>[데이터 분석 포트폴리오 자가진단 프롬프트]를 만들었습니다.</p>
+          <p>단순 점수 평가가 아니라<br>‘문제 정의’, ‘분석 기준’, ‘해석’, ‘실행 제안’, ‘문서 가독성’, ‘면접 활용도’까지 폭넓게 진단 가능해요.</p>
+
+          <div class="callout">
+            <p class="callout-title">원문이 말한 자가진단 6개 영역 (원문 그대로)</p>
+            <ul>
+              <li>문제 정의</li>
+              <li>분석 기준</li>
+              <li>해석</li>
+              <li>실행 제안</li>
+              <li>문서 가독성</li>
+              <li>면접 활용도</li>
+            </ul>
+          </div>
+
+          <p>이 여섯 영역은 프롬프트 안에서 10개 평가 항목으로 나뉘고, 항목마다 원문이 정한 체크 질문이 붙어 있습니다. 아래 표에서 진단 영역별로 이 글의 어느 절에서 더 풀어썼는지 먼저 볼 수 있습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>원문이 말한 자가진단 6개 영역과 이 글에서 더 풀어쓴 절</caption>
+              <thead>
+                <tr>
+                  <th scope="col">원문이 말한 진단 영역</th>
+                  <th scope="col">이 프롬프트가 보는 것 (뜰랩 정리)</th>
+                  <th scope="col">이어서 볼 절</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">문제 정의</th>
+                  <td>문제 정의의 명확성: 분석을 시작한 이유, 해결하려는 비즈니스·의사결정 문제, 구체적이고 검증 가능한 분석 질문인가</td>
+                  <td><a href="#criteria">평가 기준 2번 항목</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">분석 기준</th>
+                  <td>지표와 판단 기준의 타당성: 핵심 지표 정의, 분석 기간·비교 집단·기준값·분류 기준, 왜 그 기준을 썼는지 근거</td>
+                  <td><a href="#criteria">평가 기준 3번 항목</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">해석</th>
+                  <td>결과 해석의 깊이: 수치 나열을 넘어 의미·원인·배경을 설명하고, 데이터로 확인된 사실과 추론을 구분했는가</td>
+                  <td><a href="#interpret">해석이 부족한 결과 다시 쓰기</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">실행 제안</th>
+                  <td>비즈니스 실행 제안: 행동·의사결정으로 연결되는가, 대상·방법·우선순위·성과 지표가 구체적인가</td>
+                  <td><a href="#interpret">실행 제안 개선 5가지 기준</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">문서 가독성</th>
+                  <td>문서의 가독성과 시각적 전달력: 제목만 읽어도 결론이 보이는가, 한 페이지 분량·위계·색상·여백이 일관되는가</td>
+                  <td><a href="#criteria">평가 기준 9번 항목</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">면접 활용도</th>
+                  <td>면접 활용 가능성: 면접에서 설명하기 좋은 구조인가, 기준 선택 이유·한계·보완 방법·추가 질문 근거가 문서에 있는가</td>
+                  <td><a href="#interview">예상 면접 질문 4종류</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">진단 영역 6개는 원문에 적힌 그대로이고, ‘이 프롬프트가 보는 것’과 이어지는 절은 뜰랩이 연결했습니다.</p>
+
+          <h2 id="how">자가진단 프롬프트, 어떻게 쓰면 될까?</h2>
+          <p class="answer-lead"><strong>원문은 “직접 만든 PPT나 PDF 파일을 업로드하고 아래 문장(프롬프트)을 그대로 입력하세요”라고 안내합니다. 이 글에서는 그 순서를 네 단계로 정리했습니다.</strong></p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>PPT·PDF 포트폴리오 업로드</strong> · 직접 만든 PPT나 PDF 파일을 AI 대화창에 올립니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>원문 프롬프트를 그대로 붙여넣기</strong> · 이 글의 ‘원문 자가진단 프롬프트 전문’을 복사해 한 글자도 바꾸지 않고 입력합니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>10개 항목 100점 만점 진단 확인</strong> · 항목별 점수·현재 상태·수정 방법과 함께 먼저 고칠 장표 5개, 예상 면접 질문을 받습니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>보강 프롬프트로 수정 계획 세우기</strong> · 이 글 뒤의 보강 프롬프트 3종으로 4주 계획, 장표 다시 쓰기, 모의 면접까지 이어 갑니다.</div></li>
+          </ol>
+
+          <p>원문은 “직접 만든 PPT나 PDF 파일을 업로드하고<br>아래 문장(프롬프트)을 그대로 입력하세요.”라고 적습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">원문이 미리 남긴 말</p>
+            <p>주로 제가 진단하는 내용들은 거의 들어 있지만<br>AI가 어떤 말을 해줄지 모르기 때문에.. 무료 운세 보는 마음으로 보세요. ㅋㅋㅋ<br>써 보시고 괜찮으면 댓글로 후기 부탁 드립니다~</p>
+          </div>
+
+          <p>원문이 “무료 운세 보는 마음으로 보세요”라고 말한 대로, AI가 돌려주는 점수와 문장은 정답이 아니라 내 포트폴리오를 다시 보게 하는 힌트로 읽는 것이 좋습니다. 다만 <strong>근거가 되는 페이지 번호</strong>가 함께 나오는지, “확인할 수 없음”이라고 표시한 부분이 어디인지는 챙겨 보세요. 원본 PPT나 PDF를 올리면 AI가 문서에서 실제로 확인한 내용을 더 많이 잡을 수 있습니다.</p>
+
+          <h2 id="prompt">원문 자가진단 프롬프트 전문 (그대로 복사해 붙여넣기)</h2>
+          <p class="answer-lead"><strong>원문의 [데이터 분석 포트폴리오 자가진단 프롬프트]를 한 글자도 줄이지 않고 그대로 옮겼습니다. 아래 복사 버튼을 누르고 AI 대화창에 붙여넣은 뒤, PPT나 PDF 포트폴리오를 함께 첨부하세요.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>원문 자가진단 프롬프트의 구성 한눈에 보기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구성 블록 (원문)</th>
+                  <th scope="col">원문에 적힌 내용 (요약)</th>
+                  <th scope="col">이 글의 절</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">역할과 판단 원칙</th>
+                  <td>“당신은 데이터 분석 직무의 채용 담당자이자 실무 면접관입니다.” 적혀 있는 내용만 근거로 판단하고, 확인할 수 없으면 “확인할 수 없음”으로 표시, 칭찬보다 수정할 점을 구체적으로</td>
+                  <td><a href="#prompt">프롬프트 전문</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">평가 대상</th>
+                  <td>포트폴리오 전체를 ① 포트폴리오 전체 구성 ② 프로젝트별 분석 내용 ③ PPT 또는 PDF 문서의 전달력과 가독성, 세 관점으로 나누어 평가</td>
+                  <td><a href="#prompt">프롬프트 전문</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">평가 기준</th>
+                  <td>10개 항목을 각각 10점 만점으로 평가, 항목마다 체크 질문 3~6개</td>
+                  <td><a href="#criteria">평가 기준 10개 항목</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">진단 방법</th>
+                  <td>항목마다 점수·현재 상태·잘된 점·문제점·수정 방법·수정 예시 6가지를 쓰고, 페이지 번호나 장표 제목으로 위치를 밝히기</td>
+                  <td><a href="#criteria">진단 형식 6가지</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">평가 결과</th>
+                  <td>'한눈에 보는 종합 진단'부터 '최종 판단'까지 10개 블록을 정해진 순서로 작성</td>
+                  <td><a href="#result">평가 결과 10개 블록</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">중요한 평가 원칙</th>
+                  <td>화려한 디자인·어려운 기법을 이유로 높은 점수를 주지 말고, 사실과 추론을 구분하며, 포트폴리오에 없는 내용을 가정하지 않기 등 10가지</td>
+                  <td><a href="#principles">중요한 평가 원칙 10가지</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">구성 블록은 원문에 적힌 순서 그대로이고, ‘원문에 적힌 내용’은 원문 문장을 줄여 옮긴 것입니다.</p>
+
+
+          <div class="prompt-block prompt-block--mag" id="prompt-original">
+            <div class="prompt-head">
+              <div>
+                <h3>[데이터 분석 포트폴리오 자가진단 프롬프트] (원문 전문)</h3>
+                <p>브런치 @maven/550 원문의 프롬프트를 한 글자도 줄이지 않고 그대로 옮겼습니다. 복사해서 PPT·PDF 파일과 함께 AI 대화창에 붙여넣으세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-original-text">당신은 데이터 분석 직무의 채용 담당자이자 실무 면접관입니다.
+제가 첨부한 데이터 분석 포트폴리오를 검토하고, 이 문서가 단순한 분석 결과 모음이 아니라 지원자의 사고 과정과 문제 해결 역량을 보여주는 설득 문서인지 평가해 주세요.
+포트폴리오에 실제로 적혀 있는 내용만 근거로 판단하세요.
+문서에서 확인할 수 없는 내용은 임의로 추측하지 말고 반드시 “확인할 수 없음”이라고 표시해 주세요.
+칭찬 위주의 일반적인 평가보다 취업 가능성을 높이기 위해 무엇을 수정해야 하는지 구체적으로 알려주세요.
+
+평가 대상
+첨부한 포트폴리오 전체를 검토하되 다음 세 가지 관점으로 나누어 평가해 주세요.
+① 포트폴리오 전체 구성
+② 프로젝트별 분석 내용
+③ PPT 또는 PDF 문서의 전달력과 가독성
+
+평가 기준
+다음 10개 항목을 각각 10점 만점으로 평가해 주세요.
+지원 직무 및 산업과의 연관성
+• 지원하려는 직무와 프로젝트의 연결성이 보이는가
+• 단순히 유명한 데이터를 분석한 것이 아니라 해당 프로젝트를 선택한 이유가 설명되어 있는가
+• 지원 회사에서 활용할 수 있는 역량이 드러나는가
+문제 정의의 명확성
+• 분석을 시작한 이유가 분명한가
+• 해결하려는 비즈니스 문제나 의사결정 문제가 제시되어 있는가
+• 분석 질문이 구체적이고 검증 가능한 형태인가
+• 데이터에 있는 항목을 단순히 나열한 것은 아닌가
+지표와 판단 기준의 타당성
+• 핵심 지표가 명확하게 정의되어 있는가
+• 분석 기간, 비교 집단, 기준값, 분류 기준이 설명되어 있는가
+• 왜 해당 기준을 사용했는지 근거가 있는가
+• 평균, 비율, 증감률 등의 수치를 적절하게 사용했는가
+분석 과정의 논리성
+• 문제 정의와 분석 과정이 연결되어 있는가
+• 분석 순서가 자연스럽게 이어지는가
+• 사용한 분석 방법이 문제 해결에 필요한 방법인가
+• 불필요한 분석이나 중복된 차트가 과도하게 포함되어 있지 않은가
+결과 해석의 깊이
+• 분석 결과를 수치만 나열하지 않고 의미를 설명했는가
+• “무엇이 높다”, “무엇이 낮다”에서 끝나지 않는가
+• 결과가 발생한 원인이나 가능한 배경을 구분하여 설명했는가
+• 데이터로 확인된 사실과 작성자의 추론이 구분되어 있는가
+비즈니스 실행 제안
+• 분석 결과가 실제 행동이나 의사결정으로 연결되는가
+• 누구를 대상으로 무엇을 어떻게 실행할지 구체적으로 제안했는가
+• 실행 우선순위가 제시되어 있는가
+• 성과를 확인할 지표나 실험 방법이 포함되어 있는가
+• 데이터에서 도출하기 어려운 과도한 제안을 하고 있지는 않은가
+프로젝트 요약과 핵심 메시지
+• 프로젝트의 목적, 데이터, 분석 방법, 핵심 결과, 제안을 빠르게 파악할 수 있는가
+• 각 페이지에서 전달하려는 핵심 메시지가 한 문장으로 정리되어 있는가
+• 중요한 결과가 여러 페이지에 흩어져 있지 않은가
+• 첫 1~2분 안에 지원자의 강점을 이해할 수 있는가
+본인 기여도와 역량 증명
+• 프로젝트에서 본인이 수행한 역할이 명확한가
+• 사용한 도구와 분석 방법만 나열하지 않고 실제로 무엇을 했는지 설명하는가
+• 데이터 전처리, 기준 설정, 분석, 해석, 제안 과정에서 본인의 판단이 드러나는가
+• 팀 프로젝트라면 본인의 기여 범위가 구분되어 있는가
+문서의 가독성과 시각적 전달력
+• 제목만 읽어도 해당 페이지의 결론을 이해할 수 있는가
+• 한 페이지에 너무 많은 내용을 넣지 않았는가
+• 차트, 표, 본문, 주석의 크기와 위계가 적절한가
+• 색상, 폰트, 정렬, 여백이 일관적인가
+• 차트가 장식이 아니라 메시지를 뒷받침하는 근거로 사용되었는가
+• 중요한 수치와 결론이 시각적으로 구분되어 있는가
+면접 활용 가능성
+• 면접에서 설명하기 좋은 구조로 되어 있는가
+• 기준을 선택한 이유를 설명할 수 있는가
+• 분석의 한계와 보완 방법을 알고 있는가
+• 추가 질문이 들어왔을 때 답변할 수 있는 근거가 문서에 있는가
+• 지원자의 사고 과정이 면접 질문으로 자연스럽게 연결되는가
+
+진단 방법
+각 평가 항목에 대해 다음 형식으로 작성해 주세요.
+• 점수 : 10점 만점
+• 현재 상태 : 포트폴리오에서 확인한 내용
+• 잘된 점 : 유지해야 할 부분
+• 문제점 : 취업 관점에서 부족한 부분
+• 수정 방법 : 실제로 어떻게 바꿔야 하는지
+• 수정 예시 : 제목, 해석 문장, 구성 또는 실행 제안의 개선 예시
+근거가 되는 페이지 번호가 확인된다면 함께 적어 주세요.
+페이지 번호를 정확히 확인할 수 없다면 장표의 제목이나 주요 내용을 기준으로 위치를 설명해 주세요.
+
+평가 결과
+다음 순서로 최종 결과를 작성해 주세요.
+
+한눈에 보는 종합 진단
+• 총점 : 100점 만점
+• 평가 등급
+• 포트폴리오의 현재 수준
+• 가장 강한 역량
+• 가장 부족한 역량
+• 채용 담당자가 받을 가능성이 높은 첫인상
+평가 등급은 다음 기준을 사용해 주세요.
+• 90~100점 : 제출 경쟁력이 매우 높은 수준
+• 80~89점 : 강점이 분명하지만 일부 보완이 필요한 수준
+• 70~79점 : 기본 구조는 있으나 차별성이 부족한 수준
+• 60~69점 : 분석 결과는 있으나 설득력이 부족한 수준
+• 59점 이하 : 전면적인 구조 수정이 필요한 수준
+
+항목별 점수표
+다음 항목을 표로 정리해 주세요.
+• 평가 항목
+• 점수
+• 핵심 문제
+• 수정 우선순위
+수정 우선순위는 다음과 같이 구분해 주세요.
+• 1순위 : 제출 전에 반드시 수정
+• 2순위 : 경쟁력을 높이기 위해 수정
+• 3순위 : 시간 여유가 있을 때 보완
+
+포트폴리오의 대표적인 문제 패턴
+다음 문제 중 실제로 해당하는 것만 골라 설명해 주세요.
+• 문제 정의 없이 분석부터 시작함
+• 데이터에서 볼 수 있는 항목을 순서대로 분석함
+• 차트는 많지만 핵심 메시지가 없음
+• 결과와 문제 정의가 연결되지 않음
+• 수치를 나열하고 의미를 해석하지 않음
+• 판단 기준을 설명하지 않음
+• 실행 제안이 지나치게 일반적임
+• 분석 결과로 뒷받침되지 않는 제안을 함
+• 프로젝트별 구조와 디자인이 일관되지 않음
+• 본인의 역할과 기여도가 보이지 않음
+• 분석의 한계와 보완 방향이 없음
+• 면접에서 질문받을 지점이 준비되어 있지 않음
+각 문제에 대해 해당 페이지 또는 근거를 함께 알려주세요.
+
+가장 먼저 수정해야 할 장표 5개
+수정 효과가 가장 큰 장표를 최대 5개 선정해 주세요.
+각 장표마다 다음 내용을 작성해 주세요.
+• 현재 장표의 역할
+• 현재 문제
+• 삭제, 통합, 분리, 재작성 중 필요한 조치
+• 추천 장표 제목
+• 반드시 남겨야 할 데이터
+• 삭제하거나 줄여야 할 내용
+• 장표 상단에 넣을 핵심 메시지
+• 수정된 장표의 권장 구성
+
+해석이 부족한 분석 결과
+포트폴리오에서 수치나 차트는 있지만 해석이 부족한 부분을 찾아주세요.
+각 결과를 다음 구조로 다시 작성해 주세요.
+• 결과 : 데이터에서 확인된 사실
+• 의미 : 이 결과가 중요한 이유
+• 판단 : 어떤 집단이나 문제가 우선 대상인지
+• 제안 : 실제로 취할 수 있는 행동
+• 검증 : 제안의 효과를 확인할 지표 또는 실험 방법
+데이터로 확인되지 않은 원인은 사실처럼 단정하지 말고 “가능한 가설”로 구분해 주세요.
+
+실행 제안 개선
+현재 포트폴리오에 있는 실행 제안을 다음 기준으로 평가해 주세요.
+• 분석 결과와 직접 연결되는가
+• 실행 대상이 구체적인가
+• 실행 시점과 채널이 구체적인가
+• 현실적으로 수행 가능한가
+• 성과 측정 지표가 있는가
+모호한 제안은 다음 구조로 다시 작성해 주세요.
+“누구를 대상으로, 어떤 상황에서, 무엇을 실행하고, 어떤 지표로 성과를 확인한다.”
+
+프로젝트별 1장 요약안
+각 프로젝트를 다음 형식으로 한 장에 정리할 수 있도록 작성해 주세요.
+• 프로젝트명
+• 분석 배경
+• 해결하려는 문제
+• 사용 데이터
+• 핵심 지표
+• 분석 방법
+• 핵심 발견 3개
+• 최종 판단
+• 실행 제안
+• 본인 기여도
+• 예상 면접 질문
+
+예상 면접 질문
+포트폴리오를 본 면접관이 물어볼 가능성이 높은 질문을 만들어 주세요.
+다음 네 종류로 구분해 각각 작성해 주세요.
+① 문제 정의 관련 질문
+② 데이터와 분석 기준 관련 질문
+③ 결과 해석과 실행 제안 관련 질문
+④ 한계와 추가 분석 관련 질문
+각 질문에는 다음 내용을 함께 작성해 주세요.
+• 질문 의도
+• 좋은 답변에 포함되어야 할 내용
+• 현재 포트폴리오에서 답변이 부족한 부분
+
+제출 전 수정 계획
+수정 작업을 다음 세 단계로 나누어 정리해 주세요.
+① 반드시 수정할 내용
+② 수정하면 경쟁력이 높아지는 내용
+③ 시간 여유가 있을 때 보완할 내용
+각 작업에는 예상되는 수정 대상 장표와 구체적인 작업 내용을 적어 주세요.
+
+최종 판단
+마지막에는 다음 질문에 명확히 답해 주세요.
+• 현재 상태로 제출해도 되는가
+• 가장 먼저 고쳐야 할 한 가지는 무엇인가
+• 이 포트폴리오에서 지원자가 가장 강조해야 할 강점은 무엇인가
+• 어떤 직무 또는 기업에서 상대적으로 경쟁력이 있는가
+• 수정 후 예상할 수 있는 가장 큰 변화는 무엇인가
+
+중요한 평가 원칙
+• 디자인이 화려하다는 이유만으로 높은 점수를 주지 마세요.
+• 분석 기법이 어렵다는 이유만으로 높은 점수를 주지 마세요.
+• 코드의 양보다 문제 정의, 판단 기준, 해석, 실행 제안을 중요하게 평가하세요.
+• 모든 프로젝트가 반드시 복잡한 분석 기법을 사용해야 한다고 판단하지 마세요.
+• 데이터로 확인된 사실과 작성자의 추론을 구분하세요.
+• 포트폴리오에 없는 내용을 있다고 가정하지 마세요.
+• 평가 내용은 취업 준비생이 실제로 수정할 수 있을 만큼 구체적으로 작성하세요.
+• “내용을 보완하세요”, “가독성을 높이세요”처럼 추상적으로 말하지 말고 무엇을 어떻게 바꿀지 알려주세요.
+• 각 장표는 하나의 핵심 메시지와 이를 뒷받침하는 근거로 구성되어 있는지 확인하세요.
+• 포트폴리오는 작품을 전시하는 문서가 아니라 지원자의 사고 과정과 문제 해결 능력을 증명하는 설득 문서라는 기준으로 평가하세요.</pre>
+              <div class="prompt-byline">
+                <span>원문 그대로 · PPT·PDF 포트폴리오와 함께 붙여넣기</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-original-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+
+          <p>프롬프트는 역할과 판단 원칙, 평가 대상 3가지, 평가 기준 10개 항목, 진단 방법 6가지, 평가 결과 10개 블록, 중요한 평가 원칙 10가지로 되어 있습니다. 아래 절에서 이 구조를 하나씩 풀어 썼습니다.</p>
+
+          <h2 id="result">AI 면접관의 평가 결과는 어떤 순서로 돌아올까?</h2>
+          <p class="answer-lead"><strong>원문 프롬프트는 “다음 순서로 최종 결과를 작성해 주세요”라며 열 개 블록을 정해 두었습니다. AI가 돌려준 답변이 이 순서대로 나오는지 먼저 확인해 보세요.</strong></p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>한눈에 보는 종합 진단</strong> · 총점 100점 만점, 평가 등급, 현재 수준, 가장 강한 역량, 가장 부족한 역량, 채용 담당자가 받을 가능성이 높은 첫인상</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>항목별 점수표</strong> · 평가 항목, 점수, 핵심 문제, 수정 우선순위를 표로 정리</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>포트폴리오의 대표적인 문제 패턴</strong> · 12가지 문제 중 실제로 해당하는 것만 골라 페이지·근거와 함께 설명</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>가장 먼저 수정해야 할 장표 5개</strong> · 수정 효과가 가장 큰 장표를 최대 5개, 장표마다 8가지 항목으로 작성</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>해석이 부족한 분석 결과</strong> · 결과·의미·판단·제안·검증 5단 구조로 다시 작성</div></li>
+            <li><span class="mag-flow-num">06</span><div><strong>실행 제안 개선</strong> · 5가지 기준으로 평가하고 모호한 제안은 문장 구조로 다시 작성</div></li>
+            <li><span class="mag-flow-num">07</span><div><strong>프로젝트별 1장 요약안</strong> · 11가지 형식으로 각 프로젝트를 한 장에 정리</div></li>
+            <li><span class="mag-flow-num">08</span><div><strong>예상 면접 질문</strong> · 4종류로 구분해 질문마다 3가지 내용 작성</div></li>
+            <li><span class="mag-flow-num">09</span><div><strong>제출 전 수정 계획</strong> · 반드시 수정·경쟁력·시간 여유 3단계로 정리</div></li>
+            <li><span class="mag-flow-num">10</span><div><strong>최종 판단</strong> · 제출 가능 여부 등 5가지 질문에 명확히 답하기</div></li>
+          </ol>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>원문 프롬프트가 정한 평가 결과 10개 블록과 이 글의 절</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순서</th>
+                  <th scope="col">평가 결과 블록 (원문)</th>
+                  <th scope="col">원문이 요구하는 것 (요약)</th>
+                  <th scope="col">이 글의 절</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>한눈에 보는 종합 진단</td>
+                  <td>총점 100점 만점, 평가 등급, 현재 수준, 가장 강한 역량, 가장 부족한 역량, 채용 담당자가 받을 가능성이 높은 첫인상</td>
+                  <td><a href="#score">평가 등급 5단계</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>항목별 점수표</td>
+                  <td>평가 항목·점수·핵심 문제·수정 우선순위를 표로 정리</td>
+                  <td><a href="#score">항목별 점수표</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>포트폴리오의 대표적인 문제 패턴</td>
+                  <td>12가지 문제 중 실제로 해당하는 것만 골라 페이지·근거와 함께 설명</td>
+                  <td><a href="#patterns">문제 패턴 12가지</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>가장 먼저 수정해야 할 장표 5개</td>
+                  <td>수정 효과가 가장 큰 장표를 최대 5개 선정, 장표마다 8가지 작성</td>
+                  <td><a href="#slides">먼저 고칠 장표 5개</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>해석이 부족한 분석 결과</td>
+                  <td>결과·의미·판단·제안·검증 5단 구조로 다시 작성, 확인되지 않은 원인은 “가능한 가설”로 구분</td>
+                  <td><a href="#interpret">해석이 부족한 결과</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">6</th>
+                  <td>실행 제안 개선</td>
+                  <td>5가지 기준으로 현재 제안을 평가하고, 모호한 제안은 문장 구조로 다시 작성</td>
+                  <td><a href="#interpret">실행 제안 개선</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">7</th>
+                  <td>프로젝트별 1장 요약안</td>
+                  <td>프로젝트명부터 예상 면접 질문까지 11가지를 한 장 형식으로 정리</td>
+                  <td><a href="#onepage">1장 요약안 11가지</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">8</th>
+                  <td>예상 면접 질문</td>
+                  <td>문제 정의·데이터와 분석 기준·결과 해석과 실행 제안·한계와 추가 분석 4종류로 구분, 질문마다 3가지 작성</td>
+                  <td><a href="#interview">예상 면접 질문 4종류</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">9</th>
+                  <td>제출 전 수정 계획</td>
+                  <td>반드시 수정·경쟁력을 높이기 위해 수정·시간 여유가 있을 때 보완 3단계로 정리</td>
+                  <td><a href="#plan">수정 계획 3단계</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">10</th>
+                  <td>최종 판단</td>
+                  <td>제출 가능 여부 등 5가지 질문에 명확히 답하기</td>
+                  <td><a href="#plan">최종 판단 5가지</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">블록 이름과 요구사항은 원문에 적힌 그대로이고, ‘원문이 요구하는 것’은 뜰랩이 요약했습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">답변이 중간에 끊겼다면</p>
+            <p>열 블록이 한 번에 다 나오지 않으면 “지금까지 나온 결과 중 ‘가장 먼저 수정해야 할 장표 5개’부터 이어서 작성해 주세요”처럼 멈춘 블록을 하나씩 요청해 보세요. 이어서 받는 방법은 아래 보강 프롬프트 1번과 2번에서 더 다룹니다.</p>
+          </div>
+
+          <h2 id="criteria">평가 기준 10개 항목은 무엇이고, 각각 무엇을 볼까?</h2>
+          <p class="answer-lead"><strong>원문은 “다음 10개 항목을 각각 10점 만점으로 평가해 주세요”라고 적습니다. 항목마다 세 개에서 여섯 개의 체크 질문이 붙어 있고, 질문마다 “~한가”로 확인합니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>평가 기준 10개 항목과 원문 체크 질문 (각 항목 10점 만점)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">평가 항목 (원문)</th>
+                  <th scope="col">원문이 묻는 것 (원문 체크 질문 그대로)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>지원 직무 및 산업과의 연관성</td>
+                  <td>• 지원하려는 직무와 프로젝트의 연결성이 보이는가<br>• 단순히 유명한 데이터를 분석한 것이 아니라 해당 프로젝트를 선택한 이유가 설명되어 있는가<br>• 지원 회사에서 활용할 수 있는 역량이 드러나는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>문제 정의의 명확성</td>
+                  <td>• 분석을 시작한 이유가 분명한가<br>• 해결하려는 비즈니스 문제나 의사결정 문제가 제시되어 있는가<br>• 분석 질문이 구체적이고 검증 가능한 형태인가<br>• 데이터에 있는 항목을 단순히 나열한 것은 아닌가</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>지표와 판단 기준의 타당성</td>
+                  <td>• 핵심 지표가 명확하게 정의되어 있는가<br>• 분석 기간, 비교 집단, 기준값, 분류 기준이 설명되어 있는가<br>• 왜 해당 기준을 사용했는지 근거가 있는가<br>• 평균, 비율, 증감률 등의 수치를 적절하게 사용했는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>분석 과정의 논리성</td>
+                  <td>• 문제 정의와 분석 과정이 연결되어 있는가<br>• 분석 순서가 자연스럽게 이어지는가<br>• 사용한 분석 방법이 문제 해결에 필요한 방법인가<br>• 불필요한 분석이나 중복된 차트가 과도하게 포함되어 있지 않은가</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>결과 해석의 깊이</td>
+                  <td>• 분석 결과를 수치만 나열하지 않고 의미를 설명했는가<br>• “무엇이 높다”, “무엇이 낮다”에서 끝나지 않는가<br>• 결과가 발생한 원인이나 가능한 배경을 구분하여 설명했는가<br>• 데이터로 확인된 사실과 작성자의 추론이 구분되어 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">6</th>
+                  <td>비즈니스 실행 제안</td>
+                  <td>• 분석 결과가 실제 행동이나 의사결정으로 연결되는가<br>• 누구를 대상으로 무엇을 어떻게 실행할지 구체적으로 제안했는가<br>• 실행 우선순위가 제시되어 있는가<br>• 성과를 확인할 지표나 실험 방법이 포함되어 있는가<br>• 데이터에서 도출하기 어려운 과도한 제안을 하고 있지는 않은가</td>
+                </tr>
+                <tr>
+                  <th scope="row">7</th>
+                  <td>프로젝트 요약과 핵심 메시지</td>
+                  <td>• 프로젝트의 목적, 데이터, 분석 방법, 핵심 결과, 제안을 빠르게 파악할 수 있는가<br>• 각 페이지에서 전달하려는 핵심 메시지가 한 문장으로 정리되어 있는가<br>• 중요한 결과가 여러 페이지에 흩어져 있지 않은가<br>• 첫 1~2분 안에 지원자의 강점을 이해할 수 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">8</th>
+                  <td>본인 기여도와 역량 증명</td>
+                  <td>• 프로젝트에서 본인이 수행한 역할이 명확한가<br>• 사용한 도구와 분석 방법만 나열하지 않고 실제로 무엇을 했는지 설명하는가<br>• 데이터 전처리, 기준 설정, 분석, 해석, 제안 과정에서 본인의 판단이 드러나는가<br>• 팀 프로젝트라면 본인의 기여 범위가 구분되어 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">9</th>
+                  <td>문서의 가독성과 시각적 전달력</td>
+                  <td>• 제목만 읽어도 해당 페이지의 결론을 이해할 수 있는가<br>• 한 페이지에 너무 많은 내용을 넣지 않았는가<br>• 차트, 표, 본문, 주석의 크기와 위계가 적절한가<br>• 색상, 폰트, 정렬, 여백이 일관적인가<br>• 차트가 장식이 아니라 메시지를 뒷받침하는 근거로 사용되었는가<br>• 중요한 수치와 결론이 시각적으로 구분되어 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">10</th>
+                  <td>면접 활용 가능성</td>
+                  <td>• 면접에서 설명하기 좋은 구조로 되어 있는가<br>• 기준을 선택한 이유를 설명할 수 있는가<br>• 분석의 한계와 보완 방법을 알고 있는가<br>• 추가 질문이 들어왔을 때 답변할 수 있는 근거가 문서에 있는가<br>• 지원자의 사고 과정이 면접 질문으로 자연스럽게 연결되는가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">평가 항목과 체크 질문은 원문에 적힌 그대로입니다. 항목마다 3~6개의 질문을 확인합니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">항목마다 AI가 쓰는 진단 형식 (원문 ‘진단 방법’)</p>
+            <p>원문은 “각 평가 항목에 대해 다음 형식으로 작성해 주세요”라고 하며 점수·현재 상태·잘된 점·문제점·수정 방법·수정 예시 여섯 가지를 정해 두었습니다. 이어서 “근거가 되는 페이지 번호가 확인된다면 함께 적어 주세요. 페이지 번호를 정확히 확인할 수 없다면 장표의 제목이나 주요 내용을 기준으로 위치를 설명해 주세요.”라고 덧붙입니다.</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>항목마다 AI가 쓰는 진단 형식 6가지 (원문 ‘진단 방법’)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">형식 (원문)</th>
+                  <th scope="col">원문이 적은 내용</th>
+                  <th scope="col">읽는 사람이 확인할 것 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">점수 : 10점 만점</th>
+                  <td>10점 만점 기준 점수</td>
+                  <td>10개 항목을 더해 총점 100점 만점이 됩니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">현재 상태 : 포트폴리오에서 확인한 내용</th>
+                  <td>문서에서 실제로 확인한 내용만</td>
+                  <td>근거가 되는 페이지 번호나 장표 제목이 붙었는지 봅니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">잘된 점 : 유지해야 할 부분</th>
+                  <td>지금 유지해야 할 부분</td>
+                  <td>수정하면서도 지우지 말아야 할 강점</td>
+                </tr>
+                <tr>
+                  <th scope="row">문제점 : 취업 관점에서 부족한 부분</th>
+                  <td>취업 관점에서 부족한 부분</td>
+                  <td>칭찬보다 수정할 점을 구체적으로 짚었는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">수정 방법 : 실제로 어떻게 바꿔야 하는지</th>
+                  <td>바꾸는 방법</td>
+                  <td>“보완하세요” 같은 추상적인 말이 아닌지</td>
+                </tr>
+                <tr>
+                  <th scope="row">수정 예시 : 제목, 해석 문장, 구성 또는 실행 제안의 개선 예시</th>
+                  <td>개선 예시 문장</td>
+                  <td>그대로 내 장표에 옮겨 볼 수 있는 문장인지</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">형식과 ‘원문이 적은 내용’은 원문 그대로이고, ‘읽는 사람이 확인할 것’은 뜰랩이 덧붙였습니다.</p>
+
+          <h2 id="score">총점 100점 만점, 평가 등급은 어떻게 나뉠까?</h2>
+          <p class="answer-lead"><strong>원문은 ‘한눈에 보는 종합 진단’에서 “총점 : 100점 만점”과 평가 등급을 적게 하고, 등급 기준 5단계를 정해 두었습니다. 10개 항목 × 10점 = 100점 구조입니다.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">한눈에 보는 종합 진단에 적을 6가지 (원문)</p>
+            <ul>
+              <li>총점 : 100점 만점</li>
+              <li>평가 등급</li>
+              <li>포트폴리오의 현재 수준</li>
+              <li>가장 강한 역량</li>
+              <li>가장 부족한 역량</li>
+              <li>채용 담당자가 받을 가능성이 높은 첫인상</li>
+            </ul>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>평가 등급 5단계 (원문 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">총점</th>
+                  <th scope="col">평가 등급 (원문)</th>
+                  <th scope="col">이 구간에서 먼저 볼 것 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">90~100점</th>
+                  <td>제출 경쟁력이 매우 높은 수준</td>
+                  <td>고칠 곳을 줄이고, 면접에서 설명할 기준과 한계를 다듬습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">80~89점</th>
+                  <td>강점이 분명하지만 일부 보완이 필요한 수준</td>
+                  <td>1순위 수정 항목과 부족한 역량 1개만 집중해 고칩니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">70~79점</th>
+                  <td>기본 구조는 있으나 차별성이 부족한 수준</td>
+                  <td>문제 정의와 판단 기준을 앞세워 나만의 관점을 보강합니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">60~69점</th>
+                  <td>분석 결과는 있으나 설득력이 부족한 수준</td>
+                  <td>해석 깊이와 실행 제안을 다시 씁니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">59점 이하</th>
+                  <td>전면적인 구조 수정이 필요한 수준</td>
+                  <td>장표 순서와 문제 정의부터 다시 설계합니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">점수 구간과 평가 등급은 원문 그대로이고, ‘이 구간에서 먼저 볼 것’은 뜰랩이 덧붙였습니다.</p>
+
+          <p>원문은 이어서 “항목별 점수표”에서 “평가 항목, 점수, 핵심 문제, 수정 우선순위”를 표로 정리하게 하고, “수정 우선순위는 다음과 같이 구분해 주세요”라며 1순위부터 3순위까지 정해 둡니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>항목별 점수표에 들어가는 4열과 수정 우선순위 3단계 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">원문 내용</th>
+                  <th scope="col">뜻 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">점수표 4열</th>
+                  <td>평가 항목 / 점수 / 핵심 문제 / 수정 우선순위</td>
+                  <td>10개 항목을 한 표에서 점수·문제·우선순위로 나란히 봅니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">1순위</th>
+                  <td>제출 전에 반드시 수정</td>
+                  <td>제출 전에 반드시 고칩니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">2순위</th>
+                  <td>경쟁력을 높이기 위해 수정</td>
+                  <td>시간이 되면 경쟁력을 높이기 위해 고칩니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">3순위</th>
+                  <td>시간 여유가 있을 때 보완</td>
+                  <td>여유가 있을 때 보완합니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">점수표 4열과 수정 우선순위는 원문 그대로입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">점수는 실력 점수가 아니라 수정 지도입니다</p>
+            <p>원문은 “칭찬 위주의 일반적인 평가보다 취업 가능성을 높이기 위해 무엇을 수정해야 하는지 구체적으로 알려주세요”라고 적습니다. 점수 자체보다 <strong>항목별 ‘수정 방법·수정 예시’와 ‘수정 우선순위’</strong>를 보고 무엇을 먼저 바꿀지 정하는 데 쓰세요.</p>
+          </div>
+
+          <h2 id="patterns">포트폴리오의 대표적인 문제 패턴 12가지는?</h2>
+          <p class="answer-lead"><strong>원문은 “다음 문제 중 실제로 해당하는 것만 골라 설명해 주세요”라며 대표적인 문제 패턴 12가지를 제시합니다. “각 문제에 대해 해당 페이지 또는 근거를 함께 알려주세요”라고 덧붙입니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>포트폴리오의 대표적인 문제 패턴 12가지 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">문제 패턴 (원문)</th>
+                  <th scope="col">주로 걸리는 평가 항목 (뜰랩 연결)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>문제 정의 없이 분석부터 시작함</td>
+                  <td>② 문제 정의의 명확성 · ④ 분석 과정의 논리성</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>데이터에서 볼 수 있는 항목을 순서대로 분석함</td>
+                  <td>② 문제 정의의 명확성</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>차트는 많지만 핵심 메시지가 없음</td>
+                  <td>⑤ 결과 해석의 깊이 · ⑦ 프로젝트 요약과 핵심 메시지</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>결과와 문제 정의가 연결되지 않음</td>
+                  <td>④ 분석 과정의 논리성</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>수치를 나열하고 의미를 해석하지 않음</td>
+                  <td>⑤ 결과 해석의 깊이</td>
+                </tr>
+                <tr>
+                  <th scope="row">6</th>
+                  <td>판단 기준을 설명하지 않음</td>
+                  <td>③ 지표와 판단 기준의 타당성</td>
+                </tr>
+                <tr>
+                  <th scope="row">7</th>
+                  <td>실행 제안이 지나치게 일반적임</td>
+                  <td>⑥ 비즈니스 실행 제안</td>
+                </tr>
+                <tr>
+                  <th scope="row">8</th>
+                  <td>분석 결과로 뒷받침되지 않는 제안을 함</td>
+                  <td>⑥ 비즈니스 실행 제안</td>
+                </tr>
+                <tr>
+                  <th scope="row">9</th>
+                  <td>프로젝트별 구조와 디자인이 일관되지 않음</td>
+                  <td>⑨ 문서의 가독성과 시각적 전달력</td>
+                </tr>
+                <tr>
+                  <th scope="row">10</th>
+                  <td>본인의 역할과 기여도가 보이지 않음</td>
+                  <td>⑧ 본인 기여도와 역량 증명</td>
+                </tr>
+                <tr>
+                  <th scope="row">11</th>
+                  <td>분석의 한계와 보완 방향이 없음</td>
+                  <td>⑩ 면접 활용 가능성</td>
+                </tr>
+                <tr>
+                  <th scope="row">12</th>
+                  <td>면접에서 질문받을 지점이 준비되어 있지 않음</td>
+                  <td>⑩ 면접 활용 가능성</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">문제 패턴은 원문에 적힌 그대로이고, ‘주로 걸리는 평가 항목’은 뜰랩이 연결했습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">12가지 중 몇 개가 내 포트폴리오에 해당할까요?</p>
+            <p>AI가 골라 준 패턴에 페이지나 장표 제목이 붙어 있으면 그 자리가 먼저 고칠 곳입니다. 아래 ‘가장 먼저 수정해야 할 장표 5개’와 이어서 보면 우선순위를 정하기 쉽습니다.</p>
+          </div>
+
+          <h2 id="slides">가장 먼저 수정해야 할 장표 5개는 어떻게 고칠까?</h2>
+          <p class="answer-lead"><strong>원문은 “수정 효과가 가장 큰 장표를 최대 5개 선정해 주세요”라며, 장표마다 현재 역할부터 수정된 장표의 권장 구성까지 여덟 가지를 적게 합니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>‘가장 먼저 수정해야 할 장표 5개’에서 장표마다 적을 8가지 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">장표마다 적을 내용 (원문)</th>
+                  <th scope="col">적을 때 기준 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>현재 장표의 역할</td>
+                  <td>이 장표가 지금 어떤 일을 하는지 한 줄로 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>현재 문제</td>
+                  <td>읽는 사람이 이 장표에서 어디서 막히는지 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>삭제, 통합, 분리, 재작성 중 필요한 조치</td>
+                  <td>아래 4가지 조치 중 하나를 고릅니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>추천 장표 제목</td>
+                  <td>제목만 읽어도 결론이 보이는 문장으로 바꿉니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>반드시 남겨야 할 데이터</td>
+                  <td>결론을 뒷받침하는 수치·차트·근거를 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">6</th>
+                  <td>삭제하거나 줄여야 할 내용</td>
+                  <td>결론에 필요 없는 분석·중복 차트·설명을 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">7</th>
+                  <td>장표 상단에 넣을 핵심 메시지</td>
+                  <td>장표 맨 위에 들어갈 한 문장을 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">8</th>
+                  <td>수정된 장표의 권장 구성</td>
+                  <td>새 제목 아래 어떤 순서로 다시 놓을지 적습니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">장표마다 적을 내용은 원문 그대로이고, ‘적을 때 기준’은 뜰랩이 덧붙였습니다.</p>
+
+          <p>원문이 장표마다 고르라고 한 조치는 “삭제, 통합, 분리, 재작성” 네 가지입니다. 어떤 조치를 고르느냐에 따라 고치는 순서가 달라집니다.</p>
+
+          <div class="mag-task-grid mag-task-grid--4">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>삭제</h3>
+              <p>결론에 필요 없는 내용이면 덜어냅니다. 장표를 통째로 지울 수도 있습니다.</p>
+              <span class="mag-task-role">조치 1 · 삭제</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>통합</h3>
+              <p>같은 메시지가 두 장표에 흩어져 있으면 한 장표로 모읍니다.</p>
+              <span class="mag-task-role">조치 2 · 통합</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>분리</h3>
+              <p>한 장표에 메시지가 둘 이상이면 결론별로 나눕니다.</p>
+              <span class="mag-task-role">조치 3 · 분리</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>재작성</h3>
+              <p>자료는 남기고 제목·순서·문장을 결론형으로 다시 씁니다.</p>
+              <span class="mag-task-role">조치 4 · 재작성</span>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">장표 5개를 고를 때의 기준</p>
+            <p>원문은 “수정 효과가 가장 큰 장표를 최대 5개 선정해 주세요”라고만 정합니다. AI가 고른 5개 중 이미 <a href="#score">수정 우선순위 1순위</a>로 표시된 장표가 있으면 그 장표부터 손대는 것이 자연스럽습니다.</p>
+          </div>
+
+          <h2 id="interpret">해석이 부족한 분석 결과와 실행 제안은 어떻게 다시 쓸까?</h2>
+          <p class="answer-lead"><strong>원문은 “포트폴리오에서 수치나 차트는 있지만 해석이 부족한 부분을 찾아주세요”라며 결과·의미·판단·제안·검증 다섯 단계 구조를 정해 두었습니다. 실행 제안은 별도의 5가지 기준으로 평가합니다.</strong></p>
+
+          <p>원문은 “각 결과를 다음 구조로 다시 작성해 주세요”라고 하며 다섯 항목을 순서대로 적게 합니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>결과</strong> · 데이터에서 확인된 사실</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>의미</strong> · 이 결과가 중요한 이유</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>판단</strong> · 어떤 집단이나 문제가 우선 대상인지</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>제안</strong> · 실제로 취할 수 있는 행동</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>검증</strong> · 제안의 효과를 확인할 지표 또는 실험 방법</div></li>
+          </ol>
+
+          <p class="mag-quote">데이터로 확인되지 않은 원인은 사실처럼 단정하지 말고 “가능한 가설”로 구분해 주세요.</p>
+
+          <p>그다음 “실행 제안 개선”에서는 “현재 포트폴리오에 있는 실행 제안을 다음 기준으로 평가해 주세요”라고 하며 다섯 가지 기준을 제시합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>실행 제안을 평가하는 5가지 기준 (원문 ‘실행 제안 개선’)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">원문 기준</th>
+                  <th scope="col">확인 질문 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>분석 결과와 직접 연결되는가</td>
+                  <td>이 제안이 어떤 차트·수치에서 나왔는지 바로 가리킬 수 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>실행 대상이 구체적인가</td>
+                  <td>누구를 대상으로 하는지 적혀 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>실행 시점과 채널이 구체적인가</td>
+                  <td>언제, 어디서(앱·문자·매장 등) 실행하는지 적혀 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>현실적으로 수행 가능한가</td>
+                  <td>데이터에서 도출하기 어려운 과도한 제안은 아닌가</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>성과 측정 지표가 있는가</td>
+                  <td>무엇으로 효과를 확인할지 지표나 실험 방법이 있는가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">기준은 원문 그대로이고, ‘확인 질문’은 뜰랩이 덧붙였습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">모호한 제안은 다음 구조로 다시 작성해 주세요 (원문)</p>
+            <p>“누구를 대상으로, 어떤 상황에서, 무엇을 실행하고, 어떤 지표로 성과를 확인한다.”</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>모호한 제안을 문장 구조로 다시 쓰는 예시 (뜰랩 가상 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">모호한 제안</th>
+                  <th scope="col">‘누구를 대상으로, 어떤 상황에서, 무엇을 실행하고, 어떤 지표로 성과를 확인한다’ 구조로 다시 쓴 문장</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">고객 재구매율을 높여야 합니다.</th>
+                  <td>장바구니에 상품을 담고 3일 안에 구매하지 않은 고객에게 재방문 쿠폰을 카카오 알림톡으로 보내고, 14일 내 재구매율로 성과를 확인한다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">리뷰 관리를 강화합니다.</th>
+                  <td>첫 구매 고객에게 배송 완료 7일 후 리뷰 작성 알림을 보내고, 리뷰 작성률과 평균 별점으로 성과를 확인한다.</td>
+                </tr>
+                <tr>
+                  <th scope="row">이탈 고객을 관리합니다.</th>
+                  <td>30일 동안 재방문이 없는 고객에게 첫 달 할인 안내를 이메일로 보내고, 30일 내 재방문율로 성과를 확인한다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">문장 구조는 원문 그대로이고, 왼쪽·오른쪽 예시 문장은 구조를 보여 주기 위한 뜰랩의 가상 사례입니다.</p>
+
+          <p>실행 제안을 다시 쓸 때는 원문의 “데이터에서 도출하기 어려운 과도한 제안을 하고 있지는 않은가” 기준도 함께 확인하세요. 지금 가진 데이터로 확인할 수 있는 범위 안의 제안이어야 뒷받침됩니다.</p>
+
+          <h2 id="onepage">프로젝트별 1장 요약안에는 무엇이 들어갈까?</h2>
+          <p class="answer-lead"><strong>원문은 “각 프로젝트를 다음 형식으로 한 장에 정리할 수 있도록 작성해 주세요”라며 11가지 항목을 정해 두었습니다. 프로젝트명부터 예상 면접 질문까지 한 장에 담습니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>프로젝트별 1장 요약안에 들어갈 11가지 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">원문 항목</th>
+                  <th scope="col">한 장에 적을 때의 기준 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>프로젝트명</td>
+                  <td>결론이 보이는 프로젝트 제목</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>분석 배경</td>
+                  <td>왜 이 주제를 골랐는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>해결하려는 문제</td>
+                  <td>어떤 비즈니스·의사결정 문제를 풀려는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>사용 데이터</td>
+                  <td>출처·기간·규모와 확인할 수 있는 항목</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>핵심 지표</td>
+                  <td>정의와 계산 기준</td>
+                </tr>
+                <tr>
+                  <th scope="row">6</th>
+                  <td>분석 방법</td>
+                  <td>왜 이 방법이 필요한지</td>
+                </tr>
+                <tr>
+                  <th scope="row">7</th>
+                  <td>핵심 발견 3개</td>
+                  <td>숫자와 해석을 함께</td>
+                </tr>
+                <tr>
+                  <th scope="row">8</th>
+                  <td>최종 판단</td>
+                  <td>어떤 의사결정으로 이어지는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">9</th>
+                  <td>실행 제안</td>
+                  <td>누가 무엇을 하는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">10</th>
+                  <td>본인 기여도</td>
+                  <td>내가 판단하고 수행한 범위</td>
+                </tr>
+                <tr>
+                  <th scope="row">11</th>
+                  <td>예상 면접 질문</td>
+                  <td>이 프로젝트로 받을 질문</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">항목은 원문 그대로이고, ‘한 장에 적을 때의 기준’은 뜰랩이 덧붙였습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">1장 요약안은 어디에 쓰나요?</p>
+            <p>면접 직전에 프로젝트별로 한 장씩 다시 읽거나, 아래 보강 프롬프트 3번 ‘모의 면접 연습’의 입력으로 쓸 수 있습니다. 원문의 ‘예상 면접 질문’ 항목은 바로 이 요약안에서 나온 질문과 이어집니다.</p>
+          </div>
+
+          <h2 id="interview">예상 면접 질문 4종류와 질문별 점검 3가지는?</h2>
+          <p class="answer-lead"><strong>원문은 “포트폴리오를 본 면접관이 물어볼 가능성이 높은 질문을 만들어 주세요”라며 “다음 네 종류로 구분해 각각 작성해 주세요”라고 적습니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>예상 면접 질문 4종류 (원문)와 예시 질문 (뜰랩)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">질문 종류 (원문)</th>
+                  <th scope="col">이런 질문이 나옵니다 (뜰랩 예시)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">①</th>
+                  <td>문제 정의 관련 질문</td>
+                  <td>“왜 이 주제를 선택했나요?”, “이 프로젝트로 어떤 의사결정을 돕고 싶었나요?”</td>
+                </tr>
+                <tr>
+                  <th scope="row">②</th>
+                  <td>데이터와 분석 기준 관련 질문</td>
+                  <td>“왜 이 데이터를 골랐나요?”, “왜 이 기간·비교 집단을 기준으로 삼았나요?”</td>
+                </tr>
+                <tr>
+                  <th scope="row">③</th>
+                  <td>결과 해석과 실행 제안 관련 질문</td>
+                  <td>“이 결과를 고객·매장·상품 중 누구에게 무엇을 먼저 바꾸라고 제안하나요?”</td>
+                </tr>
+                <tr>
+                  <th scope="row">④</th>
+                  <td>한계와 추가 분석 관련 질문</td>
+                  <td>“이 분석으로 확인할 수 없는 것은 무엇이고, 다음에 어떤 데이터를 더 보면 좋을까요?”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">질문 종류는 원문 그대로이고, 예시 질문은 뜰랩이 덧붙였습니다.</p>
+
+          <p>원문은 “각 질문에는 다음 내용을 함께 작성해 주세요”라고 하며 질문마다 세 가지를 적게 합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>예상 면접 질문마다 함께 적을 3가지 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">원문 항목</th>
+                  <th scope="col">뜻 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">질문 의도</th>
+                  <td>면접관이 이 질문으로 확인하려는 것</td>
+                </tr>
+                <tr>
+                  <th scope="row">좋은 답변에 포함되어야 할 내용</th>
+                  <td>답변이 갖춰야 할 근거와 문장</td>
+                </tr>
+                <tr>
+                  <th scope="row">현재 포트폴리오에서 답변이 부족한 부분</th>
+                  <td>지금 문서에서 비어 있는 곳</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">항목은 원문 그대로이고, 뜻은 뜰랩이 덧붙였습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">예상 면접 질문은 24회차 글과 이어서 보세요</p>
+            <p>채용 담당자가 던지는 질문 6가지와 ‘읽히는 포트폴리오’ 5단계 흐름은 24회차 글에서 더 자세히 다뤘습니다.</p>
+            <p><a href="analysis-result-to-interview-questions.html">[데이터 분석 멘토링] 분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까? <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <h2 id="plan">제출 전 수정 계획 3단계와 최종 판단 5가지는?</h2>
+          <p class="answer-lead"><strong>원문은 “수정 작업을 다음 세 단계로 나누어 정리해 주세요”라고 하며, “각 작업에는 예상되는 수정 대상 장표와 구체적인 작업 내용을 적어 주세요”라고 덧붙입니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>제출 전 수정 계획 3단계 (원문)와 수정 우선순위 연결</caption>
+              <thead>
+                <tr>
+                  <th scope="col">단계 (원문)</th>
+                  <th scope="col">같은 뜻의 수정 우선순위 (원문)</th>
+                  <th scope="col">할 일 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">① 반드시 수정할 내용</th>
+                  <td>1순위 : 제출 전에 반드시 수정</td>
+                  <td>제출 전에 반드시 끝내고, 수정 대상 장표와 작업 내용을 함께 적습니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">② 수정하면 경쟁력이 높아지는 내용</th>
+                  <td>2순위 : 경쟁력을 높이기 위해 수정</td>
+                  <td>시간이 되면 경쟁력을 높이는 순서로 처리합니다</td>
+                </tr>
+                <tr>
+                  <th scope="row">③ 시간 여유가 있을 때 보완할 내용</th>
+                  <td>3순위 : 시간 여유가 있을 때 보완</td>
+                  <td>여유가 있을 때 보완할 항목으로 남겨 둡니다</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">세 단계와 우선순위는 원문 그대로이고, 같은 뜻의 연결과 ‘할 일’은 뜰랩이 정리했습니다.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>① 반드시 수정할 내용</h3>
+              <p>수정 우선순위 1순위와 같은 단계입니다. 예상되는 수정 대상 장표와 구체적인 작업 내용을 함께 적습니다.</p>
+              <span class="mag-task-role">1순위 · 제출 전에 반드시 수정</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>② 수정하면 경쟁력이 높아지는 내용</h3>
+              <p>수정 우선순위 2순위와 같은 단계입니다. 1순위를 끝낸 뒤 시간이 되는대로 처리합니다.</p>
+              <span class="mag-task-role">2순위 · 경쟁력을 높이기 위해 수정</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>③ 시간 여유가 있을 때 보완할 내용</h3>
+              <p>수정 우선순위 3순위와 같은 단계입니다. 여유가 있을 때 보완할 항목으로 남겨 둡니다.</p>
+              <span class="mag-task-role">3순위 · 시간 여유가 있을 때 보완</span>
+            </div>
+          </div>
+
+          <p>마지막 “최종 판단”에서는 “마지막에는 다음 질문에 명확히 답해 주세요”라며 다섯 가지 질문을 정해 두었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>최종 판단에서 답해야 할 5가지 질문 (원문)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">원문 질문</th>
+                  <th scope="col">이 답이 알려 주는 것 (뜰랩)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>현재 상태로 제출해도 되는가</td>
+                  <td>제출 가능 여부</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>가장 먼저 고쳐야 할 한 가지는 무엇인가</td>
+                  <td>오늘 바로 손댈 한 가지</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>이 포트폴리오에서 지원자가 가장 강조해야 할 강점은 무엇인가</td>
+                  <td>면접과 자기소개에서 앞세울 강점</td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>어떤 직무 또는 기업에서 상대적으로 경쟁력이 있는가</td>
+                  <td>지원 방향</td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>수정 후 예상할 수 있는 가장 큰 변화는 무엇인가</td>
+                  <td>수정 뒤 기대효과</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">질문은 원문 그대로이고, ‘이 답이 알려 주는 것’은 뜰랩이 덧붙였습니다.</p>
+
+          <h2 id="principles">AI 면접관이 지켜야 할 중요한 평가 원칙 10가지</h2>
+          <p class="answer-lead"><strong>원문 프롬프트는 마지막에 “중요한 평가 원칙”이라는 제목으로 열 가지 규칙을 붙여 두었습니다. 점수가 칭찬이나 기법 자랑으로 흐르지 않게 잡아 주는 장치입니다.</strong></p>
+
+          <div class="callout">
+            <p class="callout-title">중요한 평가 원칙 (원문 그대로)</p>
+            <ul class="mag-principles">
+              <li>디자인이 화려하다는 이유만으로 높은 점수를 주지 마세요.</li>
+              <li>분석 기법이 어렵다는 이유만으로 높은 점수를 주지 마세요.</li>
+              <li>코드의 양보다 문제 정의, 판단 기준, 해석, 실행 제안을 중요하게 평가하세요.</li>
+              <li>모든 프로젝트가 반드시 복잡한 분석 기법을 사용해야 한다고 판단하지 마세요.</li>
+              <li>데이터로 확인된 사실과 작성자의 추론을 구분하세요.</li>
+              <li>포트폴리오에 없는 내용을 있다고 가정하지 마세요.</li>
+              <li>평가 내용은 취업 준비생이 실제로 수정할 수 있을 만큼 구체적으로 작성하세요.</li>
+              <li>“내용을 보완하세요”, “가독성을 높이세요”처럼 추상적으로 말하지 말고 무엇을 어떻게 바꿀지 알려주세요.</li>
+              <li>각 장표는 하나의 핵심 메시지와 이를 뒷받침하는 근거로 구성되어 있는지 확인하세요.</li>
+              <li>포트폴리오는 작품을 전시하는 문서가 아니라 지원자의 사고 과정과 문제 해결 능력을 증명하는 설득 문서라는 기준으로 평가하세요.</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">원문이 이 원칙을 붙인 이유 (뜰랩 해설)</p>
+            <p>“디자인이 화려하다는 이유만으로”, “분석 기법이 어렵다는 이유만으로” 높은 점수를 주지 말라고 먼저 못 박고, “포트폴리오는 작품을 전시하는 문서가 아니라 지원자의 사고 과정과 문제 해결 능력을 증명하는 설득 문서”라고 기준을 다시 제시합니다. AI에게 평가를 맡길 때 이 원칙 줄이 빠지면 칭찬 위주로 흐르기 쉬우니, 원문 프롬프트를 그대로 붙여넣는 것이 중요합니다.</p>
+          </div>
+
+          <h2 id="prompt-plus">자가진단 뒤에 이어서 쓸 보강 프롬프트 3종</h2>
+          <p class="answer-lead"><strong>원문 프롬프트로 진단을 받은 뒤에 이어서 쓸 수 있도록, 원문의 기준을 바탕으로 보강 프롬프트 세 가지를 더했습니다. 대괄호 안의 내용만 내 자료로 바꿔 복사해 실행하세요.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>보강 프롬프트 3종 한눈에 보기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">보강 프롬프트</th>
+                  <th scope="col">언제 쓰나</th>
+                  <th scope="col">복사 버튼</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>자가진단 결과를 4주 수정 계획으로 바꾸기</td>
+                  <td>진단은 받았는데 어디서부터 손댈지 막힐 때</td>
+                  <td><a href="#prompt-1">프롬프트 1로 이동</a></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>해석이 부족한 장표 한 개를 다시 쓰기</td>
+                  <td>차트는 있는데 해석이 비어 있거나 제안이 두루뭉술할 때</td>
+                  <td><a href="#prompt-2">프롬프트 2로 이동</a></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>예상 면접 질문으로 모의 면접 연습</td>
+                  <td>포트폴리오 정리를 마치고 면접 질문에 답해 보고 싶을 때</td>
+                  <td><a href="#prompt-3">프롬프트 3으로 이동</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">세 프롬프트 모두 이 글이 원문의 기준으로 새로 만든 보강용 프롬프트입니다.</p>
+
+          <div class="prompt-block prompt-block--mag" id="prompt-1">
+            <div class="prompt-head">
+              <div>
+                <h3>보강 프롬프트 1 · 자가진단 결과를 4주 수정 계획으로 바꾸기</h3>
+                <p>AI가 돌려준 자가진단 결과를 붙여넣으면 수정 우선순위와 장표별 작업을 4주 일정으로 나눠 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-1-text">너는 데이터 분석 포트폴리오 멘토야. 아래 자가진단 결과를 보고, 제출 전까지 할 수정 작업을 4주 계획으로 바꿔 줘.
+
+[자가진단 결과]
+(여기에 AI가 돌려준 자가진단 결과를 붙여넣으세요)
+
+[내 상황]
+- 지원 회사·직무:
+- 제출 예정일:
+- 하루에 쓸 수 있는 시간:
+
+[출력 형식]
+- 1주차~4주차: 주차별 목표 1줄과 작업 3개 이하(장표 번호·할 일·예상 시간)
+- 1순위(제출 전 반드시 수정) 작업을 1~2주차에 먼저 배치
+- 매주 끝에 이번 주에 끝났는지 확인하는 기준 1줄
+- 마지막에: 4주 안에 다 못 하면 잘라낼 작업과 그 이유
+
+[규칙]
+- 자가진단 결과에 없는 장표·점수를 지어내지 마.
+- 추상적인 작업(보완하기) 대신 장표를 바꾸는 구체적인 동작으로 적어 줘.</pre>
+              <div class="prompt-byline">
+                <span>[자가진단 결과]와 [내 상황]만 채워 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-1-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag" id="prompt-2">
+            <div class="prompt-head">
+              <div>
+                <h3>보강 프롬프트 2 · 해석이 부족한 장표 한 개를 다시 쓰기</h3>
+                <p>원문의 결과·의미·판단·제안·검증 5단 구조와 실행 제안 문장 구조로 장표 한 개를 다시 씁니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-2-text">너는 데이터 분석 직무 면접관이야. 아래 장표 초안을 원문의 구조로 다시 써 줘.
+
+[장표 초안]
+(여기에 다시 쓸 장표의 제목과 본문을 붙여넣으세요)
+
+[다시 쓸 구조]
+1. 결과: 데이터에서 확인된 사실
+2. 의미: 이 결과가 중요한 이유
+3. 판단: 어떤 집단이나 문제가 우선 대상인지
+4. 제안: 실제로 취할 수 있는 행동
+5. 검증: 제안의 효과를 확인할 지표 또는 실험 방법
+
+[제안 문장 구조]
+누구를 대상으로, 어떤 상황에서, 무엇을 실행하고, 어떤 지표로 성과를 확인한다.
+
+[출력 형식]
+- 장표 상단에 넣을 핵심 메시지 1문장
+- 결과·의미·판단·제안·검증 5줄로 다시 쓴 본문
+- 고치기 전과 후의 차이 2줄
+- 이 장표로 면접관이 물을 질문 2개와 답할 근거 1줄
+
+[규칙]
+- 초안에 없는 수치나 원인을 지어내지 말고, 확인되지 않은 원인은 가능한 가설로 표시해 줘.
+- 차트를 새로 만들지 말고, 지금 있는 차트에서 읽을 수 있는 것만 써 줘.</pre>
+              <div class="prompt-byline">
+                <span>[장표 초안]만 채워 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-2-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag" id="prompt-3">
+            <div class="prompt-head">
+              <div>
+                <h3>보강 프롬프트 3 · 예상 면접 질문으로 모의 면접 연습</h3>
+                <p>원문의 예상 면접 질문 4종류로 한 번에 하나씩 묻고, 답하면 피드백을 줍니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-3-text">너는 데이터 분석 직무 실무 면접관이야. 아래 내 프로젝트 1장 요약안을 보고, 면접 질문을 하나씩 던져 줘.
+
+[프로젝트 1장 요약안]
+(여기에 프로젝트 1장 요약안을 붙여넣으세요)
+
+[질문 종류]
+① 문제 정의 관련 질문
+② 데이터와 분석 기준 관련 질문
+③ 결과 해석과 실행 제안 관련 질문
+④ 한계와 추가 분석 관련 질문
+
+[진행 방식]
+- 질문은 한 번에 1개만 하고, 내가 답하면 다음 질문으로 넘어가 줘.
+- 질문마다 질문 의도와 좋은 답변에 포함되어야 할 내용을 한 줄로 알려 줘.
+- 내 답변을 받으면: 잘한 점 1가지, 빠진 내용 1가지, 포트폴리오에서 보완할 곳 1가지를 짚어 줘.
+- 4종류를 각각 2문제씩, 총 8문제로 마무리해 줘.
+
+[규칙]
+- 요약안에 없는 경험을 있다고 가정하지 마.
+- 답변이 길어지면 결론 1문장과 근거 1개로 줄이게 도와줘.</pre>
+              <div class="prompt-byline">
+                <span>[프로젝트 1장 요약안]만 채워 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-3-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="checklist">제출 전 셀프 체크리스트 10항목</h2>
+          <p class="answer-lead">원문의 평가 기준 10개 항목을 <strong>10개 체크 항목</strong>으로 바꿨습니다. 하나라도 ‘아니오’라면 그 항목부터 고쳐 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">AI 면접관 10개 항목으로 본 제출 전 셀프 체크리스트</p>
+            <ul class="mag-check-list">
+              <li>지원 직무 및 산업과의 연관성: 지원하려는 직무와 프로젝트가 연결되고, 프로젝트를 선택한 이유와 지원 회사에서 쓸 수 있는 역량이 보인다</li>
+              <li>문제 정의의 명확성: 분석을 시작한 이유, 해결하려는 비즈니스·의사결정 문제, 구체적이고 검증 가능한 분석 질문이 적혀 있다</li>
+              <li>지표와 판단 기준의 타당성: 핵심 지표, 분석 기간·비교 집단·기준값·분류 기준과 그 기준을 고른 근거가 적혀 있다</li>
+              <li>분석 과정의 논리성: 문제 정의와 분석 과정이 연결되고, 분석 순서가 자연스럽고, 불필요한 분석이나 중복 차트가 과도하지 않다</li>
+              <li>결과 해석의 깊이: 수치의 의미와 원인·배경을 해석하고, 데이터로 확인된 사실과 작성자의 추론을 구분했다</li>
+              <li>비즈니스 실행 제안: 실행 제안이 행동·의사결정으로 이어지고, 대상·방법·우선순위·성과 지표가 구체적이며 과도한 제안이 없다</li>
+              <li>프로젝트 요약과 핵심 메시지: 목적·데이터·방법·핵심 결과·제안이 빠르게 파악되고, 페이지마다 핵심 메시지가 한 문장으로 정리되어 있다</li>
+              <li>본인 기여도와 역량 증명: 내가 수행한 역할과 판단(전처리·기준 설정·분석·해석·제안)이 드러나고, 팀 프로젝트라면 기여 범위가 구분된다</li>
+              <li>문서의 가독성과 시각적 전달력: 제목만 읽어도 결론이 보이고, 한 페이지 분량·위계·색상·폰트·여백이 일관되며, 차트가 메시지의 근거로 쓰였다</li>
+              <li>면접 활용 가능성: 면접에서 설명하기 좋은 구조이고, 기준 선택 이유·한계·보완 방법·추가 질문 근거가 문서에 있다</li>
+            </ul>
+          </div>
+
+          <p>10개 중 8개 이상에 자신 있게 “예”라고 답할 수 있다면 제출 준비가 된 것입니다. 답하지 못한 항목은 위의 평가 기준 표와 원문 프롬프트로 하나씩 확인해 보세요.</p>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">AI 면접관 자가진단과 함께, 내 포트폴리오의 본문을 뜰랩의 무료 도구로 점검해 볼 수 있습니다. AI 점수와 다른 각도에서 문서의 근거를 확인해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 짚어 주고, 장표 제목 진단과 면접 압박 질문까지 받아볼 수 있습니다. 로그인 없이 무료로 사용할 수 있습니다.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">실무 사례 100 Quiz</p>
+            <p>실제 기업·기관 100사례를 놓고 어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내렸는지 골라 보는 무료 퀴즈입니다. 비회원은 2문제까지 바로 풀 수 있고, 무료 회원가입하면 100가지 사례를 산업별로 골라 풀 수 있습니다.</p>
+            <p><a href="../quiz.html">실무 사례 100 Quiz 풀어보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 질문 서비스 3종</p>
+            <p>포트폴리오를 두고 1:1로 더 묻고 싶다면, 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오·진단 결과 기반 이메일 피드백, 데이터 분석 실무 질문 심층 대답을 받아볼 수 있습니다.</p>
+            <p><a href="../questions.html">뜰랩 질문 서비스 살펴보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩스토어</p>
+            <p>데이터 분석 포트폴리오와 보고서 작성에 바로 쓰는 전자책과 부록 자료를 뜰랩스토어에서 확인할 수 있습니다. 《직장인 칼퇴 치트키: 챗GPT 데이터 분석 실무 프롬프트 100》처럼 바로 복붙해 쓰는 프롬프트 모음도 함께 살펴보세요.</p>
+            <p><a href="../store.html">뜰랩스토어 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 회원전용 무료 배포 자료 안내</p>
+            <p>데이터 분석 포트폴리오 강의와 실무 가이드북, 전자책 안내는 네이버 카페 뜰랩에서 무료로 확인하실 수 있습니다.</p>
+            <p><a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">무료 가이드북 다운로드 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="analysis-result-to-interview-questions.html">분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까?</a>: 채용 담당자 질문 6개와 5단계 흐름(24회차)</li>
+              <li><a href="portfolio-analysis-topic-selection.html">데이터 분석 포트폴리오 주제, ‘고객 행동’에서 시작해 10단계로 어떻게 잡을까?</a>: 고객 행동에서 면접 질문 포인트까지 10단계(23회차)</li>
+              <li><a href="portfolio-problem-statement-writing.html">데이터 분석 포트폴리오 ‘문제제기’, 배경·목적·목표·접근방향은 어떻게 쓸까?</a>: 보고서 서두 6칸과 문제제기 4조각(22회차)</li>
+              <li><a href="portfolio-problem-impact.html">데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a>: 문제·해결·성과·임팩트 4단 구조</li>
+              <li><a href="portfolio-3-criteria.html">차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a>: 문제 정의·비교 기준·실행 제안</li>
+              <li><a href="portfolio-a-to-z-26-checklist.html">데이터 분석 포트폴리오, 무엇을 담아야 할까? A부터 Z까지 26가지 체크리스트</a></li>
+              <li><a href="public-company-datasets-portfolio-guide.html">포트폴리오에 바로 쓰는 기업 공식 공개 데이터 10선</a></li>
+            </ul>
+          </div>
+
+          <h2 id="sources">원문 안내와 참고 자료</h2>
+          <p class="answer-lead">이 글은 2026년 8월 6일 브런치에 올린 원문을 뜰랩 매거진 구성으로 다시 정리한 글입니다. 원문의 본문 내용·문장·프롬프트 전문은 그대로 유지했습니다.</p>
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>원문: <a href="https://brunch.co.kr/@maven/550" target="_blank" rel="noopener">데이터 분석 포트폴리오 자가진단 프롬프트</a> (브런치, 무료 공개, 2026-08-06)</li>
+              <li>원문 첨부 이미지: 없음 (본문이 글로만 된 글, 2026-12-28 확인)</li>
+              <li>원문 해시태그: #데이터분석포트폴리오자가진단프롬프트 #데이터분석포트폴리오자가진단</li>
+              <li>원문 앞뒤 글: 이전글 「케글(Kaggle)에서 데이터 고르는 법」 · 다음글 「면접에서 “마지막 하고싶은 말” 질문을 받았을 때」</li>
+              <li>뜰랩 매거진: <a href="analysis-result-to-interview-questions.html">분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까?</a> (24회차)</li>
+              <li>뜰랩 매거진: <a href="portfolio-analysis-topic-selection.html">데이터 분석 포트폴리오 주제, ‘고객 행동’에서 시작해 10단계로 어떻게 잡을까?</a> (23회차)</li>
+              <li>뜰랩 매거진: <a href="portfolio-problem-statement-writing.html">데이터 분석 포트폴리오 ‘문제제기’, 배경·목적·목표·접근방향은 어떻게 쓸까?</a> (22회차)</li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+              <li>뜰랩 실무 사례 100 Quiz: <a href="../quiz.html">quiz.html</a></li>
+              <li>뜰랩 질문 서비스: <a href="../questions.html">questions.html</a></li>
+              <li>뜰랩스토어: <a href="../store.html">store.html</a></li>
+              <li>뜰랩 카페 무료 자료: <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">cafe.naver.com/ddlelab</a></li>
+            </ul>
+          </div>
+          <p>원문은 저자가 만든 자가진단 프롬프트 한 편을 공개한 글입니다. 뜰랩은 원문의 문장과 프롬프트 전문을 그대로 살리되, 프롬프트의 평가 기준과 결과 블록을 표와 흐름 카드로 나눠 읽기 쉽게 정리하고, 진단 뒤에 이어서 쓸 보강 프롬프트와 체크리스트를 덧붙였습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>이 프롬프트는 어떤 AI에, 어떻게 넣으면 되나요?</summary>
+              <p>원문은 특정 AI를 지정하지 않고 “직접 만든 PPT나 PDF 파일을 업로드하고 아래 문장(프롬프트)을 그대로 입력하세요”라고만 안내합니다. PPT나 PDF 파일을 올릴 수 있는 AI 대화창에 이 글의 원문 프롬프트 전문을 복사해 붙여넣고, 내가 만든 PPT나 PDF 파일을 함께 첨부하면 됩니다. 원문은 “AI가 어떤 말을 해줄지 모르기 때문에.. 무료 운세 보는 마음으로 보세요”라고 덧붙입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>총점 100점은 어떻게 계산되나요?</summary>
+              <p>원문 프롬프트는 “다음 10개 항목을 각각 10점 만점으로 평가해 주세요”라고 적고, ‘한눈에 보는 종합 진단’에 “총점 : 100점 만점”을 적게 합니다. 10개 항목 × 10점 = 100점 구조이고, 항목별 점수는 ‘항목별 점수표’에서 점수·핵심 문제·수정 우선순위와 함께 표로 정리됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>평가 기준 10개 항목은 무엇인가요?</summary>
+              <p>① 지원 직무 및 산업과의 연관성 ② 문제 정의의 명확성 ③ 지표와 판단 기준의 타당성 ④ 분석 과정의 논리성 ⑤ 결과 해석의 깊이 ⑥ 비즈니스 실행 제안 ⑦ 프로젝트 요약과 핵심 메시지 ⑧ 본인 기여도와 역량 증명 ⑨ 문서의 가독성과 시각적 전달력 ⑩ 면접 활용 가능성입니다. 항목마다 원문이 정한 체크 질문이 따로 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>평가 등급은 어떻게 나뉘나요?</summary>
+              <p>원문 기준은 90~100점 제출 경쟁력이 매우 높은 수준, 80~89점 강점이 분명하지만 일부 보완이 필요한 수준, 70~79점 기본 구조는 있으나 차별성이 부족한 수준, 60~69점 분석 결과는 있으나 설득력이 부족한 수준, 59점 이하 전면적인 구조 수정이 필요한 수준입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>AI가 “확인할 수 없음”이라고 표시하는 것은 왜인가요?</summary>
+              <p>원문 프롬프트는 “포트폴리오에 실제로 적혀 있는 내용만 근거로 판단하세요. 문서에서 확인할 수 없는 내용은 임의로 추측하지 말고 반드시 “확인할 수 없음”이라고 표시해 주세요”라고 정해 두었습니다. 요약본이나 캡처 대신 페이지가 그대로 보이는 원본 PPT나 PDF를 올리면 근거를 더 많이 잡을 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>점수가 낮게 나오면 무엇부터 고쳐야 하나요?</summary>
+              <p>원문 프롬프트는 항목마다 점수·현재 상태·잘된 점·문제점·수정 방법·수정 예시를 쓰게 하고, 결과로 ‘가장 먼저 수정해야 할 장표 5개’와 ‘제출 전 수정 계획’을 받게 되어 있습니다. 수정 계획은 ① 반드시 수정할 내용, ② 수정하면 경쟁력이 높아지는 내용, ③ 시간 여유가 있을 때 보완할 내용 3단계이고, 항목별 점수표의 수정 우선순위 1순위(제출 전에 반드시 수정)와 같은 순서로 보시면 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>원문 프롬프트는 어디서 볼 수 있나요?</summary>
+              <p>이 글의 ‘원문 자가진단 프롬프트 전문’ 절에 브런치 원문의 프롬프트를 한 글자도 줄이지 않고 그대로 옮겼고, 복사 버튼으로 바로 복사할 수 있습니다. 원문은 2026년 8월 6일 브런치에 무료로 공개된 글 《데이터 분석 포트폴리오 자가진단 프롬프트》(brunch.co.kr/@maven/550)입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>원문의 “무료 운세 보는 마음으로 보세요”는 무슨 뜻인가요?</summary>
+              <p>원문은 “주로 제가 진단하는 내용들은 거의 들어 있지만 / AI가 어떤 말을 해줄지 모르기 때문에.. 무료 운세 보는 마음으로 보세요. ㅋㅋㅋ / 써 보시고 괜찮으면 댓글로 후기 부탁 드립니다~”라고 적습니다. AI가 돌려주는 점수와 문장을 정답처럼 받아들이기보다, 내 포트폴리오를 다시 보게 하는 힌트로 가볍게 참고하라는 뜻입니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>AI 면접관 점수보다 먼저, 내 포트폴리오의 근거를 무료로 점검해 보세요</h3>
+              <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 확인하고, 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>내 포트폴리오는 AI 면접관에게 몇 점일까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형과 실행 제안을 무료로 진단하고, 면접 압박 질문까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D">#데이터분석</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4">#포트폴리오</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8">#자가진단</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8">#프롬프트</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%B7%A8%EC%97%85%EC%A4%80%EB%B9%84">#취업준비</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="analysis-result-to-interview-questions.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까?</h3>
+                <p>채용 담당자 질문 6개와 읽히는 포트폴리오 5단계 흐름(24회차).</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="portfolio-analysis-topic-selection.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 데이터 분석 포트폴리오 주제, ‘고객 행동’에서 시작해 10단계로 어떻게 잡을까?</h3>
+                <p>고객 행동(산업 특성)에서 면접 질문 포인트까지 10단계로 주제를 잡는 법(23회차).</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 포트폴리오, 문제 정의·분석 기준·실행 제안까지 미리 점검해 보세요</h3>
+                <p>본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 장표 제목·면접 질문까지 무료로 진단합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/portfolio-self-diagnosis-prompt">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>내 보고서와 포트폴리오, 어디가 약한지<br>같이 짚어 볼까요?</h2>
+          <p>포트폴리오 프로젝트 주제 잡기부터 문제제기, 면접 질문으로 이어지는 구조까지 취업 준비를 함께 점검합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js?v=20261226tools" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
