@@ -52,7 +52,8 @@
   "0e451155-37cf-4c87-81fa-2c6496824c5a":"/reports/genesis-brand-status-bigdata-analysis.html",
   "6b88cc71-c71f-4083-8e6f-16da3fb72c9a":"/reports/dream-car-bigdata-analysis.html",
   "910556d8-44c2-4c4b-b59f-a589c4a0fd63":"/reports/first-car-purchase-bigdata-analysis.html",
-  "83cffef5-e895-47ad-b554-6aecff265321":"/reports/bedroom-interior-bigdata-analysis.html"
+  "83cffef5-e895-47ad-b554-6aecff265321":"/reports/bedroom-interior-bigdata-analysis.html",
+  "95455a4f-28d0-49eb-ad40-f41082aa17bc":"/reports/living-room-interior-market-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -76,6 +77,7 @@
   if(/드림\s*카|Dream\s*Car/i.test(title)&&/희망\s*인식|현실적/.test(title))return "/reports/dream-car-bigdata-analysis.html";
   if(/첫\s*차/.test(title)&&/구매\s*분석|수요자/.test(title))return "/reports/first-car-purchase-bigdata-analysis.html";
   if(/침실\s*인테리어/.test(title)&&/멀티존|Multi-?Zone|침실\s*가구/i.test(title))return "/reports/bedroom-interior-bigdata-analysis.html";
+  if(/거실\s*인테리어/.test(title)&&/소파|1인용|시장\s*분석/.test(title))return "/reports/living-room-interior-market-analysis.html";
   if(/추석\s*선물/.test(title)&&/추석선물|프리미엄|가성비/.test(title))return "/reports/chuseok-gift-trend-bigdata-analysis.html";
   if(/추석/.test(title)&&/언급량|추석\+여행/.test(title))return "/reports/chuseok-trend-bigdata-analysis.html";
   return "";
