@@ -290,6 +290,21 @@
   .src-table th:nth-child(1),.src-table td:nth-child(1),.src-table th:nth-child(4),.src-table td:nth-child(4),.src-table th:nth-child(5),.src-table td:nth-child(5){white-space:nowrap}
   .data-table.chapter-table th:nth-child(1),.data-table.chapter-table th:nth-child(2),.data-table.chapter-table td:nth-child(2){white-space:nowrap}
   @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}.lecture-card{grid-template-columns:1fr;padding:18px}.lecture-actions{justify-content:stretch}.lecture-actions .btn{white-space:normal;width:100%;text-align:center}.page-hero h1 .mag-episode{white-space:normal;font-size:21px;line-height:1.45}}
+  /* 상단 전환 동선(2026-12-29): 영상을 열기 전에 내부 도구로 연결 */
+  .mag-top-cta{margin:22px 0 0;padding:15px 18px 13px;background:#f7f5ef;border:1px solid #dce2d9;border-left:4px solid #143d2b;border-radius:14px}
+  .page-hero .mag-top-cta p{margin:0}
+  .mag-top-cta .mag-top-cta-lead{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.55;color:#143d2b;word-break:keep-all}
+  .mag-top-cta-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mag-top-cta-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 12px 10px 14px;background:#fff;border:1px solid #dce2d9;border-radius:11px;color:#143d2b;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .mag-top-cta-link:hover{border-color:#14684a;transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(15,46,36,.4)}
+  .mag-top-cta-link strong{display:block;font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:#143d2b;word-break:keep-all}
+  .mag-top-cta-link small{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:1.45;color:#5a685f;word-break:keep-all}
+  .mag-top-cta-arrow{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-size:13px;font-weight:800}
+  .page-hero .mag-top-cta-sub{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:#5a685f}
+  .mag-top-cta-sub a{color:#14684a;font-weight:700;border-bottom:1px solid rgba(20,104,74,.35)}
+  .mag-top-cta-sub a:hover{border-bottom-color:#14684a}
+  .mag-top-cta + .page-meta{margin-top:14px}
+  @media(max-width:760px){.mag-top-cta{margin-top:16px;padding:14px 14px 12px}.mag-top-cta-links{grid-template-columns:1fr;gap:7px}.mag-top-cta-link{min-height:50px;padding:9px 11px 9px 13px}}
 </style>
 </head>
 <body class="guide-page" data-series="ai-lecture">
@@ -319,6 +334,26 @@
               <strong>1시간 0분 48초부터 2시간 28분 46초까지, 다섯 편을 다 봐도 7시간 17분 56초</strong>인 무료 강의 5편을 골랐어요.
               제목·채널·실측 길이·업로드일을 2026년 12월 23일에 하나씩 확인하고, 주말 정주행 루트와 설명란의 실습 프롬프트까지 정리했어요.
             </p>
+            <aside class="mag-top-cta" aria-label="영상을 열기 전에 먼저 확인해 보세요" data-cta="top-cta">
+              <p class="mag-top-cta-lead">영상을 열기 전에 1분만, 내 수준과 목표부터 확인해 보세요.</p>
+              <div class="mag-top-cta-links">
+                <a class="mag-top-cta-link" href="/quiz.html" data-cta="top-quiz" data-top-cta="top_quiz">
+                  <span>
+                    <strong>실무 사례 100 Quiz</strong>
+                    <small>어디서부터 공부할지 헷갈릴 때, 실무 문제로 내 수준 체크</small>
+                  </span>
+                  <span class="mag-top-cta-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="mag-top-cta-link" href="/portfolio.html#diagnose" data-cta="top-portfolio-diagnosis" data-top-cta="top_portfolio_diagnosis">
+                  <span>
+                    <strong>포트폴리오 무료 진단</strong>
+                    <small>내 포트폴리오 약점 1분 점검</small>
+                  </span>
+                  <span class="mag-top-cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+              <p class="mag-top-cta-sub"><a href="/magazine/short-ai-free-lectures-5.html" data-cta="top-short-lectures" data-top-cta="top_short_lectures">1시간이 부담스럽다면? 10~15분 무료 AI 강의 5선 <span aria-hidden="true">→</span></a></p>
+            </aside>
             <p class="page-meta">
               <span>2026.12.24</span>
               <span>읽는 시간 약 14분</span>
@@ -1486,6 +1521,24 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script>
+    /* 상단 전환 동선 GA4: 세 링크 클릭을 기존 cta_click 스키마(cta_type·page_path·link_url·link_text)로 보냄 */
+    (function () {
+      var links = document.querySelectorAll("[data-top-cta]");
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener("click", function () {
+          var params = {
+            cta_type: this.getAttribute("data-top-cta") || "top_cta",
+            page_path: location.pathname,
+            link_url: this.getAttribute("href") || "",
+            link_text: (this.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60)
+          };
+          if (typeof window.ddlelabTrack === "function") window.ddlelabTrack("cta_click", params);
+          else if (typeof window.gtag === "function") window.gtag("event", "cta_click", params);
+        });
+      }
+    })();
+  </script>
   <script src="../magazine.js"></script>
   <script src="../nav.js" defer></script>
   <script src="../comments.js?v=20261217" defer></script>
