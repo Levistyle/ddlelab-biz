@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포트폴리오가 면접에 못 가는 이유, 설계 기준 | 데이터 분석 멘토링 · 뜰랩</title>
+  <meta name="description" content="잘 만든 포트폴리오가 면접에 못 가는 진짜 이유를 원문 그대로 정리했습니다. 포트폴리오는 실력 자랑이 아니라 '면접 티켓'이고, 신입·주니어의 기술 차이는 문서로 보이지 않으며, 면접관을 움직이는 것은 분석 결과가 아닌 설계 기준(문제 정의의 근거·분석 기준의 독창성·설계 논리)입니다. 비교표 8종, 문장 바꾸기 예시, 복붙 프롬프트 3종, 셀프 체크리스트 10항목, FAQ 8문항.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/portfolio-design-criteria-interview.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 멘토링] 잘 만든 포트폴리오가 면접에 못 가는 진짜 이유, 면접관을 움직이는 건 기술 난이도일까 설계 기준일까?">
+  <meta property="og:description" content="포트폴리오는 실력 자랑이 아니라 '면접 티켓'입니다. 신입·주니어의 기술 차이는 문서로 보이지 않고, 면접관을 움직이는 것은 분석 결과가 아닌 설계 기준(문제 정의의 근거·분석 기준의 독창성·설계 논리)입니다. 비교표 8종, 문장 바꾸기 예시, 복붙 프롬프트 3종, 셀프 체크리스트 10항목, FAQ 8문항.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/portfolio-design-criteria-interview.html">
+  <meta property="og:image" content="https://ddlelab.com/images/portfolio-design-criteria-interview-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[데이터 분석 멘토링] 잘 만든 포트폴리오가 면접에 못 가는 진짜 이유, 면접관을 움직이는 건 기술 난이도일까 설계 기준일까? | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-29T11:00:00+09:00">
+  <meta property="article:modified_time" content="2026-12-29T11:00:00+09:00">
+  <meta property="article:section" content="실무 · 데이터 분석 포트폴리오 면접 설계 기준">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 멘토링] 잘 만든 포트폴리오가 면접에 못 가는 진짜 이유, 면접관을 움직이는 건 기술 난이도일까 설계 기준일까?">
+  <meta name="twitter:description" content="포트폴리오는 실력 자랑이 아니라 '면접 티켓'입니다. 신입·주니어의 기술 차이는 문서로 보이지 않고, 면접관을 움직이는 것은 분석 결과가 아닌 설계 기준(문제 정의의 근거·분석 기준의 독창성·설계 논리)입니다. 비교표 8종, 문장 바꾸기 예시, 복붙 프롬프트 3종, 셀프 체크리스트 10항목, FAQ 8문항.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/portfolio-design-criteria-interview-og.png">
+  <meta name="twitter:image:alt" content="[데이터 분석 멘토링] 잘 만든 포트폴리오가 면접에 못 가는 진짜 이유, 면접관을 움직이는 건 기술 난이도일까 설계 기준일까? | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/portfolio-design-criteria-interview.html#article",
+      "headline": "[데이터 분석 멘토링] 잘 만든 포트폴리오가 면접에 못 가는 진짜 이유, 면접관을 움직이는 건 기술 난이도일까 설계 기준일까?",
+      "description": "잘 만든 포트폴리오가 면접에 못 가는 진짜 이유를 원문 그대로 정리했습니다. 포트폴리오는 실력 자랑이 아니라 '면접 티켓'이고, 신입·주니어의 기술 차이는 문서로 보이지 않으며, 면접관을 움직이는 것은 분석 결과가 아닌 설계 기준(문제 정의의 근거·분석 기준의 독창성·설계 논리)입니다. 비교표 8종, 문장 바꾸기 예시, 복붙 프롬프트 3종, 셀프 체크리스트 10항목, FAQ 8문항.",
+      "datePublished": "2026-12-29T11:00:00+09:00",
+      "dateModified": "2026-12-29T11:00:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "실무 · 데이터 분석 포트폴리오 면접 설계 기준",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/portfolio-design-criteria-interview.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "데이터 분석 포트폴리오",
+        "포트폴리오 면접",
+        "면접 티켓",
+        "설계 기준",
+        "문제 정의의 근거",
+        "분석 기준의 독창성",
+        "설계 논리"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/portfolio-design-criteria-interview-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "데이터 분석 포트폴리오, 포트폴리오 면접, 면접 티켓, 설계 기준, 문제 정의의 근거, 분석 기준의 독창성, 설계 논리, 기술 난이도, 데이터 분석 멘토링"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 멘토링] 잘 만든 포트폴리오가 면접에 못 가는 진짜 이유, 면접관을 움직이는 건 기술 난이도일까 설계 기준일까?",
+          "item": "https://ddlelab.com/magazine/portfolio-design-criteria-interview.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "포트폴리오에 기술을 더 많이 넣으면 면접에 갈 확률이 높아지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “데이터 분석을 남들보다 잘하면 당연히 면접에 갈 확률이 높지 않을까?”라고 생각하기 쉽지만 “채용 담당자의 시선은 지원자의 생각과 전혀 다릅니다”라고 말합니다. 포트폴리오의 역할은 “내 모든 실력을 증명하는 논문이 아니라, '면접장으로 가기 위한 입장 티켓'”이고, 합격하는 포트폴리오의 핵심은 뛰어난 '결과값(Accuracy, 예측률)'이 아니라 문제를 풀어나가는 '과정 속의 기준'에 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신입인데 고난도 머신러닝 모델을 꼭 써야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “아무리 고난도의 머신러닝 알고리즘이나 예측 모델을 사용했더라도 서류상으로 보면 대부분 대동소이하게 느껴집니다”, “즉, '기술의 난이도'만으로는 나만의 셀링 포인트(Selling Point)를 만들 수 없습니다”라고 말합니다. 신입 및 주니어 레벨에서는 코딩이나 통계 분석 역량이 1단계부터 10단계까지 뚜렷하게 나뉘지 않으므로, 모델의 난이도보다 어떤 가설과 기준을 세웠는지가 차별점이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'설계 기준'이 정확히 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 '분석 결과'가 아닌 '과정 속의 기준'이라고 부릅니다. 세 가지로 ① 문제 정의의 근거(왜 수많은 지표 중 이 데이터와 문제에 집중했는가?) ② 분석 기준의 독창성(어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?) ③ 설계 논리(분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문제 정의의 근거는 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문의 질문은 “왜 수많은 지표 중 이 데이터와 문제에 집중했는가?”입니다. 첫 장표에 이 질문에 대한 답을 한 문장으로 두고, 선택한 데이터와 지표, 비교 기간을 왜 골랐는지 이어 적습니다. 이 글의 '문장 바꾸기 예시'와 '보강 프롬프트 2'로 지금 문장을 바꿔 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분석 기준의 독창성은 어떻게 보여주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 “어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?”를 묻습니다. 제외·포함 기준, 가설, 비교 집단, 모델링에서 왜 그 기준과 방법을 골랐는지 적으면 됩니다. 원문은 면접관이 “이 가설 설정은 꽤 신선한데?”라는 호기심을 갖게 만들어야 한다고 말합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "설계 논리는 어떤 문장으로 드러나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문의 질문은 “분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?”입니다. 결과 수치 뒤에 어떤 판단과 선택을 했는지, 어떤 의사결정으로 이어지는지 적습니다. 이 글의 예시처럼 “재고가 3주 이상 남은 지점에서만 발주를 줄이자”처럼 판단을 문장으로 드러내면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "포트폴리오를 몇 장으로 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원문은 장 수나 프로젝트 개수를 정해 두지 않습니다. 원문이 기준으로 삼은 것은 “지금 내 포트폴리오가 단순히 '도구 사용법 나열'에 머물러 있는지, 아니면 '나만의 탄탄한 분석 설계 기준'을 보여주고 있는지”입니다. 장 수보다 세 가지 설계 기준이 문서에 보이는지부터 점검해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지금 내 포트폴리오를 무료로 점검할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "뜰랩의 무료 포트폴리오 진단(portfolio.html#diagnose)에 포트폴리오 본문을 붙여넣거나 PDF로 올리면 항목별로 점검하고 면접 압박 질문까지 받아볼 수 있습니다. 뜰랩 매거진의 ‘데이터 분석 포트폴리오 자가진단 프롬프트’(25회차)와 ‘분석 결과를 면접 질문으로 바꾸는 법’(24회차)도 함께 보면 좋습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-task-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .mag-video .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #dce2d9;background:#0f2e24}
+  .mag-video .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  .mag-letter{margin:28px 0 6px;letter-spacing:-.01em}
+  .mag-principles{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-principles li{position:relative;padding-left:24px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-principles li::before{content:"•";position:absolute;left:2px;top:0;color:#14684a;font-weight:800}
+  .prompt-block--mag .prompt-head h3{font-size:17px}
+  @media(max-width:960px){.mag-task-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:760px){.mag-task-grid,.mag-task-grid--4{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}}
+</style>
+</head>
+<body class="guide-page" data-series="mentoring">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>실무 · 데이터 분석 포트폴리오 면접 설계 기준</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">데이터 분석 멘토링 · 포트폴리오 면접 설계 기준</p>
+            <h1><span class="mag-series">[데이터 분석 멘토링]</span> 잘 만든 포트폴리오가 면접에 못 가는<br>
+진짜 이유, 면접관을 움직이는 건<br>
+기술 난이도일까 설계 기준일까?</h1>
+            <p class="lead">
+              “데이터 분석을 남들보다 잘하면 당연히 면접에 갈 확률이 높지 않을까?”라고 생각하기 쉽지만,
+              채용 담당자의 시선은 전혀 다릅니다. 원문은 포트폴리오의 역할을 <strong>‘면접장으로 가기 위한 입장 티켓’</strong>으로 정의하고,
+              신입·주니어의 기술 차이는 문서로 보이지 않으며, 면접관을 움직이는 것은 분석 결과가 아닌 <strong>‘과정 속의 기준’</strong>이라고 말합니다.
+              원문의 세 가지 설계 기준과 함께, 내 포트폴리오를 점검할 비교표·복붙 프롬프트·체크리스트를 정리했습니다.
+            </p>
+            <p class="page-meta">
+              <span>2026.12.29</span>
+              <span>읽는 시간 약 9분</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#intro">잘 만든 포트폴리오가 면접에 못 가는 이유는 무엇일까?</a></li>
+              <li><a href="#ticket">포트폴리오의 유일한 목적은 왜 ‘면접 티켓’일까?</a></li>
+              <li><a href="#technique">신입 지원자의 기술 차이는 왜 문서로 보이지 않을까?</a></li>
+              <li><a href="#criteria">면접관을 움직이는 진짜 열쇠, ‘설계 기준’ 3가지는?</a></li>
+              <li><a href="#trigger">면접관의 호기심은 어떻게 서류 통과와 면접 호출로 이어질까?</a></li>
+              <li><a href="#compare">기술 난이도형과 설계 기준형 포트폴리오는 어떻게 다를까?</a></li>
+              <li><a href="#rewrite">‘도구 사용법 나열’ 대신 ‘설계 기준’이 보이는 문장으로 바꾸려면?</a></li>
+              <li><a href="#video">원문에 붙은 영상은 무엇을 말할까?</a></li>
+              <li><a href="#prompt">내 포트폴리오의 설계 기준을 점검하는 복붙 AI 프롬프트 3종</a></li>
+              <li><a href="#checklist">제출 전 셀프 체크리스트 10항목</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</a></li>
+              <li><a href="#sources">원문 안내와 참고 자료</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>핵심:</strong> 원문은 포트폴리오의 역할은 “내 모든 실력을 증명하는 논문이 아니라, '면접장으로 가기 위한 입장 티켓'”이라고 말합니다. 흔한 함정은 “내가 가진 분석 기술과 모델링 역량을 최대한 많이 쏟아붓겠다”는 생각입니다.</li>
+              <li><strong>기술 난이도:</strong> 부트캠프·아카데미·온라인 강의 보편화로 지원자들의 기술적 수준이 (상대적으로) 상향 평준화되어, 신입·주니어 레벨에서는 코딩·통계 역량이 1~10단계로 뚜렷하게 나뉘지 않고 고난도 머신러닝·예측 모델도 서류상으로는 대부분 대동소이하게 느껴집니다.</li>
+              <li><strong>진짜 열쇠:</strong> 합격하는 포트폴리오의 핵심은 뛰어난 '결과값(Accuracy, 예측률)'이 아니라, 문제를 풀어나가는 '과정 속의 기준'에 있습니다.</li>
+              <li><strong>설계 기준 3가지:</strong> ① 문제 정의의 근거(왜 수많은 지표 중 이 데이터와 문제에 집중했는가?) ② 분석 기준의 독창성(어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?) ③ 설계 논리(분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?).</li>
+              <li><strong>결정적 트리거:</strong> 면접관이 “어? 왜 이런 기준으로 접근했지?”, “이 가설 설정은 꽤 신선한데?”라는 의문과 호기심을 갖게 만들어야 합니다. 그 호기심이 서류 통과와 면접 호출로 이어집니다.</li>
+              <li><strong>마지막 점검:</strong> 지금 내 포트폴리오가 단순히 '도구 사용법 나열'에 머물러 있는지, 아니면 '나만의 탄탄한 분석 설계 기준'을 보여주고 있는지 점검해 보세요.</li>
+              <li><strong>원문 구성:</strong> 세 개의 절로 짧게 쓰인 글입니다. 본문 이미지 0장, 관련 유튜브 영상 1편(데이터PD, 뜰랩, 2분 53초)이 붙어 있습니다.</li>
+              <li><strong>정리 도구:</strong> 비교표 8종, 흐름 카드 2묶음, 설계 기준 카드 3장, 문장 바꾸기 예시, 복붙 프롬프트 3종(복사 버튼 3개), 셀프 체크리스트 10항목, FAQ 8문항.</li>
+            </ul>
+            <p class="key-note">원문의 본문 내용·문장·핵심 의도는 그대로 살렸고, 요약 카드·비교표·흐름 카드·문장 예시·체크리스트·보강 프롬프트·FAQ는 이해를 돕기 위해 더했습니다.</p>
+          </div>
+
+          <h2 id="intro">잘 만든 포트폴리오가 면접에 못 가는 이유는 무엇일까?</h2>
+          <p class="answer-lead"><strong>원문은 “포트폴리오는 실력 자랑이 아닙니다”라고 열며, 포트폴리오를 ‘내 모든 실력을 증명하는 논문’이 아닌 ‘면접장으로 가기 위한 입장 티켓’으로 다시 정의합니다.</strong></p>
+
+          <p>원문 제목은 「잘 만든 포트폴리오가 면접에 못 가는 진짜이유」이고, 부제는 “포트폴리오는 실력 자랑이 아닙니다”입니다. 원문은 세 가지 질문을 차례로 던집니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">원문 부제 (원문 그대로)</p>
+            <p>포트폴리오는 실력 자랑이 아닙니다</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>원문의 세 가지 질문과 이 글의 절</caption>
+              <thead>
+                <tr>
+                  <th scope="col">원문의 절 제목 (질문)</th>
+                  <th scope="col">원문의 답 (요약)</th>
+                  <th scope="col">이어서 볼 절</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1. 포트폴리오의 유일한 목적은 '면접 티켓'입니다</th>
+                  <td>포트폴리오는 실력을 증명하는 논문이 아니라, 면접장으로 가기 위한 입장 티켓입니다. 채용 담당자의 시선은 지원자의 생각과 전혀 다릅니다.</td>
+                  <td><a href="#ticket">면접 티켓</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">2. 신입 지원자의 기술 차이는 문서로 보이지 않습니다</th>
+                  <td>지원자들의 기술적 수준이 상향 평준화되어, '기술의 난이도'만으로는 나만의 셀링 포인트(Selling Point)를 만들 수 없습니다.</td>
+                  <td><a href="#technique">기술 차이의 진실</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">3. 면접관을 움직이는 진짜 열쇠: '분석 결과'가 아닌 '설계 기준'</th>
+                  <td>합격하는 포트폴리오의 핵심은 결과값(Accuracy, 예측률)이 아니라, 문제를 풀어나가는 과정 속의 기준입니다.</td>
+                  <td><a href="#criteria">설계 기준 3가지</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">절 제목은 원문에 적힌 그대로이고, ‘원문의 답’은 원문 문장을 줄여 옮긴 것입니다.</p>
+
+          <h2 id="ticket">포트폴리오의 유일한 목적은 왜 ‘면접 티켓’일까?</h2>
+          <p class="answer-lead"><strong>원문은 포트폴리오를 만들 때 “내가 가진 분석 기술과 모델링 역량을 최대한 많이 쏟아붓겠다”는 생각이 흔한 함정이라고 짚으며, 포트폴리오의 본질적인 목적은 ‘면접장으로 가기 위한 입장 티켓’이라고 말합니다.</strong></p>
+
+          <h3>1. 포트폴리오의 유일한 목적은 '면접 티켓'입니다</h3>
+
+          <p>많은 취업준비생과 주니어 분석가들이 포트폴리오를 만들 때 흔히 빠지는 함정이 있습니다.</p>
+          <p>바로 “내가 가진 분석 기술과 모델링 역량을 최대한 많이 쏟아붓겠다”는 생각입니다.</p>
+          <p>하지만 냉정하게 포트폴리오의 본질적인 목적을 짚어볼 필요가 있습니다. 포트폴리오의 역할은 내 모든 실력을 증명하는 논문이 아니라, ‘면접장으로 가기 위한 입장 티켓’입니다.</p>
+          <p>“데이터 분석을 남들보다 잘하면 당연히 면접에 갈 확률이 높지 않을까?”라고 생각하기 쉽지만,</p>
+          <p>채용 담당자의 시선은 지원자의 생각과 전혀 다릅니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">원문에서 뽑은 두 문장 (원문 그대로)</p>
+            <ul>
+              <li>“포트폴리오의 역할은 내 모든 실력을 증명하는 논문이 아니라, ‘면접장으로 가기 위한 입장 티켓’입니다.”</li>
+              <li>“채용 담당자의 시선은 지원자의 생각과 전혀 다릅니다.”</li>
+            </ul>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>지원자의 생각과 채용 담당자의 시선은 어떻게 다를까?</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">지원자의 생각</th>
+                  <th scope="col">채용 담당자의 시선</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">출발 질문</th>
+                  <td>“데이터 분석을 남들보다 잘하면 당연히 면접에 갈 확률이 높지 않을까?”</td>
+                  <td>“이 사람은 꼭 직접 만나서 이야기해보고 싶다”고 느낄 포트폴리오인가?</td>
+                </tr>
+                <tr>
+                  <th scope="row">포트폴리오를 보는 관점</th>
+                  <td>가진 분석 기술과 모델링 역량을 최대한 많이 보여주기</td>
+                  <td>실력을 증명하는 논문이 아니라, 면접장으로 가기 위한 입장 티켓</td>
+                </tr>
+                <tr>
+                  <th scope="row">차별점을 찾는 곳</th>
+                  <td>기술의 난이도, 결과값(Accuracy, 예측률)</td>
+                  <td>문제를 풀어나가는 과정 속의 기준, 곧 설계 기준</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">표의 문장은 원문 1~3절의 표현을 바탕으로 뜰랩이 대조해 정리한 것입니다.</p>
+
+          <h2 id="technique">신입 지원자의 기술 차이는 왜 문서로 보이지 않을까?</h2>
+          <p class="answer-lead"><strong>원문은 “부트캠프, 아카데미, 각종 온라인 강의가 보편화되면서 지원자들의 기술적 수준은 (상대적으로) 상향 평준화되었습니다”라고 말합니다. 신입·주니어 레벨에서는 코딩·통계 역량이 1~10단계로 뚜렷하게 나뉘지 않고, 고난도 알고리즘도 서류상으로는 대동소이해 보입니다.</strong></p>
+
+          <h3>2. 신입 지원자의 기술 차이는 문서로 보이지 않습니다</h3>
+
+          <p>부트캠프, 아카데미, 각종 온라인 강의가 보편화되면서 지원자들의 기술적 수준은 (상대적으로) 상향 평준화되었습니다. 현실적으로 신입 및 주니어 레벨에서 코딩이나 통계 분석 역량이 1단계부터 10단계까지 뚜렷하게 나뉘지 않으며, 아무리 고난도의 머신러닝 알고리즘이나 예측 모델을 사용했더라도 서류상으로 보면 대부분 대동소이하게 느껴집니다.</p>
+          <p>즉, ‘기술의 난이도’만으로는 나만의 셀링 포인트(Selling Point)를 만들 수 없습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">원문 한 문장 (원문 그대로)</p>
+            <p>즉, ‘기술의 난이도’만으로는 나만의 셀링 포인트(Selling Point)를 만들 수 없습니다.</p>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>상향 평준화가 지원자에게 뜻하는 것 (원문 문장 + 뜰랩 정리)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">원문이 말한 변화</th>
+                  <th scope="col">서류에서 실제로 보이는 것</th>
+                  <th scope="col">지원자가 흔히 하는 생각 (뜰랩 정리)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">부트캠프·아카데미·온라인 강의 보편화</th>
+                  <td>지원자들의 기술적 수준이 (상대적으로) 상향 평준화</td>
+                  <td>“과정을 더 많이 들으면 차이가 보이겠지”</td>
+                </tr>
+                <tr>
+                  <th scope="row">신입·주니어 레벨의 코딩·통계 역량</th>
+                  <td>1단계부터 10단계까지 뚜렷하게 나뉘지 않음</td>
+                  <td>“기술 점수로 줄 세워지겠지”</td>
+                </tr>
+                <tr>
+                  <th scope="row">고난도의 머신러닝 알고리즘·예측 모델</th>
+                  <td>서류상으로 보면 대부분 대동소이하게 느껴짐</td>
+                  <td>“어려운 모델을 쓰면 이기겠지”</td>
+                </tr>
+                <tr>
+                  <th scope="row">‘기술의 난이도’만으로 만드는 차별점</th>
+                  <td>나만의 셀링 포인트(Selling Point)를 만들 수 없음</td>
+                  <td>“기술 스택을 더 늘려야겠지”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">첫 두 칸은 원문 문장을 줄여 옮긴 것이고, 마지막 칸은 원문의 논지를 뒤집어 쓴 뜰랩 설명입니다.</p>
+
+          <h2 id="criteria">면접관을 움직이는 진짜 열쇠, ‘설계 기준’ 3가지는?</h2>
+          <p class="answer-lead"><strong>원문은 “합격하는 포트폴리오의 핵심은 뛰어난 ‘결과값(Accuracy, 예측률)’이 아니라, 문제를 풀어나가는 ‘과정 속의 기준’에 있습니다”라고 말합니다. 그 기준은 문제 정의의 근거, 분석 기준의 독창성, 설계 논리 세 가지입니다.</strong></p>
+
+          <h3>3. 면접관을 움직이는 진짜 열쇠: '분석 결과'가 아닌 '설계 기준'</h3>
+
+          <p>그렇다면 수많은 지원자 중 면접관이 “이 사람은 꼭 직접 만나서 이야기해보고 싶다”고 느끼는 포트폴리오는 무엇이 다를까요? 합격하는 포트폴리오의 핵심은 뛰어난 ‘결과값(Accuracy, 예측률)’이 아니라, 문제를 풀어나가는 ‘과정 속의 기준’에 있습니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">원문이 말한 설계 기준 3가지 (원문 그대로)</p>
+            <ul>
+              <li><strong>문제 정의의 근거:</strong> 왜 수많은 지표 중 이 데이터와 문제에 집중했는가?</li>
+              <li><strong>분석 기준의 독창성:</strong> 어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?</li>
+              <li><strong>설계 논리:</strong> 분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?</li>
+            </ul>
+          </div>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>문제 정의의 근거</h3>
+              <p>원문 그대로 “왜 수많은 지표 중 이 데이터와 문제에 집중했는가?” 문서 첫머리에 이 질문의 답이 한 문장으로 보여야 합니다.</p>
+              <span class="mag-task-role">봐야 할 곳: 프로젝트 개요·문제 정의 장표</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>분석 기준의 독창성</h3>
+              <p>원문 그대로 “어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?” 전처리·제외 기준·비교 집단을 고른 이유가 드러나야 합니다.</p>
+              <span class="mag-task-role">봐야 할 곳: 데이터 전처리·가설 설정 장표</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>설계 논리</h3>
+              <p>원문 그대로 “분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?” 수치 뒤에 어떤 판단과 선택이 있었는지 이어져야 합니다.</p>
+              <span class="mag-task-role">봐야 할 곳: 결과 해석·의사결정 제안 장표</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>설계 기준 3가지: 원문의 질문과 문서에서 확인할 지점</caption>
+              <thead>
+                <tr>
+                  <th scope="col">원문이 말한 기준</th>
+                  <th scope="col">원문의 질문</th>
+                  <th scope="col">면접관이 문서에서 찾는 것 (뜰랩 정리)</th>
+                  <th scope="col">흔히 빠지는 서술 (뜰랩 정리)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">문제 정의의 근거</th>
+                  <td>왜 수많은 지표 중 이 데이터와 문제에 집중했는가?</td>
+                  <td>데이터·지표·비교 기간을 고른 이유가 한 문장으로 보이는가</td>
+                  <td>“공개 데이터라서”, “유명한 데이터라서”에서 멈춘 소개</td>
+                </tr>
+                <tr>
+                  <th scope="row">분석 기준의 독창성</th>
+                  <td>어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?</td>
+                  <td>제외·포함 기준, 가설, 비교 집단, 모델 선택의 근거가 보이는가</td>
+                  <td>결측치 처리·인코딩·알고리즘 이름만 나열</td>
+                </tr>
+                <tr>
+                  <th scope="row">설계 논리</th>
+                  <td>분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?</td>
+                  <td>수치 뒤에 어떤 판단과 선택이 있었고, 어떤 의사결정으로 이어지는가</td>
+                  <td>“정확도 0.92 달성”처럼 결과값만 강조</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">첫 두 칸은 원문에 적힌 기준과 질문 그대로이고, 뒤의 두 칸은 원문의 기준을 문서에서 확인하는 방법으로 뜰랩이 풀어쓴 것입니다.</p>
+
+          <h2 id="trigger">면접관의 호기심은 어떻게 서류 통과와 면접 호출로 이어질까?</h2>
+          <p class="answer-lead"><strong>원문은 면접관이 문서를 읽으며 “어? 왜 이런 기준으로 접근했지?”, “이 가설 설정은 꽤 신선한데?”라는 의문과 호기심을 갖게 만들어야 한다고 말합니다. “바로 그 호기심이 서류 통과와 면접 호출로 이어지는 결정적 트리거가 됩니다.”</strong></p>
+
+          <p>면접관이 문서를 읽으며 “어? 왜 이런 기준으로 접근했지?”, “이 가설 설정은 꽤 신선한데?”라는 의문과 호기심을 갖게 만들어야 합니다. 바로 그 호기심이 서류 통과와 면접 호출로 이어지는 결정적 트리거가 됩니다.</p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>면접관이 문서를 펼칩니다</strong> · 문제 정의의 근거, 분석 기준의 독창성, 설계 논리 세 기준을 읽습니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>“어? 왜 이런 기준으로 접근했지?”</strong> · 문서에 적힌 기준이 흔한 답과 다르면 의문이 생깁니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>“이 가설 설정은 꽤 신선한데?”</strong> · 의문이 호기심으로 바뀝니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>서류 통과</strong> · “이 사람은 꼭 직접 만나서 이야기해보고 싶다”는 판단으로 이어집니다.</div></li>
+            <li><span class="mag-flow-num">05</span><div><strong>면접 호출</strong> · 그 호기심이 면접 호출로 이어지는 결정적 트리거가 됩니다.</div></li>
+          </ol>
+          <p style="font-size:14px;color:#5a685f;margin:-8px 0 24px">흐름 카드는 원문 3절의 문장을 순서대로 풀어 쓴 뜰랩 정리입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>면접관의 의문과 호기심: 문서 어디에 답이 있어야 할까?</caption>
+              <thead>
+                <tr>
+                  <th scope="col">면접관의 반응</th>
+                  <th scope="col">어떤 기준에서 생기는가</th>
+                  <th scope="col">문서에 있어야 할 답 (뜰랩 정리)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">“어? 왜 이런 기준으로 접근했지?” (원문)</th>
+                  <td>문제 정의의 근거, 분석 기준의 독창성</td>
+                  <td>왜 이 데이터와 문제에 집중했는지, 어떤 가설과 기준을 세웠는지</td>
+                </tr>
+                <tr>
+                  <th scope="row">“이 가설 설정은 꽤 신선한데?” (원문)</th>
+                  <td>분석 기준의 독창성</td>
+                  <td>남들이 쓰지 않은 기준·비교 집단·제외 규칙을 고른 이유</td>
+                </tr>
+                <tr>
+                  <th scope="row">“이 판단은 어디서 나왔지?” (뜰랩 예시)</th>
+                  <td>설계 논리</td>
+                  <td>분석 결과에 도달하기까지 내린 비즈니스적 판단</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <p>지금 내 포트폴리오가 단순히 ‘도구 사용법 나열’에 머물러 있는지, 아니면 ‘나만의 탄탄한 분석 설계 기준’을 보여주고 있는지 점검해 보세요.</p>
+
+          <h2 id="compare">기술 난이도형과 설계 기준형 포트폴리오는 어떻게 다를까?</h2>
+          <p class="answer-lead"><strong>원문의 논지를 표로 대조했습니다. 왼쪽은 ‘기술의 난이도’를 앞세우는 흔한 포트폴리오, 오른쪽은 원문이 말하는 ‘과정 속의 기준’이 보이는 포트폴리오입니다.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>기술 난이도형 포트폴리오와 설계 기준형 포트폴리오 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">비교 항목</th>
+                  <th scope="col">기술 난이도형 (흔한 모습)</th>
+                  <th scope="col">설계 기준형 (원문이 말하는 모습)</th>
+                  <th scope="col">면접관이 보는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">첫 장표</th>
+                  <td>“PyTorch·XGBoost로 예측 모델 구현”</td>
+                  <td>문제 정의의 근거: 왜 이 데이터와 이 문제인가</td>
+                  <td>이 사람은 왜 이 문제를 골랐나?</td>
+                </tr>
+                <tr>
+                  <th scope="row">데이터 선택</th>
+                  <td>유명하고 큰 공개 데이터</td>
+                  <td>왜 수많은 지표 중 이 데이터와 문제에 집중했는가?</td>
+                  <td>선택의 이유가 있는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">전처리·가설</th>
+                  <td>결측치 처리·인코딩 나열</td>
+                  <td>어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?</td>
+                  <td>기준이 남들과 다른가</td>
+                </tr>
+                <tr>
+                  <th scope="row">모델링</th>
+                  <td>최신 알고리즘, Accuracy 최고점</td>
+                  <td>결과값(Accuracy, 예측률)보다 과정 속의 기준</td>
+                  <td>왜 이 기준으로 접근했지?</td>
+                </tr>
+                <tr>
+                  <th scope="row">결과 해석</th>
+                  <td>“정확도 0.92 달성”</td>
+                  <td>설계 논리: 어떤 비즈니스적 판단을 내렸는가?</td>
+                  <td>판단의 근거가 보이는가</td>
+                </tr>
+                <tr>
+                  <th scope="row">차별점</th>
+                  <td>기술 스택·자격증 나열</td>
+                  <td>분석 기준의 독창성</td>
+                  <td>이 가설 설정은 꽤 신선한데?</td>
+                </tr>
+                <tr>
+                  <th scope="row">면접관 반응</th>
+                  <td>“잘 만든 과제”에서 멈춤</td>
+                  <td>호기심 → 서류 통과 → 면접 호출</td>
+                  <td>함께 이야기해 보고 싶은가</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">기술 난이도형 칸의 문구는 흔한 표현을 뜰랩이 예로 든 것이고, 설계 기준형 칸은 원문의 문장을 그대로 옮긴 것입니다.</p>
+
+          <h2 id="rewrite">‘도구 사용법 나열’ 대신 ‘설계 기준’이 보이는 문장으로 바꾸려면?</h2>
+          <p class="answer-lead"><strong>원문은 “지금 내 포트폴리오가 단순히 ‘도구 사용법 나열’에 머물러 있는지, 아니면 ‘나만의 탄탄한 분석 설계 기준’을 보여주고 있는지 점검해 보세요”라고 말합니다. 원문의 기준 3가지로 바꾼 문장 예시입니다.</strong></p>
+
+          <ol class="mag-flow">
+            <li><span class="mag-flow-num">01</span><div><strong>프로젝트 요약 1장을 읽습니다</strong> · 면접관이 처음 보는 장표부터 확인합니다.</div></li>
+            <li><span class="mag-flow-num">02</span><div><strong>세 질문에 답이 있는지 표시합니다</strong> · 문제 정의의 근거, 분석 기준의 독창성, 설계 논리에 각각 답이 있는지 적습니다.</div></li>
+            <li><span class="mag-flow-num">03</span><div><strong>답이 없는 장표만 다시 씁니다</strong> · 도구 사용법 나열로 남은 문장을 기준이 보이는 문장으로 바꿉니다.</div></li>
+            <li><span class="mag-flow-num">04</span><div><strong>“왜 이런 기준으로 접근했지?”로 검증합니다</strong> · 이 질문에 답이 나오면 제출합니다.</div></li>
+          </ol>
+          <p style="font-size:14px;color:#5a685f;margin:-8px 0 24px">점검 순서는 원문의 기준 3가지를 적용하는 방법으로 뜰랩이 정리한 것입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>흔한 문장과 설계 기준이 보이는 문장 (뜰랩 예시)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">흔한 문장 (도구 사용법 나열)</th>
+                  <th scope="col">설계 기준이 보이는 문장 (뜰랩 예시)</th>
+                  <th scope="col">드러난 원문 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">“Python과 Pandas로 결측치를 평균으로 채우고 전처리했습니다.”</th>
+                  <td>“재구매 주기가 7일 이하인 신규 고객과 30일 이상인 휴면 고객을 나눠, 구매 간격이 비정상인 1,200건을 제외했습니다.”</td>
+                  <td>분석 기준의 독창성</td>
+                </tr>
+                <tr>
+                  <th scope="row">“XGBoost로 이탈 예측 모델을 만들었습니다. Accuracy 0.91입니다.”</th>
+                  <td>“이탈을 ‘45일 이상 미구매’로 정의한 이유는, 평균 재구매 주기 15일의 3배가 지나면 재방문율이 절반으로 떨어졌기 때문입니다.”</td>
+                  <td>문제 정의의 근거, 분석 기준의 독창성</td>
+                </tr>
+                <tr>
+                  <th scope="row">“고객을 RFM으로 5개 세그먼트로 나눴습니다.”</th>
+                  <td>“R은 ‘마지막 구매 후 경과일’, F는 ‘최근 90일 구매 횟수’로 고정했습니다. 90일은 프로모션 주기와 맞추기 위해서입니다.”</td>
+                  <td>분석 기준의 독창성</td>
+                </tr>
+                <tr>
+                  <th scope="row">“매출이 감소한 원인은 A 상품의 판매 저하입니다.”</th>
+                  <td>“A 상품 매출 하락이 확인되자, 재고가 3주 이상 남은 지점에서만 발주를 줄이자는 판단을 내렸습니다.”</td>
+                  <td>설계 논리</td>
+                </tr>
+                <tr>
+                  <th scope="row">“대시보드를 만들어 매출을 모니터링합니다.”</th>
+                  <td>“점장이 아침 발주 전에 보는 화면으로 만들고, 다음 날 폐기 예상 수량이 10개를 넘으면 발주를 줄이도록 연결했습니다.”</td>
+                  <td>설계 논리</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">문장은 예시이므로 내 프로젝트의 실제 숫자와 기준으로 바꿔 쓰세요.</p>
+
+          <h2 id="video">원문에 붙은 영상은 무엇을 말할까?</h2>
+          <p class="answer-lead"><strong>원문 끝의 ‘관련 영상 보러가기’에는 유튜브 채널 ‘데이터PD, 뜰랩’의 영상이 붙어 있습니다. 영상 제목은 「데이터 분석·AI 포트폴리오, 잘 만들어도 면접에 못 가는 이유」입니다.</strong></p>
+
+          <figure class="mag-fig mag-video">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/nU0Xc3Y8mGY" title="데이터 분석·AI 포트폴리오, 잘 만들어도 면접에 못 가는 이유 | 데이터분석 | AI | 포트폴리오" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <figcaption>
+              <b>영상=데이터PD, 뜰랩 유튜브</b> · 원문에 붙은 「데이터 분석·AI 포트폴리오, 잘 만들어도 면접에 못 가는 이유 | 데이터분석 | AI | 포트폴리오」 (2분 53초, 2026-10-28, 2026-12-29 유튜브에서 확인). <a href="https://www.youtube.com/watch?v=nU0Xc3Y8mGY" target="_blank" rel="noopener">유튜브에서 보기</a>
+            </figcaption>
+          </figure>
+
+          <p>원문은 “관련 영상 보러가기” 아래에 “[데이터 분석·AI 포트폴리오, 잘 만들어도 면접에 못 가는 이유]”라는 제목과 함께 이 영상을 안내합니다.</p>
+
+          <h2 id="prompt">내 포트폴리오의 설계 기준을 점검하는 복붙 AI 프롬프트 3종</h2>
+          <p class="answer-lead"><strong>원문에는 프롬프트가 없습니다. 원문의 기준 3가지(문제 정의의 근거·분석 기준의 독창성·설계 논리)를 내 포트폴리오 본문에 대입해 점검하도록 뜰랩이 보강한 프롬프트입니다. 회사 기밀·개인정보에 해당하는 내용은 빼고 넣으세요.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>보강 프롬프트 3종 한눈에 보기</caption>
+              <thead>
+                <tr>
+                  <th scope="col">번호</th>
+                  <th scope="col">보강 프롬프트</th>
+                  <th scope="col">언제 쓰나</th>
+                  <th scope="col">복사 버튼</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>설계 기준 3가지로 내 포트폴리오 진단</td>
+                  <td>내 포트폴리오가 세 기준을 보여주는지 먼저 점검하고 싶을 때</td>
+                  <td><a href="#prompt-1">프롬프트 1로 이동</a></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>문제 정의의 근거와 분석 기준 다시 쓰기</td>
+                  <td>도구 사용법 나열로 남은 문장을 기준이 보이는 문장으로 바꿀 때</td>
+                  <td><a href="#prompt-2">프롬프트 2로 이동</a></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>면접관의 ‘왜 이런 기준?’ 질문 10개 뽑기</td>
+                  <td>제출 전에 면접에서 받을 질문과 답변 근거를 점검할 때</td>
+                  <td><a href="#prompt-3">프롬프트 3으로 이동</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">세 프롬프트 모두 원문의 기준 3가지를 바탕으로 뜰랩이 새로 만든 보강용 프롬프트입니다.</p>
+
+          <div class="prompt-block prompt-block--mag" id="prompt-1">
+            <div class="prompt-head">
+              <div>
+                <h3>보강 프롬프트 1 · 설계 기준 3가지로 내 포트폴리오 진단</h3>
+                <p>원문의 ‘문제 정의의 근거·분석 기준의 독창성·설계 논리’ 세 기준으로만 내 포트폴리오를 평가하게 합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-1-text">당신은 데이터 분석 직무의 실무 면접관입니다.
+아래 내 포트폴리오(또는 프로젝트 요약)를 읽고, ‘잘 만든 포트폴리오가 면접에 못 가는 진짜 이유’에서 말한 세 가지 설계 기준으로만 평가해 주세요.
+
+세 가지 설계 기준
+1. 문제 정의의 근거: 왜 수많은 지표 중 이 데이터와 문제에 집중했는가?
+2. 분석 기준의 독창성: 어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?
+3. 설계 논리: 분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?
+
+평가 방법
+- 기준마다 10점 만점으로 점수를 매기고, 문서에서 확인한 문장을 근거로 함께 적어 주세요.
+- 문서에 적혀 있지 않은 내용은 추측하지 말고 “문서에 없음”이라고 표시해 주세요.
+- 기술 스택의 난이도나 결과값(Accuracy, 예측률)의 높낮이는 점수에 반영하지 마세요.
+- 면접관이 “어? 왜 이런 기준으로 접근했지?”, “이 가설 설정은 꽤 신선한데?”라고 물을 만한 지점을 3개 골라 주세요.
+- 마지막에 가장 먼저 고칠 장표 1개와, 거기에 한 문장씩 추가할 ‘설계 기준’ 문장을 제안해 주세요.
+
+내 포트폴리오:
+[여기에 프로젝트 요약 또는 장표별 텍스트를 붙여넣으세요]</pre>
+              <div class="prompt-byline">
+                <span>[내 포트폴리오]만 채워 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-1-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag" id="prompt-2">
+            <div class="prompt-head">
+              <div>
+                <h3>보강 프롬프트 2 · 문제 정의의 근거와 분석 기준 다시 쓰기</h3>
+                <p>‘도구 사용법 나열’로 남은 문장을 ‘과정 속의 기준’이 보이는 문장으로 다시 씁니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-2-text">아래는 내 데이터 분석 프로젝트의 ‘문제 정의’와 ‘분석 기준’ 부분입니다.
+이 문장을 ‘도구 사용법 나열’이 아니라 ‘과정 속의 기준’이 보이도록 다시 써 주세요.
+
+다시 쓸 때 지켜야 할 것
+- 문제 정의의 근거: 왜 수많은 지표 중 이 데이터와 문제에 집중했는지 한 문장으로 먼저 밝혀 주세요.
+- 분석 기준의 독창성: 어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는지, 기준을 고른 이유와 함께 적어 주세요.
+- 설계 논리: 분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는지 이어서 적어 주세요.
+- 내가 적지 않은 숫자·기간·기준은 새로 만들지 말고 [확인 필요]로 표시해 주세요.
+- 결과 문장은 3~5문장으로 줄이고, 첫 문장에 핵심을 두세요.
+
+현재 문장:
+[여기에 현재 문제 정의·분석 기준 부분을 붙여넣으세요]</pre>
+              <div class="prompt-byline">
+                <span>[현재 문장]만 채워 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-2-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag" id="prompt-3">
+            <div class="prompt-head">
+              <div>
+                <h3>보강 프롬프트 3 · 면접관의 ‘왜 이런 기준?’ 질문 10개 뽑기</h3>
+                <p>제출 전에 면접관이 물을 질문과 내 문서에서 답이 부족한 부분을 함께 확인합니다.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-3-text">당신은 내 포트폴리오를 처음 읽는 채용 담당자이자 실무 면접관입니다.
+아래 포트폴리오 요약을 읽고, 면접에서 물어볼 질문 10개를 만들어 주세요.
+
+질문 구성
+- 문제 정의의 근거를 묻는 질문 3개
+- 분석 기준의 독창성(가설·전처리·비교 기준)을 묻는 질문 4개
+- 설계 논리(비즈니스적 판단)를 묻는 질문 3개
+
+각 질문마다 함께 적어 주세요
+- 질문 의도
+- 좋은 답변에 들어가야 할 내용
+- 현재 포트폴리오에서 답이 부족한 부분
+
+문서에 없는 내용을 있다고 가정하지 말고, 문서에 근거가 없는 질문은 “문서에 근거 없음”이라고 표시해 주세요.
+
+내 포트폴리오:
+[여기에 프로젝트 요약 또는 장표별 텍스트를 붙여넣으세요]</pre>
+              <div class="prompt-byline">
+                <span>[내 포트폴리오]만 채워 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-3-text">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="checklist">제출 전 셀프 체크리스트 10항목</h2>
+          <p class="answer-lead">원문의 ‘면접 티켓’ 관점과 설계 기준 3가지를 <strong>10개 체크 항목</strong>으로 바꿨습니다. 하나라도 ‘아니오’라면 그 항목부터 고쳐 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">설계 기준으로 본 제출 전 셀프 체크리스트</p>
+            <ul class="mag-check-list">
+              <li>포트폴리오 첫 장을 읽고 ‘이 사람은 왜 이 문제를 골랐는지’가 한 문장으로 보인다 (문제 정의의 근거)</li>
+              <li>프로젝트를 고른 이유가 “유명한 데이터라서”가 아니라 지원 직무·산업과 연결되어 있다</li>
+              <li>분석 문제가 구체적이고 검증 가능한 질문 형태로 적혀 있다</li>
+              <li>어떤 가설과 기준으로 데이터를 정제했는지, 제외·포함 기준이 적혀 있다 (분석 기준의 독창성)</li>
+              <li>비교 집단·기간·분류 기준을 왜 그렇게 잡았는지 근거가 있다</li>
+              <li>모델링에서 왜 그 기준과 방법을 골랐는지 설명이 있다</li>
+              <li>결과값(Accuracy, 예측률)보다 결과에 도달한 판단 과정이 먼저 읽힌다</li>
+              <li>분석 결과를 어떤 비즈니스적 판단으로 연결했는지 적혀 있다 (설계 논리)</li>
+              <li>도구 사용법 나열(라이브러리·알고리즘 이름)에 머문 장표가 없다</li>
+              <li>면접관이 “어? 왜 이런 기준으로 접근했지?”, “이 가설 설정은 꽤 신선한데?”라고 물을 지점이 최소 1개 있다</li>
+            </ul>
+          </div>
+
+          <p>10개 중 8개 이상에 자신 있게 “예”라고 답할 수 있다면 제출 준비가 된 것입니다. 답하지 못한 항목은 위의 설계 기준 표와 복붙 프롬프트로 하나씩 확인해 보세요.</p>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">AI 프롬프트와 함께, 내 포트폴리오의 본문을 뜰랩의 무료 도구로도 점검해 볼 수 있습니다. 직접 쓴 문장과 다른 각도에서 설계 기준이 보이는지 확인해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 짚어 주고, 장표 제목 진단과 면접 압박 질문까지 받아볼 수 있습니다. 로그인 없이 무료로 사용할 수 있습니다.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">실무 사례 100 Quiz</p>
+            <p>실제 기업·기관 100사례를 놓고 어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내렸는지 골라 보는 무료 퀴즈입니다. 비회원은 2문제까지 바로 풀 수 있고, 무료 회원가입하면 100가지 사례를 산업별로 골라 풀 수 있습니다.</p>
+            <p><a href="../quiz.html">실무 사례 100 Quiz 풀어보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 질문 서비스 3종</p>
+            <p>포트폴리오를 두고 1:1로 더 묻고 싶다면, 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오·진단 결과 기반 이메일 피드백, 데이터 분석 실무 질문 심층 대답을 받아볼 수 있습니다.</p>
+            <p><a href="../questions.html">뜰랩 질문 서비스 살펴보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩스토어</p>
+            <p>데이터 분석 포트폴리오와 보고서 작성에 바로 쓰는 전자책과 부록 자료를 뜰랩스토어에서 확인할 수 있습니다. 《직장인 칼퇴 치트키: 챗GPT 데이터 분석 실무 프롬프트 100》처럼 바로 복붙해 쓰는 프롬프트 모음도 함께 살펴보세요.</p>
+            <p><a href="../store.html">뜰랩스토어 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 회원전용 무료 배포 자료 안내</p>
+            <p>데이터 분석 포트폴리오 강의와 실무 가이드북, 전자책 안내는 네이버 카페 뜰랩에서 무료로 확인하실 수 있습니다.</p>
+            <p><a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">무료 가이드북 다운로드 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="portfolio-self-diagnosis-prompt.html">데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?</a>: 평가 기준 10개 항목과 원문 프롬프트 전문(25회차)</li>
+              <li><a href="analysis-result-to-interview-questions.html">분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까?</a>: 채용 담당자 질문 6개와 5단계 흐름(24회차)</li>
+              <li><a href="portfolio-analysis-topic-selection.html">데이터 분석 포트폴리오 주제, ‘고객 행동’에서 시작해 10단계로 어떻게 잡을까?</a>: 고객 행동에서 면접 질문 포인트까지 10단계(23회차)</li>
+              <li><a href="portfolio-problem-statement-writing.html">데이터 분석 포트폴리오 ‘문제제기’, 배경·목적·목표·접근방향은 어떻게 쓸까?</a>: 보고서 서두 6칸과 문제제기 4조각(22회차)</li>
+              <li><a href="portfolio-problem-impact.html">데이터 분석 포트폴리오, 기술 나열이 왜 안 통할까?</a>: 문제·해결·성과·임팩트 4단 구조</li>
+              <li><a href="portfolio-3-criteria.html">차트는 예쁜데 서류 광탈? 데이터 분석 포트폴리오 3가지 기준</a>: 문제 정의·비교 기준·실행 제안</li>
+              <li><a href="portfolio-a-to-z-26-checklist.html">데이터 분석 포트폴리오, 무엇을 담아야 할까? A부터 Z까지 26가지 체크리스트</a></li>
+            </ul>
+          </div>
+
+          <h2 id="sources">원문 안내와 참고 자료</h2>
+          <p class="answer-lead">이 글은 2026년 10월 28일 브런치에 올린 원문을 뜰랩 매거진 구성으로 다시 정리한 글입니다. 원문의 본문 내용·문장·핵심 의도는 그대로 유지했습니다.</p>
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>원문: <a href="https://brunch.co.kr/@maven/605" target="_blank" rel="noopener">잘 만든 포트폴리오가 면접에 못 가는 진짜이유</a> (브런치, 무료 공개, 2026-10-28)</li>
+              <li>원문 부제: “포트폴리오는 실력 자랑이 아닙니다”</li>
+              <li>원문 첨부 이미지: 없음 (본문이 글로만 된 글, 2026-12-29 확인)</li>
+              <li>원문에 붙은 영상: <a href="https://www.youtube.com/watch?v=nU0Xc3Y8mGY" target="_blank" rel="noopener">데이터 분석·AI 포트폴리오, 잘 만들어도 면접에 못 가는 이유 | 데이터분석 | AI | 포트폴리오</a> (데이터PD, 뜰랩 유튜브, 2026-10-28, 2분 53초)</li>
+              <li>원문 해시태그: #데이터분석 #AI포트폴리오 #데이터분석포트폴리오 #데이터분석가취업 #데이터사이언티스트 #포트폴리오피드백 #취업포트폴리오 #데이터분석이직 #뜰랩 #레비스탈</li>
+              <li>원문 앞뒤 글: 이전글 「데이터 분석 포트폴리오는 과제 모음이 아닙니다」 · 다음글 「데이터 분석 포트폴리오, 먼저 방향부터 정하세요」</li>
+              <li>원문이 안내한 링크: 데이터 분석 카페 뜰랩(카페 주소 cafe.naver.com/ddlelab) · 유튜브 채널 뜰랩 · 1:1 데이터 분석 포트폴리오 상담 신청(open.kakao.com/o/s07mtxai) (2026-12-29 확인)</li>
+              <li>뜰랩 매거진: <a href="portfolio-self-diagnosis-prompt.html">데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?</a> (25회차)</li>
+              <li>뜰랩 매거진: <a href="analysis-result-to-interview-questions.html">분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까?</a> (24회차)</li>
+              <li>뜰랩 매거진: <a href="portfolio-analysis-topic-selection.html">데이터 분석 포트폴리오 주제, ‘고객 행동’에서 시작해 10단계로 어떻게 잡을까?</a> (23회차)</li>
+              <li>뜰랩 매거진: <a href="portfolio-problem-statement-writing.html">데이터 분석 포트폴리오 ‘문제제기’, 배경·목적·목표·접근방향은 어떻게 쓸까?</a> (22회차)</li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+              <li>뜰랩 실무 사례 100 Quiz: <a href="../quiz.html">quiz.html</a></li>
+              <li>뜰랩 질문 서비스: <a href="../questions.html">questions.html</a></li>
+              <li>뜰랩스토어: <a href="../store.html">store.html</a></li>
+              <li>뜰랩 카페 무료 자료: <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">cafe.naver.com/ddlelab</a></li>
+            </ul>
+          </div>
+          <p>원문은 저자가 “포트폴리오는 실력 자랑이 아닙니다”라는 부제 아래 세 가지 주장을 짧게 정리한 글입니다. 뜰랩은 원문의 문장과 의도를 그대로 두고, 세 가지 설계 기준을 표·흐름 카드·문장 예시·복붙 프롬프트·체크리스트로 풀어 읽기 쉽게 정리했습니다.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>포트폴리오에 기술을 더 많이 넣으면 면접에 갈 확률이 높아지나요?</summary>
+              <p>원문은 “데이터 분석을 남들보다 잘하면 당연히 면접에 갈 확률이 높지 않을까?”라고 생각하기 쉽지만 “채용 담당자의 시선은 지원자의 생각과 전혀 다릅니다”라고 말합니다. 포트폴리오의 역할은 “내 모든 실력을 증명하는 논문이 아니라, ‘면접장으로 가기 위한 입장 티켓’”이고, 합격하는 포트폴리오의 핵심은 뛰어난 ‘결과값(Accuracy, 예측률)’이 아니라 문제를 풀어나가는 ‘과정 속의 기준’에 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>신입인데 고난도 머신러닝 모델을 꼭 써야 하나요?</summary>
+              <p>원문은 “아무리 고난도의 머신러닝 알고리즘이나 예측 모델을 사용했더라도 서류상으로 보면 대부분 대동소이하게 느껴집니다”, “즉, ‘기술의 난이도’만으로는 나만의 셀링 포인트(Selling Point)를 만들 수 없습니다”라고 말합니다. 신입 및 주니어 레벨에서는 코딩이나 통계 분석 역량이 1단계부터 10단계까지 뚜렷하게 나뉘지 않으므로, 모델의 난이도보다 어떤 가설과 기준을 세웠는지가 차별점이 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>‘설계 기준’이 정확히 무엇인가요?</summary>
+              <p>원문은 ‘분석 결과’가 아닌 ‘과정 속의 기준’이라고 부릅니다. 세 가지로 ① 문제 정의의 근거(왜 수많은 지표 중 이 데이터와 문제에 집중했는가?) ② 분석 기준의 독창성(어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?) ③ 설계 논리(분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?)입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>문제 정의의 근거는 어떻게 쓰나요?</summary>
+              <p>원문의 질문은 “왜 수많은 지표 중 이 데이터와 문제에 집중했는가?”입니다. 첫 장표에 이 질문에 대한 답을 한 문장으로 두고, 선택한 데이터와 지표, 비교 기간을 왜 골랐는지 이어 적습니다. 이 글의 ‘문장 바꾸기 예시’와 ‘보강 프롬프트 2’로 지금 문장을 바꿔 볼 수 있습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>분석 기준의 독창성은 어떻게 보여주나요?</summary>
+              <p>원문은 “어떤 가설과 기준을 세워 데이터를 정제하고 모델링했는가?”를 묻습니다. 제외·포함 기준, 가설, 비교 집단, 모델링에서 왜 그 기준과 방법을 골랐는지 적으면 됩니다. 원문은 면접관이 “이 가설 설정은 꽤 신선한데?”라는 호기심을 갖게 만들어야 한다고 말합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>설계 논리는 어떤 문장으로 드러나나요?</summary>
+              <p>원문의 질문은 “분석 결과에 도달하기까지 어떤 비즈니스적 판단을 내렸는가?”입니다. 결과 수치 뒤에 어떤 판단과 선택을 했는지, 어떤 의사결정으로 이어지는지 적습니다. 이 글의 예시처럼 “재고가 3주 이상 남은 지점에서만 발주를 줄이자”처럼 판단을 문장으로 드러내면 됩니다.</p>
+            </details>
+            <details class="faq">
+              <summary>포트폴리오를 몇 장으로 만들어야 하나요?</summary>
+              <p>원문은 장 수나 프로젝트 개수를 정해 두지 않습니다. 원문이 기준으로 삼은 것은 “지금 내 포트폴리오가 단순히 ‘도구 사용법 나열’에 머물러 있는지, 아니면 ‘나만의 탄탄한 분석 설계 기준’을 보여주고 있는지”입니다. 장 수보다 세 가지 설계 기준이 문서에 보이는지부터 점검해 보세요.</p>
+            </details>
+            <details class="faq">
+              <summary>지금 내 포트폴리오를 무료로 점검할 수 있나요?</summary>
+              <p>뜰랩의 무료 포트폴리오 진단(portfolio.html#diagnose)에 포트폴리오 본문을 붙여넣거나 PDF로 올리면 항목별로 점검하고 면접 압박 질문까지 받아볼 수 있습니다. 뜰랩 매거진의 ‘데이터 분석 포트폴리오 자가진단 프롬프트’(25회차)와 ‘분석 결과를 면접 질문으로 바꾸는 법’(24회차)도 함께 보면 좋습니다.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>면접관이 묻는 ‘왜 이런 기준?’에 답이 되는 포트폴리오인지, 무료로 점검해 보세요</h3>
+              <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 확인하고, 개선 방향과 면접 질문까지 받아볼 수 있습니다.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../portfolio.html#diagnose">
+            <span class="mag-banner-body">
+              <b>내 포트폴리오는 면접관에게 어떤 기준으로 읽힐까요?</b>
+              포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석 균형과 실행 제안을 무료로 진단하고, 면접 압박 질문까지 받아볼 수 있습니다.
+            </span>
+            <span class="mag-banner-cta">무료 포트폴리오 진단 <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D">#데이터분석</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4">#포트폴리오</a>
+            <a class="article-tag" href="/magazine.html?tag=%EB%A9%B4%EC%A0%91">#면접</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%84%A4%EA%B3%84%EA%B8%B0%EC%A4%80">#설계기준</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%B7%A8%EC%97%85%EC%A4%80%EB%B9%84">#취업준비</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="analysis-result-to-interview-questions.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 분석 결과를 ‘면접 질문’으로 바꾸는 ‘읽히는 포트폴리오’, 어떻게 만들까?</h3>
+                <p>채용 담당자 질문 6개와 읽히는 포트폴리오 5단계 흐름(24회차).</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="portfolio-self-diagnosis-prompt.html">
+              <div>
+                <span class="chip chip-static">데이터 분석 멘토링</span>
+                <h3>[데이터 분석 멘토링] 데이터 분석 포트폴리오 자가진단, AI 면접관에게 10개 항목 100점 만점 평가를 받는다면?</h3>
+                <p>평가 기준 10개 항목 × 10점, 원문 프롬프트 전문과 보강 프롬프트 3종(25회차).</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../portfolio.html#diagnose">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>내 포트폴리오, 문제 정의·분석 기준·설계 논리까지 미리 점검해 보세요</h3>
+                <p>본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 장표 제목·면접 질문까지 무료로 진단합니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/portfolio-design-criteria-interview">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>내 보고서와 포트폴리오, 어디가 약한지<br>같이 짚어 볼까요?</h2>
+          <p>포트폴리오 프로젝트 주제 잡기부터 문제제기, 면접 질문으로 이어지는 구조까지 취업 준비를 함께 점검합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js?v=20261226tools" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
