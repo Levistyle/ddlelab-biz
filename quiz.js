@@ -11,6 +11,7 @@
   "use strict";
 
   var INDEX = window.DD_QUIZ_INDEX;
+  var BATCH_VERSION = "20261229a"; // 문제 데이터(batch JSON) 캐시 무효화용 버전
   var introEl = document.getElementById("screen-intro");
   var boardEl = document.getElementById("screen-board");
   var quizEl = document.getElementById("screen-quiz");
@@ -530,7 +531,7 @@
       var cached = batchCache[meta.batch].filter(function (p) { return p.no === meta.no; })[0];
       if (cached) return Promise.resolve(cached);
     }
-    return fetch("data/quiz/batch-" + pad2(meta.batch) + ".json", { cache: "force-cache" })
+    return fetch("data/quiz/batch-" + pad2(meta.batch) + ".json?v=" + BATCH_VERSION, { cache: "force-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("http " + res.status);
         return res.json();
@@ -926,7 +927,8 @@
       h("p", { class: "qz-links" },
         h("a", { href: r.link, target: "_blank", rel: "noopener noreferrer", text: "실제 사례 원문 보기" }),
         (r.refs || []).map(function (x) { return [" · ", h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer", text: x.label })]; })
-      )
+      ),
+      r.linkNote ? h("p", { class: "qz-link-note", text: r.linkNote }) : null
     ));
 
     // 심화 해설 4개 접기 블록

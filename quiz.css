@@ -2004,6 +2004,7 @@ noscript .qz-noscript {
 .qz-actual p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.75; }
 .qz-links { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; margin: 10px 0 0; }
 .qz-links a { color: var(--accent-strong); font-weight: 700; }
+.qz-link-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 .qz-depth-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .qz-depth-toggle { padding: 6px 12px; font-size: 12.5px; }
 .qz-depth { border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; background: #fbfdfc; }
