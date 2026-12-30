@@ -1,0 +1,5 @@
+# Cloudflare Workers Static Assets 리다이렉트 규칙 (2026-12-30)
+# GitHub Pages는 이 파일을 해석하지 않고 그대로 정적 파일로만 둔다(사이트 동작 영향 없음).
+# wrangler.jsonc의 assets.html_handling = "none" 설정에서는 "/"가 index.html로 매핑되지 않으므로
+# 루트"/"를 200 프록시로 index.html에 연결한다(주소는 "/" 그대로 유지, canonical도 https://ddlelab.com/).
+/ /index.html 200

@@ -3,6 +3,7 @@
 .git
 .gitignore
 .github
+.wrangler
 .assetsignore
 .nojekyll
 wrangler.jsonc
