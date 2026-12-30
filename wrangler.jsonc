@@ -1,0 +1,17 @@
+// Cloudflare Workers Static Assets 설정 (2026-12-30)
+// 뜰랩(ddlelab.com) 정적 사이트를 Workers Static Assets로 배포한다.
+// 1단계에서는 routes/custom_domain을 넣지 않는다 → 오직 https://ddlelab-biz.pokoh.workers.dev 로만 배포.
+// 운영 도메인(ddlelab.com / www.ddlelab.com) 전환은 2단계에서 별도로 진행한다.
+{
+  "name": "ddlelab-biz",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    // 정적 사이트의 모든 링크·canonical·sitemap이 `.html` 주소를 그대로 쓰므로
+    // 자동 trailing-slash 리다이렉트(/magazine.html -> /magazine)를 끈다.
+    "html_handling": "none",
+    // 없는 주소는 가장 가까운 404.html을 404 상태코드로 응답 (GitHub Pages와 동일)
+    "not_found_handling": "404-page"
+  }
+}

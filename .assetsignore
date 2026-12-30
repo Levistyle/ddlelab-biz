@@ -1,0 +1,16 @@
+# Cloudflare Workers Static Assets 업로드 제외 목록 (2026-12-30)
+# GitHub Pages(ddlelab.com) 공개 화면에는 영향 없음 — Workers 업로드 때만 Wrangler가 읽는다.
+.git
+.gitignore
+.github
+.assetsignore
+.nojekyll
+wrangler.jsonc
+wrangler.toml
+CNAME
+README.md
+MEMBERSHIP_SETUP.md
+MEMBER_LAUNCH_CHECKLIST.md
+member-publications.sql
+worker/
+tools/*.py
