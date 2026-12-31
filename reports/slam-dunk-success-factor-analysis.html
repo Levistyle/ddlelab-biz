@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석 보고서 예시] 슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점 (46쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2023년 2월 기준. 2023년 1월 4일 개봉한 〈더 퍼스트 슬램덩크〉의 일별·누적 관객수와 스크린 수(영화진흥위원회 통합전산망), 네이버 검색 지수, SNS 언급량·연관어를 분석한 46쪽 보고서입니다. 개봉 당일 62,090명에서 44일 만에 300만을 넘었고, 100만→200만과 200만→300만 구간이 모두 15일이었습니다. SNS 채널별 언급 비중은 트위터 81.07%였습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 보고서 예시] 슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점 (46쪽 PDF)">
+  <meta property="og:description" content="개봉 당일 62,090명 → 300만까지 44일 · 100만→200만 15일, 200만→300만 15일 · 1월 21일 스크린 수 1천 개 돌파 · SNS 채널 비중 트위터 81.07% · 2023년 2월 기준 46쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/slam-dunk-success-factor-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점 (46쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 보고서 예시] 슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점 (46쪽 PDF)">
+  <meta name="twitter:description" content="개봉 당일 62,090명 → 300만까지 44일 · 100만→200만 15일, 200만→300만 15일 · 1월 21일 스크린 수 1천 개 돌파 · SNS 채널 비중 트위터 81.07% · 2023년 2월 기준 46쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/slam-dunk-success-factor-analysis-og.png">
+  <meta name="twitter:image:alt" content="슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점 (46쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html#report",
+      "headline": "[데이터 분석 보고서 예시] 슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점 (46쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "[데이터 분석 보고서 예시] 슬램덩크 흥행 성공 이유 분석",
+      "description": "2023년 1월 4일 개봉한 〈더 퍼스트 슬램덩크〉의 관객수·스크린 수(영화진흥위원회 통합전산망), 네이버 검색 지수, SNS 언급량·연관어를 분석해 300만 관객 돌파의 이유를 타겟 확장 관점에서 정리한 46쪽 무료 데이터 분석 보고서입니다. 개봉 당일 62,090명, 1월 17일 100만·2월 1일 200만·2월 16일 300만, SNS 채널 비중 트위터 81.07%를 담았습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-31T09:58:00+09:00",
+      "dateModified": "2026-12-31T09:58:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "슬램덩크",
+        "더 퍼스트 슬램덩크",
+        "영화 흥행 분석",
+        "관객수",
+        "스크린 수",
+        "네이버 검색 지수",
+        "SNS 언급량",
+        "타겟 확장",
+        "제품생애주기",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/slam-dunk-success-factor-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_슬램덩크_성공이유분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/ac6f581d-426b-476d-86db-707fa4a4103f.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "4616107"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 보고서 예시] 슬램덩크 흥행 성공 이유 분석",
+          "item": "https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/slam-dunk-success-factor-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 46쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2023년 2월 작성 기준입니다. 2022년 12월 23일~2023년 2월 20일 일별·누적 관객수와 일별 스크린 수(영화진흥위원회 통합전산망), 네이버 검색 지수(성별·연령별), 2023년 1월 1일~2월 20일 SNS 언급량·채널별 비중·연관어·주차별 순위를 담았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "300만 관객은 얼마나 빨리, 어떻게 늘었나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개봉일(2023년 1월 4일) 관객은 62,090명이었고, 1월 17일 누적 100만(1,013,216명), 2월 1일 200만(2,036,478명), 2월 16일 300만(3,012,278명)을 넘었습니다. 100만에서 200만까지, 200만에서 300만까지 모두 15일이 걸렸습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "300만 돌파의 이유는 무엇으로 정리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 초기(기존 타겟의 당연한 유입), 중기(새로운 타겟의 유입 시작), 말기(새로운 타겟의 유입 확산)의 세 시점으로 정리합니다. 1월 3주차까지는 중장년층 키워드가 상위권을 차지하다가 1월 4주차(명절)부터 1020대 키워드가 대거 등장했고, 제품생애주기(Product Life Cycle)에 대입해 도입기·성장기·성숙기·쇠퇴기를 설명합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>슬램덩크 흥행 성공 이유 분석 (2023.02)</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 슬램덩크 흥행 성공 이유 분석 (2023년 2월 작성)</p>
+            <h1><span class="mag-series">[데이터 분석 보고서 예시]</span> 슬램덩크 흥행 성공 이유 분석 — 300만 관객을 만든 타겟 확장의 세 가지 시점</h1>
+            <p class="lead">
+              2023년 2월, 2023년 1월 4일 개봉한 〈더 퍼스트 슬램덩크〉의 관객수 추이(영화진흥위원회 통합전산망)와 네이버 검색 지수,
+              SNS 언급량·연관어를 분석한 46쪽 보고서입니다. 개봉 당일 62,090명이던 관객은 <strong>44일 만에 300만</strong>을 넘었고,
+              <strong>100만→200만과 200만→300만 구간이 모두 15일</strong>씩 걸렸습니다. 보고서는 이 흥행을 '브랜드의 타겟 확장' 관점에서
+              초기·증기·말기 세 가지 시점으로 정리합니다. PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/ac6f581d-426b-476d-86db-707fa4a4103f.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (46쪽 · 4.40MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.31</span>
+              <span>PDF 46쪽 · 4.40MB</span>
+              <span>2023년 2월 기준 영화진흥위원회 통합전산망·네이버 검색 지수·SNS 언급 데이터</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+            <ul class="report-facts">
+              <li><strong>44일 만에 300만</strong><span>개봉(1월 4일) 당일 62,090명 → 2월 16일 3,012,278명</span></li>
+              <li><strong>15일 · 15일</strong><span>100만(1/17) → 200만(2/1) → 300만(2/16), 두 구간 모두 15일</span></li>
+              <li><strong>트위터 81.07%</strong><span>SNS 채널별 언급 비중 (블로그 9.42 · 커뮤니티 7.05 · 인스타그램 2.46)</span></li>
+              <li><strong>1월 4주차</strong><span>1020대 New Target 키워드가 대거 등장한 변곡점</span></li>
+            </ul>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#boxoffice">개봉 이후 관객수와 스크린 수는 어떻게 움직였나?</a></li>
+              <li><a href="#search">검색 지수·등장인물·굿즈·더빙은 무엇을 보여주나?</a></li>
+              <li><a href="#sns">SNS 언급량과 채널 구성은 어땠나?</a></li>
+              <li><a href="#timeline">300만의 이유는 무엇이고, 어느 시점에 타겟이 바뀌었나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">46쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 과거 시점의 데이터를 분석한 예시 자료, 즉 과거 분석 사례입니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2023년 2월 기준으로 작성된 영화진흥위원회 통합전산망 관객수·스크린 수, 네이버 검색 지수, SNS 언급 데이터 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2023년 2월 기준, 2023년 1월 4일 개봉한 〈더 퍼스트 슬램덩크〉의 관객수·스크린 수(영화진흥위원회 통합전산망)와 네이버 검색 지수, SNS 언급량·연관어를 분석해 '슬램덩크 관객 300만 돌파의 의미'를 브랜드의 타겟 확장 관점에서 정리한 46쪽 보고서입니다.</strong> 1부 관객수 현황(3~10쪽), 2부 검색 지수 분석(11~14쪽), 등장인물(15~19쪽), 굿즈(20~24쪽), 더빙 Vs. 자막(25~26쪽), 3부 SNS 언급 내용 분석(27~45쪽), Contact(46쪽)로 이어집니다.</li>
+              <li><strong>개봉 당일 62,090명이던 관객은 1월 17일 100만(1,013,216명), 2월 1일 200만(2,036,478명), 2월 16일 300만(3,012,278명)을 넘었습니다.</strong> 100만→200만과 200만→300만 구간이 모두 15일이 걸려, 보고서는 관객이 갑자기 증폭한 구간 없이 꾸준히 늘었다고 짚습니다. 분석 마지막 날인 2월 20일 누적은 3,316,042명입니다.</li>
+              <li><strong>관객은 개봉 후 두 번째 토요일(1월 14일, 153,322명)까지 늘었다가 명절 연휴 첫날인 1월 21일(102,660명)에 한풀 꺾였고, 1월 23일 136,856명으로 회복한 뒤 토요일마다 10만~13만 명대를 이어 갔습니다.</strong> 스크린 수는 1월 18일 725개로 줄었다가 1월 21일 다시 1,008개로 늘어 같은 날 아바타(851개)를 역전했습니다.</li>
+              <li><strong>네이버 검색 지수는 개봉 후 두 달 가까이 크게 떨어지지 않았습니다.</strong> 성·연령별로는 남성 3040대의 검색량이 시간이 지날수록 줄고 여성 1020대의 검색량이 우상향해, 보고서는 관객층이 바뀌었을 가능성을 짚습니다. 인물 검색에서는 1월 말 강백호, 2월 중순 정대만이 튀었고, 여성 1030대만 강백호가 아닌 다른 인물에 관심이 분산됐습니다.</li>
+              <li><strong>SNS 채널별 언급 비중은 트위터 81.07%, 블로그 9.42%, 커뮤니티 7.05%, 인스타그램 2.46%였습니다.</strong> 트위터를 제외하면 초기에는 커뮤니티, 이후에는 블로그 중심으로 회자됐습니다. 보고서는 SNS 언급량·검색 지수·관객수 3개 지표를 겹쳐 보며 최근 51일을 4등분하고, 1월 3주차까지 중장년층 키워드가 상위권을 차지하다 1월 4주차(명절)부터 1020대 키워드가 대거 등장한 것을 타겟 확장의 변곡점으로 봅니다.</li>
+              <li><strong>보고서는 인기 증가 원인을 초기(기존 타겟의 당연한 유입)·중기(새로운 타겟의 유입 시작)·말기(새로운 타겟의 유입 확산) 세 시점으로 정리하고, 제품생애주기(Product Life Cycle)에 대입해 도입기·성장기·성숙기·쇠퇴기를 설명합니다.</strong> '아빠' 언급은 1월 2주차에 급증했다가 1월 4주차를 기점으로 급락해, 초기 인지 제고와 유행 확산의 주된 요인이 서로 달랐을 가능성을 제시합니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2023년 2월 작성 기준 영화진흥위원회 통합전산망·네이버 검색 지수·SNS 언급 데이터를 바탕으로 한 분석 예시이며, 현재 시점의 영화 시장과 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="boxoffice">개봉 이후 관객수와 스크린 수는 어떻게 움직였나?</h2>
+          <p class="answer-lead">개봉일(1월 4일) 62,090명으로 시작한 일별 관객은 1월 14일 153,322명까지 늘었고, 명절 연휴 첫날인 1월 21일 102,660명으로 꺾였다가 1월 23일 136,856명으로 회복했습니다. 누적 관객은 1월 17일 100만, 2월 1일 200만, 2월 16일 300만을 넘어 구간마다 15일이 걸렸습니다.</p>
+
+          <p>3~4쪽은 영화진흥위원회 통합전산망(http://www.kobis.or.kr) 데이터로 2022년 12월 23일부터 2023년 2월 20일까지 60일간의 일별 관객수 추이를 정리합니다. 개봉일인 2023년 1월 4일 관객은 62,090명이었고, 개봉 후 두 번째 토요일인 1월 14일(153,322명)까지 관객이 늘다가 명절 연휴가 시작된 세 번째 토요일(1월 21일, 102,660명)에 한풀 꺾였습니다. 1월 23일 명절을 보내고 돌아온 관객으로 13만 명대(136,856명)를 회복한 뒤에는 토요일마다 10만~13만 명대를 이어 갔습니다(2월 11일 134,997명, 2월 18일 134,688명).</p>
+
+          <p>5쪽은 누적 관객수 추이입니다. 100만에서 200만까지 15일, 200만에서 300만까지 15일이 걸렸고, 누적선은 완만하게 올라갑니다. 보고서는 '어느 순간 입소문을 타고 갑자기 증폭한 구간이 눈에 띄지 않는다'는 점을 강조하며, 그래서 오히려 300만 돌파가 이상해 보인다고 말합니다.</p>
+
+          <p>6~7쪽은 동시기 최대 경쟁작이었던 《아바타: 물의 길》과 비교합니다. 아바타는 개봉 후 7일 만에 300만, 42일 만에 1,000만을 달성했고, 슬램덩크는 아바타가 800만을 넘긴 직후(아바타 개봉 21일째)인 1월 4일 개봉했습니다. 스크린 수는 명절 연휴를 기점으로 역전해, 1월 21일 슬램덩크 1,008개, 아바타 851개가 됐습니다.</p>
+
+          <p>8~9쪽은 관객수와 스크린 수를 겹쳐 봅니다. 슬램덩크 스크린 수는 개봉일 809개에서 1월 7일 1,023개까지 늘었다가 1월 18일 725개로 줄었고, 1월 21일 다시 1,008개로 늘었습니다. 보고서는 100만 돌파 무렵 스크린 수를 줄인 점으로 미뤄 초기 예상 관객 수가 100만 안팎이었을 가능성을 추정합니다. 300만을 넘었을 무렵(2월 15일) 스크린 수는 750개로 내려갔습니다.</p>
+
+          <p>10쪽은 명절 연휴, 경쟁작, 한국영화 개봉 같은 '다 아는 사실'을 걷어내고도 300만 돌파가 여전히 설명되지 않는다는 문제를 던집니다. 남는 것은 중장년층의 추억, 결말을 이미 아는 관객, 실사가 아닌 애니메이션, 그리고 100만을 넘기자 줄어든 스크린 수입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>주요 날짜의 일별·누적 관객수와 스크린 수 (PDF 4~9쪽 차트 값, 단위: 명/개)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">날짜</th>
+                  <th scope="col">일별 관객</th>
+                  <th scope="col">누적 관객</th>
+                  <th scope="col">스크린 수</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1월 4일 (개봉일)</th><td>62,090</td><td>68,735</td><td>809</td></tr>
+                <tr><th scope="row">1월 7일 (토)</th><td>129,238</td><td>299,514</td><td>1,023</td></tr>
+                <tr><th scope="row">1월 14일 (토)</th><td><strong>153,322</strong></td><td>806,698</td><td>1,042</td></tr>
+                <tr><th scope="row">1월 17일 (100만)</th><td>38,025</td><td><strong>1,013,216</strong></td><td>960</td></tr>
+                <tr><th scope="row">1월 18일</th><td>37,714</td><td>1,050,930</td><td>725</td></tr>
+                <tr><th scope="row">1월 21일 (명절 연휴)</th><td>102,660</td><td>1,259,979</td><td>1,008</td></tr>
+                <tr><th scope="row">1월 23일</th><td>136,856</td><td>1,488,215</td><td>1,060</td></tr>
+                <tr><th scope="row">2월 1일 (200만)</th><td>41,669</td><td><strong>2,036,478</strong></td><td>864</td></tr>
+                <tr><th scope="row">2월 11일 (토)</th><td>134,997</td><td>2,731,736</td><td>1,058</td></tr>
+                <tr><th scope="row">2월 15일</th><td>33,924</td><td>2,978,992</td><td>750</td></tr>
+                <tr><th scope="row">2월 16일 (300만)</th><td>33,286</td><td><strong>3,012,278</strong></td><td>775</td></tr>
+                <tr><th scope="row">2월 20일 (분석 마지막 날)</th><td>33,769</td><td>3,316,042</td><td>885</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="search">검색 지수·등장인물·굿즈·더빙은 무엇을 보여주나?</h2>
+          <p class="answer-lead">네이버 검색 지수는 개봉 후 두 달 가까이 크게 떨어지지 않았고, 남성 3040대 검색량은 줄고 여성 1020대 검색량은 우상향했습니다. 인물 검색은 1월 말 강백호, 2월 중순 정대만이 두드러졌고, 굿즈 반응층은 만화책 검색량을 빼고 봐야 드러났습니다.</p>
+
+          <p>11~12쪽은 네이버에서 제공하는 검색 지수 데이터를 성·연령별로 쪼개 보는 검색 지수 분석의 시작입니다. 슬램덩크에 대한 검색량은 개봉 이후 두 달 가까이 크게 떨어지지 않고, 300만에 도달할 때까지 대중의 관심이 꽤 높게 유지됐습니다.</p>
+
+          <p>13쪽은 10세 단위로 성·연령별 추이를 살핍니다. 여성 1020대의 가파른 상승세가 눈에 띄고, 개봉 초기 핵심 소비층으로 예상됐던 남성 3040대의 검색량은 시간이 지날수록 눈에 띄게 하락합니다. 여성 3040대도 남성보다 하락폭은 작지만 꾸준히 줄고, 남성 대비 여성 1020대 검색량은 우상향입니다(검색량 자체는 남성 3040대가 타 집단 대비 현저히 높습니다). 14쪽은 연령대를 더 잘게 나눠 남성 1318·1924세와 여성 10~20대의 흐름을 확인합니다.</p>
+
+          <p>15~19쪽은 등장인물입니다. 1월 말에 강백호 검색량이 증폭했고, 강백호를 빼고 보면 2월 중순 정대만 언급량이 급증합니다. 성·연령별로는 여성 1030대에서만 여러 인물로 관심이 분산돼 있고, 강백호가 아닌 서태웅·정대만 등에 호감을 보입니다. 송태섭의 초기 검색량은 3040층에서 높았습니다.</p>
+
+          <p>20~24쪽은 굿즈입니다. 슬램덩크 관련 상품 중에서는 만화책에 대한 관심이 압도적으로 높았지만, 명절 이후 '굿즈' 관련 검색량이 급증합니다. 만화책 데이터를 제외하면 굿즈에 반응하는 층은 주로 여성층이거나 남성 1020대입니다.</p>
+
+          <p>25~26쪽은 더빙과 자막입니다. 성·연령을 막론하고 '더빙 자막' 또는 '자막 더빙'을 검색하는 규모가 압도적으로 많았고, '자막'만 검색하는 비중은 전 연령대에서 크지 않았습니다. 보고서는 슬램덩크를 기억하는 층은 더빙이 집중이 잘 되고 추억이 되살아난다고 보고, 새로 유입된 1020대 역시 영화관에서 더빙판으로 애니메이션을 보는 데 익숙한 세대라고 적었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>주제별로 무엇이 달랐나 (PDF 11~26쪽)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">보고서가 본 내용</th>
+                  <th scope="col">쪽</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">검색 지수 (전체)</th><td>개봉 이후 두 달 가까이 크게 떨어지지 않고, 300만에 도달할 때까지 관심이 높게 유지됨</td><td>12</td></tr>
+                <tr><th scope="row">검색 지수 (성·연령)</th><td>남성 3040대 검색량은 하락, 여성 1020대 검색량은 우상향. 여성 3040대도 완만한 하락</td><td>13~14</td></tr>
+                <tr><th scope="row">등장인물</th><td>1월 말 강백호 검색량 증폭, 2월 중순 정대만 급증. 여성 1030대만 강백호가 아닌 다른 인물에 관심 분산. 송태섭 초기 검색량은 3040층이 높음</td><td>16~19</td></tr>
+                <tr><th scope="row">굿즈</th><td>만화책 관심이 압도적이며, 명절 이후 '굿즈' 검색량이 급증. 만화책을 제외하면 여성층·남성 1020대가 반응</td><td>21~24</td></tr>
+                <tr><th scope="row">더빙 Vs. 자막</th><td>'더빙 자막'·'자막 더빙' 검색이 압도적, '자막'만 검색하는 비중은 전 연령대에서 작음</td><td>26</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="sns">SNS 언급량과 채널 구성은 어땠나?</h2>
+          <p class="answer-lead">SNS 언급량은 명절 연휴를 기점으로 반등한 뒤 큰 등락 없이 꾸준히 회자됐고, 채널별로는 트위터가 81.07%로 압도적이었습니다. 트위터를 뺀 나머지만 보면 초기에는 커뮤니티, 이후에는 블로그 중심으로 옮겨 갔습니다.</p>
+
+          <p>27~28쪽은 SNS 언급 내용 분석의 시작입니다. SNS에서도 명절 연휴를 기점으로 여론의 관심이 반등했고, 명절 연휴 이후에도 큰 등락 없이 꾸준히 회자되는 양상을 보입니다.</p>
+
+          <p>29쪽은 채널별 언급 비중입니다. 트위터 81.07%, 블로그 9.42%, 커뮤니티 7.05%, 인스타그램 2.46%입니다. 보고서는 트위터 비중이 높다는 것이 ① 단문으로도 언급될 만큼 익숙한 소재로 수용되고 있다는 것, ② 채널 특성상 1020대 등 상대적으로 저연령대일 가능성이 있다는 것을 뜻한다고 해석합니다. 30쪽은 트위터를 제외하고 보면 초기에는 커뮤니티, 이후에는 블로그 중심으로 회자됐다고 적습니다.</p>
+
+          <p>31~32쪽은 언론기사·SNS 언급량·검색 추이·관객수 4가지 지표의 관계를 봅니다. 언론 기사는 여론 반응을 주도하기보다 인기 현상을 조명하는 형태로 형성되고, SNS 언급량·검색 추이·관객수 데이터는 선후 관계를 정의하기 어려울 정도로 유사한 흐름으로 전개됩니다. 다만 SNS와 검색 추이를 비교하면 타겟 전환 시기를 특정할 수 있다고 봅니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>SNS 채널별 언급량·비중 (PDF 29쪽, 단위: 건/%)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">채널</th>
+                  <th scope="col">언급량</th>
+                  <th scope="col">비중</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">트위터 (RT 제외)</th><td>241,493</td><td><strong>81.07%</strong></td></tr>
+                <tr><th scope="row">블로그</th><td>28,056</td><td>9.42%</td></tr>
+                <tr><th scope="row">커뮤니티</th><td>21,009</td><td>7.05%</td></tr>
+                <tr><th scope="row">인스타그램</th><td>7,341</td><td>2.46%</td></tr>
+                <tr><th scope="row">합계</th><td>297,899</td><td>100.00%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="timeline">300만의 이유는 무엇이고, 어느 시점에 타겟이 바뀌었나?</h2>
+          <p class="answer-lead">보고서는 검색·SNS·관객수 3가지 지표를 겹쳐 최근 51일을 4등분하고, 1월 3주차까지 중장년층 키워드가 상위권을 차지하다 1월 4주차(명절)부터 1020대 키워드가 대거 등장한 것을 타겟 확장의 변곡점으로 봅니다. 인기 증가 원인은 초기·중기·말기 세 시점으로 정리됩니다.</p>
+
+          <p>33쪽은 최근 51일(1월 1일~2월 20일) 상영 기간을 4등분으로 나눠 이해합니다. ① 개봉 직후 초기 유입 타겟에 수요가 집중된 시기, ② 하락 이후 개봉 첫 주를 놓친 초기 타겟들의 소비 시기, ③ 명절 연휴를 맞아 다양한 층의 관객이 유입된 타겟 확장·전환기, ④ 검색과 SNS 언급이 번갈아 가며 나타나는 시기입니다. ④에서는 주말 관람 시점에 검색량이 늘고 이후 SNS 언급량이 늘어, 영화를 본 사람들이 후기로 소통하는 것으로 읽습니다.</p>
+
+          <p>34~37쪽은 SNS 연관어입니다. 개봉 초기 중장년층은 '추억', '눈물'을, 1020대는 '가비지타임', '화산귀환', '하이큐', '앙스타', '농놀', '프박', '슬덩' 같은 줄임말과 '아빠', '정우성'을 언급했습니다.</p>
+
+          <p>38~42쪽은 시기별 SNS 연관어 주차별 순위입니다. 1월 3주차까지 중장년층 키워드가 상위권에 포진했고, 1월 4주차(명절)부터 1020대 키워드가 대거 등장하며 굿즈·팝업스토어 수요도 커졌습니다. '아빠' 언급은 1월 2주차부터 급증했다가 1월 4주차를 기점으로 급락해, 초기 인지 제고와 유행 확산의 주된 요인이 달랐을 가능성을 제시합니다.</p>
+
+          <p>43~44쪽은 제품생애주기(Product Life Cycle) 이론입니다. 1965년 Harvard Business Review에 실린 제품 수명 주기 모델을 소개하고, 슬램덩크의 인기 형성 과정을 개봉 직후(Introduction) → 명절 변곡점(Growth) → 1020대 소비로 대중화(Maturity) → 하향세(Decline)에 대입합니다.</p>
+
+          <p>45쪽은 결론입니다. '명절은 원래 성수기이고 아바타는 끝물이었다'는 다 아는 사실을 넘어, ① 아빠가 딸에게 전파했다 ② 딸은 슬램덩크를 가비지타임과 비교하며 이해하고 수용했다 ③ 딸은 영화 관람에서 끝나지 않고 굿즈 요구와 공유로 붐을 이어 갔다 — 세 가지로 정리합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>인기 증가의 세 시점과 요인 (PDF 42쪽)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시점</th>
+                  <th scope="col">보고서의 표현</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1. 초기</th><td>기존 타겟의 당연한 유입 시기</td><td>3040대의 추억 소환에 기댄 매출 제고. 일부 관객들이 자녀 세대에 전파</td></tr>
+                <tr><th scope="row">2. 중기</th><td>새로운 타겟의 유입 시작 시기</td><td>전파된 일부 자녀 세대의 소비 시도와, 소비 이후 그들만의 방식으로 또래에 2차 전파</td></tr>
+                <tr><th scope="row">3. 말기</th><td>새로운 타겟의 유입 확산 시기</td><td>또래를 통해 전파된 유행에 다수가 편승. 굿즈 등으로 유행의 명맥을 이어가는 시기</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>제품생애주기(Product Life Cycle)에 대입한 4단계 (PDF 44쪽)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">단계</th>
+                  <th scope="col">국면</th>
+                  <th scope="col">보고서의 설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Introduction</th><td>개봉 직후</td><td>개봉 이후~2주간 예상 가능한 Early Adopter의 적극적인 수용과 전파</td></tr>
+                <tr><th scope="row">Growth</th><td>명절 변곡점</td><td>새로운 타겟이 유입되며 기존 소비층과 혼재되어 소비</td></tr>
+                <tr><th scope="row">Maturity</th><td>1020대 소비로 대중화</td><td>다양한 연령층에서 소비됨과 동시에 굿즈 등 수요로 2차 유행 확산</td></tr>
+                <tr><th scope="row">Decline</th><td>하향세</td><td>300만 정점을 찍고 점진적 유행 감소. 스크린 수 감소로 더 촉발</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p class="answer-lead">원문 문장과 차트 값이 어긋나는 곳이 몇 군데 있어, 수치를 인용할 때는 문장보다 차트 값을 먼저 확인하는 편이 좋습니다. 검색 지수는 절대 검색량이 아닌 상대 지수이고, 지표마다 분석 기간도 다릅니다.</p>
+          <ul>
+            <li><strong>9쪽 '1월 21일 … 13만 명 돌파':</strong> 본문은 명절 연휴가 시작된 1월 21일 스크린 수를 1천 개 이상으로 늘린 뒤 일별 관객이 13만 명을 돌파했다고 적었지만, 일별 관객 차트에서 1월 21일은 102,660명이고 13만 명을 넘은 날은 1월 23일(136,856명)입니다. 4쪽도 1월 23일 13만 명대 회복으로 적고 있습니다.</li>
+            <li><strong>2쪽 '44일 만에 300만':</strong> 누적 차트 기준 300만(3,012,278명) 도달은 2월 16일로, 개봉일 1월 4일부터 43일 뒤(개봉일을 1일로 세면 44일째)입니다. 5쪽의 '100만→200만 15일, 200만→300만 15일'(1월 17일 1,013,216 → 2월 1일 2,036,478 → 2월 16일 3,012,278)과는 일치합니다.</li>
+            <li><strong>4쪽 '이후 토요일마다 꾸준히 증가':</strong> 토요일 일별 관객은 1월 28일 109,146 → 2월 4일 116,618 → 2월 11일 134,997 → 2월 18일 134,688명으로, 2월 18일이 2월 11일보다 309명 적습니다.</li>
+            <li><strong>14쪽 '5세 단위':</strong> 본문은 5세 단위로 쪼갰다고 적었지만, 차트 구간 이름은 '~12세, 1318세, 1924세, 2529세…'처럼 6세·5세 구간이 섞여 있고, 본문의 '남성 1324'는 차트의 1318·1924 구간을 묶어 이른 표현입니다.</li>
+            <li><strong>6쪽 아바타 '7일·21일·42일':</strong> 아바타 누적 관객 차트에서 300만(3,201,537명)은 12월 20일, 800만(8,001,893명)은 1월 3일, 1,000만(10,100,778명)은 1월 24일로, 개봉일 12월 14일을 1일로 세는 방식(7일째·21일째·42일째)입니다.</li>
+            <li><strong>차트 계열 이름:</strong> 검색어를 그대로 계열 이름으로 써 '슬램덩크ost', '슬램덩크굿즈'처럼 붙여 표기했습니다(21~24·26쪽).</li>
+            <li><strong>33쪽 '최근 51일':</strong> 1월 1일~2월 20일(51일) 기준입니다. 관객수·스크린 수 차트는 2022년 12월 23일(아바타는 12월 8일)부터, SNS 언급량은 1월 1일부터 시작해 지표마다 기간이 다릅니다.</li>
+            <li><strong>14쪽 차트 순서:</strong> 남성 연령 패널이 '2529 → 3034 → 3539 → 4044 → 5054 → 4549 → 5559' 순으로 배치돼 일부 순서가 뒤바뀌어 있습니다(수치 오류는 아님).</li>
+            <li><strong>29쪽 채널 비중 합계:</strong> 반올림 값의 합은 81.07 + 9.42 + 7.05 + 2.46 = 100.00%로 맞습니다.</li>
+            <li><strong>43쪽 인용:</strong> 1965년 Harvard Business Review의 제품 수명 주기 모델을 소개하며 원문 링크(hbr.org)를 걸었습니다.</li>
+          </ul>
+          <p>이 밖에 네이버 검색 지수는 절대 검색량이 아닌 상대 지수이고, SNS 분석은 언급량·연관어·주차별 순위 결과입니다. 같은 '슬램덩크' 수치라도 관객수·검색 지수·SNS 언급량의 기간과 기준이 서로 다르므로 직접 비교하지 않도록 주의해야 합니다.</p>
+
+          <h2 id="toc">46쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p>표지를 포함해 46쪽으로, 관객수 현황(3~10쪽), 검색 지수 분석(11~14쪽), 등장인물(15~19쪽), 굿즈(20~24쪽), 더빙 Vs. 자막(25~26쪽), SNS 언급 내용 분석(27~45쪽), 마지막 연락처 페이지(46쪽)로 구성됩니다.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>PDF 46쪽 구성 (쪽 — 내용)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>표지 — 브랜드의 타겟 확장 관점에서 본 슬램덩크 관객 300만 돌파의 의미</td><td>24</td><td>만화책 제외 — 굿즈 반응층은 여성·남성 1020대</td></tr>
+                <tr><td>2</td><td>들어가며 — 슬램덩크라는 콘텐츠와 30년 만의 귀환</td><td>25</td><td>더빙 Vs. 자막</td></tr>
+                <tr><td>3</td><td>관객수 현황 — 영화진흥위원회 통합전산망 데이터</td><td>26</td><td>더빙판과 자막판 고민 — '더빙 자막' 검색이 압도적</td></tr>
+                <tr><td>4</td><td>개봉일과 일별 관객수 — 개봉 당일 62,090명</td><td>27</td><td>SNS 언급 내용 분석</td></tr>
+                <tr><td>5</td><td>100만→200만 15일, 200만→300만 15일 — 꾸준한 성장세</td><td>28</td><td>SNS 언급량 추이 — 명절 연휴 반등 후 꾸준</td></tr>
+                <tr><td>6</td><td>동시기 경쟁작 '아바타'와의 비교 — 개봉 시점과 흥행 속도</td><td>29</td><td>SNS 채널별 언급 비중 — 트위터 81.07%</td></tr>
+                <tr><td>7</td><td>'아바타'와 스크린 수 비교 — 명절 연휴를 기점으로 역전</td><td>30</td><td>트위터 제외 채널 추이 — 초기 커뮤니티, 이후 블로그</td></tr>
+                <tr><td>8</td><td>관객수와 스크린 수 증감 비교 — 초기 예상 관객 수 추정</td><td>31</td><td>언론기사·SNS·검색·관객수 4가지 지표 비교</td></tr>
+                <tr><td>9</td><td>일별 관객수와 스크린 수 — 1월 21일 1천 개 이상</td><td>32</td><td>관객수·검색량·언급량 3가지 지표 종합</td></tr>
+                <tr><td>10</td><td>명절 연휴 이후 재증폭 — 여전히 남는 의문</td><td>33</td><td>최근 51일 4등분 — 타겟 확장 4단계</td></tr>
+                <tr><td>11</td><td>검색 지수 분석</td><td>34</td><td>SNS 연관어 Word Cloud — 인기 요인 탐색</td></tr>
+                <tr><td>12</td><td>네이버 검색 지수 추이 — 두 달 가까이 유지된 관심</td><td>35</td><td>추억·눈물 — 개봉 초기 중장년층 키워드</td></tr>
+                <tr><td>13</td><td>성·연령별 검색 추이 — 여성 1020대의 가파른 상승</td><td>36</td><td>1020대 줄임말 키워드 — 가비지타임·화산귀환·농놀·프박</td></tr>
+                <tr><td>14</td><td>5세 단위 연령 구분 — 남성 1318·1924세 & 여성 10~20대</td><td>37</td><td>'정우성' 언급 — 1020대에서 주로</td></tr>
+                <tr><td>15</td><td>등장인물</td><td>38</td><td>시기별 SNS 연관어 주차별 순위 — 변곡점 찾기</td></tr>
+                <tr><td>16</td><td>주요 등장인물 시점별 검색량 — 1월 말 강백호</td><td>39</td><td>중장년층으로 대변되는 키워드 — 1월 3주차까지</td></tr>
+                <tr><td>17</td><td>강백호를 뺀 인물 추이 — 2월 중순 정대만 급증</td><td>40</td><td>1020대 New Target 키워드 — 1월 4주차 명절 이후</td></tr>
+                <tr><td>18</td><td>성·연령별 인물 관심 — 여성 1030대에서 관심 분산</td><td>41</td><td>'아빠' 언급 — 1월 2주차 급증, 1월 4주차 기점 급락</td></tr>
+                <tr><td>19</td><td>송태섭 검색 초기 수요 — 3040층이 주로 검색</td><td>42</td><td>세 가지 시점·요인으로 정리 — 초기·증기·말기</td></tr>
+                <tr><td>20</td><td>굿즈</td><td>43</td><td>제품생애주기(Product Life Cycle)란?</td></tr>
+                <tr><td>21</td><td>슬램덩크 관련 상품 검색 — 명절 이후 굿즈 급증</td><td>44</td><td>슬램덩크 인기 형성 과정을 제품생애주기에 입혀 보면</td></tr>
+                <tr><td>22</td><td>만화책 데이터를 제외하고 보면 — 경향이 더 선명</td><td>45</td><td>결론 — 300만 관객의 이유</td></tr>
+                <tr><td>23</td><td>성·연령별 구분 — 만화책 검색량이 압도적</td><td>46</td><td>Contact Us — End Of Document</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 46쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2023년 2월 작성 기준입니다. 2022년 12월 23일~2023년 2월 20일 일별·누적 관객수와 일별 스크린 수(영화진흥위원회 통합전산망), 네이버 검색 지수(성별·연령별), 2023년 1월 1일~2월 20일 SNS 언급량·채널별 비중·연관어·주차별 순위를 담았습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>300만 관객은 얼마나 빨리, 어떻게 늘었나요?</summary>
+              <p>개봉일(2023년 1월 4일) 관객은 62,090명이었고, 1월 17일 누적 100만(1,013,216명), 2월 1일 200만(2,036,478명), 2월 16일 300만(3,012,278명)을 넘었습니다. 100만에서 200만까지, 200만에서 300만까지 모두 15일이 걸렸습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>300만 돌파의 이유는 무엇으로 정리하나요?</summary>
+              <p>보고서는 초기(기존 타겟의 당연한 유입), 중기(새로운 타겟의 유입 시작), 말기(새로운 타겟의 유입 확산)의 세 시점으로 정리합니다. 1월 3주차까지는 중장년층 키워드가 상위권을 차지하다가 1월 4주차(명절)부터 1020대 키워드가 대거 등장했고, 제품생애주기(Product Life Cycle)에 대입해 도입기·성장기·성숙기·쇠퇴기를 설명합니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>46쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>개봉 당일 62,090명에서 300만까지 44일, 100만→200만과 200만→300만 구간이 모두 15일, SNS 채널 비중 트위터 81.07%, 그리고 초기·증기·말기 세 시점으로 정리한 타겟 확장 분석까지 46쪽으로 담았습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/ac6f581d-426b-476d-86db-707fa4a4103f.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (46쪽 · 4.40MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="baemin-review-perception-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>리뷰 데이터로 알아보는 '배달의 민족' 인식 변화 분석 — 별점은 왜 꺾였을까? (46쪽 PDF)</h3>
+                <p>2010~2022년 배달의민족 리뷰 66,237건과 37,087건을 비교한 인식 변화 분석. 같은 '대상이 시간에 따라 어떻게 달라졌나'를 본 46쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="mcmorning-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>내가 오늘 아침에 맥모닝을 먹은 이유 — SNS·검색량으로 본 맥모닝 빅데이터 분석 (20쪽 PDF)</h3>
+                <p>SNS 언급량과 네이버 검색 지수·판매량을 함께 본 콘텐츠 분석. 인스타그램 언급량 22.6% 하락과 판매량 15% 증가를 비교한 20쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="chuseok-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>추석 트렌드 분석 — 추석 SNS 언급량은 어떻게 변했고, '추석+여행'은 왜 늘었나? (15쪽 PDF)</h3>
+                <p>2019~2023년 추석 SNS·커뮤니티 언급량과 연도별 연관어 상위 30개를 정리한 15쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/slam-dunk-success-factor-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
