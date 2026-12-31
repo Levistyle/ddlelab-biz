@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석 보고서 예시] 시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2023년 2월 기준. 네이버 쇼핑 클릭지수(소분류 2,301개)의 2019년 1월~2022년 12월 48개월 월별 추이를 시계열 클러스터링으로 묶어 7개 군집으로 정리한 30쪽 보고서입니다. 최종 분석 대상은 1,597개 상품군이고, 가장 큰 군집은 431개(27%)입니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 보고서 예시] 시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF)">
+  <meta property="og:description" content="48개월 쇼핑 클릭지수 2,301개 → 최종 1,597개 → 7개 군집 · 가장 큰 군집 431개(27%) · 평균 오차 1.98·상관계수 0.96 · 2023년 2월 기준 30쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/online-shopping-time-series-clustering-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 보고서 예시] 시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF)">
+  <meta name="twitter:description" content="48개월 쇼핑 클릭지수 2,301개 → 최종 1,597개 → 7개 군집 · 가장 큰 군집 431개(27%) · 평균 오차 1.98·상관계수 0.96 · 2023년 2월 기준 30쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/online-shopping-time-series-clustering-analysis-og.png">
+  <meta name="twitter:image:alt" content="시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html#report",
+      "headline": "[데이터 분석 보고서 예시] 시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "[데이터 분석 보고서 예시] 시계열 클러스터링 기반 온라인 쇼핑 동향 분석",
+      "description": "네이버 쇼핑 클릭지수 소분류 2,301개의 2019년 1월~2022년 12월 48개월 월별 추이를 시계열 클러스터링으로 묶어 7개 군집의 상품군을 정리한 30쪽 무료 데이터 분석 보고서입니다. 최종 분석 대상 1,597개 상품군, 가장 큰 군집 431개(27%), 대분류·중분류 코드 평균 오차 1.98·피어슨 상관계수 0.96을 담았습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2026-12-31T15:55:00+09:00",
+      "dateModified": "2026-12-31T15:55:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "시계열 클러스터링",
+        "온라인 쇼핑 동향",
+        "네이버 쇼핑 클릭지수",
+        "쇼핑 카테고리",
+        "군집 분석",
+        "마케팅 분석",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/online-shopping-time-series-clustering-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_시계열클러스터링_온라인쇼핑동향분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/304825b6-1592-4644-b8c5-7e28bb18d492.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "3935061"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 보고서 예시] 시계열 클러스터링 기반 온라인 쇼핑 동향 분석",
+          "item": "https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 30쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2023년 2월 작성 기준입니다. 네이버 쇼핑 클릭지수(대분류 11·중분류 269·소분류 2,301개) 가운데 소분류 2,301개의 2019년 1월~2022년 12월 48개월 월별 추이를 API로 추출해 분석했습니다. 쇼핑 클릭지수는 실제 클릭량이 아닌 지수화된 데이터입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클러스터는 몇 개이고 어떻게 나뉘나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "최종 분석 대상 1,597개 상품군을 7개 클러스터로 묶었습니다. Cluster 01 282개(18%), Cluster 02 431개(27%), Cluster 03 125개(8%), Cluster 04 106개(7%), Cluster 05 241개(15%), Cluster 06 254개(16%), Cluster 07 158개(10%)이고, 성격에 따라 New Trend Catching Group·Disrelation Group·Seasonality Keyword Group 세 유형으로 정리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클러스터 수는 어떻게 7개로 정했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7가지 군집화 평가 지수(Silhouette, Score Function, Calinski-Harabasz, Davies-Bouldin, Modified Davies-Bouldin, Dunn, COP)를 적용했고, 그중 5개 지표에서 5개와 7개가 유의미하게 나와 더 세분화된 상품군 해석을 위해 7개를 골랐습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>시계열 클러스터링 기반 온라인 쇼핑 동향 분석 (2023.02)</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 시계열 클러스터링 기반 온라인 쇼핑 동향 분석 (2023년 2월 작성)</p>
+            <h1><span class="mag-series">[데이터 분석 보고서 예시]</span> 시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면</h1>
+            <p class="lead">
+              2023년 2월, 네이버 쇼핑 클릭지수(소분류 2,301개)의 2019년 1월~2022년 12월 48개월 월별 추이를 분석한 30쪽 보고서입니다.
+              대분류·중분류 코드 가운데 불량률이 낮은 쪽으로 데이터를 추출한 뒤 <strong>이상치를 걷어내 최종 1,597개 상품군</strong>을 남기고,
+              <strong>7가지 군집화 평가 지표</strong>로 클러스터 수를 7개로 정했습니다. 가장 큰 군집은 431개(27%), 가장 작은 군집은 106개(7%)입니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/304825b6-1592-4644-b8c5-7e28bb18d492.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (30쪽 · 3.75MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2026.12.31</span>
+              <span>PDF 30쪽 · 3.75MB</span>
+              <span>2019년 1월~2022년 12월 네이버 쇼핑 클릭지수(소분류 2,301개) 기준</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+            <ul class="report-facts">
+              <li><strong>2,301 → 1,597</strong><span>소분류 2,301개 중 이상치 제거 후 최종 분석 1,597개</span></li>
+              <li><strong>7개 군집</strong><span>1,597개를 7개 클러스터로 · 가장 큰 군집 431개(27%)</span></li>
+              <li><strong>평균 오차 1.98</strong><span>대분류·중분류 코드 데이터 피어슨 상관계수 0.96</span></li>
+              <li><strong>48개월</strong><span>2019년 1월~2022년 12월 월별 쇼핑 클릭지수</span></li>
+            </ul>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">왜 쇼핑 클릭지수를 시계열 클러스터링으로 묶었나?</a></li>
+              <li><a href="#method">데이터는 어떻게 모으고 골랐나?</a></li>
+              <li><a href="#clusters">7개 군집은 어떻게 나뉘었나?</a></li>
+              <li><a href="#meaning">어떤 상품군이 함께 움직였고, 무엇을 할 수 있나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">30쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 과거 시점의 데이터를 분석한 예시 자료, 즉 과거 분석 사례입니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2023년 2월 기준으로 작성된 네이버 쇼핑 클릭지수(2019년 1월~2022년 12월) 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2023년 2월 기준, 네이버 쇼핑 클릭지수 소분류 2,301개의 2019년 1월~2022년 12월 48개월 월별 추이를 시계열 클러스터링으로 묶어 7개 군집의 상품군을 정리한 30쪽 보고서입니다.</strong> 데이터 설계·추출(6~10쪽), 이상치 제거와 클러스터 수 선정(11~14쪽), 7개 클러스터의 클릭지수 흐름(15~17쪽), 클러스터별 상위 50개 키워드(18~25쪽), 유형 정리와 맺음말(26~29쪽)로 이어집니다.</li>
+              <li><strong>대분류 코드와 중분류 코드로 각각 데이터를 뽑아 비교한 뒤, 카테고리별 '불량률'((NA+ratio 0)/전체)이 낮은 쪽 코드를 골라 사용했습니다.</strong> 두 코드 데이터의 평균 오차는 1.98, 피어슨 상관계수는 0.96이었습니다. 최종적으로 2019~2022년 48개월 데이터가 모두 채워진 <strong>1,597개 상품군</strong>을 분석 대상으로 삼았습니다.</li>
+              <li><strong>이상치 제거 기준을 두 가지로 나눠 적용했고, 두 기준이 같은 결론으로 수렴했습니다.</strong> ① 통계적 기법으로 이상치를 검출해 제거한 결과와 ② 48개월 중 클릭량이 하나라도 비면 항목 전체를 제거한 결과가 같았고, 최종 분석 개수는 1,597개였습니다.</li>
+              <li><strong>7가지 군집화 평가 지수 가운데 5개 지표가 클러스터 5개와 7개를 유의미한 후보로 제시했고, 더 세분화된 상품군 해석을 위해 7개를 골랐습니다.</strong> Score Function과 Calinski-Harabasz는 값의 변화가 없거나 우하향해 클러스터 수를 도출하기 어려웠습니다.</li>
+              <li><strong>7개 클러스터는 세 유형으로 정리됩니다.</strong> 새로운 트렌드를 타는 New Trend Catching Group(Cluster 01 식량 비축·요리 취미, Cluster 02 엔데믹 외출 준비, Cluster 05 'in the house' 인테리어), 연관성이 뚜렷하지 않은 Disrelation Group(Cluster 03 유아용품·출산선물, Cluster 06 'whatever'), 계절성을 띠는 Seasonality Keyword Group(Cluster 04 겨울, Cluster 07 여름)입니다.</li>
+              <li><strong>보고서는 키워드 조합 유형·키워드 종류·최근 상승 여부를 기준 삼아 마케팅과 브랜딩 활동을 기획할 수 있다고 봅니다.</strong> 다만 키워드가 같은 군집에 묶인 이유를 품목 간 상호 연관성으로 설명하려면 개별 관계 분석과 SNS 데이터 등을 통한 검증이 더 필요하다고 스스로 한계를 밝히고 있습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2023년 2월 작성 기준 네이버 쇼핑 클릭지수(2019년 1월~2022년 12월)를 바탕으로 한 분석 예시이며, 현재 시점의 쇼핑 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">왜 쇼핑 클릭지수를 시계열 클러스터링으로 묶었나?</h2>
+          <p class="answer-lead">검색광고에서 상위 20% 키워드가 매출의 80%를 차지하는지, 반대로 하위 80% 키워드를 제대로 들여다본 적은 있는지 묻는 데서 출발했습니다. 1년은 365일이고 온라인에서는 매일 셀 수 없이 많은 상품이 팔리니, 동시기에 함께 클릭이 늘어나는 상품군을 찾아 묶어 보자는 것입니다.</p>
+
+          <p>3쪽은 검색 광고 운영 데이터에 대한 가설과 관점입니다. 검색광고는 검색을 하는 상품에 대한 정보를 노출해 클릭을 유도하는 과정이고, 소파 상품 하나를 팔아도 유입 키워드가 그릇·테이블·인테리어처럼 다양할 수 있습니다. 사람이 100개, 1,000개, 10,000개가 될지 모르는 키워드를 매일 관리할 수 없으니 상위 키워드에 집중하는 전략을 택하는데, 보고서는 파레토 법칙(20대 80의 사회)과 롱테일 법칙을 나란히 소개하며 하위 80% 키워드까지 들여다보는 분석 기법을 개발하겠다고 밝힙니다.</p>
+
+          <p>4~5쪽은 시계열 클러스터링(Time Series Clustering, 보고서 5·12쪽에서는 Serial Clustering으로도 표기)의 개념과 접근 방향입니다. 여름의 반팔·원피스·여행용 가방처럼 누구나 예상할 수 있는 시즌성(Seasonality) 상품을 넘어, 반팔과 후라이팬처럼 함께 팔린다는 사실만으로도 마케팅 이유가 될 수 있다는 관점입니다. 분석은 ① 쇼핑 카테고리별 월간 클릭지수 수집(Data Crawling) ② 데이터가 충분하지 않은 정보 소거(Cleansing) ③ 상관성 분석으로 그룹화 가능성 진단(Hypothesis) ④ 시계열 클러스터링 적용(Analysis)의 4단계로 진행됩니다.</p>
+
+          <p>보고서는 2023년 1월 20일에 발간한 '쇼핑트렌드 보고서 1탄'에서 중분류 데이터로 같은 작업을 했고, 2탄인 이 보고서는 소분류 데이터를 기준으로 진행했다고 적고 있습니다. 대상만 바꾼 것이라 결과가 드라마틱하지는 않지만, 이제는 이게 가능하다는 것을 보여주겠다는 것입니다(2쪽).</p>
+
+          <h2 id="method">데이터는 어떻게 모으고 골랐나?</h2>
+          <p class="answer-lead">네이버 쇼핑 클릭지수 API로 대분류 11개·중분류 269개·소분류 2,301개 상품군의 2019년 1월~2022년 12월 월별 추이를 뽑았습니다. 대분류 코드와 중분류 코드로 각각 데이터를 뽑아 불량률을 비교한 뒤, 카테고리마다 불량률이 낮은 코드를 선택했습니다.</p>
+
+          <p>7쪽은 데이터 설계입니다. 네이버 데이터랩에서 제공하는 쇼핑 클릭지수는 소비자가 쇼핑 상품 항목을 '클릭'한 결과를 지수화한 데이터로, 실제 클릭 규모를 알려주지는 않습니다. 보고서는 데이터 특성으로 ① 접근 가능한 온라인 데이터 중 실제 소비 행동에 가장 근접한 데이터 ② 개별 상품군을 넘어 전체 상품 카테고리를 조망할 수 있다는 점을 들고, 한계로 ① 실제 구매 여부 확인 불가 ② 트렌드·유행에 따라 카테고리 분류 정의가 가변적 ③ 사이트에서 검색되는 데이터 추이와 API로 추출하는 데이터 추이가 상이하다는 점을 꼽습니다.</p>
+
+          <p>8쪽은 데이터 추출의 첫 단계입니다. 여성의류(중분류)에만 있는 '원피스'는 중분류 코드와 대분류 코드를 둘 다 쓸 수 있지만, '스웨터'는 대분류 코드를 쓰면 여성의류의 스웨터와 남성의류의 스웨터를 구별할 수 없습니다. 그래서 대분류 코드와 중분류 코드 중 어떤 것을 쓰는 게 적합한지 확인하기로 합니다.</p>
+
+          <p>9~10쪽은 두 코드를 각각 활용해 데이터를 추출한 뒤 단순 개수를 비교합니다. 추출되지 않은 키워드(NA)와 데이터 값이 0으로 나오는 키워드(ratio 0)를 합쳐 전체 투입 키워드에서 차지하는 비율을 '불량률'로 이름 붙였습니다. 예를 들어 패션의류는 대분류 코드에서 39.1%가 비었지만 중분류 코드에서는 0.0%였고, 식품은 대분류 코드 3.6%가 중분류 코드 4.3%보다 낮아 대분류 코드를 골랐습니다. 기간 개수가 같은 키워드의 평균 오차(0에 가까울수록 유사)와 피어슨 상관계수(1에 가까울수록 유사)를 확인한 결과 전체 카테고리 평균 오차 1.98, 상관계수 0.96으로 두 코드 데이터의 유사도가 높다고 판단했습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>대분류 코드 vs 중분류 코드 불량률 비교와 선택 코드 (PDF 9~10쪽, 단위: %)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">카테고리</th>
+                  <th scope="col">투입 키워드</th>
+                  <th scope="col">대분류 코드 불량률</th>
+                  <th scope="col">중분류 코드 불량률</th>
+                  <th scope="col">선택 코드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">패션의류</th><td>64</td><td>39.1</td><td><strong>0.0</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">패션잡화</th><td>150</td><td>8.7</td><td><strong>0.0</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">화장품/미용</th><td>134</td><td>6.7</td><td><strong>0.0</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">디지털/가전</th><td>365</td><td>2.5</td><td><strong>0.8</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">가구/인테리어</th><td>166</td><td>6.0</td><td><strong>0.0</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">출산/육아</th><td>352</td><td>4.8</td><td><strong>2.6</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">식품</th><td>277</td><td><strong>3.6</strong></td><td>4.3</td><td>대분류</td></tr>
+                <tr><th scope="row">스포츠/레저</th><td>243</td><td>2.9</td><td><strong>1.6</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">생활/건강</th><td>431</td><td>4.6</td><td><strong>3.0</strong></td><td>중분류</td></tr>
+                <tr><th scope="row">여가/생활편의</th><td>58</td><td><strong>19.0</strong></td><td>24.1</td><td>대분류</td></tr>
+                <tr><th scope="row">면세점</th><td>61</td><td><strong>36.1</strong></td><td>37.7</td><td>대분류</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>이어서 11~12쪽은 이상치 제거 기준을 이원화한 심화 분석 단계입니다. ① 통계적 기법을 적용해 이상치로 분류된 항목을 제거한 결과와 ② 48개월 중 클릭량이 하나라도 없는 데이터를 모두 소거한 결과, 두 기준이 같은 결론으로 수렴했고 최종 분석 개수는 1,597개였습니다. 13~14쪽은 Silhouette, Score Function, Calinski-Harabasz, Davies-Bouldin, Modified Davies-Bouldin, Dunn, COP 7가지 군집화 평가 지수를 적용해 최적의 클러스터 수를 찾는 과정을 담았습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>7가지 군집화 평가 지수와 클러스터 수 판단 (PDF 13~14쪽)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">평가 지수</th>
+                  <th scope="col">보고서의 설명</th>
+                  <th scope="col">클러스터 수 판단</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Silhouette</th><td>각 데이터가 속한 클러스터 내 유사도와 인접 클러스터와의 유사도를 비교</td><td>5개·7개에서 유의미</td></tr>
+                <tr><th scope="row">Davies-Bouldin</th><td>특정 클러스터와 가장 유사한 클러스터 사이의 평균 거리</td><td>5개·7개에서 유의미</td></tr>
+                <tr><th scope="row">Modified Davies-Bouldin</th><td>클러스터 간 중심 거리의 최소값을 구하는 수식이 포함된 수정 지표</td><td>5개·7개에서 유의미</td></tr>
+                <tr><th scope="row">Dunn</th><td>클러스터 내 유사도와 모든 클러스터의 유사도를 비교</td><td>5개·7개에서 유의미</td></tr>
+                <tr><th scope="row">COP</th><td>클러스터 중심과 데이터셋의 평균 거리를 가장 멀리 떨어진 클러스터의 거리 비율로 계산</td><td>5개·7개에서 유의미</td></tr>
+                <tr><th scope="row">Score Function</th><td>클러스터 간 거리를 score화해 거리를 함수로 계산하는 지표</td><td>변화 없음 · 선정 불가</td></tr>
+                <tr><th scope="row">Calinski-Harabasz</th><td>클러스터 내 중심거리를 클러스터 간 중심거리의 분산 비율로 계산</td><td>하향 추세 · 선정 불가</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>7개 지수 중 5개가 클러스터 5개와 7개를 공통 후보로 제시했고, 보고서는 더 다양한 클러스터로 세분화된 상품군을 해석하기 위해 7개를 선택했습니다. 15~17쪽은 7개 클러스터에 모인 상품들의 클릭지수 흐름을 대표 추세 시각화와 개별 키워드 중첩 시각화로 보여주며, 클러스터의 중심점(Centeroids)이 각 클러스터의 대표 분포 개체라는 점을 설명합니다.</p>
+
+          <h2 id="clusters">7개 군집은 어떻게 나뉘었나?</h2>
+          <p class="answer-lead">1,597개 상품군은 7개 클러스터로 묶였습니다. 규모는 Cluster 02가 431개(27%)로 가장 크고 Cluster 04가 106개(7%)로 가장 작습니다. 보고서는 각 클러스터를 시즌성·최근 상승·급상승 후 하락 같은 흐름으로 요약하고, 18쪽에서 세 가지 해석 유형(Seasonality Keyword Group, New Trend Catching Group, Disrelation Group)을 제시합니다.</p>
+
+          <p>18쪽은 클러스터별 키워드 나열에 앞서 해석의 틀을 제시합니다. 특정 시즌에 많이 팔리는 상품이 묶인 Seasonality Keyword Group은 당연히 의미가 있지만 마케팅 담당자라면 이미 예상 가능한 결과일 수 있고, 새로운 트렌드에 따라 함께 팔리는 New Trend Catching Group은 분석 결과만으로 트렌드인지 판단할 수 없어 추가 분석이 필요하며, 같은 시기에 증감했을 뿐 연관성이 없는 Disrelation Group은 당장 액션을 취할 필요는 없지만 모니터링은 필요하다는 것입니다. 19~25쪽은 클러스터별로 적합도가 높은 상위 50개 키워드를 차트·표·추세 그래프와 함께 나열합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>7개 클러스터 요약 (PDF 19~27쪽, 비중은 보고서 26~27쪽 원형 차트 값)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">클러스터</th>
+                  <th scope="col">유형</th>
+                  <th scope="col">키워드 수</th>
+                  <th scope="col">비중</th>
+                  <th scope="col">보고서가 정리한 흐름</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Cluster 01 · 식량 비축 &amp; 요리 취미</th><td>New Trend Catching</td><td>282</td><td>18%</td><td>코로나19로 집밥 수요가 늘며 급증, 이후 꾸준히 유지</td></tr>
+                <tr><th scope="row">Cluster 02 · 엔데믹 외출 준비</th><td>New Trend Catching</td><td>431</td><td>27%</td><td>뷰티·운동·야외활동 상품군, 2022년 중순부터 크게 상승</td></tr>
+                <tr><th scope="row">Cluster 03 · 유아용품 &amp; 출산선물</th><td>Disrelation</td><td>125</td><td>8%</td><td>유아용품이 상위에 다수 포진, 대부분 점진적 하락</td></tr>
+                <tr><th scope="row">Cluster 04 · 와~ 겨울이다~~</th><td>Seasonality Keyword</td><td>106</td><td>7%</td><td>연말(겨울)에 튀는 시즌성, 겨울 관련 상품군 다수 형성</td></tr>
+                <tr><th scope="row">Cluster 05 · in the house~ Interior</th><td>New Trend Catching</td><td>241</td><td>15%</td><td>2020년 말 정점을 찍고 하락 추세</td></tr>
+                <tr><th scope="row">Cluster 06 · whatever~</th><td>Disrelation</td><td>254</td><td>16%</td><td>일부 상품군에 한해 2021년 말 큰 상승</td></tr>
+                <tr><th scope="row">Cluster 07 · 와~ 여름이다~~</th><td>Seasonality Keyword</td><td>158</td><td>10%</td><td>봄·여름에 튀는 시즌성, 여름 관련 상품군 다수 형성</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>클러스터별 상위 50개 키워드 중 맨 앞줄 5개 (PDF 19~25쪽, 왼쪽 위부터 적합도 높은 순)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">클러스터</th>
+                  <th scope="col">대표 키워드 5개</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Cluster 01 (282개)</th><td>돈가스소스 · 햄스터용품 · 드레스 · 메이크업 브러시 · 우유</td></tr>
+                <tr><th scope="row">Cluster 02 (431개)</th><td>즉석밥 · 로스트볼 · 안전문 · 하이라이트 · 베개솜</td></tr>
+                <tr><th scope="row">Cluster 03 (125개)</th><td>장롱 · 유아면봉 · 유아욕조 · 수액시트 · 볼링의류</td></tr>
+                <tr><th scope="row">Cluster 04 (106개)</th><td>매트솜 · 축구보호대 · 수납장 · 통장지갑 · 업소용 음식물처리기</td></tr>
+                <tr><th scope="row">Cluster 05 (241개)</th><td>잡지꽂이 · 유아두유 · 수족관 · 공간박스 · 자동차모니터</td></tr>
+                <tr><th scope="row">Cluster 06 (254개)</th><td>운반용품 · 인덕션 · 디지털액자 · 건강환 · 캐리어소품</td></tr>
+                <tr><th scope="row">Cluster 07 (158개)</th><td>햄버거 · 구두 · 흙 · 선글라스 케이스 · 모종</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="meaning">어떤 상품군이 함께 움직였고, 무엇을 할 수 있나?</h2>
+          <p class="answer-lead">보고서는 같은 군집에 묶인 키워드가 품목의 유사성이나 트렌드 연관성 때문에 함께 움직인 경우도 있지만, 최근 소비가 늘거나 줄었다는 이유만으로 묶인 경우도 있다고 봅니다. 키워드 조합 유형·키워드 종류·최근 상승 여부를 기준으로 마케팅과 브랜딩 활동을 기획할 수 있다고 정리합니다.</p>
+
+          <p>Cluster 01(282개)은 코로나19로 집밥 수요가 늘면서 수요가 급증한 영역으로, 돈가스소스·빵가루·마요네즈·나박김치·젓갈류 같은 식재료와 햄스터용품·원예공구·화분영양제·diy 같은 취미용품이 상위에 섞여 있습니다. Cluster 02(431개)는 뷰티용품과 운동용품, 야외활동 관련 상품군이 형성된 클러스터로, 2022년 중순부터 크게 상승하는 추세이며 즉석밥·김·쌀 같은 식품군도 1번 클러스터와는 다른 추세로 묶여 있습니다. Cluster 05(241개)는 2020년 말 정점을 찍고 하락 추세로, 잡지꽂이·공간박스·미니화분·수예용품처럼 집 안을 꾸미는 상품이 많습니다.</p>
+
+          <p>반대로 Cluster 03(125개)은 유아용품 관련 상품군이 상위에 다수 포진해 있지만 특정 연관성으로 묶였다기보다 대부분 점진적으로 하락하는 추세이고, Cluster 06(254개)은 일부 상품군에 한해 2021년 말 큰 상승을 보인 'whatever' 클러스터입니다. 계절성 클러스터는 Cluster 04(106개)가 연말·겨울, Cluster 07(158개)이 봄·여름에 튀는 시즌성을 보이며, 겨울 클러스터에는 니트·스웨터·코트·스키복·털신이, 여름 클러스터에는 샌들·에어컨·빙수기·선글라스·원피스가 상위에 올라 있습니다.</p>
+
+          <p>26~27쪽은 7개 클러스터를 한 장의 원형 차트와 유형 설명으로 다시 정리하고, "마케팅 담당자라면 키워드 조합 유형, 키워드 종류, 최근 상승 여부 등을 기준 삼아 다음의 마케팅, 브랜딩 활동을 기획해 볼 수 있을 것이다"라고 제안합니다. 28쪽은 맺음말로, 실제 소비 품목의 유사성이나 트렌드 연관성에 따라 묶이는 경우도 있지만 단순히 최근 소비 증감에 따라 묶이는 경우도 존재한다며, 쇼핑 클릭 데이터에서 확인한 이 패턴이 온라인 광고 데이터에서는 더 분명하게 드러날 수 있다고 적습니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p class="answer-lead">원문 문장과 다른 쪽의 수치가 어긋나는 곳이 한 군데 있고, 용어 표기와 차트 비중 합에도 확인할 점이 있습니다. 쇼핑 클릭지수는 절대 클릭량이 아닌 지수화된 데이터이므로 수치를 인용할 때는 이 점을 먼저 밝혀 두는 편이 좋습니다.</p>
+          <ul>
+            <li><strong>13쪽 "이상치를 제거한 220개의 쇼핑 항목":</strong> 12쪽의 최종 분석 개수는 1,597개이고, 19~25쪽 클러스터별 키워드 수(282+431+125+106+241+254+158)도 1,597개로 맞습니다. 13쪽의 '220개'는 다른 쪽 수치와 맞지 않습니다.</li>
+            <li><strong>4쪽과 5·12쪽의 영문 용어 표기:</strong> 4쪽은 '시계열 클러스터링(Time Series Clustering)', 5·12쪽은 'Serial Clustering'으로 표기해 용어가 섞여 있습니다. 같은 기법을 가리킵니다.</li>
+            <li><strong>26~27쪽 원형 차트 비중 합계:</strong> Cluster 01 18%, 02 27%, 03 8%, 04 7%, 05 15%, 06 16%, 07 10%를 더하면 101%로, 반올림 값의 합이 100%를 넘습니다. 같은 차트에서 비중이 작은 Cluster 03·04의 라벨이 겹쳐 보입니다.</li>
+            <li><strong>클러스터별 키워드 목록의 범위:</strong> 19~25쪽은 클러스터마다 "총 N개 키워드 중 상위 50개"만 수록합니다. 1,597개 전체 목록은 PDF에 실려 있지 않습니다.</li>
+            <li><strong>9~10쪽 선택 코드:</strong> 카테고리별로 대분류·중분류 코드 중 불량률이 낮은 코드를 골라 썼습니다(표 참고). 같은 카테고리라도 코드 선택에 따라 키워드 수가 달라집니다(예: 패션의류는 대분류 코드에서 64개 중 39개만 추출).</li>
+            <li><strong>8쪽 API 호출 예시:</strong> 표시된 요청 본문은 2019년 1월~2019년 12월 한 해를 예시로 든 것이고, 실제 분석 범위는 2019년 1월~2022년 12월 48개월입니다.</li>
+            <li><strong>7쪽 데이터 한계:</strong> 보고서 스스로 "사이트에서 검색되는 데이터 추이와 API로 추출하는 데이터 추이 상이", "소비자의 실제 구매 여부 확인 불가", "트렌드·유행에 따라 카테고리 분류 정의 가변적"을 한계로 적고 있습니다.</li>
+            <li><strong>18쪽 해석의 한계:</strong> 키워드가 같은 군집에 묶인 이유를 규명하려면 개별 관계 분석과 SNS 데이터 등을 통한 트렌드 검증이 필요하지만 "이 부분은 아쉽게도 본 결과물에는 담기지 않았다"고 밝히고 있습니다.</li>
+          </ul>
+          <p>이 밖에 2쪽은 1탄 보고서가 2023년 1월 20일 발간됐다고 적고 있고, 이 보고서의 표지에는 '2019-2022 대한민국 쇼핑트렌드 2탄'으로 적혀 있습니다. 네이버 쇼핑 클릭지수는 실제 클릭량이 아닌 상대 지수이므로 다른 기간·다른 보고서의 수치와 직접 비교하지 않도록 주의해야 합니다.</p>
+
+          <h2 id="toc">30쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p>표지를 포함해 30쪽으로, 검색 광고 데이터 분석 가설(3쪽), 시계열 클러스터링 개념(4~5쪽), 데이터 설계·추출(6~10쪽), 심화 분석과 클러스터 수 선정(11~14쪽), 클러스터별 클릭지수 흐름(15~17쪽), 클러스터별 상위 50개 키워드(18~25쪽), 유형 정리(26~27쪽), 맺음말(28~29쪽), 마지막 연락처 페이지(30쪽)로 구성됩니다.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>PDF 30쪽 구성 (쪽 — 내용)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>표지 — 2019-2022 대한민국 쇼핑트렌드 2탄, 온라인 쇼핑 유발 마케팅의 New Paradigm</td><td>16</td><td>7가지 Cluster의 클릭지수 흐름 — Centeroids란?</td></tr>
+                <tr><td>2</td><td>들어가며 — 쇼핑트렌드 1탄(중분류)과 2탄(소분류)</td><td>17</td><td>7가지 Cluster의 클릭지수 흐름 — 시계열 클러스터링 결과 그래프</td></tr>
+                <tr><td>3</td><td>검색 광고 운영 데이터에 대한 데이터 분석 접근 가설 및 관점</td><td>18</td><td>Cluster 분석 결과 해석 예시 — 세 가지 그룹 유형</td></tr>
+                <tr><td>4</td><td>시계열 클러스터링(Time Series Clustering) — 데이터 분석 기법에 대한 이해</td><td>19</td><td>Cluster 01 (282개) — 식량 비축 &amp; 요리 취미</td></tr>
+                <tr><td>5</td><td>데이터 분석 접근 방향 — 수집·정제·가설·분석 4단계</td><td>20</td><td>Cluster 02 (431개) — 엔데믹의 도래로 본격적인 외출 준비 시작</td></tr>
+                <tr><td>6</td><td>쇼핑 카테고리별 월간 클릭 지수 수집</td><td>21</td><td>Cluster 03 (125개) — 유아용품 &amp; 출산선물</td></tr>
+                <tr><td>7</td><td>데이터 설계 — 대분류 11·중분류 269·소분류 2,301개</td><td>22</td><td>Cluster 04 (106개) — 와~ 겨울이다~~</td></tr>
+                <tr><td>8</td><td>데이터 추출 — 네이버 쇼핑 인사이트 API 호출 예시</td><td>23</td><td>Cluster 05 (241개) — in the house~ Interior</td></tr>
+                <tr><td>9</td><td>데이터 추출 — 대분류 코드 vs 중분류 코드, 불량률 비교</td><td>24</td><td>Cluster 06 (254개) — whatever~</td></tr>
+                <tr><td>10</td><td>데이터 추출 — 평균 오차 1.98, 피어슨 상관계수 0.96</td><td>25</td><td>Cluster 07 (158개) — 와~ 여름이다~~</td></tr>
+                <tr><td>11</td><td>자, 이제부터 본격적인 분석</td><td>26</td><td>요약 — Cluster별 키워드 분포 등 유형 정리</td></tr>
+                <tr><td>12</td><td>Step 04 / 심화 분석 접근 방향 — 이상치 제거 기준의 이원화</td><td>27</td><td>요약 — 키워드 조합 유형·종류·최근 상승 여부로 마케팅·브랜딩 기획</td></tr>
+                <tr><td>13</td><td>최적의 Cluster 개수 선정 방법 — 7가지 군집화 평가 지수</td><td>28</td><td>맺음말 — 시계열 클러스터링의 묘미와 데이터를 복잡하게 봐야 할 때</td></tr>
+                <tr><td>14</td><td>7가지 평가 지수로 최적 Cluster 7개 선정</td><td>29</td><td>이제 우리는 진짜 광고 운영 데이터를 분석하러 간다</td></tr>
+                <tr><td>15</td><td>7가지 Cluster의 클릭지수 흐름 — 대표 추세 시각화</td><td>30</td><td>Contact Us — End Of Document</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 30쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2023년 2월 작성 기준입니다. 네이버 쇼핑 클릭지수(대분류 11·중분류 269·소분류 2,301개) 가운데 소분류 2,301개의 2019년 1월~2022년 12월 48개월 월별 추이를 API로 추출해 분석했습니다. 쇼핑 클릭지수는 실제 클릭량이 아닌 지수화된 데이터입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>클러스터는 몇 개이고 어떻게 나뉘나요?</summary>
+              <p>최종 분석 대상 1,597개 상품군을 7개 클러스터로 묶었습니다. Cluster 01 282개(18%), Cluster 02 431개(27%), Cluster 03 125개(8%), Cluster 04 106개(7%), Cluster 05 241개(15%), Cluster 06 254개(16%), Cluster 07 158개(10%)이고, 성격에 따라 New Trend Catching Group·Disrelation Group·Seasonality Keyword Group 세 유형으로 정리합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>클러스터 수는 어떻게 7개로 정했나요?</summary>
+              <p>7가지 군집화 평가 지수(Silhouette, Score Function, Calinski-Harabasz, Davies-Bouldin, Modified Davies-Bouldin, Dunn, COP)를 적용했고, 그중 5개 지표에서 5개와 7개가 유의미하게 나와 더 세분화된 상품군 해석을 위해 7개를 골랐습니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>30쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>네이버 쇼핑 클릭지수 소분류 2,301개에서 이상치를 걷어낸 1,597개 상품군을 7개 클러스터로 묶은 과정, 클러스터별 상위 50개 키워드와 클릭지수 흐름, 그리고 자료의 한계까지 30쪽으로 담았습니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/304825b6-1592-4644-b8c5-7e28bb18d492.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (30쪽 · 3.75MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="shopping-encyclopedia-trend-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>쇼핑백과 — 코로나19로 인한 쇼핑 변화 결산, 온라인쇼핑 카테고리별 클릭 지수 분석 (63쪽 PDF)</h3>
+                <p>2018~2021년 네이버 쇼핑 클릭 데이터로 카테고리별 클릭 지수 증감을 정리한 63쪽 보고서. 같은 쇼핑 클릭지수를 큰 틀에서 먼저 둘러보기 좋습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="hmr-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>가정간편식(HMR) 시장 트렌드 분석 — 간편식은 왜 '즉석식품'에서 '요리'로 진화했고, 50대가 새 타깃이 됐나? (47쪽 PDF)</h3>
+                <p>네이버 검색어 트렌드와 SNS 언급 데이터를 K-means 클러스터링으로 묶어 연령별 타깃을 정리한 47쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="seasonality-trend-bigdata-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>시즌성 트렌드 분석 — 검색어 640개로 본 계절 소비 변화, 봄·가을 시즌은 왜 약해졌나? (65쪽 PDF)</h3>
+                <p>검색어 640개로 계절성(Seasonality) 변화를 상관관계·요인분석으로 정리한 65쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/online-shopping-time-series-clustering-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

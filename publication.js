@@ -58,7 +58,8 @@
   "c774bffd-d6f7-48f0-ae15-d688b5e7b698":"/reports/kids-room-furniture-trend-analysis.html",
   "4a5ea2f9-4f23-44fd-a240-a40539eb9475":"/reports/study-room-furniture-trend-analysis.html",
   "251cc189-1946-43ef-b785-42adc873333e":"/reports/maternity-interior-furniture-trend-analysis.html",
-  "84dbdc00-f0c1-4fa9-ba9d-0f9cd5452c3f":"/reports/slam-dunk-success-factor-analysis.html"
+  "84dbdc00-f0c1-4fa9-ba9d-0f9cd5452c3f":"/reports/slam-dunk-success-factor-analysis.html",
+  "5749f875-849b-4615-8201-a6a06a6bf668":"/reports/online-shopping-time-series-clustering-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -88,6 +89,7 @@
   if(/서재/.test(title)&&/인테리어|복합\s*공간/.test(title))return "/reports/study-room-furniture-trend-analysis.html";
   if(/출산|아기\s*방|유아방/.test(title)&&/인테리어|가구/.test(title))return "/reports/maternity-interior-furniture-trend-analysis.html";
   if(/슬램덩크|SLAM\s*DUNK/i.test(title)&&/흥행|타겟|성공|분석/.test(title))return "/reports/slam-dunk-success-factor-analysis.html";
+  if(/시계열\s*클러스터링|클러스터링/.test(title)&&/쇼핑|온라인|동향/.test(title))return "/reports/online-shopping-time-series-clustering-analysis.html";
   if(/추석\s*선물/.test(title)&&/추석선물|프리미엄|가성비/.test(title))return "/reports/chuseok-gift-trend-bigdata-analysis.html";
   if(/추석/.test(title)&&/언급량|추석\+여행/.test(title))return "/reports/chuseok-trend-bigdata-analysis.html";
   return "";
