@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석 보고서 예시] 새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간 (18쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2023년 2월 기준. 2015~2022년 SNS 언급량으로 &#x27;새벽배송&#x27; 언급과 연도별 연관어를 추적해 배송 키워드 5개와 브랜드 전환(배달의민족→마켓컬리→쿠팡→이마트)을 정리한 18쪽 보고서입니다. &#x27;새벽배송&#x27; SNS 언급은 2020년 115,800건으로 정점을 찍었습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 보고서 예시] 새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간 (18쪽 PDF)">
+  <meta property="og:description" content="새벽배송 SNS 언급 828건(2015)→115,800건(2020) · 로켓배송 353,014건(2020) · 배송 키워드 5개와 브랜드 전환 · 2023년 2월 기준 18쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/dawn-delivery-brand-switching-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간 (18쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2027-01-01">
+  <meta property="article:modified_time" content="2027-01-01">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 보고서 예시] 새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간 (18쪽 PDF)">
+  <meta name="twitter:description" content="새벽배송 SNS 언급 828건(2015)→115,800건(2020) · 로켓배송 353,014건(2020) · 배송 키워드 5개와 브랜드 전환 · 2023년 2월 기준 18쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/dawn-delivery-brand-switching-analysis-og.png">
+  <meta name="twitter:image:alt" content="새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간 (18쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html#report",
+      "headline": "[데이터 분석 보고서 예시] 새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간 (18쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "[데이터 분석 보고서 예시] 새벽배송의 승자는?",
+      "description": "2015~2022년 SNS 언급량과 연도별 연관어로 '새벽배송' 키워드가 배달의민족·마켓컬리·쿠팡·이마트로 옮겨가는 과정을 따라간 18쪽 무료 데이터 분석 보고서입니다. 새벽배송 SNS 언급 828건(2015)→115,800건(2020), 로켓배송 353,014건(2020), 배송 키워드 5개 비교와 브랜드 전환을 담았습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2027-01-01T15:30:00+09:00",
+      "dateModified": "2027-01-01T15:30:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "새벽배송",
+        "샛별배송",
+        "로켓배송",
+        "빠른배송",
+        "무료배송",
+        "마켓컬리",
+        "쿠팡",
+        "이마트",
+        "배달의민족",
+        "SNS 언급량",
+        "브랜드 전환",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/dawn-delivery-brand-switching-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_새벽배송_승자는누구인가.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/38358df5-99f6-499f-8013-5f7b6f6123bd.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "1713223"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 보고서 예시] 새벽배송의 승자는?",
+          "item": "https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/dawn-delivery-brand-switching-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 18쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2023년 2월 작성 기준입니다. 2015~2022년 SNS(트위터·블로그·커뮤니티·인스타그램)에서 '새벽배송'과 배송 관련 키워드 5개가 언급된 양과 연도별 연관어를 사용했습니다. 5쪽의 키워드 5개 비교는 인스타그램을 뺀 값이고, 언급량은 실제 매출이나 주문량이 아닌 관심도 지표입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'새벽배송'과 '샛별배송', '로켓배송'은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서는 무료배송·빠른배송·새벽배송을 일반명사 조합(공용어)으로, 샛별배송·로켓배송을 브랜드화를 목적으로 만든 이름으로 봅니다. 새벽배송은 '새벽'이라는 특정 시간대 배송을 약속하는 용도로 여러 브랜드와 함께 쓰이고 식품류와 밀접하게 연계되며, 샛별배송은 마켓컬리의 독자 용어로 자산화됐지만 키워드 자체의 회자성은 낮고, 로켓배송은 쿠팡과의 연결성이 매우 높다고 정리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수치를 인용해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서 본문과 차트 값을 그대로 정리한 데이터 분석 예시 자료입니다. 2023년 2월 작성 기준이며 현재 시점의 트렌드와 다를 수 있으므로, 인용할 때는 기준 시점과 '데이터 분석 예시 자료'라는 점을 함께 밝혀 주세요. 출처는 뜰랩(ddlelab)과 이 페이지 주소를 적으면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>새벽배송의 승자는? (2023.02)</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · 새벽배송의 승자는? (2023년 2월 작성)</p>
+            <h1><span class="mag-series">[데이터 분석 보고서 예시]</span> 새벽배송의 승자는? — 무료배송·로켓배송·샛별배송 사이에서 브랜드가 바뀐 순간</h1>
+            <p class="lead">
+              2023년 2월, '새벽배송'이라는 단어가 2015년부터 2022년까지 SNS에서 어떻게 쓰였는지 연도별 연관어로 따라간 18쪽 보고서입니다.
+              배송 키워드 5개를 공용어와 브랜드어로 나누고, <strong>배달의민족 → 마켓컬리 → 쿠팡 → 이마트로 주도권이 옮겨간 지점</strong>과 그때 함께 오른 상품 키워드를 짚습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/38358df5-99f6-499f-8013-5f7b6f6123bd.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (18쪽 · 1.63MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2027.01.01</span>
+              <span>PDF 18쪽 · 1.63MB</span>
+              <span>2015~2022년 SNS 언급량 기준</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+            <ul class="report-facts">
+              <li><strong>828 → 115,800</strong><span>'새벽배송' SNS 언급량, 2015년 → 2020년(전체 계열)</span></li>
+              <li><strong>+1,316%</strong><span>'새벽배송' SNS 언급량, 2018년 8,177건 → 2020년 115,800건</span></li>
+              <li><strong>353,014건</strong><span>'로켓배송' SNS 언급량, 2020년('수수료' 정보 제외)</span></li>
+              <li><strong>18쪽</strong><span>2023년 2월 작성 · 배송 키워드 브랜드 전환 리포트</span></li>
+            </ul>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#why">새벽배송은 왜 배달의민족에서 마켓컬리·쿠팡·이마트로 옮겨 갔나?</a></li>
+              <li><a href="#data">어떤 데이터를, 어느 기간으로 봤나?</a></li>
+              <li><a href="#keywords">배송 키워드 5개는 각각 무엇을 뜻하나?</a></li>
+              <li><a href="#switch">연도별 연관어는 브랜드가 바뀌는 지점을 어떻게 보여주나?</a></li>
+              <li><a href="#product">브랜드가 바뀔 때 상품 키워드도 바뀌었나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">18쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 과거 시점의 데이터를 분석한 예시 자료, 즉 과거 분석 사례입니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2023년 2월 기준으로 작성된 2015~2022년 SNS 언급량 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2023년 2월 기준, 2015~2022년 SNS(트위터·블로그·커뮤니티·인스타그램)에서 '새벽배송'이 언급된 양과 연도별 연관어를 추적한 18쪽 보고서입니다.</strong> 도입(2쪽), 새벽배송 언급량 추이(3~4쪽), 배송 키워드 5개 비교(5~9쪽), 연도별 연관어와 브랜드 전환(10~15쪽), 8년 요약(16쪽), 맺음말(17쪽)로 이어집니다.</li>
+              <li><strong>2쪽은 새벽배송이 본격적으로 각인된 계기로 전지현을 모델로 한 마켓컬리 광고를 듭니다.</strong> 무료배송·빠른배송·해외배송·로켓배송 같은 혜택이 있었지만, 다른 배송이 "빠르다"를 강조한 반면 새벽배송은 "새벽"이라는 시간을 특정하는 고객과의 약속이라는 점이 달랐고, 시스템이 갖춰지지 않으면 광고할 수 없는 말이라고 짚습니다.</li>
+              <li><strong>3쪽 '새벽배송' SNS 언급량은 2015년 828건 → 2019년 45,464건 → 2020년 115,800건으로 늘었습니다(전체 계열).</strong> 보고서는 2019년 한 차례 급성장(+455.9%) 뒤 코로나19를 맞아 2018년(8,177건) 대비 2년 만에 1,316% 증가했다고 정리합니다. 인스타그램을 뺀 계열은 2019년 20,922건 → 2020년 68,201건(+225.9%)입니다.</li>
+              <li><strong>4쪽 인스타그램은 2020년 10~11월경 수집 차단 이슈로 정보량이 급감해, 정량적 추이가 아닌 연관어 등 정성적 추세를 확인할 때 제한적으로 활용합니다.</strong> 그래서 보고서는 '전체'와 '인스타그램 제외' 두 계열을 함께 제시하고, 5쪽 키워드 5개 비교에는 인스타그램 제외 값을 씁니다.</li>
+              <li><strong>5~7쪽 2020년 기준 언급량은 로켓배송(353,014건) &gt; 무료배송(319,225건) &gt; 빠른배송(143,898건) &gt; 새벽배송(68,201건) &gt; 샛별배송(3,461건) 순입니다.</strong> 로켓배송·빠른배송은 블로그 비중이 80% 안팎(로켓배송 82.7%, 빠른배송 78.6%)이고 연관어 상위에 바이럴 키워드가 올라 소비자 관심만으로 해석하기 어렵다고 보고서는 적습니다. 샛별배송은 블로그 61.5%·커뮤니티 15.3%로 마켓컬리 브랜드와의 연계가 두드러집니다.</li>
+              <li><strong>8~9쪽은 키워드 5개를 성격별로 정의한 뒤, 브랜드 분석에서 유의미한 '새벽배송'을 심층 분석 대상으로 삼습니다.</strong> 이 정의는 보고서 표현대로 "한정된 SNS 정보 기반의 단순 추정과 추측"입니다.</li>
+              <li><strong>10~13쪽 연도별 연관어 상위권에서 브랜드는 배달의민족(2015~2017) → 마켓컬리(2016~2022) → 쿠팡(2018~2022) → 이마트(2020~2022)로 옮겨갑니다.</strong> 2020년에는 로켓(15,097건·6위)·로켓배송(11,599건·8위)·로켓와우(9,205건·13위)가 나란히 올라 쿠팡의 위상이 두드러집니다.</li>
+              <li><strong>14~15쪽은 브랜드가 바뀔 때 언급 상품군도 옮겨갔다고 정리합니다.</strong> "마켓컬리: 장보기 → 쿠팡: 요리 → 이마트: 고기"로 요약하며, 배경으로 ① 새벽배송을 필요로 하는 가정식 문화의 변화 ② 특정 상품군–브랜드의 기존 연계 인식(이마트=고기)을 듭니다.</li>
+              <li><strong>16쪽은 2015~2022년 8년을 한 장으로 요약합니다.</strong> 새벽배송 등장 → 편의성 인식 → 대중화 → 탈 마켓컬리 → 로켓배송 각인 → 자산화 붕괴 → 일반화. 17쪽 맺음말은 속도 전쟁 다음의 배송 경쟁을 묻고, 보고서 스스로 해석의 한계를 밝히고 있습니다. 본문 서술과 수치가 어긋나는 곳은 아래 주의할 점에 따로 정리했습니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문과 차트 값을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2023년 2월 작성 기준이며, 현재 시점의 배송·유통 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="why">새벽배송은 왜 배달의민족에서 마켓컬리·쿠팡·이마트로 옮겨 갔나?</h2>
+          <p class="answer-lead">보고서는 '새벽배송'이라는 키워드 하나를 8년치 SNS 언급과 연도별 연관어로 따라가며, 배송 혜택이 특정 브랜드의 전유물에서 일반명사로 바뀌는 과정을 봅니다. 핵심 질문은 "누가 새벽배송을 그렇게 외쳤고, 그래서 어떤 브랜드들이 주도권을 갖고 뺏기기를 반복했는지"입니다.</p>
+
+          <p>2쪽은 새벽배송이 우리에게 본격적으로 각인되기 시작한 건 전지현을 모델로 한 마켓컬리 광고에서였다고 시작합니다. 온라인 쇼핑 시장이 커지면서 무료배송, 빠른배송, 해외배송, 로켓배송 등 갖가지 배송 혜택이 주어졌지만 새벽배송만큼 임팩트가 컸던 배송 서비스는 없었다는 것입니다. 다른 배송 서비스들은 모두 "빠르다"를 강조하는 반면 새벽배송은 "새벽"이라는 시간을 특정하기 때문이라고 짚습니다. 고객과의 약속이고, 바꿔 말하면 그만큼 욕 먹을 수 있다는 얘기여서 왠만큼 시스템이 갖춰져 있지 않으면 광고할 수 없는 말이라는 설명입니다.</p>
+
+          <p>그런데 지금 새벽배송이라는 키워드는 여기저기 널리 쓰입니다. 특정 브랜드의 차별적인 서비스로 자리매김할 줄 알았던 키워드는 여러 브랜드에서 널리 활용되며 무료배송·빠른배송처럼 일반화되고 있습니다. 보고서는 2015년부터 최근 2022년까지를 기준으로 이 변화를 천천히 살펴보겠다고 밝힙니다(2쪽).</p>
+
+          <p>11쪽에서 그 결과를 한 문장으로 정리합니다. "배달의 민족에서 마켓컬리로, 그리고 쿠팡으로, 최근에는 이마트까지 가세"하며 비교적 명확한 브랜드 전환(Brand Switching) 구조가 가시화된다는 것입니다. 12~13쪽은 연도별 연관어 표 위에 브랜드 이름 상자를 얹어 전환 시점을 표시하고, 2020년에 로켓·로켓배송·로켓와우가 서비스 브랜드로 나란히 등장한 대목에서 쿠팡의 위상이 상당히 공고해졌다고 해석합니다.</p>
+
+          <p>16쪽은 8년을 한 장으로 요약합니다. 2015년 새벽배송 등장 → 2016년 편의성 인식 → 2017년 대중화 시동 → 2018년 &lt;새벽배송=마켓컬리&gt; 인식 강화 → 2019년 쿠팡의 '탈 마켓컬리' 시도 → 2020년 일반명사 새벽배송 위에 고유명사 로켓배송 각인 → 2021년 새벽배송의 자산화 붕괴 → 2022년 새벽배송의 일반화입니다. 보고서는 이를 "특정 브랜드의 전유물이 될 뻔했던 '새벽배송'이 어떻게 평범한 혜택으로 전락했는지에 대한 기록"이라고 적습니다.</p>
+
+          <p>17쪽 맺음말은 "지금까지의 배송 시장은 속도 전쟁이다"로 시작합니다. 온라인 서점은 당일 주문을 원칙으로 하고, 음식점 배달 앱은 라이더의 실시간 위치까지 전송합니다. 온라인 쇼핑 시장에서도 빠른 배송을 로켓배송으로 포장하고, 빠르다는 것으로 부족해 '새벽'이라는 시간대까지 특정하기 시작했습니다. 그러면 "그 다음에는 뭐가 있지? 시간을 더 구체화시켜야 하나? 아침 5시에 도착하는 오!(5) 배송, 점심 먹고 찾아갈 수 있는 1212 배송"으로 이어집니다. 보고서는 배송이 빨라질 때마다 함께 회자되는 것이 '배달'이라는 직업의 고달픔이라며, "경쟁사보다 더 빠를 수 없다면, 더 빨라지는 대신 누군가를 혹사시켜야 한다면 조금 다른 기대 혜택을 자산화시켜보려는 고민은 어떨까"라고 묻고 "(아.. 어제 주문한 마라탕은 언제 오지..)"로 끝냅니다.</p>
+
+          <h2 id="data">어떤 데이터를, 어느 기간으로 봤나?</h2>
+          <p class="answer-lead">2015~2022년 SNS(트위터·블로그·커뮤니티·인스타그램)의 '새벽배송' 언급량과 연도별 연관어, 배송 관련 키워드 5개의 연간 언급량입니다. 2023년 2월 작성 기준이며, 5쪽 키워드 비교는 인스타그램을 뺀 값입니다.</p>
+
+          <p>3쪽 차트는 '새벽배송'의 연간 SNS 언급량을 '새벽배송(전체)'와 '새벽배송(인스타그램 제외)' 두 계열로 나란히 놓았습니다. 4쪽은 인스타그램 채널을 따로 떼어 보여줍니다. 2020년 10~11월경 수집 차단 이슈가 발생해 2020년 이후 게시글 수가 급감했고, 그래서 인스타그램 정보는 정량적 추이가 아닌 연관어 등 정성적 추세를 확인할 때 제한적으로 활용한다고 밝힙니다. 3쪽 각주에도 "지난 8년 동안의 소비자 언급량을 추적하는 과정에서 최대한 오류를 피하고자 2020년 이후 게시글 수집량이 급감했던 '인스타그램' 채널 정보량 포함/비포함하여 함께 추이 기재"라고 적혀 있습니다.</p>
+
+          <p>5쪽은 배송 관련 키워드 5개(무료배송·빠른배송·새벽배송·샛별배송·로켓배송)의 2015~2022년 연간 추이를 인스타그램 제외 기준으로 비교합니다. 차트 계열 이름은 '로켓배송("수수료" 정보 제외)'입니다. 6~7쪽은 로켓배송(2018~2020년)·빠른배송(2020~2022년)·샛별배송(2020~2022년) 각각의 연도별 연관어 상위 40여 개를 표로 놓고 채널 비중(트위터·블로그·커뮤니티)을 함께 보여줍니다.</p>
+
+          <p>10~15쪽은 2015~2022년 연도별 '새벽배송' 연관어를 40위 안팎까지 추출한 표입니다. 10쪽 각주처럼 "연간 연관어 비교는 언급량이 아닌 순위로 비교"한 것이고, 11~14쪽의 브랜드·상품 강조 박스는 그 표 위에 해석을 얹은 것입니다. 출처는 SNS 트위터·블로그·커뮤니티·인스타그램입니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>'새벽배송' SNS 언급량 연간 추이 (PDF 3쪽 차트 값, 단위: 건)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">전체(인스타그램 포함)</th>
+                  <th scope="col">전년 대비</th>
+                  <th scope="col">인스타그램 제외</th>
+                  <th scope="col">전년 대비</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>828</td><td>—</td><td>525</td><td>—</td></tr>
+                <tr><td>2016</td><td>3,557</td><td>+329.6%</td><td>834</td><td>+58.9%</td></tr>
+                <tr><td>2017</td><td>7,045</td><td>+98.1%</td><td>1,595</td><td>+91.2%</td></tr>
+                <tr><td>2018</td><td>8,177</td><td>+16.1%</td><td>2,492</td><td>+56.2%</td></tr>
+                <tr><td>2019</td><td>45,464</td><td>+455.9%</td><td>20,922</td><td>+739.6%</td></tr>
+                <tr><td>2020</td><td>115,800</td><td>+154.7%</td><td>68,201</td><td>+225.9%</td></tr>
+                <tr><td>2021</td><td>57,121</td><td>−50.7%</td><td>43,558</td><td>−36.1%</td></tr>
+                <tr><td>2022</td><td>44,306</td><td>−22.4%</td><td>36,947</td><td>−15.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>배송 관련 키워드 5개 연도별 SNS 언급량 (PDF 5쪽 차트 값, 인스타그램 제외, 단위: 건)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">키워드</th>
+                  <th scope="col">2015년</th>
+                  <th scope="col">2019년</th>
+                  <th scope="col">2020년</th>
+                  <th scope="col">2022년</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>무료배송</td><td>243,219</td><td>299,476</td><td>319,225</td><td>226,103</td></tr>
+                <tr><td>빠른배송</td><td>39,199</td><td>88,008</td><td>143,898</td><td>274,750</td></tr>
+                <tr><td>새벽배송</td><td>525</td><td>20,922</td><td>68,201</td><td>36,947</td></tr>
+                <tr><td>샛별배송</td><td>62</td><td>2,302</td><td>3,461</td><td>2,557</td></tr>
+                <tr><td>로켓배송('수수료' 정보 제외)</td><td>14,484</td><td>177,194</td><td>353,014</td><td>78,578</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="keywords">배송 키워드 5개는 각각 무엇을 뜻하나?</h2>
+          <p class="answer-lead">보고서는 5개 키워드를 공용어와 브랜드어로 나눠 정의합니다. 무료배송·빠른배송·새벽배송은 일반명사 조합이고, 샛별배송·로켓배송은 브랜드화를 목적으로 만든 이름입니다. 이 구분이 뒤에 나오는 브랜드 전환 분석의 기준이 됩니다.</p>
+
+          <p>8쪽은 키워드별로 연관어를 살핀 결과를 이렇게 정리합니다. 무료배송은 "특정 브랜드에 얽매이지 않고 다양한 상품을 언급할 때 공용적으로 쓰이는 배송형태"입니다. 빠른배송은 "소비자의 자발적인 언급 비중은 낮아 보이며, 주로 특정 상품군에서 바이럴 정보로 활용"됩니다. 새벽배송은 "비교적 다양한 브랜드와 밀접하게 연관되어 있을 것으로 추정되며, '새벽'이라는 특정 시간대 배송을 약속하는 용도로 본 키워드를 활용함에 따라 식품류 등 상품군과도 밀접하게 연계"됩니다.</p>
+
+          <p>샛별배송은 "마켓컬리 브랜드와 독자적으로 연결된 배송 용어로 충분히 자산화되었지만, 해당 키워드 자체의 회자성은 상당히 낮아 보이고", 로켓배송은 "쿠팡 브랜드와의 연결성 매우 높고 타 브랜드가 쉽게 침범하지 못할 정도의 위상을 갖고 있으나, 쿠팡이 로켓배송이라는 고유 명사와 새벽배송 등의 일반 명사를 혼용하고 있어 차별적 인식은 미미"하다고 봅니다. 보고서는 이 정의가 "물론, 이는 한정된 SNS 정보 기반의 단순 추정과 추측"이라고 스스로 한계를 밝힙니다(8쪽).</p>
+
+          <p>6~7쪽은 로켓배송·빠른배송·샛별배송의 채널 비중을 보여줍니다. 로켓배송과 빠른배송은 블로그가 각각 82.7%, 78.6%로 압도적이고, 연관어 상위에 정보·포스팅·마케팅(로켓배송 2020년)이나 화환·꽃·장례식장·꽃배달(빠른배송 2022년) 같은 바이럴 키워드가 올라 있습니다. 보고서는 "두 키워드 모두 소비자 관심의 급증으로만은 해석하기에 무리가" 있다고 적습니다. 반면 샛별배송은 커뮤니티 비중이 15.3%로 셋 중 가장 높고, 연관어가 마켓컬리 브랜드와 강하게 엮여 있습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>'로켓배송'·'빠른배송'·'샛별배송' 연관어의 채널 비중 (PDF 6~7쪽 차트 값)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">키워드</th>
+                  <th scope="col">트위터</th>
+                  <th scope="col">블로그</th>
+                  <th scope="col">커뮤니티</th>
+                  <th scope="col">연관어에서 두드러진 점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>로켓배송 (2018~2020)</td><td>13.9%</td><td>82.7%</td><td>3.4%</td><td>정보·포스팅·마케팅 등 바이럴 키워드가 상위(2020년)</td></tr>
+                <tr><td>빠른배송 (2020~2022)</td><td>18.7%</td><td>78.6%</td><td>2.7%</td><td>화환·꽃·장례식장·꽃배달 등 바이럴 키워드가 상위(2022년)</td></tr>
+                <tr><td>샛별배송 (2020~2022)</td><td>23.2%</td><td>61.5%</td><td>15.3%</td><td>마켓컬리 브랜드와의 연계성이 매우 높게 형성</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>9쪽은 이 다섯 개를 놓고 "따라서, 이들 중 브랜드 분석 차원에서 유의미한 새벽배송이라는 키워드를 중심으로 심층 분석 예정"이라고 밝힙니다. 새벽배송이라는 키워드가 어떤 브랜드에서 가장 효과적으로 작동하고 있는지 판별하겠다는 것입니다.</p>
+
+          <h2 id="switch">연도별 연관어는 브랜드가 바뀌는 지점을 어떻게 보여주나?</h2>
+          <p class="answer-lead">연도별 '새벽배송' 연관어 상위권에 오른 브랜드 이름을 따라가면 배달의민족 → 마켓컬리 → 쿠팡 → 이마트로 주도권이 옮겨가는 구조가 보입니다. 10쪽 표는 언급량이 아닌 순위 기준이고, 11~13쪽은 그 표 위에 브랜드와 전환 시점을 표시한 것입니다.</p>
+
+          <p>10쪽 연도별 1~3위부터 보면 흐름이 잡힙니다. 2015년은 새해(255)·떡국(255)·배민(250)이고, 마켓컬리는 54로 17위였습니다. 2016년에는 배민(1,134)·배민프레시(1,021)·아침(683) 아래로 새벽(501)이 올라오고, 마켓컬리(417)·샐러드(421)·다이어트(444)가 함께 등장합니다. 2017년에는 헬로네이처(1,913)·마켓컬리(1,290)가 나란히 1~2위를 차지하고 장보기(1,025)·유기농(903)·집밥(670)·이유식(524)이 뒤를 받칩니다.</p>
+
+          <p>2018년은 마켓컬리(1,988)가 1위, 새벽(1,880)이 2위, 샐러드(748)·식단(547)·다이어트(444)가 상위에 오릅니다. 2019년에는 배송(17,912)·새벽(12,286)에 이어 쿠팡(7,947)이 마켓컬리(7,262)를 앞지르고 로켓(3,907)이 9위에 올라옵니다. 2020년에는 배송(48,073)·새벽(29,890)·쿠팡(26,282) 아래로 로켓(15,097)·로켓배송(11,599)·로켓와우(9,205)가 나란히 들어오고, 핫템(7,006)·잇템(6,990)·이마트(5,325)가 새로 눈에 띕니다. 2021년은 배송(19,568)·새벽(14,381)·쿠팡(9,126)·마켓컬리(4,782)·이마트(2,045), 2022년은 배송(14,866)·새벽(11,189)·쿠팡(7,927)·마켓컬리(4,081)·이마트(1,703)와 로켓프레시(1,258) 순입니다.</p>
+
+          <p>12~13쪽은 연도별 표 위에 브랜드 이름 상자를 얹어 보여줍니다. 2015년 배민·마켓컬리에서 시작해 2016년 마켓컬리·헬로네이처가 상위로 올라오고, 2017년에는 헬로네이처·마켓컬리·온더테이블·배민, 2018년에는 마켓컬리·헬로네이처·온더테이블·쿠팡이 자리합니다. 2019년 쿠팡·마켓컬리·오아시스·헬로네이처에 로켓이 더해지고, 2020년에는 쿠팡·로켓·로켓배송·로켓와우·마켓컬리·SSG닷컴·이마트로 늘어납니다. 2021년은 쿠팡·마켓컬리·로켓·이마트·로켓배송, 2022년은 쿠팡·마켓컬리·이마트·로켓·로켓프레시입니다. 굵은 테두리 박스가 브랜드가 바뀌는 시점(Switching)을 뜻합니다.</p>
+
+          <p>13쪽은 로켓·로켓배송·로켓와우의 위치를 따로 짚습니다. 2019년 로켓 3,907건(9위)에서 출발해 2020년 로켓 15,097건(6위)·로켓배송 11,599건(8위)·로켓와우 9,205건(13위)으로 올라섰고, 2021년 로켓 2,597건(14위)·로켓배송 1,644건(31위), 2022년 로켓 1,584건(23위)·로켓프레시 1,258건(35위)을 기록합니다. 보고서는 서비스 브랜드로 유일하게 등장한 로켓·로켓배송·로켓와우의 위치를 얹으면 "그만큼 쿠팡의 최근 위상이 상당히 공고해졌음을 의미"한다고 씁니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>연도별 '새벽배송' 연관어에 오른 브랜드 (PDF 11~13쪽 강조 박스, 등장 순서대로)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">연관어 상위권 브랜드</th>
+                  <th scope="col">표에서 확인되는 대표 수치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>배민, 마켓컬리</td><td>배민 250건(3위), 마켓컬리 54건(17위)</td></tr>
+                <tr><td>2016</td><td>배민, 마켓컬리, 헬로네이처</td><td>배민 1,134건(1위), 마켓컬리 417건(7위), 헬로네이처 210건(19위)</td></tr>
+                <tr><td>2017</td><td>헬로네이처, 마켓컬리, 온더테이블, 배민</td><td>헬로네이처 1,913건(1위), 마켓컬리 1,290건(2위), 배민 497건(23위)</td></tr>
+                <tr><td>2018</td><td>마켓컬리, 헬로네이처, 온더테이블, 쿠팡</td><td>마켓컬리 1,988건(1위), 쿠팡 403건(17위)</td></tr>
+                <tr><td>2019</td><td>쿠팡, 마켓컬리, 오아시스, 헬로네이처 (+로켓)</td><td>쿠팡 7,947건(4위), 마켓컬리 7,262건(5위), 로켓 3,907건(9위)</td></tr>
+                <tr><td>2020</td><td>쿠팡, 로켓, 로켓배송, 로켓와우, 마켓컬리, SSG닷컴, 이마트</td><td>쿠팡 26,282건(3위), 로켓 15,097건(6위), 로켓배송 11,599건(8위), 로켓와우 9,205건(13위), 이마트 5,325건(31위)</td></tr>
+                <tr><td>2021</td><td>쿠팡, 마켓컬리, 로켓, 이마트, 로켓배송</td><td>쿠팡 9,126건(3위), 마켓컬리 4,782건(5위), 이마트 2,045건(20위), 로켓 2,597건(14위)</td></tr>
+                <tr><td>2022</td><td>쿠팡, 마켓컬리, 이마트, 로켓, 로켓프레시</td><td>쿠팡 7,927건(3위), 마켓컬리 4,081건(5위), 이마트 1,703건(20위), 로켓프레시 1,258건(35위)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2015~2022 '새벽배송' 시장 요약 (PDF 16쪽 표)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">브랜드 위상</th>
+                  <th scope="col">언급 상품</th>
+                  <th scope="col">'새벽배송' 시장 정의</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2015</td><td>배달의 민족, 마켓컬리 등장</td><td>끼니 때우기</td><td>새벽배송 등장</td></tr>
+                <tr><td>2016</td><td>마켓컬리 상위 진입, 헬로네이처 등장</td><td>다이어트, 디톡스, 그리고 집밥 수요 등장</td><td>새벽배송의 편의성 인식</td></tr>
+                <tr><td>2017</td><td>헬로네이처 &amp; 마켓컬리 1~2위 경쟁</td><td>장보기, 유기농, 집밥, 이유식</td><td>본격적인 새벽배송의 대중화 시동</td></tr>
+                <tr><td>2018</td><td>마켓컬리 독보적</td><td>샐러드, 식단, 다이어트, 이유식, 유기농, 장보기 등 다양화</td><td>새벽배송 대중화 &lt;새벽배송=마켓컬리&gt; 인식 강화</td></tr>
+                <tr><td>2019</td><td>마켓컬리를 제친 쿠팡</td><td>식단, 요리, 재료</td><td>마켓컬리 시장을 쿠팡이 흡수 · 새벽배송의 탈 마켓컬리 시도</td></tr>
+                <tr><td>2020</td><td>쿠팡 &amp; 로켓배송 잠식, 이마트 등장</td><td>핫템, 잇템</td><td>일반명사 새벽배송 위에 고유명사 로켓배송 각인</td></tr>
+                <tr><td>2021</td><td>이마트 상위권 진입</td><td>고기, 냉동(간편식), 간식</td><td>이마트까지 새벽배송 활용 · 새벽배송의 자산화 붕괴</td></tr>
+                <tr><td>2022</td><td>쿠팡, 마켓컬리, 이마트 3파전 구도 형성</td><td>샐러드, 재료, 요리, 고기, 냉동 등 제품별 브랜드 영역 형성</td><td>새벽배송의 일반화</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="product">브랜드가 바뀔 때 상품 키워드도 바뀌었나?</h2>
+          <p class="answer-lead">보고서는 14쪽에서 연도별 연관어 위에 상품 키워드를 얹어 "브랜드가 전환되는 시점에 상품군의 수요도 변화되고 있음을 파악 가능"하다고 적습니다. 15쪽은 이를 "마켓컬리: 장보기 → 쿠팡: 요리 → 이마트: 고기"로 한 줄 정리합니다.</p>
+
+          <p>14쪽 상품 키워드를 연도별로 보면 2015년 끼니·선착순에서 2016년 다이어트·디톡스주스·집밥, 2017년 장보기·유기농·집밥·이유식·식단·요리, 2018년 샐러드·식단·다이어트·이유식·유기농·장보기·도시락·건강으로 넓어집니다. 2019년에는 식단·샐러드·도시락·요리·다이어트·재료·과일·간식이 오르고, 2020년에는 핫템·잇템이 새로 상위에 올라옵니다. 2021년에는 샐러드·고기·재료·요리·냉동·간식이, 2022년에는 샐러드·재료·요리·고기·냉동이 상위권을 채웁니다.</p>
+
+          <p>15쪽은 이 흐름이 단순히 새벽배송 시장에서 우위를 점하려는 브랜드 경쟁의 영향만은 아닐 수 있다고 봅니다. ① 새벽배송을 필요로 하는 가정식 문화의 변화와 ② 특정 상품군–브랜드와의 기존 연계 인식(이마트=고기)이 함께 작용한 결과일 수 있다는 것입니다. 브랜드가 바뀌는 지점마다 상품 키워드의 중심도 '장보기·유기농'에서 '핫템·잇템·식단·재료'로, 다시 '고기·냉동·간식'으로 이동합니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p class="answer-lead">수치는 SNS 언급량(건)이고, 인스타그램 수집 차단과 바이럴 키워드가 중간에 섞여 있습니다. 같은 숫자라도 어느 계열·어느 구간의 값인지 구분해 읽어야 하고, 원문에 남은 오타와 추정도 밝혀 둡니다.</p>
+          <ul>
+            <li><strong>기준 시점과 지표:</strong> 2023년 2월 작성 기준, 2015~2022년 SNS(트위터·블로그·커뮤니티·인스타그램) 언급량입니다. 실제 매출·주문량·시장 규모가 아니라 관심도를 나타내는 언급 건수입니다.</li>
+            <li><strong>인스타그램 수집 차단(4쪽):</strong> 2020년 10~11월경 인스타그램 수집 차단 이슈로 정보량이 급감했습니다. 보고서는 '전체(인스타그램 포함)'와 '인스타그램 제외' 두 계열을 함께 제시하며, 5쪽 키워드 5개 비교는 인스타그램 제외 값입니다. 전체 계열의 2021~2022년 하락(115,800→57,121→44,306건)에는 인스타그램 수집량 감소가 일부 섞여 있으므로 두 계열을 나눠 봐야 합니다.</li>
+            <li><strong>3쪽 증가율의 기준:</strong> '1,316% 증가'는 전체 계열 2018년 8,177건 → 2020년 115,800건 기준입니다. 차트에 함께 적힌 455.9%(전체 2018→2019), 154.7%(전체 2019→2020), 225.9%(인스타그램 제외 2019→2020, 20,922→68,201건)는 서로 다른 계열·구간의 값이라 섞어 읽으면 안 됩니다.</li>
+            <li><strong>'로켓배송' 계열 이름(5쪽):</strong> 차트에는 '로켓배송("수수료" 정보 제외)'로 표기돼 있습니다. 로켓배송 353,014건(2020년)은 '수수료' 언급을 뺀 값입니다.</li>
+            <li><strong>2022년 '빠른배송' 274,750건(5쪽):</strong> 보고서 스스로 2022년 빠른배송 연관어 상위에 화환·꽃·장례식장·꽃배달 같은 바이럴 키워드가 올랐다며 "소비자 관심의 급증으로만은 해석하기에 무리가" 있다고 적었습니다. 이 수치를 빠른배송에 대한 관심 증가로 단독 해석하지 말아야 합니다.</li>
+            <li><strong>키워드 정의는 추정(8쪽):</strong> 다섯 키워드의 성격 구분은 보고서 표현대로 "한정된 SNS 정보 기반의 단순 추정과 추측"입니다.</li>
+            <li><strong>연도별 표와 강조 박스(10~15쪽):</strong> 연관어 표는 언급량 순으로 40위 안팎까지 나열한 것이고, 11~14쪽의 브랜드·상품 강조 박스는 그 표 위에 해석을 얹어 시각적으로 표시한 것입니다. 박스 안에는 유통 브랜드(쿠팡·마켓컬리·이마트 등)와 배송 서비스명(로켓·로켓배송·로켓와우·로켓프레시)이 함께 들어 있습니다.</li>
+            <li><strong>16쪽 2017년 행 오타:</strong> 원문 설명에 '마켈컬리 브랜드 이용률 제고'로 적혀 있는데 '마켓컬리'의 오타이며, PDF에는 원문 그대로 남아 있습니다.</li>
+            <li><strong>17쪽 맺음말의 '오!(5) 배송·1212 배송':</strong> 보고서가 든 가상의 다음 단계 배송 예시로, 실제 서비스명이 아닙니다.</li>
+          </ul>
+
+          <h2 id="toc">18쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p>표지를 포함해 18쪽으로, 새벽배송 도입(2쪽), 언급량 추이와 인스타그램 이슈(3~4쪽), 배송 키워드 5개 비교(5~9쪽), 연도별 연관어와 브랜드 전환(10~15쪽), 8년 요약(16쪽), 맺음말(17쪽), 마지막 연락처 페이지(18쪽)로 구성됩니다.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>PDF 18쪽 구성 (쪽 — 내용)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>표지 — 새벽배송의 승자는?</td><td>10</td><td>2015-2022 연도별 새벽배송 연관어 추출 결과</td></tr>
+                <tr><td>2</td><td>새벽배송도 승자가 있는가 — '새벽'이라는 시간을 특정한 배송 서비스의 등장</td><td>11</td><td>연관어 속 언급 브랜드 — 배달의민족 → 마켓컬리 → 쿠팡 → 이마트</td></tr>
+                <tr><td>3</td><td>2020년 코로나19와 새벽배송 수요 증폭 — 2년 만에 관심 1,316% 증가</td><td>12</td><td>브랜드 전환(Brand Switching) 시점 짚기</td></tr>
+                <tr><td>4</td><td>인스타그램 채널 — 2020년 10~11월 수집 차단 이슈와 정성적 추세 활용</td><td>13</td><td>서비스 브랜드로 등장한 로켓·로켓배송·로켓와우 — 쿠팡의 위상</td></tr>
+                <tr><td>5</td><td>배송 관련 키워드 추이 — 2020년 로켓배송이 압도적 우위</td><td>14</td><td>브랜드가 전환되는 시점의 상품군 변화</td></tr>
+                <tr><td>6</td><td>'로켓배송'과 '빠른배송' 연관어 비교 — 블로그 광고성 정보량이 현저히 높다</td><td>15</td><td>정리 — 마켓컬리: 장보기 → 쿠팡: 요리 → 이마트: 고기</td></tr>
+                <tr><td>7</td><td>'샛별배송' 연관어 비교 — 마켓컬리 브랜드와의 연계성</td><td>16</td><td>2015-2022 새벽배송 시장 요약 — 브랜드 위상·언급 상품·시장 정의</td></tr>
+                <tr><td>8</td><td>배송 관련 키워드 5가지 세부 정의</td><td>17</td><td>맺음말 — 속도 전쟁 다음의 배송 경쟁</td></tr>
+                <tr><td>9</td><td>심층 분석 대상 — 새벽배송이라는 키워드는 어느 브랜드에서 작동했나</td><td>18</td><td>Contact Us — End Of Document</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 18쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2023년 2월 작성 기준입니다. 2015~2022년 SNS(트위터·블로그·커뮤니티·인스타그램)에서 &#x27;새벽배송&#x27;과 배송 관련 키워드 5개가 언급된 양과 연도별 연관어를 사용했습니다. 5쪽의 키워드 5개 비교는 인스타그램을 뺀 값이고, 언급량은 실제 매출이나 주문량이 아닌 관심도 지표입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>&#x27;새벽배송&#x27;과 &#x27;샛별배송&#x27;, &#x27;로켓배송&#x27;은 어떻게 다른가요?</summary>
+              <p>보고서는 무료배송·빠른배송·새벽배송을 일반명사 조합(공용어)으로, 샛별배송·로켓배송을 브랜드화를 목적으로 만든 이름으로 봅니다. 새벽배송은 &#x27;새벽&#x27;이라는 특정 시간대 배송을 약속하는 용도로 여러 브랜드와 함께 쓰이고 식품류와 밀접하게 연계되며, 샛별배송은 마켓컬리의 독자 용어로 자산화됐지만 키워드 자체의 회자성은 낮고, 로켓배송은 쿠팡과의 연결성이 매우 높다고 정리합니다.</p>
+            </details>
+            <details class="faq">
+              <summary>수치를 인용해도 되나요?</summary>
+              <p>보고서 본문과 차트 값을 그대로 정리한 데이터 분석 예시 자료입니다. 2023년 2월 작성 기준이며 현재 시점의 트렌드와 다를 수 있으므로, 인용할 때는 기준 시점과 &#x27;데이터 분석 예시 자료&#x27;라는 점을 함께 밝혀 주세요. 출처는 뜰랩(ddlelab)과 이 페이지 주소를 적으면 됩니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>18쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>2015~2022년 SNS 언급량과 연도별 연관어로 '새벽배송' 키워드가 배달의민족·마켓컬리·쿠팡·이마트로 옮겨가는 과정을 정리한 18쪽 보고서입니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/38358df5-99f6-499f-8013-5f7b6f6123bd.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (18쪽 · 1.63MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="coupang-ssg-gmarket-kurly-market-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>쿠팡·SSG닷컴·G마켓·마켓컬리 4개 브랜드 SNS 빅데이터 시장 동향 분석 (77쪽 PDF)</h3>
+                <p>이 보고서에 등장하는 쿠팡·마켓컬리·SSG닷컴을 포함해 온라인 쇼핑 4개 브랜드를 같은 기준으로 비교한 77쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="shopping-encyclopedia-trend-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>쇼핑백과 — 코로나19로 인한 쇼핑 변화 결산, 온라인쇼핑 카테고리별 클릭 지수 분석 (63쪽 PDF)</h3>
+                <p>2018~2021년 네이버 쇼핑 클릭 데이터로 '집콕' 시기 카테고리별 클릭 지수 증감을 정리한 63쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="online-shopping-time-series-clustering-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF)</h3>
+                <p>같은 시기(2023년 2월)에 네이버 쇼핑 클릭지수 2,301개를 시계열 클러스터링으로 묶은 30쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/dawn-delivery-brand-switching-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
