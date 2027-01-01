@@ -315,6 +315,12 @@
   </url>
 
   <url>
+    <loc>https://ddlelab.com/reports/recession-small-luxury-trend-analysis.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ddlelab.com/reports/online-shopping-time-series-clustering-analysis.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
