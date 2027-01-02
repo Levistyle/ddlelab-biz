@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[데이터 분석 보고서 예시] G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나 (30쪽 PDF) | 무료보고서 · 뜰랩</title>
+  <meta name="description" content="2023년 5월 기준. 2018년 1월~2023년 5월 14일 SNS·커뮤니티 언급량과 2019년 1월~2023년 4월 검색 추이로 G마켓 빅스마일데이의 성과를 정리한 30쪽 보고서입니다. 빅스마일데이 SNS 언급량은 2020년 12,353건으로 정점을 찍은 뒤 2022년 5,199건으로 줄었고, 2023년 5월 행사는 D-8부터 관심이 고조됐습니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261217c">
+  <link rel="stylesheet" href="/brand.css?v=13">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[데이터 분석 보고서 예시] G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나 (30쪽 PDF)">
+  <meta property="og:description" content="빅스마일데이 SNS 언급 12,353건(2020)→5,199건(2022) · D-7 전일 대비 검색 +109.9% · D-1 +111.1% · 커뮤니티 비중 77.6%(2023년 5월) · 2023년 5월 기준 30쪽 무료 PDF.">
+  <meta property="og:url" content="https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html">
+  <meta property="og:image" content="https://ddlelab.com/images/gmarket-bigsmile-day-performance-analysis-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나 (30쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta property="article:section" content="무료보고서">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[데이터 분석 보고서 예시] G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나 (30쪽 PDF)">
+  <meta name="twitter:description" content="빅스마일데이 SNS 언급 12,353건(2020)→5,199건(2022) · D-7 전일 대비 검색 +109.9% · D-1 +111.1% · 커뮤니티 비중 77.6%(2023년 5월) · 2023년 5월 기준 30쪽 무료 PDF.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/gmarket-bigsmile-day-performance-analysis-og.png">
+  <meta name="twitter:image:alt" content="G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나 (30쪽 PDF) | 뜰랩(ddlelab) 무료보고서">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "공개 데이터와 SNS·커뮤니티 언급 데이터를 직접 분석해 무료 보고서와 실무 가이드로 정리하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html#report",
+      "headline": "[데이터 분석 보고서 예시] G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나 (30쪽 PDF) | 무료보고서 · 뜰랩",
+      "name": "[데이터 분석 보고서 예시] G마켓 빅스마일데이 성과 분석",
+      "description": "2018년 1월~2023년 5월 14일 SNS·커뮤니티 언급량과 2019년 1월~2023년 4월 검색 추이로 G마켓 빅스마일데이 11회차(2023년 5월 8일~19일) 행사의 성과를 정리한 30쪽 무료 데이터 분석 보고서입니다. SNS 언급량 2,961건(2018)→12,353건(2020)→5,199건(2022), D-7 전일 대비 검색 +109.9%, 커뮤니티 비중 86.0%(2020년 5월)→77.6%(2023년 5월) 등을 담았습니다. 데이터 분석 예시 자료입니다.",
+      "datePublished": "2027-01-02T09:30:00+09:00",
+      "dateModified": "2027-01-02T09:30:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료보고서",
+      "isAccessibleForFree": true,
+      "url": "https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html",
+      "mainEntityOfPage": "https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html",
+      "author": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "빅스마일데이",
+        "G마켓",
+        "이커머스",
+        "할인 행사",
+        "SNS 언급량",
+        "검색 추이",
+        "소셜 네트워크 분석",
+        "TF-IDF",
+        "WordCloud",
+        "데이터 분석"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/gmarket-bigsmile-day-performance-analysis-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "뜰랩_G마켓_빅스마일데이_빅데이터분석.pdf",
+        "contentUrl": "https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/f131e42d-39d9-4555-a961-9c1de4bad789.pdf",
+        "encodingFormat": "application/pdf",
+        "contentSize": "2371806"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료보고서",
+          "item": "https://ddlelab.com/free-reports.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[데이터 분석 보고서 예시] G마켓 빅스마일데이 성과 분석",
+          "item": "https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ddlelab.com/reports/gmarket-bigsmile-day-performance-analysis.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무료로 받으려면 회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 30쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 데이터를, 어느 시점 기준으로 분석했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2023년 5월 작성 기준입니다. 2018년 1월~2023년 5월 14일 SNS(트위터·블로그·커뮤니티·인스타그램) 언급량, 2019년 1월~2023년 4월 포털 검색 추이, 2020년 1월~2023년 5월 일별 검색 추이, 2020년 1월~2022년 12월 커뮤니티 연관어·감성어를 사용했습니다. 2020년 11월 인스타그램 수집 제한이 있어 심층 분석에서는 인스타그램을 뺀 값을 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "빅스마일데이는 언제 열리는 행사인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2017년 하반기(11월 1일~11일)에 시작해 2019년부터 상반기(5월)와 하반기(11월)에 연 2회 열립니다. 보고서 기준 2023년 상반기 행사는 5월 8일~19일로 11회째이고 하반기 행사는 11월 예정으로 적혀 있습니다. 2023년 데이터는 5월 14일까지의 기록입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수치를 인용해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보고서 본문과 차트 값을 그대로 정리한 데이터 분석 예시 자료입니다. 2023년 5월 작성 기준이며 현재 시점의 트렌드와 다를 수 있으므로, 인용할 때는 기준 시점과 '데이터 분석 예시 자료'라는 점을 함께 밝혀 주세요. 출처는 뜰랩(ddlelab)과 이 페이지 주소를 적으면 됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<style>
+    .report-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+    .report-hero h1{font-size:clamp(25px,3.25vw,37px);word-break:keep-all}
+    .report-cta .btn{text-decoration:none}
+    .report-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 4px;padding:0;list-style:none}
+    .report-facts li{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+    .report-facts strong{display:block;font-size:12px;letter-spacing:.03em;color:var(--accent);margin-bottom:4px}
+    .report-facts span{display:block;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+    .report-cta-box{margin:40px 0 8px;padding:28px 30px;border-radius:var(--radius-lg);background:linear-gradient(160deg,#0f2e24,#123528);color:#eaf2ed}
+    .report-cta-box .eyebrow{color:#9fe0c0}
+    .report-cta-box .eyebrow::before{background:#9fe0c0}
+    .report-cta-box h2{color:#fff;margin:0 0 8px;font-size:clamp(21px,2.6vw,27px)}
+    .report-cta-box p{color:#cfe0d6;font-size:14.5px;line-height:1.75;margin:0 0 18px}
+    .report-cta-box .da-actions{gap:10px}
+    .report-cta-box .btn-primary{background:#d3ebbb;color:#142822;border-color:#d3ebbb;text-decoration:none}
+    .report-cta-box .btn-outline{color:#eaf2ed;border-color:#8fb4a0;text-decoration:none;background:transparent}
+    .report-cta-box .btn-outline:hover{background:rgba(255,255,255,.1)}
+    @media(max-width:680px){.report-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.report-cta-box{padding:22px 20px}}
+    @media(max-width:420px){.report-facts{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html">인사이트</a><a href="/free-reports.html" aria-current="page">무료보고서</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag report-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../free-reports.html">무료보고서</a>
+          <span aria-hidden="true">/</span>
+          <strong>G마켓 빅스마일데이 성과 분석 (2023.05)</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료보고서 · G마켓 빅스마일데이 성과 분석 (2023년 5월 작성)</p>
+            <h1><span class="mag-series">[데이터 분석 보고서 예시]</span> G마켓 빅스마일데이 성과 분석 — 엔데믹 이후 첫 대규모 할인 이벤트는 어떻게 소비됐나</h1>
+            <p class="lead">
+              2023년 5월, G마켓 빅스마일데이 11회차(5월 8일~19일)를 앞두고 2018년부터 쌓인 SNS·커뮤니티 언급량과 포털 검색량을 정리한 30쪽 보고서입니다.
+              2020년 5월 12,353건으로 정점을 찍은 언급량이 2022년 5,199건으로 잦아든 흐름, <strong>행사 D-8에 SNS가 먼저 움직이고 D-7에 검색이 따라오는 순서</strong>, 그리고 '가격 올린다'는 감성어까지 짚습니다.
+              PDF는 로그인 없이 바로 열어볼 수 있습니다.
+            </p>
+            <div class="report-cta">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/f131e42d-39d9-4555-a961-9c1de4bad789.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (30쪽 · 2.26MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+            <p class="page-meta" style="margin-top:18px">
+              <span>2027.01.02</span>
+              <span>PDF 30쪽 · 2.26MB</span>
+              <span>2023년 5월 기준</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+            <ul class="report-facts">
+              <li><strong>12,353 → 5,199</strong><span>'빅스마일데이' 연간 SNS 언급량(인스타그램 포함), 2020년 → 2022년</span></li>
+              <li><strong>+109.9%</strong><span>2023년 5월 1일(D-7) 검색량 전일 대비 증가율</span></li>
+              <li><strong>86.0% → 77.6%</strong><span>행사 기간 커뮤니티 채널 언급 비중, 2020년 5월 → 2023년 5월</span></li>
+              <li><strong>30쪽</strong><span>2023년 5월 작성 · 빅스마일데이 11회차 성과 분석 리포트</span></li>
+            </ul>
+          </div>
+          <aside class="toc" aria-label="보고서 목차">
+            <p class="toc-title">이 보고서에서 다루는 것</p>
+            <ol>
+              <li><a href="#summary">핵심 요약</a></li>
+              <li><a href="#about">빅스마일데이는 어떤 행사이고, 왜 11회째에 주목했나?</a></li>
+              <li><a href="#data">어떤 데이터를, 어느 기간으로 봤나?</a></li>
+              <li><a href="#when">행사 전후로 소비자 관심은 어떻게 움직였나?</a></li>
+              <li><a href="#who">누가, 무엇에 반응했나?</a></li>
+              <li><a href="#limits">이 보고서를 읽을 때 주의할 점은?</a></li>
+              <li><a href="#toc">30쪽 보고서 구성</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+
+          <div class="article-notice">
+            <p class="article-notice-title">먼저 확인해 주세요</p>
+            <p>이 보고서는 과거 시점의 데이터를 분석한 예시 자료, 즉 과거 분석 사례입니다. 이 보고서는 데이터 분석 예시 자료이며, 현재 시점의 트렌드를 반영한 정보는 아니므로 참고용으로만 활용해 주세요. 아래 수치와 표는 2023년 5월 기준으로 작성된 2018년~2023년 5월 SNS 언급량·검색 추이 보고서 본문을 그대로 따른 것입니다.</p>
+          </div>
+
+          <div class="key-box" id="summary">
+            <h2>핵심 요약</h2>
+            <ul>
+              <li><strong>2023년 5월 작성 기준으로, G마켓 빅스마일데이 11회차(2023년 5월 8일~19일) 행사를 SNS 언급량과 검색 추이로 정리한 30쪽 보고서입니다.</strong> 2018년 1월~2023년 5월 14일 SNS·커뮤니티 언급량, 2019년 1월~2023년 4월 포털 검색 추이, 2020년 1월~2023년 5월 일별 검색 추이, 2020년 1월~2022년 12월 커뮤니티 연관어·감성어, 소셜 네트워크 분석(SNA)과 TF-IDF를 사용했습니다.</li>
+              <li><strong>빅스마일데이는 2017년 하반기(11월 1일~11일)에 시작해 2019년부터 5월과 11월에 연 2회 열리고, 2023년 상반기가 11회째입니다.</strong> 표지는 이 행사를 &quot;엔데믹 이후 첫 대규모 할인 이벤트&quot;로 소개하고, 11번가 십일절·SSG 쓱데이와 비교하며 연 2회 정기 캠페인으로 자리 잡은 과정을 짚습니다.</li>
+              <li><strong>전체 SNS 언급량(인스타그램 포함)은 2018년 2,961건 → 2019년 6,482건 → 2020년 12,353건으로 정점을 찍은 뒤 2021년 6,563건, 2022년 5,199건, 2023년 1~5월 2,083건으로 줄었습니다.</strong> 인스타그램을 뺀 값은 2020년 8,917건, 2022년 4,232건입니다.</li>
+              <li><strong>2020년 11월 인스타그램 수집 제한으로 수집량이 급감한 뒤 인스타그램 제외 비중이 2020년 72.2%에서 90% 내외(2021년 89.3%, 2023년 1~5월 95.5%)로 커졌습니다.</strong> 그래서 보고서는 심층 분석에서 인스타그램을 뺀 값을 씁니다.</li>
+              <li><strong>언론기사량은 2020년 585건이 정점이고(2022년 418건, 2023년 1~5월 142건), 2020년을 1.00으로 한 지수에서는 2022년 SNS(인스타 제외) 0.47, 언론기사 0.71로 소비자 언급의 하락 폭이 더 컸습니다.</strong> 보고서는 이를 언론 홍보와 소비자 반응이 비례하지 않는다는 뜻으로 읽습니다.</li>
+              <li><strong>2023년 5월 8일 행사 시작을 기준으로 D-8(4월 30일)에 SNS 언급이 전일 대비 140.0% 늘고, D-7(5월 1일) 검색 109.9%, D-1(5월 7일) 111.1%, D-Day 46.9%를 기록했습니다.</strong> &quot;SNS에서 먼저 회자된 후 이어 검색량이 증폭되는 형태&quot;라고 정리합니다.</li>
+              <li><strong>행사 기간 커뮤니티 채널 언급 비중은 2020년 5월 86.0%, 2023년 5월 77.6%로 가장 컸고, 2023년 5월에는 트위터 13.0%, 블로그 9.3%였습니다.</strong> 커뮤니티 채널 언급량은 2022년 5월 1,068건에서 2023년 5월 1,090건(1~14일)으로 소폭 늘었습니다.</li>
+              <li><strong>연령별 일간 검색에서는 D-7·D-8에 40대가, D+2·D+3에는 50대 이상이 반응했습니다.</strong> 2016년 1월~2023년 4월 연간 추이에서 G마켓 검색은 50대 이상을 뺀 연령대에서 하락세였는데, 빅스마일데이 검색은 2021년을 기점으로 반등했습니다.</li>
+              <li><strong>커뮤니티 연관어·SNA에서는 모니터·노트북·게임 등 가전과 스마일클럽·스마일카드 같은 멤버십이 두드러졌습니다.</strong> 2023년 5월 언급 상품은 모니터·청소기·노트북·로봇청소기, 브랜드는 갤럭시·마이크로·닥터자르트 순이었고, TF-IDF 조합 1위는 '빅스마일데이-쿠폰'(1,312)이었습니다.</li>
+              <li><strong>감성어에서는 '비싸다', '가격 올리다'가 상위에 올랐습니다.</strong> 28쪽은 행사 때마다 가격을 올린다는 부정 반응을 인용해 정리하고, 29쪽 마무리는 블랙 프라이데이·광군제와 비교하며 할인 폭과 할인 제품군 운영에 대한 제언으로 끝납니다.</li>
+            </ul>
+            <p class="key-note">수치와 표는 PDF 보고서 본문과 차트 값을 그대로 따랐고, 이 페이지에서는 한눈에 보이도록 표와 요약을 덧붙였습니다. 모든 수치는 2023년 5월 작성 기준이며, 현재 시점의 이커머스·할인 행사 트렌드와 다를 수 있습니다.</p>
+          </div>
+
+          <h2 id="about">빅스마일데이는 어떤 행사이고, 왜 11회째에 주목했나?</h2>
+          <p class="answer-lead">2017년 하반기 11월 1일~11일에 처음 열려 2019년부터 5월과 11월 연 2회로 늘었고, 2023년 상반기(5월 8일~19일)가 11회째입니다. 보고서는 이 행사를 엔데믹 이후 첫 대규모 할인 이벤트로 보고, 연 2회 정기 캠페인으로 소비자에게 각인된 과정을 짚습니다.</p>
+
+          <p>2쪽은 2017년부터 2023년까지의 행사 일정을 표로 먼저 정리합니다. 2017년과 2018년에는 하반기(11월 1일~11일)만 열렸고, 2019년부터 상반기(5월 20일~28일)가 더해져 연 2회가 됐습니다. 2020년 상반기 5월 19일~27일, 2021년 상반기 5월 10일~18일, 2022년 상반기 5월 16일~27일을 거쳐 2023년 상반기는 5월 8일~19일(현시점)이고 하반기는 11월 예정으로 적혀 있습니다. 보고서는 이를 두고 &quot;2017년 시작된 빅스마일데이가 벌써 햇수로 7년, 횟수로 11회째를 맞았다&quot;고 씁니다.</p>
+
+          <p>같은 쪽에서 11번가의 십일절, SSG의 쓱데이 등 비슷한 행사와 견줍니다. 인지도와 회자성, 취급 품목의 다양성, 업계 경력까지 고려하면 이만큼 강력한 반응을 끌어내는 캠페인은 드물다는 평가입니다. 그러면서도 비판을 받는 요소가 있는 것은 사실이라며, &quot;엔데믹 시점에 치러진 첫 대규모 할인 행사&quot;라는 점, 여전히 국내 최대 할인 이벤트로 포지셔닝되고 있다는 점, 최근에는 SSG와 함께 신세계 Universe로 거듭날 태세라는 점에서 면밀히 들여다볼 필요가 있다고 밝힙니다.</p>
+
+          <p>29쪽 맺음말은 이 행사의 계보를 짚습니다. 미국의 블랙 프라이데이, 중국의 광군제에 견줄 만한 행사가 국내에는 없었고, 2015년 정부 주도로 '코리아 블랙 프라이데이'가 치러졌지만 참여 기업 수도 적고 할인 폭도 크지 않아 뚜렷한 성과가 없었다는 것입니다. 이후 Korea Sale Festa로 이름을 바꿔 기업에 주도권을 넘기면서 신세계와 롯데 등 대기업 중심의 연말 할인 파티가 시작됐고, 그 즈음 함께 태동한 것이 G마켓의 &lt;빅스마일데이&gt;라고 정리합니다. 스마일클럽·스마일페이·스마일카드 등 멤버십을 브랜드화하면서 G마켓 자체의 브랜드 가치 하락을 꽤나 잘 방어했다는 평가도 덧붙입니다.</p>
+
+          <p>다만 보고서는 할인 행사의 본질도 짚습니다. &quot;할인 행사는 할인 폭이 애매하면 안 하나니만 못하다&quot;며, 아무리 같은 시기에 동일한 이름으로 소비자에게 각인됐다고 해도 결국 회자될 만큼의 차별적 혜택을 주지 못하면 자리 잡기 어렵다고 봅니다. 오픈마켓 특성상 입점 업체에 할인 폭을 무조건 강제하기 어렵고, 보이는 방법으로 속여 파는 업체를 100% 단속하기도 어렵다는 현실도 적었습니다. 그래서 &quot;특정 제품에만 국한하는 게 Branding 차원에서 부담이라면, 해마다 할인 몰빵 제품군을 다르게 하고 이를 일주일 전에 공표해 소비자 관심을 끌어 올려보는 등의 이벤트를 진행해 보는 건 어떨까&quot;라는 제안으로 끝냅니다.</p>
+
+          <h2 id="data">어떤 데이터를, 어느 기간으로 봤나?</h2>
+          <p class="answer-lead">2018년 1월~2023년 5월 14일 SNS·커뮤니티 언급량, 2019년 1월~2023년 4월 포털 검색 추이, 2020년 1월~2023년 5월 일별 검색 추이, 2020년 1월~2022년 12월 커뮤니티 연관어·감성어입니다. 2023년 수치는 5월 14일까지의 기록이고, 인스타그램은 2020년 11월 수집 제한 이후 심층 분석에서 빠졌습니다.</p>
+
+          <p>보고서가 쓴 데이터는 네 갈래입니다. 2018년 1월~2023년 5월 14일 트위터(RT 제외)·블로그·커뮤니티·인스타그램에서 '빅스마일'이 언급된 양(5~13쪽), 2019년 1월~2023년 4월 월간 검색 추이와 2020년 1월~2023년 5월 일별 검색 추이(14쪽, 16~19쪽), 2016년 1월~2023년 4월 성·연령별 연간 검색 추이(16쪽), 그리고 2020년 1월~2022년 12월 커뮤니티 연관어·감성어 WordCloud와 2020년 1월 1일~2023년 5월 11일 소셜 네트워크 분석(SNA)·TF-IDF(20~28쪽)입니다.</p>
+
+          <p>4쪽은 인스타그램을 따로 떼어 설명합니다. 2020년 11월 인스타그램의 수집 제한 정책으로 수집량이 갑자기 급감한 시기가 있었고, 때문에 인스타그램을 포함하면 전후 비교가 되지 않아 이 보고서도 심층 분석에서는 인스타그램을 제외했다는 것입니다. 5쪽은 인스타그램 포함·제외 정보량의 흐름이 규모는 달라도 비교적 유사하게 전개돼 분석에 무리가 없을 것으로 판단했다고 적고, 6쪽은 인스타그램 제외 비중이 2020년 72.2%에서 이후 90% 내외로 급증했다며, 그만큼 2020년 이후 인스타그램 채널의 수집 정보량이 감소했다는 의미로 해석합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>'빅스마일' 연간 SNS 언급량과 언론기사량 (PDF 5~7쪽 차트 값, 단위: 건)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">SNS 전체(인스타그램 포함)</th>
+                  <th scope="col">SNS 인스타그램 제외</th>
+                  <th scope="col">인스타그램 제외 비중</th>
+                  <th scope="col">언론기사</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>2,961</td><td>1,828</td><td>—</td><td>288</td></tr>
+                <tr><td>2019</td><td>6,482</td><td>4,918</td><td>75.9%</td><td>458</td></tr>
+                <tr><td>2020</td><td>12,353</td><td>8,917</td><td>72.2%</td><td>585</td></tr>
+                <tr><td>2021</td><td>6,563</td><td>5,862</td><td>89.3%</td><td>557</td></tr>
+                <tr><td>2022</td><td>5,199</td><td>4,232</td><td>81.4%</td><td>418</td></tr>
+                <tr><td>2023(1~5월)</td><td>2,083</td><td>1,989</td><td>95.5%</td><td>142</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>7~8쪽은 SNS 언급량을 언론기사 정보량과 견줍니다. 언론기사량도 2020년을 기점으로 감소해 거시적 추세는 어느 정도 유사하지만, 정보량을 2020년 = 1.00으로 지수화해 보면 SNS(인스타그램 제외)의 하락 폭이 언론기사 정보량의 하락 폭보다 컸습니다. 보고서는 이를 빅스마일데이 행사의 개최 시기를 이미 기억하고 있는 소비자들이 많아 언론기사의 영향을 덜 받았을 수 있다는 의미로 해석합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>SNS(인스타그램 제외) vs 언론기사 언급지수 (PDF 8쪽 차트 값, 2020년 = 1.00)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">연도</th>
+                  <th scope="col">SNS 언급지수(인스타그램 제외)</th>
+                  <th scope="col">언론기사 지수</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2018</td><td>0.21</td><td>0.49</td></tr>
+                <tr><td>2019</td><td>0.55</td><td>0.78</td></tr>
+                <tr><td>2020</td><td>1.00</td><td>1.00</td></tr>
+                <tr><td>2021</td><td>0.66</td><td>0.95</td></tr>
+                <tr><td>2022</td><td>0.47</td><td>0.71</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="when">행사 전후로 소비자 관심은 어떻게 움직였나?</h2>
+          <p class="answer-lead">2020년 5월 5,708건을 정점으로 언급량이 줄다가 2023년 5월에 소폭 반등했습니다. 2023년 5월 8일 행사 시작을 기준으로는 D-8에 SNS가 먼저 뛰고 D-7에 검색이 따라오는 순서가 뚜렷했으며, 검색량은 2019년 11월을 100으로 둔 월간 지수에서 이후 크게 낮아졌습니다.</p>
+
+          <p>10쪽은 2018년 1월~2023년 5월 14일 빅스마일데이의 채널별 월간 SNS 언급량 추이입니다. 2018년 11월, 2019년 5월·11월을 거쳐 2020년 5월에 5,708건으로 크게 솟았다가 이후 감소하다 최근 소폭 반등세를 보이며, 대체로 5월에 비해 11월 언급량이 저조합니다. 11쪽은 커뮤니티 채널만 떼어 봅니다. 2020년 5월이 가장 높고, 2021년 5월·2022년 5월을 지나 2022년 5월 1,068건에서 2023년 5월 1,090건으로 전년 대비 소폭 늘었습니다. 보고서는 2023년 5월 데이터가 1일부터 14일까지만 기록된 것이라며, 19일까지로 보면 차이가 더 날 것이라고 적었습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>매년 5월 vs 11월 빅스마일데이 SNS 언급량 (PDF 12쪽 차트 값, 전체 SNS 채널 기준, 단위: 건)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">2018년</th>
+                  <th scope="col">2019년</th>
+                  <th scope="col">2020년</th>
+                  <th scope="col">2021년</th>
+                  <th scope="col">2022년</th>
+                  <th scope="col">2023년</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>5월</td><td>—</td><td>2,195</td><td>5,708</td><td>2,817</td><td>2,506</td><td>1,493</td></tr>
+                <tr><td>11월</td><td>1,736</td><td>3,387</td><td>2,716</td><td>2,368</td><td>1,267</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보고서는 이 표에서 두 가지를 읽습니다. 2020년 5월에 한차례 코로나19 특수를 누린 뒤 상반기 빅스마일데이에 대한 관심은 줄었지만 2019년 대비로는 늘어난 반면, 하반기 빅스마일데이에 대한 관심은 코로나 시기였는데도 오히려 2019년 대비 줄었다는 것입니다. 2021년과 2022년은 11월 기준값이 각각 '10월, 11월'로 묶여 표기돼 있습니다.</p>
+
+          <p>13쪽은 월간 SNS 언급량과 언론기사량을 겹쳐 보여줍니다. 대체로 언론기사량의 증감과 SNS 언급량의 증감이 비례하지 않는다는 것을 확인할 수 있고, 이는 언론 홍보에 따라 소비자의 유입이 결정되지 않을 수 있다는 의미이자 소비자 인식 속에 빅스마일데이가 잘 자리 잡고 있다는 의미로 해석합니다. 14쪽의 포털 검색 추이도 같은 맥락입니다. 빅스마일데이 검색량은 2019년 11월이 가장 높고 이후 현저히 줄었는데, 검색량이 적은 것을 관심의 저조로만 볼 수는 없고 검색하지 않아도 될 만큼 이미 잘 알고 있다는 의미로 해석했습니다.</p>
+
+          <p>17~18쪽은 2023년 5월 8일 행사 시작 전후의 일간 검색 추이를 자세히 봅니다. 4월 1일~5월 14일 전체 흐름에서는 D-29(4월 10일) 전일 대비 56.9%, D-22(4월 17일) 59.7%, D-15(4월 24일) 49.4%가 이어지다가 D-8(4월 30일) 46.5%, D-7(5월 1일) 109.9%, D-1(5월 7일) 111.1%, D-Day(5월 8일) 46.9%로 뛰었습니다. 18쪽 표에서 SNS 증감률을 함께 보면 D-8에 SNS가 140.0% 오른 뒤 D-7에 검색이 109.9% 오르는 순서가 보입니다. 보고서는 &quot;일주일 전에 관심이 고조되는 것은 맞으나 SNS에서 먼저 회자된 후 이어 검색량이 증폭되는 형태로 확산&quot;된다고 정리합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2023년 빅스마일데이 D-day별 전일 대비 증감률 (PDF 18쪽 표, 5월 8일 = D-Day)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">날짜</th>
+                  <th scope="col">D-Day</th>
+                  <th scope="col">검색 증감</th>
+                  <th scope="col">SNS 증감</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>4월 24일</td><td>D-14</td><td>49.4%</td><td>33.3%</td></tr>
+                <tr><td>4월 26일</td><td>D-12</td><td>−5.5%</td><td>120.0%</td></tr>
+                <tr><td>4월 30일</td><td>D-8</td><td>46.5%</td><td>140.0%</td></tr>
+                <tr><td>5월 1일</td><td>D-7</td><td>109.9%</td><td>58.3%</td></tr>
+                <tr><td>5월 4일</td><td>D-4</td><td>9.7%</td><td>50.0%</td></tr>
+                <tr><td>5월 7일</td><td>D-1</td><td>111.1%</td><td>92.3%</td></tr>
+                <tr><td>5월 8일</td><td>D-Day</td><td>46.9%</td><td>564.0%</td></tr>
+                <tr><td>5월 9일</td><td>D+1</td><td>−50.1%</td><td>−45.8%</td></tr>
+                <tr><td>5월 11일</td><td>D+3</td><td>−31.0%</td><td>−26.4%</td></tr>
+                <tr><td>5월 14일</td><td>D+6</td><td>−4.3%</td><td>−27.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>19쪽은 같은 기간의 검색 추이를 연령대별로 나눠 봅니다. 보고서는 연령별 검색 추이의 기울기로 Core Target과 Potential, 저관여층을 구분해 대응할 수 있다며, D-7·D-8 시기에는 40대가 크게 반응하고 D+2·D+3 시기에는 50대 이상의 관심이 반등했다고 적었습니다. 16쪽의 2016년 1월~2023년 4월 성·연령별 연간 검색 추이에서는 G마켓 브랜드 검색이 50대 이상을 제외하고 하락세였지만, 빅스마일데이를 검색하는 추이는 2021년을 기점으로 반등합니다. 보고서는 &quot;G마켓 브랜드에 대한 평소 관심은 높지 않으나 빅스마일데이라는 캠페인을 통해 소비자 관심이 환기(Brand Refresh)되고 있는 것&quot;이며, 연 2회 정기 캠페인을 각인시켜 소비자 관여를 연장시키고 있다고 해석합니다.</p>
+
+          <h2 id="who">누가, 무엇에 반응했나?</h2>
+          <p class="answer-lead">행사 기간 언급은 커뮤니티 채널에 몰렸고, 커뮤니티 안에서는 모니터·노트북 같은 가전과 스마일클럽·스마일카드 같은 멤버십이 함께 언급됐습니다. 상품 순위는 2023년 5월에 크림·토너·세럼 등 화장품이 새로 올라온 것이 눈에 띄고, 감성어에서는 '비싸다'·'가격 올리다'가 상위에 올랐습니다.</p>
+
+          <p>15쪽은 행사 기간의 채널별 언급 비중을 100% 누적으로 비교합니다. 보고서는 대체로 커뮤니티 채널 언급 비중이 가장 높고 이는 실제 구매 잠재 고객들의 수요가 높다는 의미라고 봅니다. 2020년 5월과 2023년 5월의 커뮤니티 언급 비중이 80% 내외(2020년 5월 86.0%, 2023년 5월 77.6%)로 가장 컸고, 이는 소비의 회복세를 예상할 수 있는 대목이라고 적었습니다.</p>
+
+          <p>20쪽은 2020년 1월~2022년 12월 커뮤니티 연관어 WordCloud Top 100을 G마켓과 빅스마일데이로 나란히 놓습니다. G마켓은 주로 경쟁 브랜드와 스마일클럽 등 멤버십이 언급되는 반면, 빅스마일데이는 구매를 고려 중이거나 이미 구매한 제품 중심으로 언급됩니다. 평소 G마켓을 언급할 때와 비교해 '빅스마일데이' 행사 언급 시 소비자 관여도가 더 높아진다는 설명입니다. 21쪽 소셜 네트워크 분석(SNA)에서는 모니터, 노트북, 게임 등 가전 품목에 대한 관심이 높고 스마일클럽, 스마일카드 등 멤버십 혜택과의 연관성이 크게 나타났습니다. 행사 시즌에 멤버십 가입률이 높아지기도 하겠지만 신규 유저보다 기존 유저들의 호응이 높을 것으로 추정한다고 적었습니다.</p>
+
+          <p>22~23쪽은 스마일클럽·스마일캐시·스마일카드와 빅스마일데이의 월간 커뮤니티 언급량을 비교합니다. 멤버십 관련 키워드도 빅스마일데이 행사 시점에 함께 급등하는 경향을 보이고, 빅스마일데이 추이를 빼고 보면 그 흐름이 더 선명하게 확인됩니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>행사 시기별 커뮤니티 언급 상품 순위 1~10위 (PDF 24쪽 표)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+                  <th scope="col">2020/05</th>
+                  <th scope="col">2021/05</th>
+                  <th scope="col">2022/05</th>
+                  <th scope="col">2023/05</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>노트북</td><td>모니터</td><td>노트북</td><td>모니터</td></tr>
+                <tr><td>2</td><td>모니터</td><td>노트북</td><td>모니터</td><td>청소기</td></tr>
+                <tr><td>3</td><td>청소기</td><td>청소기</td><td>건조기</td><td>노트북</td></tr>
+                <tr><td>4</td><td>건조기</td><td>로봇청소기</td><td>pc</td><td>로봇청소기</td></tr>
+                <tr><td>5</td><td>공기청정기</td><td>로봇</td><td>청소기</td><td>로봇</td></tr>
+                <tr><td>6</td><td>에어컨</td><td>에어컨</td><td>컴퓨터</td><td>패드</td></tr>
+                <tr><td>7</td><td>로봇청소기</td><td>건조기</td><td>상품권</td><td>크림</td></tr>
+                <tr><td>8</td><td>공청기</td><td>제습기</td><td>기저귀</td><td>토너</td></tr>
+                <tr><td>9</td><td>제습기</td><td>상품권</td><td>세탁기</td><td>세럼</td></tr>
+                <tr><td>10</td><td>ssd</td><td>태블릿</td><td>에어컨</td><td>핸드크림</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>24쪽 표의 결론은 이렇습니다. 기존의 가전제품 중심에서 2023년에는 크림·토너·세럼 등 화장품류 관심이 증가했고, 본격적인 외출을 준비하는 시기가 돌아온 것으로 추정한다는 것입니다. 25쪽은 브랜드 기준으로는 삼성·LG·애플·샤오미 등 가전 브랜드가 상위를 차지한다고 정리합니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>행사 시기별 커뮤니티 언급 브랜드 순위 1~10위 (PDF 25쪽 표)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+                  <th scope="col">2020/05</th>
+                  <th scope="col">2021/05</th>
+                  <th scope="col">2022/05</th>
+                  <th scope="col">2023/05</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>lg</td><td>g9</td><td>아이폰</td><td>갤럭시</td></tr>
+                <tr><td>2</td><td>에어팟</td><td>lg</td><td>lg</td><td>마이크로</td></tr>
+                <tr><td>3</td><td>아이패드</td><td>애플</td><td>갤럭시</td><td>닥터자르트</td></tr>
+                <tr><td>4</td><td>g9</td><td>갤럭시</td><td>아이패드</td><td>시카페어</td></tr>
+                <tr><td>5</td><td>위닉스</td><td>아이패드</td><td>애플</td><td>lg전자</td></tr>
+                <tr><td>6</td><td>갤럭시</td><td>위닉스</td><td>인텔</td><td>스마일페이</td></tr>
+                <tr><td>7</td><td>샤오미</td><td>애플워치</td><td>비스포크</td><td>알파스캔</td></tr>
+                <tr><td>8</td><td>에어팟프로</td><td>아이폰</td><td>ssg</td><td>알파</td></tr>
+                <tr><td>9</td><td>레노버</td><td>맥북</td><td>필립스</td><td>스벅</td></tr>
+                <tr><td>10</td><td>라이젠</td><td>국민카드</td><td>로보락s7</td><td>갤럭시북</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>26쪽은 2020년 1월 1일~2023년 5월 11일 커뮤니티 본문에서 키워드 간 조합을 TF-IDF로 뽑은 결과입니다. 이전에 언급한 내용과 크게 다르지 않지만, '지마켓'과의 조합보다 빅스마일데이-쿠폰, 쿠폰-적용, 할인-쿠폰 등 행사 브랜드 자체로 언급하는 비중이 높다는 점이 특이점입니다. 보고서는 상위 브랜드인 지마켓에 대한 의존이 지배적이지 않다는 의미이자 빅스마일데이 자체에 높은 호응도가 있다는 의미로 읽습니다.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>빅스마일데이 TF-IDF 키워드 조합 상위 10개 (PDF 26쪽 차트 값)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위</th>
+                  <th scope="col">키워드 조합</th>
+                  <th scope="col">값</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>빅스마일데이-쿠폰</td><td>1,312</td></tr>
+                <tr><td>2</td><td>쿠폰-적용</td><td>1,224</td></tr>
+                <tr><td>3</td><td>할인-쿠폰</td><td>1,142</td></tr>
+                <tr><td>4</td><td>지마켓-빅스마일데이</td><td>1,005</td></tr>
+                <tr><td>5</td><td>빅스마일데이-할인</td><td>876</td></tr>
+                <tr><td>6</td><td>스마일카드</td><td>707</td></tr>
+                <tr><td>7</td><td>카드-할인</td><td>582</td></tr>
+                <tr><td>8</td><td>중복-쿠폰</td><td>562</td></tr>
+                <tr><td>9</td><td>할인</td><td>550</td></tr>
+                <tr><td>10</td><td>지마켓-옥션</td><td>513</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>27~28쪽은 감성어 WordCloud입니다. G마켓에 대한 감성어는 &quot;필요한&quot;, &quot;지르다&quot;, &quot;쟁이다&quot;로 평이한 수준이지만, 빅스마일데이에 대한 감성어는 &quot;비싸다&quot;, &quot;가격 올리다&quot;, &quot;기대하다&quot;로 호불호가 극명하게 드러납니다. 28쪽은 부정적인 반응을 따로 모았는데, 대체로 행사 때만 되면 가격이 오른다는 반응이 팽배합니다. &quot;세일 기간 전에 가격을 올린다는 후기도 많아서 기대를 접고 지금 구입할지 고민&quot;이라는 글, &quot;빅스마일데이(=빅호구데이)&quot;라는 표현, &quot;정가에서 가격 올린 다음에 할인하는 거&quot;라는 지적 등이 인용돼 있습니다.</p>
+
+          <h2 id="limits">이 보고서를 읽을 때 주의할 점은?</h2>
+          <p class="answer-lead">수치는 SNS 언급량(건)과 상대 검색 지수이며 매출·거래액이 아닙니다. 2023년 값은 5월 14일까지의 기록이고, 인스타그램 수집 제한과 상대 지수, 순위의 성격을 구분해 읽어야 합니다.</p>
+          <ul>
+            <li><strong>기준 시점과 지표:</strong> 2023년 5월 작성 기준입니다. SNS·커뮤니티 언급량(건)과 포털 검색 지수(상대값)이며, 실제 매출·거래액·주문량이 아니라 관심도를 나타내는 값입니다.</li>
+            <li><strong>2023년 데이터는 5월 14일까지:</strong> 2023년 5월 언급량(1,493건)과 2023년(1~5월) 연간 값(2,083건)은 5월 1~14일 기록입니다. 보고서도 &quot;2023년 5월 데이터는 1일부터 14일까지의 기록이므로 (19일까지로 봤을 때) 실제로는 더 차이가 날 것&quot;이라고 적었습니다.</li>
+            <li><strong>인스타그램 수집 제한(4쪽):</strong> 2020년 11월 인스타그램의 수집 제한 정책으로 수집량이 급감했습니다. 보고서는 인스타그램 포함·제외 두 계열을 함께 제시하고, 심층 분석에서는 인스타그램을 뺀 값을 씁니다. 인스타그램 제외 비중은 2020년 72.2% → 2021년 89.3% → 2022년 81.4% → 2023년 1~5월 95.5%입니다.</li>
+            <li><strong>전체 계열 하락의 해석:</strong> 2021~2022년 전체 계열 하락(12,353 → 6,563 → 5,199건)은 인스타그램 수집량 감소와 맞물려 있으므로, 인스타그램 제외 계열(8,917 → 5,862 → 4,232건)과 함께 봐야 합니다.</li>
+            <li><strong>검색은 상대 지수:</strong> 14쪽 월간 검색 추이(2019.01~2023.04)와 16쪽 성·연령별 연간 검색 추이(2016.01~2023.04)는 절대 검색량이 아닌 상대 지수입니다. 월간 검색은 2019년 11월이 100으로 가장 높습니다.</li>
+            <li><strong>지수 비교(8쪽):</strong> SNS 언급지수와 언론기사 지수는 각각 2020년을 1.00으로 정규화한 값입니다.</li>
+            <li><strong>전일 대비 증감률(18쪽):</strong> 0에 가까운 일의 변동이 큰 퍼센트로 나타나므로(D-Day SNS +564.0% 등) 추세의 크기로 단독 해석하지 말아야 합니다.</li>
+            <li><strong>상품·브랜드 순위(24~25쪽):</strong> 커뮤니티 본문에서 빅스마일데이와 함께 언급된 상품·브랜드의 순위이며 판매량 순위가 아닙니다. 브랜드 표에는 기업명(LG전자·삼성전자)과 제품·서비스명(갤럭시·스마일페이)이 섞여 있고, '공청기'·'pc'·'맥스' 같은 표기는 원문 그대로 옮겼습니다.</li>
+            <li><strong>수록 범위:</strong> 원본 PDF 뒤에 붙어 있던 작성사 소개·솔루션 홍보 부록 6쪽은 제외하고, 분석 본문 30쪽(표지 포함)만 수록했습니다.</li>
+          </ul>
+
+          <h2 id="toc">30쪽 보고서에는 무엇이 들어 있나요?</h2>
+          <p>표지를 포함해 30쪽으로, 행사 일정과 인스타그램 참고 자료(2~8쪽), 본격적인 언급량·검색 분석(9~19쪽), 연관어·SNA·순위·감성어 분석(20~28쪽), 마무리(29쪽), 마지막 연락처 페이지(30쪽)로 구성됩니다.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>PDF 30쪽 구성 (쪽 — 내용)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                  <th scope="col">쪽</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>표지 — 빅스마일데이: 엔데믹 이후 첫 대규모 할인 이벤트 성과 분석</td><td>16</td><td>성·연령별 연간 검색 추이 — G마켓 vs 빅스마일데이</td></tr>
+                <tr><td>2</td><td>2017~2023년 빅스마일데이 행사 일정 — 연 2회, 11회째</td><td>17</td><td>2023년 일간 검색 추이 — D-8부터 관심 고조</td></tr>
+                <tr><td>3</td><td>들어가기에 앞서, 참고</td><td>18</td><td>일간 검색·SNS 전일 대비 증감률 표 (D-14 ~ D+6)</td></tr>
+                <tr><td>4</td><td>2020년 인스타그램 수집 제한 이슈</td><td>19</td><td>연령별 일간 검색 추이 — D-7·8 40대, D+2·3 50대 반등</td></tr>
+                <tr><td>5</td><td>인스타그램 포함 vs 제외 연간 SNS 언급량</td><td>20</td><td>연관어 WordCloud 비교 — G마켓 vs 빅스마일데이</td></tr>
+                <tr><td>6</td><td>인스타그램 포함 vs 비포함 — 제외 비중 90% 내외</td><td>21</td><td>Social Network Analysis — 가전·멤버십</td></tr>
+                <tr><td>7</td><td>SNS 언급량(인스타 제외) vs 언론기사 연간 추이</td><td>22</td><td>스마일클럽·스마일캐시·스마일카드 vs 빅스마일데이</td></tr>
+                <tr><td>8</td><td>SNS vs 언론기사 언급지수 추이</td><td>23</td><td>스마일클럽·스마일캐시·스마일카드 (빅스마일데이 제외)</td></tr>
+                <tr><td>9</td><td>어쨌든, 이제 본격적으로</td><td>24</td><td>행사 시기별 언급 상품 순위</td></tr>
+                <tr><td>10</td><td>빅스마일데이 채널별 월간 SNS 언급량 추이</td><td>25</td><td>행사 시기별 언급 브랜드 순위</td></tr>
+                <tr><td>11</td><td>커뮤니티 채널 월간 SNS 언급량 추이</td><td>26</td><td>TF-IDF 키워드 조합 분석 결과</td></tr>
+                <tr><td>12</td><td>매년 5월 vs 11월 빅스마일데이 언급량 비교</td><td>27</td><td>감성어 WordCloud 비교 — G마켓 vs 빅스마일데이</td></tr>
+                <tr><td>13</td><td>월간 SNS 언급량 vs 언론기사량 추이</td><td>28</td><td>빅스마일데이에 대한 부정적인 반응 정리</td></tr>
+                <tr><td>14</td><td>빅스마일데이 월간 검색 추이 (2019.01~2023.04)</td><td>29</td><td>마무리 — 블랙 프라이데이·광군제와 비교, 할인 폭에 대한 제언</td></tr>
+                <tr><td>15</td><td>행사 기간 채널별 언급량 비교 (100% 누적)</td><td>30</td><td>Contact Us — End Of Document</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>무료로 받으려면 회원가입이 필요한가요?</summary>
+              <p>아니요. 이 페이지 위아래의 [무료 PDF 보고서 열기] 버튼을 누르면 30쪽 PDF가 새 창에서 바로 열립니다. 로그인이나 결제 절차는 없습니다.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 데이터를, 어느 시점 기준으로 분석했나요?</summary>
+              <p>2023년 5월 작성 기준입니다. 2018년 1월~2023년 5월 14일 SNS(트위터·블로그·커뮤니티·인스타그램) 언급량, 2019년 1월~2023년 4월 포털 검색 추이, 2020년 1월~2023년 5월 일별 검색 추이, 2020년 1월~2022년 12월 커뮤니티 연관어·감성어를 사용했습니다. 2020년 11월 인스타그램 수집 제한이 있어 심층 분석에서는 인스타그램을 뺀 값을 씁니다.</p>
+            </details>
+            <details class="faq">
+              <summary>빅스마일데이는 언제 열리는 행사인가요?</summary>
+              <p>2017년 하반기(11월 1일~11일)에 시작해 2019년부터 상반기(5월)와 하반기(11월)에 연 2회 열립니다. 보고서 기준 2023년 상반기 행사는 5월 8일~19일로 11회째이고 하반기 행사는 11월 예정으로 적혀 있습니다. 2023년 데이터는 5월 14일까지의 기록입니다.</p>
+            </details>
+            <details class="faq">
+              <summary>수치를 인용해도 되나요?</summary>
+              <p>보고서 본문과 차트 값을 그대로 정리한 데이터 분석 예시 자료입니다. 2023년 5월 작성 기준이며 현재 시점의 트렌드와 다를 수 있으므로, 인용할 때는 기준 시점과 &#x27;데이터 분석 예시 자료&#x27;라는 점을 함께 밝혀 주세요. 출처는 뜰랩(ddlelab)과 이 페이지 주소를 적으면 됩니다.</p>
+            </details>
+          </div>
+
+          <div class="report-cta-box">
+            <p class="eyebrow">무료 보고서</p>
+            <h2>30쪽 PDF, 지금 바로 열어 보세요</h2>
+            <p>2018년 1월~2023년 5월 SNS 언급량과 2019년 1월~2023년 4월 검색 추이로 G마켓 빅스마일데이 11회차 행사의 성과를 정리한 30쪽 보고서입니다. 로그인 없이 열립니다.</p>
+            <div class="da-actions">
+              <a class="btn btn-primary btn-lg" href="https://oovqaagiuezixwkvjdxe.supabase.co/storage/v1/object/public/ddlelab-publications/f131e42d-39d9-4555-a961-9c1de4bad789.pdf" target="_blank" rel="noopener">무료 PDF 보고서 열기 (30쪽 · 2.26MB)</a>
+              <a class="btn btn-outline btn-lg" href="../free-reports.html">무료보고서 목록으로</a>
+            </div>
+          </div>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 보고서</h2>
+            <a class="next-card" href="coupang-ssg-gmarket-kurly-market-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>쿠팡·SSG닷컴·G마켓·마켓컬리 4개 브랜드 SNS 빅데이터 시장 동향 분석 (77쪽 PDF)</h3>
+                <p>이 보고서에 등장하는 G마켓을 포함해 온라인 쇼핑 4개 브랜드를 같은 기준으로 비교한 77쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="online-shopping-time-series-clustering-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>시계열 클러스터링 기반 온라인 쇼핑 동향 분석 — 쇼핑 클릭지수 48개월을 7개 군집으로 나눠 보면 (30쪽 PDF)</h3>
+                <p>같은 시기(2023년 2월)에 네이버 쇼핑 클릭지수 2,301개를 시계열 클러스터링으로 묶은 30쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="recession-small-luxury-trend-analysis.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>불황 속 소비, 스몰럭셔리 트렌드 — 립스틱 효과에서 니치향수·취향·선물로 (24쪽 PDF)</h3>
+                <p>2023년 2월 기준으로 2013~2022년 SNS 언급량과 네이버 검색 추이로 불황기 소비 심리를 따라간 24쪽 보고서입니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../free-reports.html">
+              <div>
+                <span class="chip chip-static">무료보고서</span>
+                <h3>뜰랩 무료보고서 전체 목록</h3>
+                <p>공개 데이터를 직접 분석해 정리한 보고서 PDF를 한곳에서 볼 수 있습니다.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="reports/gmarket-bigsmile-day-performance-analysis">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 보고서에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 보고서에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>같은 기준으로<br>우리 시장도 분석해 보고 싶다면</h2>
+          <p>어떤 데이터를 모아 어떻게 비교할지 함께 정리합니다.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../free-reports.html">
+            <span class="contact-label">무료보고서</span>
+            <span class="contact-action">다른 보고서 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/free-reports.html">무료보고서</a>
+        <a href="../data-library.html">데이터 저장소</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../magazine.js"></script>
+  <script src="../nav.js" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

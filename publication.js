@@ -61,7 +61,8 @@
   "84dbdc00-f0c1-4fa9-ba9d-0f9cd5452c3f":"/reports/slam-dunk-success-factor-analysis.html",
   "5749f875-849b-4615-8201-a6a06a6bf668":"/reports/online-shopping-time-series-clustering-analysis.html",
   "7424ae77-4fb0-476d-bd58-24c3083a70a3":"/reports/recession-small-luxury-trend-analysis.html",
-  "6b16ec43-478f-48a5-9f85-10280f61c8d2":"/reports/dawn-delivery-brand-switching-analysis.html"
+  "6b16ec43-478f-48a5-9f85-10280f61c8d2":"/reports/dawn-delivery-brand-switching-analysis.html",
+  "7a26927d-5732-41ab-8cde-39db29b72acd":"/reports/gmarket-bigsmile-day-performance-analysis.html"
  };
  function reportPage(item){
   if(!item)return "";
@@ -94,6 +95,7 @@
   if(/시계열\s*클러스터링|클러스터링/.test(title)&&/쇼핑|온라인|동향/.test(title))return "/reports/online-shopping-time-series-clustering-analysis.html";
   if(/스몰\s*럭셔리|작은\s*사치|립스틱\s*효과/.test(title)&&/불황|소비|트렌드/.test(title))return "/reports/recession-small-luxury-trend-analysis.html";
   if(/새벽\s*배송|샛별\s*배송|로켓\s*배송/.test(title)&&/브랜드|승자|전환|배송\s*키워드/.test(title))return "/reports/dawn-delivery-brand-switching-analysis.html";
+  if(/빅\s*스마일\s*데이|빅스마일데이/.test(title)&&/G\s*마켓|지마켓|성과|할인/.test(title))return "/reports/gmarket-bigsmile-day-performance-analysis.html";
   if(/추석\s*선물/.test(title)&&/추석선물|프리미엄|가성비/.test(title))return "/reports/chuseok-gift-trend-bigdata-analysis.html";
   if(/추석/.test(title)&&/언급량|추석\+여행/.test(title))return "/reports/chuseok-trend-bigdata-analysis.html";
   return "";
