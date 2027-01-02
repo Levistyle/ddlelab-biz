@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>챗GPT 엑셀·제미나이 노트북·Power BI | 틈틈이 15분 AI 강의 4편 · 뜰랩</title>
+  <meta name="description" content="챗GPT로 엉망인 엑셀 파일을 검증하는 법, 제미나이 노트북(구 NotebookLM)으로 자료 정리, Power BI 코파일럿 설정과 리포트 생성, 클로드 코드로 내 데이터를 올리지 않고 분석하기, Zapier AI 에이전트로 반복 업무 자동화까지 10~20분 무료 AI 강의 5편(합계 1시간 8분 2초). 실측 길이·업로드일, 설명란 챕터, 상황별 시청 순서, 5일 학습 플랜, 복붙 프롬프트 3종, FAQ 8문항.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0f2e24">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261218">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261218">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://ddlelab.com/magazine/short-ai-free-lectures-ep4.html">
+  <link rel="alternate" type="application/rss+xml" title="뜰랩(ddlelab) 매거진 RSS" href="../rss.xml">
+  <link rel="stylesheet" href="../styles.css?v=20261223c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="뜰랩(ddlelab)">
+  <meta property="og:title" content="[무료 AI 강의 추천] 챗GPT 엑셀 분석·제미나이 노트북, Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 4편">
+  <meta property="og:description" content="챗GPT로 엉망인 엑셀 파일을 검증하는 법, 제미나이 노트북(구 NotebookLM)으로 자료 정리, Power BI 코파일럿 설정과 리포트 생성, 클로드 코드로 내 데이터를 올리지 않고 분석하기, Zapier AI 에이전트로 반복 업무 자동화까지 10~20분 무료 AI 강의 5편(합계 1시간 8분 2초). 실측 길이·업로드일, 설명란 챕터, 상황별 시청 순서, 5일 학습 플랜, 복붙 프롬프트 3종, FAQ 8문항.">
+  <meta property="og:url" content="https://ddlelab.com/magazine/short-ai-free-lectures-ep4.html">
+  <meta property="og:image" content="https://ddlelab.com/images/short-ai-free-lectures-ep4-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="[무료 AI 강의 추천] 챗GPT 엑셀 분석·제미나이 노트북, Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 4편 | 뜰랩(ddlelab) 매거진">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:published_time" content="2027-01-02T11:30:00+09:00">
+  <meta property="article:modified_time" content="2027-01-02T11:30:00+09:00">
+  <meta property="article:section" content="무료 AI 강의 추천 · 짧은 무료 강의 5선 4편">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[무료 AI 강의 추천] 챗GPT 엑셀 분석·제미나이 노트북, Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 4편">
+  <meta name="twitter:description" content="챗GPT로 엉망인 엑셀 파일을 검증하는 법, 제미나이 노트북(구 NotebookLM)으로 자료 정리, Power BI 코파일럿 설정과 리포트 생성, 클로드 코드로 내 데이터를 올리지 않고 분석하기, Zapier AI 에이전트로 반복 업무 자동화까지 10~20분 무료 AI 강의 5편(합계 1시간 8분 2초). 실측 길이·업로드일, 설명란 챕터, 상황별 시청 순서, 5일 학습 플랜, 복붙 프롬프트 3종, FAQ 8문항.">
+  <meta name="twitter:image" content="https://ddlelab.com/images/short-ai-free-lectures-ep4-og.png">
+  <meta name="twitter:image:alt" content="[무료 AI 강의 추천] 챗GPT 엑셀 분석·제미나이 노트북, Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 4편 | 뜰랩(ddlelab) 매거진">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ddlelab.com/#organization",
+      "name": "뜰랩(ddlelab)",
+      "alternateName": "ddlelab",
+      "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+      "url": "https://ddlelab.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+        "width": 384,
+        "height": 384
+      },
+      "email": "datapd@ddlelab.com",
+      "sameAs": [
+        "https://cafe.naver.com/ddlelab"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://ddlelab.com/magazine/short-ai-free-lectures-ep4.html#article",
+      "headline": "[무료 AI 강의 추천] 챗GPT 엑셀 분석·제미나이 노트북, Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 4편",
+      "description": "챗GPT로 엉망인 엑셀 파일을 검증하는 법, 제미나이 노트북(구 NotebookLM)으로 자료 정리, Power BI 코파일럿 설정과 리포트 생성, 클로드 코드로 내 데이터를 올리지 않고 분석하기, Zapier AI 에이전트로 반복 업무 자동화까지 10~20분 무료 AI 강의 5편(합계 1시간 8분 2초). 실측 길이·업로드일, 설명란 챕터, 상황별 시청 순서, 5일 학습 플랜, 복붙 프롬프트 3종, FAQ 8문항.",
+      "datePublished": "2027-01-02T11:30:00+09:00",
+      "dateModified": "2027-01-02T11:30:00+09:00",
+      "inLanguage": "ko",
+      "articleSection": "무료 AI 강의 추천 · 짧은 무료 강의 5선 4편",
+      "mainEntityOfPage": "https://ddlelab.com/magazine/short-ai-free-lectures-ep4.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://ddlelab.com/#organization",
+        "name": "뜰랩(ddlelab)",
+        "alternateName": "ddlelab",
+        "description": "소상공인의 매출·리뷰 데이터 진단, 분석 대행, 대시보드 제작을 하는 데이터 실무 스튜디오",
+        "url": "https://ddlelab.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ddlelab.com/assets/ddlelab-mark.png",
+          "width": 384,
+          "height": 384
+        },
+        "email": "datapd@ddlelab.com",
+        "sameAs": [
+          "https://cafe.naver.com/ddlelab"
+        ]
+      },
+      "publisher": {
+        "@id": "https://ddlelab.com/#organization"
+      },
+      "about": [
+        "무료 AI 강의 추천",
+        "챗GPT 엑셀 분석",
+        "제미나이 노트북",
+        "NotebookLM",
+        "Power BI 코파일럿",
+        "클로드 코드 데이터 분석",
+        "Zapier AI 에이전트"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ddlelab.com/images/short-ai-free-lectures-ep4-og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "무료 AI 강의 추천, 짧은 AI 강의, 챗GPT 엑셀 분석, 엑셀 데이터 검증, 제미나이 노트북, NotebookLM, Power BI 코파일럿, Microsoft Fabric, 클로드 코드 데이터 분석, 합성 데이터, SDV, Zapier AI 에이전트, 무료 유튜브 강의, 5일 학습 플랜"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "뜰랩(ddlelab)",
+          "item": "https://ddlelab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "매거진",
+          "item": "https://ddlelab.com/magazine.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "[무료 AI 강의 추천] 챗GPT 엑셀 분석·제미나이 노트북, Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 4편",
+          "item": "https://ddlelab.com/magazine/short-ai-free-lectures-ep4.html"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://ddlelab.com/magazine/short-ai-free-lectures-ep4.html#lecture-list",
+      "name": "10~20분 짧은 무료 AI 강의 5선 4편 (총 1시간 8분 2초)",
+      "description": "2027-01-02 기준 유튜브에서 공개 여부·제목·채널·실측 길이를 확인한 무료 AI 강의 5편입니다.",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "I Gave ChatGPT a Messy Excel File. Here's What Happened (Leila Gharani, 10분 31초)",
+          "url": "https://www.youtube.com/watch?v=0PzmVXPdkuk",
+          "description": "엑셀에 코드만 있는 매출 워크북을 챗GPT로 점검하는 강의. 가드레일 프롬프트, 파일 점검, 엑셀에서 검산 가능한 숫자 확인, Power Pivot 데이터 모델과 교차 검증, 4단계 워크플로."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Master Gemini Notebook in 11 Minutes | Massive Updates (Stewart Gauld, 12분 12초)",
+          "url": "https://www.youtube.com/watch?v=ETBy8riF4Lo",
+          "description": "제미나이 노트북(구 NotebookLM)에 문서·링크·영상·슬라이드를 올리고 질문한 뒤 오디오 요약, 슬라이드 덱, 비디오 개요, 마인드맵, 리포트, 플래시카드·퀴즈, 인포그래픽, 데이터 표로 만드는 강의."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "I Still Can't Believe How Easy Power BI Copilot Was To Set Up (Mike Dion | AI For Finance, 15분 36초)",
+          "url": "https://www.youtube.com/watch?v=OBFN32SxAcU",
+          "description": "Power BI 코파일럿을 유료 Fabric F2 용량과 테넌트 설정 두 가지로 켜고, 시맨틱 모델 질문, 한 문단 리포트 페이지 생성, Prep data for AI, 검증된 답변, AI 지침까지 다루는 강의."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis (Thu Vu, 17분 14초)",
+          "url": "https://www.youtube.com/watch?v=IPKOx66fogE",
+          "description": "원본 데이터 대신 SDV로 만든 합성 데이터를 클라우드의 클로드 코드에 주고, 대시보드와 Jupyter 노트북을 검토한 뒤 완성된 코드만 실제 데이터에 실행하는 강의."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Automate Everything with Zapier AI Agents (Step-by-Step Beginner Guide) (Kevin Stratvert, 12분 29초)",
+          "url": "https://www.youtube.com/watch?v=avQMU1yJkyY",
+          "description": "Zapier AI 에이전트로 구글 시트의 연체 인보이스를 확인해 Gmail로 안내 메일을 보내는 에이전트를 트리거·도구·테스트·자동 실행 순서로 만드는 강의."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "다섯 편을 다 보려면 시간이 얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실측 길이를 더하면 10분 31초 + 12분 12초 + 15분 36초 + 17분 14초 + 12분 29초 = 1시간 8분 2초예요. 하루 15분씩 5일이면 75분이라, 다섯 편을 다 보고도 6분 58초가 남아요. 평균 길이는 13분 36초예요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1~3편을 안 봤는데 4편부터 봐도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 4편은 1~3편의 다음 이야기가 아니라 새로 고른 5편이에요. 1편(짧은 강의 5선), 2편(틈틈이 15분 AI 강의 2편), 3편(틈틈이 15분 AI 강의 3편), 긴 강의 1편에서 소개한 20개 영상과 URL이 하나도 겹치지 않아서 순서와 상관없이 볼 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 도구와 요금제가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "강의는 모두 유튜브에 무료로 공개돼 있어요. 1편은 엑셀과 챗GPT(영상은 무료·유료 차이와 Thinking 모드를 설명), 2편은 구글 계정으로 쓰는 제미나이 노트북(구 NotebookLM), 3편은 Power BI와 코파일럿(유료 Microsoft Fabric 용량 F2 이상 필요, Power BI Pro나 Microsoft 365 코파일럿 라이선스로는 안 됨), 4편은 클로드 코드와 로컬 파이썬 환경(SDV), 5편은 Zapier 에이전트(무료·유료 플랜 차이 있음)와 Google Sheets·Gmail 연결이에요. 요금제와 기능 조건은 바뀔 수 있으니 각 영상 설명란과 공식 안내에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "챗GPT에 엑셀 파일을 그냥 올려도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영상은 “Analyze this” 한 줄로 던지는 대신 가드레일 규칙을 먼저 주고 파일을 점검하게 하는 워크플로를 보여 줘요. 다만 설명란과 03:09 구간에서 민감한 회사 데이터는 올리지 말고 익명화한 사본으로 연습하고 사내 AI 가이드를 따르라고 강조해요. 고객 이름·연락처·계약 금액이 든 파일은 사내 규정을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제미나이 노트북(NotebookLM)은 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 영상은 제미나이 노트북의 기능과 사용법을 다루고, 요금제 조건은 설명란에 따로 적혀 있지 않아요. 계정과 요금제에 따라 쓸 수 있는 기능과 한도가 달라질 수 있으니, 노트북을 만들기 전에 내 구글 계정의 사용 조건을 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Power BI 코파일럿은 Power BI Pro만 있으면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 영상 설명란 기준으로 코파일럿은 Power BI Pro에 포함되지 않고 유료 Microsoft Fabric 용량(F2 이상, 월 수백 달러 수준)이 필요하며, Microsoft 365 코파일럿 라이선스로도 쓸 수 없어요. 영상 00:57~02:56에서 비용과 용량 만들기, 테넌트 설정 두 가지를 먼저 확인한 뒤 도입을 판단하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "클로드 코드로 회사 데이터를 분석해도 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영상의 방법은 원본 데이터를 클라우드 AI에 올리지 않고, 로컬에서 만든 합성 데이터로 분석 코드와 대시보드를 만든 뒤 검토한 코드만 실제 데이터에 실행하는 순서예요. 그래도 합성 데이터가 원본의 통계 구조를 담을 수 있고, 실행 단계에서는 내 환경에서 코드가 돌아가니 사내 AI·개인정보 규정을 먼저 확인하고 승인된 범위에서 연습하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Zapier AI 에이전트는 무료로 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영상 11:19에서 무료와 유료 Zapier 플랜의 차이를 다뤄요. 어떤 기능과 실행 횟수가 무료 범위에 들어가는지는 영상과 Zapier 공식 요금 안내에서 확인하고, 내 계정의 플랜 한도를 먼저 확인한 뒤 테스트 데이터로 충분히 시험한 다음 자동 실행을 켜세요. 이 영상은 Zapier 후원 강의예요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google Analytics 4 (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQF623C0H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQF623C0H5');
+  </script>
+  <script src="../analytics.js?v=20261213b" defer></script>
+  <!-- End Google Analytics 4 -->
+<link rel="stylesheet" href="/brand.css?v=2">
+<style>
+  .mag-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+  .mag-task{background:#fff;border:1px solid #dce2d9;border-radius:12px;padding:20px}
+  .mag-task-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:14px;margin-bottom:12px}
+  .mag-task h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em}
+  .mag-task p{font-size:14px;color:#4b5a52;line-height:1.65;margin:0}
+  .mag-task .mag-task-role{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .mag-check-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:#2f3d35}
+  .mag-check-list li::before{content:"✓";position:absolute;left:0;top:0;color:#14684a;font-weight:800}
+  .mag-flow{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:26px}
+  .mag-flow li{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce2d9;border-radius:10px;padding:13px 16px;font-size:15px;line-height:1.65;color:#2f3d35}
+  .mag-flow li + li::before{content:"↓";position:absolute;left:30px;top:-24px;color:#14684a;font-weight:800;font-size:16px;line-height:24px}
+  .mag-flow-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-weight:800;font-size:12.5px;margin-top:1px}
+  .mag-flow strong{color:#143d2b}
+  .faq-qa{margin:6px 0 0}
+  .faq-qa p{margin:0 0 8px}
+  .mag-letter{margin:28px 0 6px;letter-spacing:-.01em}
+  .lecture-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:#fff;border:1px solid #dce2d9;border-radius:14px;padding:20px 22px;margin:20px 0 22px}
+  .lecture-card-main{display:flex;gap:14px;align-items:flex-start;min-width:0}
+  .lecture-num{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#143d2b;color:#d3ebbb;font-weight:800;font-size:15px}
+  .lecture-channel{margin:2px 0 4px;font-size:13px;font-weight:700;color:#14684a}
+  .lecture-title{margin:0;font-size:18px;line-height:1.4;letter-spacing:-.01em;color:#143d2b}
+  .lecture-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+  .lecture-chip{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:#2f4a3d;background:#eef4ef;border:1px solid #d3e0d6;border-radius:999px;padding:5px 11px;line-height:1.35}
+  .lecture-actions{display:flex;justify-content:flex-end;min-width:0}
+  .lecture-actions .btn{white-space:nowrap}
+  .plan-table th:first-child{white-space:nowrap}
+  .data-table.cmp-table{min-width:1040px}
+  .cmp-table th:nth-child(1),.cmp-table td:nth-child(1),.cmp-table th:nth-child(5),.cmp-table td:nth-child(5),.cmp-table th:nth-child(7),.cmp-table td:nth-child(7){white-space:nowrap}
+  .data-table.src-table{min-width:900px}
+  .src-table th:nth-child(1),.src-table td:nth-child(1),.src-table th:nth-child(4),.src-table td:nth-child(4),.src-table th:nth-child(5),.src-table td:nth-child(5){white-space:nowrap}
+  @media(max-width:760px){.mag-task-grid{grid-template-columns:1fr}.mag-flow li{padding:12px 14px}.lecture-card{grid-template-columns:1fr;padding:18px}.lecture-actions{justify-content:stretch}.lecture-actions .btn{white-space:normal;width:100%;text-align:center}}
+  /* 내부 이동 동선 보강(2026-12-27): 중간 콜아웃·하단 3카드 */
+  .mag-jump{margin:32px 0 36px;padding:20px 22px 20px 20px;background:#f7f5ef;border:1px solid #dce2d9;border-left:4px solid #143d2b;border-radius:14px}
+  .article-body .mag-jump p{margin:0}
+  .article-body .mag-jump .mag-jump-eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#14684a}
+  .article-body .mag-jump .mag-jump-lead{margin:0 0 14px;font-size:15.5px;font-weight:700;line-height:1.65;color:#143d2b;word-break:keep-all}
+  .mag-jump-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mag-jump-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:13px 16px;background:#fff;border:1px solid #dce2d9;border-radius:12px;color:#143d2b;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .mag-jump-link:hover{border-color:#14684a;transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(15,46,36,.4)}
+  .mag-jump-link strong{display:block;font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#143d2b;word-break:keep-all;overflow-wrap:anywhere}
+  .mag-jump-link small{display:block;margin-top:3px;font-size:12.5px;font-weight:500;line-height:1.5;color:#5a685f;word-break:keep-all}
+  .mag-jump-arrow{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7f2ec;color:#14684a;font-size:15px;font-weight:800}
+  .mag-steps{margin:44px 0 8px;padding:26px 24px 24px;background:#f7f5ef;border:1px solid #dce2d9;border-radius:18px}
+  .article-body .mag-steps h2{margin:0 0 6px;font-size:clamp(20px,2.4vw,24px);line-height:1.4;letter-spacing:-.025em;color:#143d2b}
+  .article-body .mag-steps p{margin:0}
+  .article-body .mag-steps .mag-steps-eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#14684a}
+  .article-body .mag-steps .mag-steps-desc{margin:0 0 18px;font-size:14px;line-height:1.7;color:#4b5a52}
+  .mag-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .mag-step{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:100%;padding:18px 16px 14px;background:#fff;border:1px solid #dce2d9;border-radius:14px;color:#143d2b;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .mag-step:hover{border-color:#14684a;transform:translateY(-2px);box-shadow:0 10px 22px -16px rgba(15,46,36,.45)}
+  .mag-step-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7f2ec;color:#14684a;font-size:13px;font-weight:800}
+  .mag-step-kicker{margin-top:4px;font-size:12px;font-weight:700;color:#14684a}
+  .mag-step-title{font-size:15.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#143d2b;word-break:keep-all;overflow-wrap:anywhere}
+  .mag-step-desc{font-size:13px;line-height:1.65;color:#5a685f;word-break:keep-all}
+  .mag-step-go{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:800;color:#14684a}
+  @media(max-width:760px){.mag-jump{margin:28px 0 32px;padding:18px 16px}.mag-jump-links{grid-template-columns:1fr}.mag-jump-link{min-height:56px;padding:13px 14px}.mag-steps{margin-top:36px;padding:22px 16px 18px;border-radius:16px}.mag-steps-grid{grid-template-columns:1fr;gap:10px}.mag-step{padding:16px 16px 14px}}
+  .mag-top-cta{margin:22px 0 0;padding:15px 18px 13px;background:#f7f5ef;border:1px solid #dce2d9;border-left:4px solid #143d2b;border-radius:14px}
+  .page-hero .mag-top-cta p{margin:0}
+  .mag-top-cta .mag-top-cta-lead{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.55;color:#143d2b;word-break:keep-all}
+  .mag-top-cta-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mag-top-cta-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 12px 10px 14px;background:#fff;border:1px solid #dce2d9;border-radius:11px;color:#143d2b;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .mag-top-cta-link:hover{border-color:#14684a;transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(15,46,36,.4)}
+  .mag-top-cta-link strong{display:block;font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:#143d2b;word-break:keep-all}
+  .mag-top-cta-link small{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:1.45;color:#5a685f;word-break:keep-all}
+  .mag-top-cta-arrow{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7f2ec;color:#14684a;font-size:13px;font-weight:800}
+  .page-hero .mag-top-cta-sub{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:#5a685f}
+  .mag-top-cta-sub a{color:#14684a;font-weight:700;border-bottom:1px solid rgba(20,104,74,.35)}
+  .mag-top-cta-sub a:hover{border-bottom-color:#14684a}
+  .mag-top-cta + .page-meta{margin-top:14px}
+  @media(max-width:760px){.mag-top-cta{margin-top:16px;padding:14px 14px 12px}.mag-top-cta-links{grid-template-columns:1fr;gap:7px}.mag-top-cta-link{min-height:50px;padding:9px 11px 9px 13px}}
+</style>
+
+
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#article">본문으로 바로가기</a>
+
+  <header class="site-header dl-common-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="뜰랩(ddlelab) 홈"><img class="dl-brand-logo" src="/assets/ddlelab-mark.png" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">뜰랩(ddlelab)</span><span class="brand-sub">누구에게나 열린 연구실</span></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><div class="nav-drop"><a class="nav-drop-toggle" href="/solutions.html">무료 도구 <span aria-hidden="true">⌄</span></a><div class="nav-drop-menu"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></nav><a class="btn btn-primary btn-sm header-cta" href="/contact.html">문의하기</a><details class="nav-mobile"><summary class="nav-toggle" aria-label="메뉴 열기"><span class="nav-burger" aria-hidden="true"></span></summary><div class="nav-mobile-panel"><a href="/about.html">소개</a><a href="/education.html">교육·멘토링</a><a href="/solutions.html">무료 도구</a><div class="dl-mobile-tools"><a href="/portfolio.html">포트폴리오 진단</a><a href="/store-diagnosis.html">소상공인 자가진단</a><a href="/margin-calculator.html">배달앱 손익 계산기</a><a href="/loyalty-calculator.html">브랜드 충성도 계산기</a></div><a href="/magazine.html" aria-current="location">인사이트</a><a href="/consulting.html">컨설팅</a><a href="/contact.html">문의</a></div></details></div></header>
+
+  <main id="top">
+    <section class="page-hero page-hero--mag">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="현재 위치">
+          <a href="../index.html">뜰랩(ddlelab)</a>
+          <span aria-hidden="true">/</span>
+          <a href="../magazine.html">매거진</a>
+          <span aria-hidden="true">/</span>
+          <strong>무료 AI 강의 추천 · 짧은 무료 강의 5선 4편</strong>
+        </nav>
+        <div class="page-hero-grid">
+          <div>
+            <p class="mag-kicker">무료 AI 강의 추천 · 10~20분 짧은 강의 5선 4편</p>
+            <h1><span class="mag-series">[무료 AI 강의 추천]</span> 챗GPT 엑셀 분석·제미나이 노트북,<br>
+Power BI·클로드 코드·Zapier, 10~20분 무료 AI 강의 5선,<br>
+뭘 먼저 볼까?<br>
+<span class="mag-episode">· 틈틈이 15분 AI 강의 4편</span></h1>
+            <p class="lead">
+              유튜브에 AI 강의는 넘쳐나는데, 1시간 넘는 영상은 시작하기가 부담스러워요.
+              <strong>10분 31초부터 17분 14초까지, 다섯 편을 다 봐도 1시간 8분 2초</strong>인 무료 강의 5편을 골랐어요.
+              이번에는 챗GPT로 엑셀 데이터 점검하기 1편, 제미나이 노트북(구 NotebookLM) 1편, Power BI 코파일럿 1편, 클로드 코드로 데이터 분석하기 1편, Zapier AI 에이전트 1편이에요.
+              제목·채널·실측 길이·업로드일을 2027년 1월 2일 오전에 하나씩 확인하고, 업무에 언제 써먹을지까지 적었어요.
+            </p>
+            <aside class="mag-top-cta" aria-label="영상을 열기 전에 먼저 확인해 보세요" data-cta="top-cta">
+              <p class="mag-top-cta-lead">영상을 열기 전에 1분만, 내 수준과 목표부터 확인해 보세요.</p>
+              <div class="mag-top-cta-links">
+                <a class="mag-top-cta-link" href="/quiz.html" data-cta="top-quiz" data-top-cta="top_quiz">
+                  <span>
+                    <strong>실무 사례 100 Quiz</strong>
+                    <small>어디서부터 공부할지 헷갈릴 때, 실무 문제로 내 수준 체크</small>
+                  </span>
+                  <span class="mag-top-cta-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="mag-top-cta-link" href="/portfolio.html#diagnose" data-cta="top-portfolio-diagnosis" data-top-cta="top_portfolio_diagnosis">
+                  <span>
+                    <strong>포트폴리오 무료 진단</strong>
+                    <small>내 포트폴리오 약점 1분 점검</small>
+                  </span>
+                  <span class="mag-top-cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+              <p class="mag-top-cta-sub"><a href="/magazine/short-ai-free-lectures-ep3.html" data-cta="top-ep3" data-top-cta="top_ep3">3편이 궁금하다면? 챗GPT 데이터 분석·클로드 대시보드·n8n 5선 <span aria-hidden="true">→</span></a></p>
+            </aside>
+            <p class="page-meta">
+              <span>2027.01.02</span>
+              <span>뜰랩(ddlelab) 편집</span>
+            </p>
+          </div>
+          <aside class="toc" aria-label="글 목차">
+            <p class="toc-title">이 글에서 다루는 것</p>
+            <ol>
+              <li><a href="#why">왜 이번엔 챗GPT·제미나이 노트북·Power BI·클로드 코드·Zapier인가요?</a></li>
+              <li><a href="#compare">5편은 각각 무엇을 다루나요? 한눈에 비교</a></li>
+              <li><a href="#lecture1">1편 Leila Gharani, 챗GPT로 엉망인 엑셀 파일을 어떻게 검증하나요?</a></li>
+              <li><a href="#lecture2">2편 Stewart Gauld, 제미나이 노트북으로 자료를 어떻게 정리하나요?</a></li>
+              <li><a href="#lecture3">3편 Mike Dion, Power BI 코파일럿은 어떻게 켜고 쓰나요?</a></li>
+              <li><a href="#lecture4">4편 Thu Vu, 내 데이터를 AI에 올리지 않고 클로드 코드로 분석하려면?</a></li>
+              <li><a href="#lecture5">5편 Kevin Stratvert, Zapier AI 에이전트로 반복 업무를 어떻게 넘기나요?</a></li>
+              <li><a href="#order">내 상황에 맞는 시청 순서와 5일 플랜은?</a></li>
+              <li><a href="#prompt">강의 보면서 바로 써먹는 복붙 프롬프트</a></li>
+              <li><a href="#checklist">다 보고 났다면? 셀프 체크리스트</a></li>
+              <li><a href="#tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</a></li>
+              <li><a href="#sources">어디까지 확인한 내용인가요?</a></li>
+              <li><a href="#faq">자주 묻는 질문</a></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section article-section" id="article">
+      <div class="wrap article-wrap article-wrap--mag">
+        <div class="article-body article-body--mag">
+          <div class="key-box" id="summary">
+            <h2>한눈에 보는 핵심 요약</h2>
+            <ul>
+              <li><strong>한 줄 요약:</strong> 10~20분 안에 끝나는 무료 AI 강의 5편을 실제 길이·채널·업로드일까지 확인해 골랐어요. 이번에는 챗GPT 1편, 제미나이 노트북(구 NotebookLM) 1편, Power BI 코파일럿 1편, 클로드 코드 1편, Zapier AI 에이전트 1편이고, 다섯 편을 다 봐도 1시간 8분 2초예요.</li>
+              <li><strong>대상 도구:</strong> 엑셀 + 챗GPT(1편), 제미나이 노트북·구 NotebookLM(2편), Power BI 코파일럿·Microsoft Fabric(3편), 클로드 코드·SDV 합성 데이터·Jupyter(4편), Zapier 에이전트·Google Sheets·Gmail(5편)이에요.</li>
+              <li><strong>실측 분량:</strong> 10분 31초 · 12분 12초 · 15분 36초 · 17분 14초 · 12분 29초, 합계 1시간 8분 2초(2027년 1월 2일 확인).</li>
+              <li><strong>급할 때 순서:</strong> 업무 데이터를 안전하게 AI로 점검하려면 1→4→3편, 자료 조사와 보고서 정리를 줄이려면 2→3→1편, 반복 업무를 자동화하려면 5→1→4편이에요.</li>
+              <li><strong>5일 플랜:</strong> 하루 15분씩 5일이면 75분, 다섯 편을 다 보고도 6분 58초가 남아요.</li>
+              <li><strong>같이 드리는 것:</strong> 비교표 1종, 상황별 시청 순서 3가지, 5일×15분 학습 플랜, 복붙 AI 프롬프트 3종과 통합본(복사 버튼 4개), 셀프 체크리스트 10항목, FAQ 8문항.</li>
+            </ul>
+            <p class="key-note">이 글은 뜰랩이 고른 무료 공개 강의를 소개하는 글입니다. 강의 내용은 각 영상의 설명란(챕터·요약)과 유튜브 공개 정보를 2027년 1월 2일에 확인한 범위에서 정리했어요. 기능과 요금제는 계정·버전·국가에 따라 달라질 수 있어요.</p>
+          </div>
+
+          <h2 id="why">왜 이번엔 챗GPT·제미나이 노트북·Power BI·클로드 코드·Zapier인가요?</h2>
+          <p class="answer-lead"><strong>1~3편이 엑셀·클로드·구글 시트에 겹쳐 있었다면, 4편은 답을 검증하는 법, 자료를 모아 정리하는 법, BI에서 AI를 켜는 법, 내 데이터를 올리지 않고 분석하는 법, 반복 업무를 에이전트에 넘기는 법으로 다섯 갈래를 넓혔어요.</strong></p>
+
+          <p>1편에서는 클로드 for Excel, 엑셀 코파일럿, 인터랙티브 대시보드, AI 데이터 분석 로드맵, 구글 제미나이 세팅을 골랐어요. 2편은 클로드 앱 데이터 분석, 클로드 in Google Sheets, 클로드 스킬·플러그인, 클로드 세 가지 버전, 제미나이 in Google Sheets를 담았고, 3편은 클로드 for Excel 재무 테스트, 챗GPT 데이터 분석 DIG 3단계, 구글 시트 =AI(), 클로드 데이터 대시보드, n8n AI 에이전트를 소개했어요.</p>
+
+          <p>4편은 만들어진 도구 이름을 한 번씩 갈아 끼웠어요. 챗GPT에 엉망인 엑셀 워크북을 넣고 답을 검증하는 워크플로(1편 Leila Gharani), 제미나이 노트북(구 NotebookLM)으로 흩어진 자료를 노트북 하나에 모으고 다양한 형식으로 뽑는 법(2편 Stewart Gauld), Power BI 코파일럿을 유료 Fabric 용량에서 켜고 리포트 페이지를 만드는 법(3편 Mike Dion), 원본 대신 합성 데이터로 클로드 코드에 분석을 맡기고 코드만 실제 데이터에 실행하는 법(4편 Thu Vu), 구글 시트의 연체 인보이스를 확인해 Gmail 안내를 보내는 Zapier AI 에이전트 만들기(5편 Kevin Stratvert)예요.</p>
+
+          <p>다섯 편 모두 2027년 1월 2일 기준으로 공개 상태와 제목, 채널, 실측 길이를 유튜브에서 직접 확인했어요. 1편(짧은 강의 5선), 2편(틈틈이 15분 AI 강의 2편), 3편(틈틈이 15분 AI 강의 3편), 긴 강의 1편에서 소개한 20개 영상과 URL이 하나도 겹치지 않아요.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>이 글에서 고른 기준</caption>
+              <thead>
+                <tr>
+                  <th scope="col">기준</th>
+                  <th scope="col">왜 이 기준을 봤나</th>
+                  <th scope="col">이 글에서 확인한 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">20분 안에 끝나는가</th>
+                  <td>점심시간 한 번이나 퇴근 전에 보고, 그날 바로 따라 해 볼 수 있는 길이인지 봤어요</td>
+                  <td>5편 모두 10분 31초~17분 14초, 평균 13분 36초</td>
+                </tr>
+                <tr>
+                  <th scope="row">업무에 바로 써 볼 기능인가</th>
+                  <td>이론 설명만 있지 않고, 화면에서 따라 할 기능이 있는지 봤어요</td>
+                  <td>엑셀 검증, 자료 노트북, BI 리포트, 합성 데이터 분석, AI 에이전트 실습 위주</td>
+                </tr>
+                <tr>
+                  <th scope="row">지금 공개되어 있는가</th>
+                  <td>2027년 1월 2일 기준 공개 상태·제목·채널·길이를 유튜브에서 확인했어요</td>
+                  <td>5편 모두 공개, 제목과 채널 일치</td>
+                </tr>
+                <tr>
+                  <th scope="row">1~3편과 겹치지 않는가</th>
+                  <td>1·2·3편과 긴 강의 1편에서 소개한 영상과 URL이 겹치지 않는지 대조했어요</td>
+                  <td>20개 URL과 중복 0건</td>
+                </tr>
+                <tr>
+                  <th scope="row">도구가 한쪽에 쏠리지 않았는가</th>
+                  <td>OpenAI·Google·Microsoft·Anthropic·Zapier를 각각 한 편씩, 데이터가 결과물로 이어지는 순서로 배치했어요</td>
+                  <td>챗GPT 1편 · 제미나이 노트북 1편 · Power BI 1편 · 클로드 코드 1편 · Zapier 1편</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">길이는 유튜브 시청 페이지에 표시된 재생 시간을 기준으로 확인한 실측값이에요.</p>
+
+          <div class="callout">
+            <p class="callout-title">영어 강의가 부담스럽다면</p>
+            <p>다섯 편 모두 영어 채널의 강의예요. 다행히 다섯 편 모두 설명란에 챕터 타임스탬프가 있어서, 자막을 켜고 필요한 구간 이름을 먼저 훑은 다음 그 구간부터 보면 흐름을 놓치지 않아요. 제목과 챕터를 이 글의 표로 한글 설명과 함께 정리해 두었으니, 영상을 열기 전에 표부터 읽어도 좋아요.</p>
+          </div>
+
+          <h2 id="compare">5편은 각각 무엇을 다루나요? 한눈에 비교</h2>
+          <p class="answer-lead"><strong>순서대로 챗GPT로 엑셀 데이터 검증, 제미나이 노트북으로 자료 정리, Power BI 코파일럿 설정과 리포트 생성, 클로드 코드로 합성 데이터 분석, Zapier AI 에이전트로 반복 업무 자동화예요. 길이는 유튜브에서 확인한 실측값이에요.</strong></p>
+
+          <div class="data-table-wrap">
+            <table class="data-table cmp-table">
+              <caption>짧은 무료 AI 강의 5선 4편 한눈에 비교 (실측 길이 2027-01-02 확인)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순서</th>
+                  <th scope="col">채널</th>
+                  <th scope="col">강의명</th>
+                  <th scope="col">도구</th>
+                  <th scope="col">실측 길이</th>
+                  <th scope="col">추천 대상</th>
+                  <th scope="col">원본 링크</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>Leila Gharani</td>
+                  <td>I Gave ChatGPT a Messy Excel File. Here's What Happened</td>
+                  <td>엑셀 + 챗GPT</td>
+                  <td>10분 31초</td>
+                  <td>챗GPT가 낸 엑셀 분석 답을 검산하고 보고에 쓰고 싶은 분</td>
+                  <td><a href="https://www.youtube.com/watch?v=0PzmVXPdkuk" target="_blank" rel="noopener">영상 보기 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>Stewart Gauld</td>
+                  <td>Master Gemini Notebook in 11 Minutes | Massive Updates</td>
+                  <td>제미나이 노트북(구 NotebookLM)</td>
+                  <td>12분 12초</td>
+                  <td>문서·링크·영상 자료를 한 노트북에 모아 요약과 보고물로 뽑고 싶은 분</td>
+                  <td><a href="https://www.youtube.com/watch?v=ETBy8riF4Lo" target="_blank" rel="noopener">영상 보기 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>Mike Dion | AI For Finance</td>
+                  <td>I Still Can't Believe How Easy Power BI Copilot Was To Set Up</td>
+                  <td>Power BI 코파일럿 + Microsoft Fabric</td>
+                  <td>15분 36초</td>
+                  <td>Power BI 리포트에 AI를 붙일 수 있는지 비용부터 따져 보고 싶은 분</td>
+                  <td><a href="https://www.youtube.com/watch?v=OBFN32SxAcU" target="_blank" rel="noopener">영상 보기 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>Thu Vu</td>
+                  <td>Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis</td>
+                  <td>클로드 코드 + SDV 합성 데이터 + Jupyter</td>
+                  <td>17분 14초</td>
+                  <td>고객·계약 데이터를 AI에 올리지 않고 파이썬으로 분석하고 싶은 분</td>
+                  <td><a href="https://www.youtube.com/watch?v=IPKOx66fogE" target="_blank" rel="noopener">영상 보기 ↗</a></td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>Kevin Stratvert</td>
+                  <td>Automate Everything with Zapier AI Agents (Step-by-Step Beginner Guide)</td>
+                  <td>Zapier 에이전트 + Google Sheets + Gmail</td>
+                  <td>12분 29초</td>
+                  <td>시트 확인·안내 메일 같은 반복 업무를 AI 에이전트로 넘기고 싶은 분</td>
+                  <td><a href="https://www.youtube.com/watch?v=avQMU1yJkyY" target="_blank" rel="noopener">영상 보기 ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+          <p style="font-size:14px;color:#5a685f;margin:6px 0 0">업로드일은 1편 2026-07-07, 2편 2026-07-29, 3편 2026-09-07, 4편 2026-11-05, 5편 2025-08-25이에요. 조회수와 좋아요는 시점마다 달라 표에서 뺐어요.</p>
+
+          <div class="callout">
+            <p class="callout-title">합계 1시간 8분 2초, 어떻게 나왔나요</p>
+            <p>10:31 + 12:12 = 22:43, + 15:36 = 38:19, + 17:14 = 55:33, + 12:29 = 68:02이에요. 하루 15분씩 5일이면 75분이라, 다섯 편을 다 보고도 6분 58초가 남아요. 평균 길이는 13분 36초예요.</p>
+          </div>
+
+          <h2 id="lecture1">1편 Leila Gharani, 챗GPT로 엉망인 엑셀 파일을 어떻게 검증하나요?</h2>
+          <p class="answer-lead"><strong>여러 시트가 코드로만 이어진 매출 워크북을 챗GPT에 넣고, 가드레일 프롬프트 → 파일 점검 → 엑셀에서 검산 가능한 숫자 확인 → Power Pivot 데이터 모델과 교차 검증 순서로 답을 믿어도 되는지 확인하는 10분 31초 강의예요.</strong></p>
+
+          <div class="lecture-card">
+            <div class="lecture-card-main">
+              <span class="lecture-num">01</span>
+              <div>
+                <p class="lecture-channel">Leila Gharani · 2026-07-07 업로드 · 10분 31초</p>
+                <p class="lecture-title"><strong>I Gave ChatGPT a Messy Excel File. Here's What Happened</strong></p>
+              </div>
+            </div>
+            <div class="lecture-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=0PzmVXPdkuk" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="lecture-meta">
+              <span class="lecture-chip">도구: 엑셀 + 챗GPT</span>
+              <span class="lecture-chip">영어 강의</span>
+              <span class="lecture-chip">설명란 챕터 12개</span>
+              <span class="lecture-chip">프롬프트 템플릿 링크(설명란)</span>
+            </div>
+          </div>
+
+          <p>설명란은 이 영상을 “답을 믿기 전에 확인하는 워크플로와 프롬프트로 엑셀 데이터를 챗GPT로 분석하는 방법”이라고 소개해요. 대부분은 파일을 챗GPT에 던지고 “Analyze this”라고만 묻는데, 답이 그럴듯해 보여도 팀장에게 보고할 수 있겠느냐고 먼저 묻는 영상이에요.</p>
+
+          <p>테스트에 쓰는 파일은 시트가 여러 개로 나뉘어 있고, 본표에는 코드만 들어 있는 매출 워크북이에요. 영상은 챗GPT에게 먼저 지켜야 할 규칙(가드레일)을 주고 파일을 점검하게 한 뒤, 엑셀에서 직접 확인할 수 있는 기본 숫자를 묻고, 마지막에 Power Pivot 데이터 모델로 같은 숫자를 다시 계산해 챗GPT의 답과 비교해요.</p>
+
+          <p>답만 받고 끝내지 않고 “정말 이 답을 믿어도 되는지”를 확인하는 데 시간을 쓰는 강의예요. 설명란에는 무료 프롬프트 템플릿(xelplus.com)과 Power Pivot·DAX 강좌 링크, 그리고 회사 데이터는 익명화해서 올리라는 주의 문구가 함께 적혀 있어요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>가드레일 프롬프트</h3>
+              <p>파일을 바로 분석시키지 않고 지켜야 할 규칙(가드레일)을 먼저 주고, 챗GPT가 파일 구조부터 점검하게 해요.</p>
+              <span class="mag-task-role">00:35 · 02:12 · 03:30</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>검산 가능한 숫자부터</h3>
+              <p>엑셀에서 내가 직접 확인할 수 있는 기본 숫자를 먼저 묻고, 무료·유료 챗GPT와 Thinking 모드 차이도 짚어요.</p>
+              <span class="mag-task-role">04:35 · 05:18</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>테스트 3종</h3>
+              <p>지역·채널별 매출, 이익률이 마이너스인 제품, 답을 지어내는지 보는 테스트를 차례로 돌려요.</p>
+              <span class="mag-task-role">06:06 · 07:28 · 08:49</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>Power Pivot 교차 검증</h3>
+              <p>Power Pivot 데이터 모델로 같은 숫자를 다시 계산해 비교하고, 4단계 워크플로로 정리해요.</p>
+              <span class="mag-task-role">07:09 · 09:32</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>1편 설명란 챕터 (타임스탬프는 영상 설명란 원문 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시간</th>
+                  <th scope="col">원문 챕터</th>
+                  <th scope="col">뜰랩 한 줄 설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">00:00</th><td>Why "Analyze this" isn't enough</td><td>“Analyze this”만으로는 부족한 이유</td></tr>
+                <tr><th scope="row">00:35</th><td>The test file: related sheets with only codes</td><td>테스트 파일: 코드만 있는 여러 시트</td></tr>
+                <tr><th scope="row">02:12</th><td>Prompt 1: guardrail rules and file inspection</td><td>프롬프트 1: 가드레일 규칙과 파일 점검</td></tr>
+                <tr><th scope="row">03:09</th><td>Be careful what you upload</td><td>업로드 전에 주의할 것</td></tr>
+                <tr><th scope="row">03:30</th><td>What ChatGPT found in the file</td><td>챗GPT가 파일에서 찾아낸 것</td></tr>
+                <tr><th scope="row">04:35</th><td>Prompt 2: check numbers you can verify in Excel</td><td>프롬프트 2: 엑셀에서 확인할 수 있는 숫자 점검</td></tr>
+                <tr><th scope="row">05:18</th><td>Free vs. paid ChatGPT and Thinking mode</td><td>무료 vs 유료 챗GPT, Thinking 모드</td></tr>
+                <tr><th scope="row">06:06</th><td>Test 1: sales by region and channel</td><td>테스트 1: 지역·채널별 매출</td></tr>
+                <tr><th scope="row">07:09</th><td>Checking the answer with Power Pivot</td><td>Power Pivot으로 답 확인하기</td></tr>
+                <tr><th scope="row">07:28</th><td>Test 2: products with a negative profit margin</td><td>테스트 2: 이익률이 마이너스인 제품</td></tr>
+                <tr><th scope="row">08:49</th><td>Test 3: will ChatGPT make up an answer?</td><td>테스트 3: 챗GPT가 답을 지어낼까?</td></tr>
+                <tr><th scope="row">09:32</th><td>Verdict and the 4-step workflow</td><td>결론과 4단계 워크플로</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">실무에서는 언제 써먹나요?</p>
+            <p>매출·거래처·상품 코드가 섞인 엑셀 워크북을 받았을 때 “Analyze this” 한 줄 대신 순서를 바꿔 보세요. 02:12 가드레일 규칙과 파일 점검 프롬프트를 먼저 주고, 04:35에서 엑셀에서 내가 검산할 수 있는 숫자를 묻게 한 다음, 06:06 지역·채널별 매출이나 07:28 이익률이 마이너스인 제품처럼 정답을 확인할 수 있는 질문으로 시험해 보세요. 07:09처럼 Power Pivot 데이터 모델로 같은 숫자를 다시 계산해 비교하면 챗GPT가 맞힌 것과 틀린 것을 가려낼 수 있어요. 08:49의 ‘답을 지어내는지 보는 테스트’와 09:32의 4단계 워크플로는 다음 회사 파일에도 그대로 적용할 수 있는 점검 순서예요.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">시청 전 체크</p>
+            <p>05:18에서 무료와 유료 챗GPT, Thinking 모드의 차이를 다루니 내가 쓰는 요금제에서 어떤 모드가 보이는지 먼저 확인하세요. 설명란에는 무료 프롬프트 템플릿 다운로드(xelplus.com/ai-excel-prompts), Power Pivot·DAX 강좌, 뉴스레터, 엑셀 강좌 링크가 있어요. 영상도 03:09에서 강조하듯 민감한 회사 데이터는 올리지 말고 익명화한 사본으로 연습하고, 사내 AI 가이드를 먼저 확인하세요.</p>
+          </div>
+
+          <h2 id="lecture2">2편 Stewart Gauld, 제미나이 노트북으로 자료를 어떻게 정리하나요?</h2>
+          <p class="answer-lead"><strong>문서·링크·영상·슬라이드까지 노트북에 올리고 질문한 뒤, 팟캐스트형 오디오 요약, 슬라이드 덱, 짧은 비디오, 마인드맵, 리포트, 플래시카드·퀴즈, 인포그래픽, 데이터 표로 바꿔 주는 12분 12초 강의예요.</strong></p>
+
+          <div class="lecture-card">
+            <div class="lecture-card-main">
+              <span class="lecture-num">02</span>
+              <div>
+                <p class="lecture-channel">Stewart Gauld · 2026-07-29 업로드 · 12분 12초</p>
+                <p class="lecture-title"><strong>Master Gemini Notebook in 11 Minutes | Massive Updates</strong></p>
+              </div>
+            </div>
+            <div class="lecture-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=ETBy8riF4Lo" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="lecture-meta">
+              <span class="lecture-chip">도구: 제미나이 노트북(구 NotebookLM)</span>
+              <span class="lecture-chip">영어 강의</span>
+              <span class="lecture-chip">설명란 챕터 15개</span>
+              <span class="lecture-chip">컬렉션·짧은 영상 등 최신 업데이트</span>
+            </div>
+          </div>
+
+          <p>설명란은 이 영상을 “업무와 일상에 제미나이 노트북을 쓰는 업데이트 튜토리얼”이라고 소개해요. 제미나이 노트북은 제미나이로 만든 도구로, 조사하고 메모하고 자료를 분석하는 일을 더 간단하고 빠르게 해 준다고 설명해요.</p>
+
+          <p>쓰는 법은 간단해요. 관련 자료(문서, 링크, 영상, 슬라이드 등)를 노트북에 올리고 질문한 다음, 노트북에 올린 자료를 바탕으로 원하는 결과물을 만들면 돼요. 진행자는 올린 자료를 팟캐스트처럼 들을 수 있는 오디오 요약으로 바꿔 주는 기능을 특히 좋아한다고 말하고, 컬렉션(노트북 관리)과 짧은 형식의 비디오 생성 같은 새 기능도 소개해요.</p>
+
+          <p>한 노트북 안에서 학습 카드부터 보고용 출력물까지 한꺼번에 뽑을 수 있어, 흩어진 자료를 ‘하나의 노트북’에 모아 두고 필요할 때 다시 꺼내 쓰는 용도에 맞는 강의예요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>자료 올리고 묻기</h3>
+              <p>문서·링크·영상·슬라이드 같은 자료를 노트북에 올리고, 새 노트북을 만들어 그 자료를 바탕으로 질문해요.</p>
+              <span class="mag-task-role">00:42 · 02:57</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>컬렉션으로 정리</h3>
+              <p>노트북이 많아지면 컬렉션으로 묶어 관리해요. 업무별·프로젝트별로 나눠 두는 용도예요.</p>
+              <span class="mag-task-role">03:34</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>오디오·영상·슬라이드</h3>
+              <p>올린 자료를 팟캐스트형 AI 오디오, 슬라이드 덱, 짧은 비디오 개요로 바꿔요.</p>
+              <span class="mag-task-role">05:23 · 06:59 · 07:47</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>리포트·표·학습 도구</h3>
+              <p>마인드맵, 리포트, 플래시카드, 퀴즈, 인포그래픽, 데이터 표까지 원하는 형식으로 뽑아요.</p>
+              <span class="mag-task-role">09:10 · 09:38 · 10:04 · 10:42 · 11:09 · 11:32</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>2편 설명란 챕터 (설명란 타임스탬프를 시간 순으로 정리)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시간</th>
+                  <th scope="col">원문 챕터</th>
+                  <th scope="col">뜰랩 한 줄 설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">00:00</th><td>Intro</td><td>인트로</td></tr>
+                <tr><th scope="row">00:42</th><td>Getting started</td><td>시작하기</td></tr>
+                <tr><th scope="row">02:13</th><td>Key things you can do with Gemini Notebook</td><td>제미나이 노트북으로 할 수 있는 핵심 기능</td></tr>
+                <tr><th scope="row">02:57</th><td>Create a new Notebook</td><td>새 노트북 만들기</td></tr>
+                <tr><th scope="row">03:34</th><td>Collections</td><td>컬렉션으로 노트북 정리</td></tr>
+                <tr><th scope="row">05:23</th><td>AI generated audio</td><td>AI 생성 오디오(팟캐스트형 요약)</td></tr>
+                <tr><th scope="row">06:59</th><td>Slide deck</td><td>슬라이드 덱</td></tr>
+                <tr><th scope="row">07:47</th><td>Video overview</td><td>비디오 개요</td></tr>
+                <tr><th scope="row">09:10</th><td>Mind Map</td><td>마인드맵</td></tr>
+                <tr><th scope="row">09:38</th><td>Reports</td><td>리포트</td></tr>
+                <tr><th scope="row">10:04</th><td>Flashcards</td><td>플래시카드</td></tr>
+                <tr><th scope="row">10:42</th><td>Quiz</td><td>퀴즈</td></tr>
+                <tr><th scope="row">11:09</th><td>Infographics</td><td>인포그래픽</td></tr>
+                <tr><th scope="row">11:32</th><td>Data table</td><td>데이터 표</td></tr>
+                <tr><th scope="row">11:53</th><td>Outro</td><td>마무리</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">실무에서는 언제 써먹나요?</p>
+            <p>사내 규정·매뉴얼·프로젝트 문서·시장 조사 자료처럼 읽어야 할 자료가 쌓였을 때, 02:57처럼 노트북 하나를 만들고 자료를 모아 두세요. 00:42~02:13의 기본 흐름대로 질문하면 자료를 뒤져 답을 찾는 시간을 줄일 수 있어요. 회의나 출퇴근길에는 05:23 오디오 요약으로, 보고 자리에는 06:59 슬라이드 덱이나 09:38 리포트, 11:32 데이터 표로 같은 내용을 다른 형식으로 꺼내 쓸 수 있어요. 10:04 플래시카드와 10:42 퀴즈는 새 규정이나 용어를 팀에 공유할 때 써 볼 수 있어요.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">시청 전 체크</p>
+            <p>이 영상은 2026년 7월 업로드된 ‘업데이트’ 튜토리얼이에요. 설명란에도 “Google NotebookLM tutorial”이라고 적혀 있듯, 예전 NotebookLM이 지금은 제미나이 노트북(Gemini Notebook)이라는 이름으로 불려요. 예전 NotebookLM 강의와 메뉴 이름이 달라 보일 수 있어요. 설명란에는 제휴 도구 링크와 채널이 만든 Google Sheets CRM(Sheetify CRM) 홍보·할인 코드가 있어요. 영상 내용과 별개이니 필요할 때만 참고하세요. 설명란 타임스탬프에는 “How to access Gemini Notebook 01:04”도 있지만, 유튜브 챕터로 잡힌 15개 구간을 시간 순으로 정리했어요.</p>
+          </div>
+
+          <h2 id="lecture3">3편 Mike Dion, Power BI 코파일럿은 어떻게 켜고 쓰나요?</h2>
+          <p class="answer-lead"><strong>유료 Fabric 용량을 만들고 테넌트 설정 두 개를 켠 뒤, 시맨틱 모델에 질문해 페이지에 없는 차트를 받고 한 문단으로 리포트 페이지를 만드는 데까지, 비용과 한계까지 짚는 15분 36초 강의예요.</strong></p>
+
+          <div class="lecture-card">
+            <div class="lecture-card-main">
+              <span class="lecture-num">03</span>
+              <div>
+                <p class="lecture-channel">Mike Dion | AI For Finance · 2026-09-07 업로드 · 15분 36초</p>
+                <p class="lecture-title"><strong>I Still Can't Believe How Easy Power BI Copilot Was To Set Up</strong></p>
+              </div>
+            </div>
+            <div class="lecture-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=OBFN32SxAcU" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="lecture-meta">
+              <span class="lecture-chip">도구: Power BI 코파일럿 + Microsoft Fabric</span>
+              <span class="lecture-chip">영어 강의</span>
+              <span class="lecture-chip">설명란 챕터 9개</span>
+              <span class="lecture-chip">비용·설정 안내 포함</span>
+            </div>
+          </div>
+
+          <p>설명란은 이 영상을 “Power BI 코파일럿을 실제 7개 매장 손익(P&amp;L) 모델에 끝까지 세팅해 본 기록”이라고 소개해요. 코파일럿은 이제 시맨틱 모델을 근거로 질문에 답하고, 한 문단으로 리포트 페이지 전체를 만들고, 내가 쓴 규칙을 따라줘요.</p>
+
+          <p>영상은 먼저 요금과 설정을 짚어요. 설명란에 따르면 코파일럿은 Power BI Pro에 포함되지 않고 유료 Microsoft Fabric 용량이 필요하며, 최소 단위가 F64에서 F2로 낮아져 월 수백 달러 수준이고 Microsoft 365 코파일럿 라이선스로는 쓸 수 없어요. 이어서 Azure에서 Fabric 용량을 만들고, 코파일럿을 켜는 테넌트 설정 두 가지를 바꾸고, 잘 켜졌는지 확인하는 방법을 보여 줘요.</p>
+
+          <p>활용 파트에서는 F9 Coffee Co. 모델로 페이지에 없던 ‘지역별 매출 실적 대 예산’ 차트를 질문으로 받고, 프롬프트 한 번으로 리포트 페이지를 만들어요. 마지막에는 Prep data for AI로 데이터 스키마를 단순화해 프롬프트 비용을 줄이고, 검증된 답변을 차트에 고정하고, 평문으로 AI 지침을 적는 법까지 다뤄요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>비용·용량 만들기</h3>
+              <p>코파일럿은 Power BI Pro에 포함되지 않아요. 유료 Fabric 용량(F2)을 Azure에서 만들고 월 비용이 어느 정도인지 먼저 확인해요.</p>
+              <span class="mag-task-role">00:57 · 01:49</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>켜는 설정 2개</h3>
+              <p>코파일럿을 실제로 켜는 테넌트 설정 두 가지를 바꾸고, 잘 켜졌는지 확인해요.</p>
+              <span class="mag-task-role">02:56</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>질문·리포트 생성</h3>
+              <p>시맨틱 모델에 질문해 페이지에 없는 차트를 받고, 프롬프트 한 번으로 리포트 페이지를 만들어요.</p>
+              <span class="mag-task-role">04:47 · 08:00</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>정확도·비용 다듬기</h3>
+              <p>Prep data for AI로 스키마를 단순화하고, 검증된 답변을 고정하고, AI 지침을 평문으로 적어요.</p>
+              <span class="mag-task-role">10:35 · 11:57 · 13:10</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>3편 설명란 챕터 (타임스탬프는 영상 설명란 원문 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시간</th>
+                  <th scope="col">원문 챕터</th>
+                  <th scope="col">뜰랩 한 줄 설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">0:00</th><td>Power BI Copilot built this page from one paragraph</td><td>한 문단으로 만든 Power BI 코파일럿 리포트 페이지</td></tr>
+                <tr><th scope="row">0:57</th><td>What Power BI Copilot costs (Fabric F2 capacity)</td><td>Power BI 코파일럿 비용(Fabric F2 용량)</td></tr>
+                <tr><th scope="row">1:49</th><td>Creating a Fabric capacity in Azure</td><td>Azure에서 Fabric 용량 만들기</td></tr>
+                <tr><th scope="row">2:56</th><td>The two settings that turn Copilot on</td><td>코파일럿을 켜는 테넌트 설정 두 가지</td></tr>
+                <tr><th scope="row">4:47</th><td>Asking Copilot questions about your Power BI data</td><td>Power BI 데이터에 코파일럿으로 질문하기</td></tr>
+                <tr><th scope="row">8:00</th><td>Building a report page from one prompt</td><td>프롬프트 한 번으로 리포트 페이지 만들기</td></tr>
+                <tr><th scope="row">10:35</th><td>Prep data for AI: simplifying the data schema</td><td>Prep data for AI: 데이터 스키마 단순화</td></tr>
+                <tr><th scope="row">11:57</th><td>Verified answers in Power BI Copilot</td><td>Power BI 코파일럿의 검증된 답변</td></tr>
+                <tr><th scope="row">13:10</th><td>AI instructions that catch what your model hides</td><td>모델이 숨긴 것을 잡아내는 AI 지침</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">실무에서는 언제 써먹나요?</p>
+            <p>Power BI로 리포트를 이미 쓰는 팀이라면 04:47의 ‘데이터에 질문하기’부터 따라 해 보세요. 페이지에 없는 차트를 말로 요청해 ‘지역별 매출 실적 대 예산’ 같은 답을 받는 장면이 나와요. 08:00에서는 프롬프트 한 번으로 리포트 페이지 초안을 만든 뒤, 10:35 Prep data for AI로 스키마를 단순화해 프롬프트가 쓰는 용량을 줄이고, 11:57 검증된 답변을 원하는 차트에 고정하고, 13:10 AI 지침을 평문으로 적어 모델이 숨긴 규칙까지 잡아내게 해요. 도입 전에는 00:57의 비용부터 계산하는 게 순서예요.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">시청 전 체크</p>
+            <p>가장 큰 전제는 요금이에요. 설명란 기준으로 코파일럿은 Power BI Pro가 아니라 유료 Microsoft Fabric 용량(F2 이상)이 있어야 하고, Microsoft 365 코파일럿 라이선스로는 대체되지 않아요. 설명란에는 마이크로소프트가 기존 Q&amp;A 기능을 2026년 12월에 종료하고 Q&amp;A 비주얼이 작동을 멈춘다고 적혀 있어요(2026년 9월 업로드 기준 설명). 요금·기능·화면은 바뀔 수 있으니 공식 안내를 확인하세요. 설명란에 무료 프롬프트 모음(AI Library), 뉴스레터, 커뮤니티 링크가 있어요.</p>
+          </div>
+
+          <aside class="mag-jump" aria-label="다음으로 볼 글" data-cta="mid-jump">
+            <p class="mag-jump-eyebrow">여기서 잠깐, 다음으로 볼 글</p>
+            <p class="mag-jump-lead">4편까지 오셨다면, 앞의 1~3편 강의나 1~2시간 긴 강의로 이어서 보세요.</p>
+            <div class="mag-jump-links">
+              <a class="mag-jump-link" href="short-ai-free-lectures-ep3.html" data-cta="mid-ep3">
+                <span>
+                  <strong>틈틈이 15분 AI 강의 3편</strong>
+                  <small>챗GPT 데이터 분석·클로드 for Excel·n8n AI 에이전트 5선 · 합계 1시간 17분 38초</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="mag-jump-link" href="short-ai-free-lectures-ep2.html" data-cta="mid-ep2">
+                <span>
+                  <strong>틈틈이 15분 AI 강의 2편</strong>
+                  <small>클로드 스킬·구글 시트 AI 분석 5선 · 합계 1시간 21분 21초</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="mag-jump-link" href="short-ai-free-lectures-5.html" data-cta="mid-ep1">
+                <span>
+                  <strong>틈틈이 15분 AI 강의 1편</strong>
+                  <small>클로드 for Excel·엑셀 코파일럿·제미나이 세팅 5선 · 합계 64분 24초</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="mag-jump-link" href="long-ai-free-lectures-5.html" data-cta="mid-long-lectures">
+                <span>
+                  <strong>긴 강의로 이어 보기</strong>
+                  <small>1~2시간 제대로 따라가는 무료 AI 강의 5선 · 합계 7시간 17분 56초</small>
+                </span>
+                <span class="mag-jump-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
+
+          <h2 id="lecture4">4편 Thu Vu, 내 데이터를 AI에 올리지 않고 클로드 코드로 분석하려면?</h2>
+          <p class="answer-lead"><strong>원본 대신 합성 데이터를 로컬에서 만들어 클라우드의 클로드 코드에 주고, 대시보드와 Jupyter 노트북을 검토한 뒤 완성된 코드만 실제 데이터에 실행하는 17분 14초 강의예요.</strong></p>
+
+          <div class="lecture-card">
+            <div class="lecture-card-main">
+              <span class="lecture-num">04</span>
+              <div>
+                <p class="lecture-channel">Thu Vu · 2026-11-05 업로드 · 17분 14초</p>
+                <p class="lecture-title"><strong>Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis</strong></p>
+              </div>
+            </div>
+            <div class="lecture-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=IPKOx66fogE" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="lecture-meta">
+              <span class="lecture-chip">도구: 클로드 코드 + SDV 합성 데이터 + Jupyter</span>
+              <span class="lecture-chip">영어 강의</span>
+              <span class="lecture-chip">설명란 챕터 11개</span>
+              <span class="lecture-chip">실습 Git 저장소 링크(설명란)</span>
+            </div>
+          </div>
+
+          <p>설명란은 이 영상을 “업로드하면 위험한 데이터를 AI로 분석하는 실제 방법”으로 소개해요. 출발점은 00:41의 문제의식이에요. 고객 정보·계약 정보처럼 기밀 데이터를 그대로 AI에 올리기는 어렵다는 것이죠.</p>
+
+          <p>진행자는 해법으로 ‘합성 데이터 프록시’를 제안해요. 1단계에서 SDV로 내 컴퓨터(로컬)에서 메타데이터를 감지하고 합성 데이터를 만들어요. 08:18에서는 꼭 필요한 컬럼만 남기는 데이터 최소화 팁을 짚어요.</p>
+
+          <p>2단계에서 합성 데이터를 들고 클라우드의 클로드 코드에 프롬프트해 분석 코드와 대시보드를 만들고, 3단계에서 대시보드와 Jupyter 노트북을 검토한 뒤, 4단계에서 완성된 코드를 내 환경의 실제 데이터에 실행해요. 원본을 AI에 보내지 않고도 분석 결과를 얻는 순서예요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>합성 데이터 만들기</h3>
+              <p>SDV로 메타데이터를 감지해 원본과 비슷한 구조의 합성 데이터를 로컬에서 만들어요.</p>
+              <span class="mag-task-role">02:51 · 05:02 · 06:27</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>데이터 최소화</h3>
+              <p>꼭 필요한 컬럼만 남기는 팁으로 합성 데이터에 들어가는 정보를 줄여요.</p>
+              <span class="mag-task-role">08:18</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>클라우드에서 프롬프트</h3>
+              <p>합성 데이터로 클라우드의 클로드 코드에 프롬프트해 분석 코드와 대시보드를 만들어요.</p>
+              <span class="mag-task-role">09:12</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>검토 후 실제 데이터에 실행</h3>
+              <p>대시보드와 Jupyter 노트북을 검토한 다음, 같은 코드를 내 실제 데이터에 돌려요.</p>
+              <span class="mag-task-role">12:27 · 15:13</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>4편 설명란 챕터 (타임스탬프는 영상 설명란 원문 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시간</th>
+                  <th scope="col">원문 챕터</th>
+                  <th scope="col">뜰랩 한 줄 설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">00:00</th><td>Intro: Why uploading your data to AI is risky</td><td>인트로: 데이터를 AI에 올리는 게 왜 위험한가</td></tr>
+                <tr><th scope="row">00:41</th><td>The problem: Confidential data</td><td>문제: 기밀 데이터</td></tr>
+                <tr><th scope="row">01:30</th><td>The solution: Synthetic data proxy</td><td>해법: 합성 데이터 프록시</td></tr>
+                <tr><th scope="row">02:51</th><td>Step 1: Create synthetic data locally (SDV)</td><td>1단계: SDV로 로컬에서 합성 데이터 만들기</td></tr>
+                <tr><th scope="row">05:02</th><td>Detecting metadata</td><td>메타데이터 감지</td></tr>
+                <tr><th scope="row">06:27</th><td>Generating synthetic data</td><td>합성 데이터 생성</td></tr>
+                <tr><th scope="row">08:18</th><td>Pro tip: Data minimization</td><td>팁: 데이터 최소화</td></tr>
+                <tr><th scope="row">09:12</th><td>Step 2: Prompt Claude Code in the cloud</td><td>2단계: 클라우드에서 Claude Code에 프롬프트하기</td></tr>
+                <tr><th scope="row">12:27</th><td>Step 3: Review the dashboard &amp; Jupyter notebook</td><td>3단계: 대시보드·Jupyter 노트북 검토</td></tr>
+                <tr><th scope="row">15:13</th><td>Step 4: Run code on real data</td><td>4단계: 실제 데이터에 코드 실행</td></tr>
+                <tr><th scope="row">16:45</th><td>Outro</td><td>마무리</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">실무에서는 언제 써먹나요?</p>
+            <p>고객 이름·연락처·계약 금액처럼 밖으로 나가면 안 되는 데이터로 AI 분석을 하고 싶을 때 써먹는 방법이에요. 원본을 그대로 올리는 대신 02:51~06:27에서 합성 데이터를 만들고, 09:12에서 그 데이터로 클로드 코드에 분석을 맡기고, 12:27에서 대시보드와 Jupyter 노트북으로 결과 코드를 확인한 뒤, 15:13에서 내 실제 데이터에 실행해요. 코드를 먼저 읽고 실행하는 순서라 결과를 검증할 여지도 남아 있어요.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">시청 전 체크</p>
+            <p>영상에는 로컬에서 SDV로 합성 데이터를 만드는 과정과 Jupyter 노트북 검토가 나와요. 설명란에 실습 Git 저장소(github.com/thu-vu92/claude-code-data-analysis), Claude Code 링크, 뉴스레터가 있어요. 합성 데이터도 원본의 통계 구조를 담고 있을 수 있으니, 회사 데이터라면 사내 AI·개인정보 규정을 먼저 확인하고 승인된 범위에서만 연습하세요.</p>
+          </div>
+
+          <h2 id="lecture5">5편 Kevin Stratvert, Zapier AI 에이전트로 반복 업무를 어떻게 넘기나요?</h2>
+          <p class="answer-lead"><strong>질문에 답하는 챗봇과 달리 실제로 일을 하는 AI 에이전트를, 구글 시트의 연체 인보이스를 확인해 Gmail로 안내 메일을 보내는 예제로 처음부터 끝까지 만드는 12분 29초 강의예요.</strong></p>
+
+          <div class="lecture-card">
+            <div class="lecture-card-main">
+              <span class="lecture-num">05</span>
+              <div>
+                <p class="lecture-channel">Kevin Stratvert · 2025-08-25 업로드 · 12분 29초</p>
+                <p class="lecture-title"><strong>Automate Everything with Zapier AI Agents (Step-by-Step Beginner Guide)</strong></p>
+              </div>
+            </div>
+            <div class="lecture-actions">
+              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=avQMU1yJkyY" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="lecture-meta">
+              <span class="lecture-chip">도구: Zapier 에이전트 + Google Sheets + Gmail</span>
+              <span class="lecture-chip">영어 강의</span>
+              <span class="lecture-chip">설명란 챕터 10개</span>
+              <span class="lecture-chip">Zapier 후원 강의</span>
+            </div>
+          </div>
+
+          <p>설명란은 이 영상을 “AI가 질문에 답만 하는 게 아니라 실제로 일을 하게 만드는 방법”이라고 소개해요. Zapier 에이전트로 AI를 내 앱·데이터·워크플로에 연결하는 입문 강의예요.</p>
+
+          <p>먼저 00:25에서 기본 AI 챗봇과 AI 에이전트의 차이를 짚어요. 에이전트는 스프레드시트를 확인하고, 이메일을 보내고, 기록을 자동으로 업데이트하는 식으로 실제 행동을 해요.</p>
+
+          <p>실습은 구글 시트에 있는 연체 인보이스(overdue invoices)를 확인해 Gmail로 안내 메일을 자동으로 보내는 에이전트를 처음부터 만드는 순서예요. 트리거와 일정, 도구 붙이기, 실제 데이터로 테스트, 자동 실행 켜기, 활동 기록 확인, 무료·유료 플랜 차이까지 다뤄요. 설명란에 호스트 Kevin Stratvert와 “Sponsor: Zapier”가 표시돼 있어요.</p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">01</span>
+              <h3>챗봇 vs 에이전트</h3>
+              <p>답만 하는 챗봇과 달리 에이전트는 시트 확인·메일 발송·기록 업데이트 같은 실제 행동을 해요.</p>
+              <span class="mag-task-role">00:25</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">02</span>
+              <h3>트리거·일정·도구</h3>
+              <p>에이전트가 언제 깨어날지(트리거·일정) 정하고, Google Sheets·Gmail 같은 도구를 붙여요.</p>
+              <span class="mag-task-role">04:43 · 05:18</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">03</span>
+              <h3>실제 데이터로 테스트</h3>
+              <p>연체 인보이스가 있는 시트로 에이전트를 시험해 결과가 맞는지 확인해요.</p>
+              <span class="mag-task-role">08:19</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">04</span>
+              <h3>자동 실행·기록 확인</h3>
+              <p>에이전트를 켜 자동으로 돌게 하고, 활동 기록에서 한 일을 살펴요. 요금제 한도도 확인해요.</p>
+              <span class="mag-task-role">10:06 · 10:29 · 11:19</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>5편 설명란 챕터 (타임스탬프는 영상 설명란 원문 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">시간</th>
+                  <th scope="col">원문 챕터</th>
+                  <th scope="col">뜰랩 한 줄 설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">00:00</th><td>Intro: AI that works for you</td><td>인트로: 일을 해 주는 AI</td></tr>
+                <tr><th scope="row">00:25</th><td>Chatbots vs. AI agents explained</td><td>챗봇과 AI 에이전트의 차이</td></tr>
+                <tr><th scope="row">01:18</th><td>Get started with Zapier Agents</td><td>Zapier 에이전트 시작하기</td></tr>
+                <tr><th scope="row">04:43</th><td>Set triggers and schedules</td><td>트리거와 일정 설정</td></tr>
+                <tr><th scope="row">05:18</th><td>Add tools to give your agent capabilities</td><td>에이전트에 도구 붙이기</td></tr>
+                <tr><th scope="row">08:19</th><td>Test the agent with real data</td><td>실제 데이터로 테스트</td></tr>
+                <tr><th scope="row">10:06</th><td>Turn your agent on to run automatically</td><td>자동 실행 켜기</td></tr>
+                <tr><th scope="row">10:29</th><td>Manage agents and checking activity history</td><td>에이전트 관리·활동 기록 확인</td></tr>
+                <tr><th scope="row">11:19</th><td>Free vs. paid Zapier plans explained</td><td>무료 vs 유료 Zapier 요금제</td></tr>
+                <tr><th scope="row">12:03</th><td>Wrap-up and next steps</td><td>마무리와 다음 단계</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">실무에서는 언제 써먹나요?</p>
+            <p>구글 시트에 미수금·연체 목록을 두고 조건에 맞는 건에만 안내 메일을 보내는 일은, 04:43 트리거와 일정 → 05:18 도구(Google Sheets·Gmail) → 08:19 테스트 → 10:06 자동 실행 순서를 그대로 옮겨 쓸 수 있어요. 반복 안내 메일, 시트 점검, 기록 정리처럼 ‘정해진 규칙이 있는 일’부터 넘기고, 10:29 활동 기록으로 에이전트가 한 일을 주기적으로 확인하세요. 11:19에서 무료·유료 플랜 차이를 짚으니 자동 실행 횟수와 도구 연결 한도를 먼저 확인하는 게 좋아요.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">시청 전 체크</p>
+            <p>이 영상은 Zapier가 후원하는 강의예요(설명란 “Sponsor: Zapier”). 설명란에 Zapier Agents 시작 링크와 채널의 제휴 링크가 함께 있어요. 2025년 8월 업로드라 화면·요금제·기능이 지금과 다를 수 있으니, 내 계정의 무료 플랜 한도(11:19)와 도구 연결 권한을 먼저 확인하세요. 메일 자동 발송이 걸린 에이전트는 테스트 데이터로 먼저 시험한 뒤 켜세요.</p>
+          </div>
+
+          <h2 id="order">내 상황에 맞는 시청 순서와 5일 플랜은?</h2>
+          <p class="answer-lead"><strong>업무 데이터를 안전하게 AI로 점검하는 습관부터 들이려면 1→4→3편, 자료 조사와 보고서 정리를 AI로 줄이고 싶으면 2→3→1편, 반복 업무를 자동화하려면 5→1→4편 순서예요. 하루 15분씩 5일이면 75분, 다섯 편을 다 보고도 6분 58초가 남아요.</strong></p>
+
+          <div class="mag-task-grid">
+            <div class="mag-task">
+              <span class="mag-task-num">①</span>
+              <h3>업무 데이터를 안전하게 AI로 다루고 싶은 분</h3>
+              <p>1편(챗GPT로 엑셀 데이터 검증, 10:31) → 4편(클로드 코드 합성 데이터 분석, 17:14) → 3편(Power BI 코파일럿, 15:36). 답을 검산하는 습관을 먼저 잡고, 원본을 올리지 않고 분석하는 법과 BI 리포트로 넓혀요.</p>
+              <span class="mag-task-role">3편 합계 43분 21초</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">②</span>
+              <h3>자료 조사·보고서 정리를 줄이고 싶은 분</h3>
+              <p>2편(제미나이 노트북으로 자료 정리, 12:12) → 3편(Power BI 코파일럿, 15:36) → 1편(챗GPT로 엑셀 데이터 검증, 10:31). 흩어진 자료를 모아 정리하고, BI 보고 화면과 엑셀 검증으로 이어 가요.</p>
+              <span class="mag-task-role">3편 합계 38분 19초</span>
+            </div>
+            <div class="mag-task">
+              <span class="mag-task-num">③</span>
+              <h3>반복 업무를 자동화하고 싶은 분</h3>
+              <p>5편(Zapier AI 에이전트, 12:29) → 1편(챗GPT로 엑셀 데이터 검증, 10:31) → 4편(클로드 코드 합성 데이터 분석, 17:14). 에이전트로 넘길 일을 정하고, 그 일에 쓰는 데이터를 검증하고 안전하게 다루는 법을 채워요.</p>
+              <span class="mag-task-role">3편 합계 40분 14초</span>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table plan-table">
+              <caption>5일×15분 학습 플랜</caption>
+              <thead>
+                <tr>
+                  <th scope="col">날짜</th>
+                  <th scope="col">영상</th>
+                  <th scope="col">15분 안에 할 일</th>
+                  <th scope="col">남는 것</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1일 차</th>
+                  <td>1편 챗GPT로 엑셀 데이터 검증 (10:31)</td>
+                  <td>설명란의 프롬프트 템플릿을 받아 02:12 가드레일 프롬프트와 04:35 숫자 확인 질문을 내 엑셀 사본에 돌려 봐요</td>
+                  <td>내 데이터 점검 메모 1장</td>
+                </tr>
+                <tr>
+                  <th scope="row">2일 차</th>
+                  <td>2편 제미나이 노트북으로 자료 정리 (12:12)</td>
+                  <td>문서 2~3개를 노트북에 올리고 02:57 노트북 만들기, 03:34 컬렉션, 05:23 오디오 요약까지 해 봐요</td>
+                  <td>내 자료 노트북 1개</td>
+                </tr>
+                <tr>
+                  <th scope="row">3일 차</th>
+                  <td>3편 Power BI 코파일럿 (15:36)</td>
+                  <td>00:57 비용과 02:56 설정 조건을 먼저 확인하고, 04:47 질문 예시와 08:00 리포트 페이지 프롬프트를 적어 둬요</td>
+                  <td>코파일럿 도입 체크 메모</td>
+                </tr>
+                <tr>
+                  <th scope="row">4일 차</th>
+                  <td>4편 클로드 코드 합성 데이터 분석 (17:14)</td>
+                  <td>02:51 SDV로 합성 데이터를 만드는 흐름을 보고, 09:12 클라우드 프롬프트와 15:13 실제 데이터 실행 순서를 정리해요</td>
+                  <td>합성 데이터 분석 순서도</td>
+                </tr>
+                <tr>
+                  <th scope="row">5일 차</th>
+                  <td>5편 Zapier AI 에이전트 (12:29)</td>
+                  <td>04:43 트리거와 05:18 도구 붙이기, 08:19 테스트 순서를 보며 내 반복 업무 1개를 에이전트 초안으로 적어요</td>
+                  <td>내 자동화 후보 1개</td>
+                </tr>
+                <tr>
+                  <th scope="row">보너스</th>
+                  <td>남은 6분 58초와 복붙 프롬프트</td>
+                  <td>앞에서 건너뛴 구간을 채우고, 아래 프롬프트로 다섯 편의 핵심을 내 업무 적용안 1장으로 바꿔요</td>
+                  <td>내 업무용 요약 카드</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">15분이 안 남는 날에는</p>
+            <p>강의를 끝까지 보지 못해도 괜찮아요. 설명란 챕터 중 내가 쓸 구간 2~3개만 먼저 보고, 다음 날 나머지를 보며 따라 해도 돼요. 같은 영상을 두 번에 나눠 보면 한 번에 몰아보는 것보다 기억에 잘 남아요.</p>
+          </div>
+
+          <h2 id="prompt">강의 보면서 바로 써먹는 복붙 AI 프롬프트는?</h2>
+          <p class="answer-lead"><strong>엑셀 파일을 챗GPT에 올리기 전 가드레일을 정하는 프롬프트, 쌓인 자료를 제미나이 노트북 결과물로 설계하는 프롬프트, 내 데이터를 올리지 않고 합성 데이터로 분석 코드를 만드는 프롬프트 3종이에요. 그대로 복사해 쓰면 돼요.</strong></p>
+
+          <p>강의를 본 직후에 쓰는 프롬프트예요. 챗GPT·클로드·제미나이 어디에 붙여도 된다고 가정했고, 내가 적지 않은 숫자나 사실은 지어내지 말고 [확인 필요]로 표시하도록 넣었어요. 대괄호 안만 내 상황으로 바꾸세요.</p>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>복붙 프롬프트 1 · 엑셀 파일을 챗GPT에 올리기 전 가드레일 점검</h3>
+                <p>파일 설명만 넣으면 가드레일 5줄, 파일 점검표, 엑셀에서 검산할 숫자 3개, 테스트 질문 3개까지 뽑아 줘요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-excel-guardrail">너는 엑셀 데이터 분석을 돕는 검증형 분석 파트너야. 아래 [파일 설명]은 내가 챗GPT에 올리려는 엑셀 워크북에 대한 메모야. 답을 바로 내지 말고, 먼저 지켜야 할 규칙(가드레일)과 파일 점검부터 시작해 줘.
+
+[파일 설명]
+(예: 매출 워크북. 시트 3개: 판매내역(날짜·상품코드·채널코드·수량·금액), 상품마스터(코드·상품명·카테고리·원가), 채널마스터(코드·채널명). 본표에는 코드만 있고 이름은 다른 시트에 있다.)
+[내가 알고 싶은 것]
+(예: 지역별·채널별 매출과 이익률이 마이너스인 상품)
+[엑셀에서 검산할 수 있는 것]
+(예: 피벗테이블, Power Pivot 데이터 모델, 또는 내가 직접 계산한 총매출)
+
+[해줄 일]
+1. 가드레일: 너가 지킬 규칙 5가지를 먼저 적어 줘. (예: 파일에 없는 값은 지어내지 않기, 계산에 쓴 컬럼과 수식을 밝히기, 확인이 필요한 값은 [확인 필요]로 표시하기, 시트 간 연결 키를 명시하기)
+2. 파일 점검: 시트별 컬럼·행 수·코드만 있는 열·중복·결측치·이상치를 표로 정리해 줘. 데이터는 바꾸지 말고 점검만 해 줘.
+3. 검산할 숫자 3개: 내가 엑셀에서 직접 확인할 수 있는 기본 숫자(예: 총매출, 건수, 상위 채널)를 먼저 계산하고, 어떤 셀·범위와 비교하면 되는지 적어 줘.
+4. 테스트 질문 3개: 내가 정답을 확인할 수 있는 질문 2개와, 데이터에 없는 값을 물었을 때 너가 지어내지 않고 모른다고 답해야 하는 질문 1개를 만들어 줘.
+5. 내가 적지 않은 숫자·컬럼·사실은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 가드레일 5줄:
+- 파일 점검표: 시트 | 컬럼 | 확인할 점 | 주의할 점
+- 검산할 숫자 3개: 값 | 계산식 | 엑셀에서 확인할 위치
+- 테스트 질문 3개:
+- 더 확인할 것:</pre>
+              <div class="prompt-byline">
+                <span>[파일 설명]·[내가 알고 싶은 것]·[엑셀에서 검산할 수 있는 것]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-excel-guardrail">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>복붙 프롬프트 2 · 쌓인 자료를 제미나이 노트북 결과물로 설계</h3>
+                <p>자료 묶음과 노트북의 목적을 넣으면 핵심 질문 8개, 추천 결과물 4가지, 결과물별 항목, 자료 간 충돌 목록을 만들어 줘요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-notebook-brief">너는 자료 정리 코치야. 아래 [자료 묶음]은 내가 제미나이 노트북(구 NotebookLM) 한 권에 올릴 자료들이야. 올린 자료만 근거로 답하고, 자료에 없는 내용은 지어내지 말아 줘.
+
+[자료 묶음]
+(예: 사내 규정 PDF 2개, 프로젝트 회의록 3개, 시장 조사 링크 2개)
+[노트북의 목적]
+(예: 신입 팀원 온보딩용 핵심 요약을 만들고, 내가 빠르게 복습하고 싶다)
+[보고 대상과 형식]
+(예: 팀 주간회의 5장 슬라이드, 출퇴근길에 들을 5분 오디오 요약)
+
+[해줄 일]
+1. 먼저 자료에서 확인해야 할 핵심 질문 8개를 주제별로 묶어 적어 줘. 각 질문 옆에 근거가 될 자료 이름을 적어 줘.
+2. [노트북의 목적]에 맞춰 노트북이 만들어야 할 결과물 4가지를 골라 줘. (예: 요약 리포트, 데이터 표, 마인드맵, 플래시카드·퀴즈, 슬라이드 덱, 오디오 요약 중에서)
+3. 결과물마다 넣을 항목과 순서를 한 줄씩 적어 줘. 예를 들어 데이터 표는 '구분 | 내용 | 근거 자료 | 확인 필요 여부' 열로 설계해 줘.
+4. 자료끼리 서로 어긋나는 내용이 있으면 표로 표시하고, 어느 자료를 기준으로 삼을지 질문 형태로 남겨 줘.
+5. 자료에 없는 내용은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 핵심 질문 8개: 질문 | 주제 | 근거 자료
+- 추천 결과물 4가지와 순서:
+- 결과물별 넣을 항목:
+- 자료 간 충돌 목록:
+- 먼저 확인할 것:</pre>
+              <div class="prompt-byline">
+                <span>[자료 묶음]·[노트북의 목적]·[보고 대상과 형식]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-notebook-brief">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>복붙 프롬프트 3 · 내 데이터를 올리지 않고 합성 데이터로 분석 코드 만들기</h3>
+                <p>데이터 구조 메모만 넣으면 합성 데이터 설계표, 남길·뺄 컬럼, 단계별 pandas 코드, 실행 전 체크리스트 5가지를 만들어 줘요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-synthetic-code">너는 데이터 분석 코드 멘토야. 아래 [데이터 설명]은 내 업무 데이터의 구조만 적은 메모야. 실제 값은 올리지 않았고, 같은 구조의 합성 데이터를 내 컴퓨터에서 먼저 만들 계획이야.
+
+[데이터 설명]
+(예: 주문 테이블. 주문일, 고객ID, 상품카테고리, 주문금액, 할인율, 채널, 반품여부. 행 약 5만 건)
+[분석 목표]
+(예: 카테고리별·채널별 반품률이 높은 세그먼트를 찾아 대시보드와 노트북으로 보여 주고 싶다)
+[내 환경]
+(예: 파이썬 3.12, pandas, Jupyter 노트북. 원본 데이터는 로컬에만 있고 클라우드 AI에는 올리지 않는다.)
+
+[해줄 일]
+1. 합성 데이터 설계: 컬럼별 타입·결측 비율·값 범위·분포를 어떻게 흉내 낼지 표로 적어 줘. SDV 같은 합성 데이터 도구를 쓴다면 단계 순서(메타데이터 감지 → 생성 → 품질 확인)를 적어 줘.
+2. 데이터 최소화: 분석 목표에 꼭 필요한 컬럼만 남긴 목록과, 빼도 되는 컬럼·이유를 적어 줘.
+3. 분석 코드: 합성 데이터에서 돌릴 pandas 코드를 단계별(불러오기 → 점검 → 세그먼트 집계 → 시각화 → 대시보드 저장)로 적어 줘. 코드에 쓰는 컬럼은 [데이터 설명]에 있는 것만 쓰고, 없는 컬럼은 [확인 필요]로 표시해 줘.
+4. 검토 체크리스트: 합성 데이터에서 만든 코드를 실제 데이터에 실행하기 전에 확인할 것 5가지를 적어 줘. (예: 컬럼명·타입 일치, 결측·이상치 처리, 날짜 범위, 집계 기준, 민감 컬럼 제외)
+5. 실제 데이터에 실행할 때는 먼저 코드가 읽기만 하는지, 파일을 쓰거나 지우지 않는지 확인하게 해 줘.
+
+[출력 형식]
+- 합성 데이터 설계표: 컬럼 | 타입 | 분포·범위 | 생성 방법
+- 남길 컬럼 / 뺄 컬럼:
+- 분석 코드(단계별 코드 블록):
+- 실행 전 체크리스트 5가지:
+- 더 확인할 것:</pre>
+              <div class="prompt-byline">
+                <span>[데이터 설명]·[분석 목표]·[내 환경]만 바꿔 실행하세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-synthetic-code">프롬프트 복사</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-block prompt-block--mag">
+            <div class="prompt-head">
+              <div>
+                <h3>프롬프트 3종 한 번에 복사</h3>
+                <p>위의 프롬프트 3종을 한 번에 복사해 두고, 엑셀 가드레일 점검 → 자료 노트북 설계 → 합성 데이터 분석 코드 순서로 하나씩 붙여넣으세요.</p>
+              </div>
+            </div>
+            <div class="prompt-panel">
+              <pre class="prompt-text" id="prompt-all-lectures-4">[1. 엑셀 파일을 챗GPT에 올리기 전 가드레일 점검]
+너는 엑셀 데이터 분석을 돕는 검증형 분석 파트너야. 아래 [파일 설명]은 내가 챗GPT에 올리려는 엑셀 워크북에 대한 메모야. 답을 바로 내지 말고, 먼저 지켜야 할 규칙(가드레일)과 파일 점검부터 시작해 줘.
+
+[파일 설명]
+(예: 매출 워크북. 시트 3개: 판매내역(날짜·상품코드·채널코드·수량·금액), 상품마스터(코드·상품명·카테고리·원가), 채널마스터(코드·채널명). 본표에는 코드만 있고 이름은 다른 시트에 있다.)
+[내가 알고 싶은 것]
+(예: 지역별·채널별 매출과 이익률이 마이너스인 상품)
+[엑셀에서 검산할 수 있는 것]
+(예: 피벗테이블, Power Pivot 데이터 모델, 또는 내가 직접 계산한 총매출)
+
+[해줄 일]
+1. 가드레일: 너가 지킬 규칙 5가지를 먼저 적어 줘. (예: 파일에 없는 값은 지어내지 않기, 계산에 쓴 컬럼과 수식을 밝히기, 확인이 필요한 값은 [확인 필요]로 표시하기, 시트 간 연결 키를 명시하기)
+2. 파일 점검: 시트별 컬럼·행 수·코드만 있는 열·중복·결측치·이상치를 표로 정리해 줘. 데이터는 바꾸지 말고 점검만 해 줘.
+3. 검산할 숫자 3개: 내가 엑셀에서 직접 확인할 수 있는 기본 숫자(예: 총매출, 건수, 상위 채널)를 먼저 계산하고, 어떤 셀·범위와 비교하면 되는지 적어 줘.
+4. 테스트 질문 3개: 내가 정답을 확인할 수 있는 질문 2개와, 데이터에 없는 값을 물었을 때 너가 지어내지 않고 모른다고 답해야 하는 질문 1개를 만들어 줘.
+5. 내가 적지 않은 숫자·컬럼·사실은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 가드레일 5줄:
+- 파일 점검표: 시트 | 컬럼 | 확인할 점 | 주의할 점
+- 검산할 숫자 3개: 값 | 계산식 | 엑셀에서 확인할 위치
+- 테스트 질문 3개:
+- 더 확인할 것:
+
+[2. 쌓인 자료를 제미나이 노트북 결과물로 설계]
+너는 자료 정리 코치야. 아래 [자료 묶음]은 내가 제미나이 노트북(구 NotebookLM) 한 권에 올릴 자료들이야. 올린 자료만 근거로 답하고, 자료에 없는 내용은 지어내지 말아 줘.
+
+[자료 묶음]
+(예: 사내 규정 PDF 2개, 프로젝트 회의록 3개, 시장 조사 링크 2개)
+[노트북의 목적]
+(예: 신입 팀원 온보딩용 핵심 요약을 만들고, 내가 빠르게 복습하고 싶다)
+[보고 대상과 형식]
+(예: 팀 주간회의 5장 슬라이드, 출퇴근길에 들을 5분 오디오 요약)
+
+[해줄 일]
+1. 먼저 자료에서 확인해야 할 핵심 질문 8개를 주제별로 묶어 적어 줘. 각 질문 옆에 근거가 될 자료 이름을 적어 줘.
+2. [노트북의 목적]에 맞춰 노트북이 만들어야 할 결과물 4가지를 골라 줘. (예: 요약 리포트, 데이터 표, 마인드맵, 플래시카드·퀴즈, 슬라이드 덱, 오디오 요약 중에서)
+3. 결과물마다 넣을 항목과 순서를 한 줄씩 적어 줘. 예를 들어 데이터 표는 '구분 | 내용 | 근거 자료 | 확인 필요 여부' 열로 설계해 줘.
+4. 자료끼리 서로 어긋나는 내용이 있으면 표로 표시하고, 어느 자료를 기준으로 삼을지 질문 형태로 남겨 줘.
+5. 자료에 없는 내용은 지어내지 말고 [확인 필요]로 표시해 줘.
+
+[출력 형식]
+- 핵심 질문 8개: 질문 | 주제 | 근거 자료
+- 추천 결과물 4가지와 순서:
+- 결과물별 넣을 항목:
+- 자료 간 충돌 목록:
+- 먼저 확인할 것:
+
+[3. 내 데이터를 올리지 않고 합성 데이터로 분석 코드 만들기]
+너는 데이터 분석 코드 멘토야. 아래 [데이터 설명]은 내 업무 데이터의 구조만 적은 메모야. 실제 값은 올리지 않았고, 같은 구조의 합성 데이터를 내 컴퓨터에서 먼저 만들 계획이야.
+
+[데이터 설명]
+(예: 주문 테이블. 주문일, 고객ID, 상품카테고리, 주문금액, 할인율, 채널, 반품여부. 행 약 5만 건)
+[분석 목표]
+(예: 카테고리별·채널별 반품률이 높은 세그먼트를 찾아 대시보드와 노트북으로 보여 주고 싶다)
+[내 환경]
+(예: 파이썬 3.12, pandas, Jupyter 노트북. 원본 데이터는 로컬에만 있고 클라우드 AI에는 올리지 않는다.)
+
+[해줄 일]
+1. 합성 데이터 설계: 컬럼별 타입·결측 비율·값 범위·분포를 어떻게 흉내 낼지 표로 적어 줘. SDV 같은 합성 데이터 도구를 쓴다면 단계 순서(메타데이터 감지 → 생성 → 품질 확인)를 적어 줘.
+2. 데이터 최소화: 분석 목표에 꼭 필요한 컬럼만 남긴 목록과, 빼도 되는 컬럼·이유를 적어 줘.
+3. 분석 코드: 합성 데이터에서 돌릴 pandas 코드를 단계별(불러오기 → 점검 → 세그먼트 집계 → 시각화 → 대시보드 저장)로 적어 줘. 코드에 쓰는 컬럼은 [데이터 설명]에 있는 것만 쓰고, 없는 컬럼은 [확인 필요]로 표시해 줘.
+4. 검토 체크리스트: 합성 데이터에서 만든 코드를 실제 데이터에 실행하기 전에 확인할 것 5가지를 적어 줘. (예: 컬럼명·타입 일치, 결측·이상치 처리, 날짜 범위, 집계 기준, 민감 컬럼 제외)
+5. 실제 데이터에 실행할 때는 먼저 코드가 읽기만 하는지, 파일을 쓰거나 지우지 않는지 확인하게 해 줘.
+
+[출력 형식]
+- 합성 데이터 설계표: 컬럼 | 타입 | 분포·범위 | 생성 방법
+- 남길 컬럼 / 뺄 컬럼:
+- 분석 코드(단계별 코드 블록):
+- 실행 전 체크리스트 5가지:
+- 더 확인할 것:</pre>
+              <div class="prompt-byline">
+                <span>프롬프트 3종을 순서대로 붙여넣으세요.</span>
+                <button type="button" class="copy-btn copy-btn-light" data-copy-target="prompt-all-lectures-4">프롬프트 복사</button>
+              </div>
+            </div>
+            <p class="prompt-hint">
+              AI가 낸 요약과 계획은 초안이에요. 강의에 없는 기능이나 내가 적지 않은 숫자는 지어내지 않았는지 한 번 더 확인하고, 실제 도구의 요금·권한은 공식 안내에서 확인하세요.
+            </p>
+          </div>
+
+          <h2 id="checklist">다 보고 났다면? 셀프 체크리스트</h2>
+          <p class="answer-lead">다섯 편을 본 것으로 끝내지 않고 <strong>업무에 옮겼는지 확인하는 10개 항목</strong>이에요. '아니오'가 나오는 항목이 다음에 할 일이에요.</p>
+
+          <div class="callout">
+            <p class="callout-title">짧은 무료 AI 강의 5선 4편 활용 체크리스트</p>
+            <ul class="mag-check-list">
+              <li>다섯 편 중 내 업무에 바로 관련된 강의를 1편 골랐다</li>
+              <li>강의를 볼 때 설명란의 챕터나 타임스탬프로 필요한 구간을 먼저 찾았다</li>
+              <li>챗GPT에 엑셀 파일을 올리기 전에 가드레일 규칙과 파일 점검 프롬프트를 먼저 줘 봤다</li>
+              <li>챗GPT가 낸 숫자 중 하나 이상을 엑셀에서 직접 검산해 맞춰 봤다</li>
+              <li>민감한 회사 데이터는 익명화한 사본으로만 연습했다</li>
+              <li>제미나이 노트북(구 NotebookLM)에 자료를 2개 이상 올리고 질문해 봤다</li>
+              <li>노트북에서 리포트·슬라이드·데이터 표·오디오 요약 중 하나 이상을 내보내 봤다</li>
+              <li>Power BI 코파일럿의 비용(Fabric 용량)과 설정 조건을 확인하고, 내 팀에 쓸 수 있는지 판단해 봤다</li>
+              <li>내 데이터를 올리지 않고 합성 데이터로 분석 코드를 만든 뒤, 코드를 읽고 실제 데이터에 실행하는 순서를 적어 봤다</li>
+              <li>Zapier 에이전트로 반복 업무 1개를 테스트 데이터에서 시험해 보고 자동 실행 여부를 정했다</li>
+            </ul>
+          </div>
+
+          <p>10개 중 7개 이상에 자신 있게 "예"라고 답할 수 있다면 강의를 본 것에서 끝내지 않고 업무에 옮기고 있는 거예요. 답하지 못한 항목은 위의 표와 프롬프트로 하나씩 확인해 보세요.</p>
+
+          <h2 id="tools">뜰랩에서 무료로 점검해 볼 수 있는 것은?</h2>
+          <p class="answer-lead">강의에서 본 AI·데이터 분석 기능이 내 업무와 취업 준비에 실제로 쓰이는지, 뜰랩의 무료 도구와 글로 이어서 확인해 보세요.</p>
+
+          <div class="callout">
+            <p class="callout-title">실무 사례 100 Quiz: 데이터 → 분석 → 의사결정 감각 연습</p>
+            <p>실제 기업·기관의 100가지 사례를 놓고 어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내릴지 골라 보는 무료 퀴즈예요. 사례마다 질문 3개, 전체 300개 질문과 심화 해설로 AI가 대신하지 못하는 '질문하고 판단하는 힘'을 연습해요. 비회원은 2문제까지 바로 풀 수 있고, 무료 회원가입하면 100가지 사례를 산업별로 골라 풀 수 있어요.</p>
+            <p><a href="../quiz.html">실무 사례 100 Quiz 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 무료 포트폴리오 진단</p>
+            <p>포트폴리오 본문을 붙여넣거나 PDF로 올리면 문제 정의·데이터 설계·해석의 균형과 실행 제안을 항목별로 짚어 주고, 장표 제목 진단과 면접 질문까지 받아볼 수 있어요. 로그인 없이 무료로 사용할 수 있어요.</p>
+            <p><a href="../portfolio.html#diagnose">무료 포트폴리오 진단 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 질문 서비스 3종</p>
+            <p>강의에서 본 기능을 내 업무에 어떻게 붙일지 1:1로 더 묻고 싶다면, 포트폴리오 기반 면접 질문 20개와 답변 가이드, 포트폴리오·진단 결과 기반 이메일 피드백, 데이터 분석 실무 질문 심층 대답을 받아볼 수 있어요.</p>
+            <p><a href="../questions.html">뜰랩 질문 서비스 살펴보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩스토어</p>
+            <p>데이터 분석 실무와 AI 활용에 바로 쓰는 전자책과 부록 자료를 뜰랩스토어에서 확인할 수 있어요. 《직장인 칼퇴 치트키: 챗GPT 데이터 분석 실무 프롬프트 100》처럼 바로 복붙해 쓰는 프롬프트 모음도 함께 살펴보세요.</p>
+            <p><a href="../store.html">뜰랩스토어 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">뜰랩 회원전용 무료 배포 자료 안내</p>
+            <p>데이터 분석 포트폴리오 강의와 실무 가이드북, 전자책 안내는 네이버 카페 뜰랩에서 무료로 확인하실 수 있어요.</p>
+            <p><a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">무료 가이드북 다운로드 바로가기 <span aria-hidden="true">→</span></a></p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">같이 보면 좋은 뜰랩 매거진</p>
+            <ul>
+              <li><a href="short-ai-free-lectures-ep3.html">챗GPT 데이터 분석·클로드 대시보드·AI 에이전트, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 3편</a>: 클로드 for Excel 재무 테스트·챗GPT 데이터 분석 DIG 3단계·구글 시트 제미나이 피드백 분석·클로드 데이터 대시보드·n8n AI 에이전트</li>
+              <li><a href="short-ai-free-lectures-ep2.html">클로드 스킬·구글 시트 AI 분석, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 2편</a>: 클로드 데이터 분석 6단계·클로드 in Google Sheets·클로드 스킬과 플러그인·클로드 3종 활용법·제미나이 in Sheets</li>
+              <li><a href="short-ai-free-lectures-5.html">10~15분 짧은 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 1편</a>: 클로드 for Excel·엑셀 코파일럿·인터랙티브 대시보드·AI 데이터 분석 로드맵·구글 제미나이 업무 세팅</li>
+              <li><a href="long-ai-free-lectures-5.html">1~2시간 제대로 따라가는 무료 AI 강의 5선, 순서대로 정주행할까? · 날 잡고 정주행 AI 강의 추천 1편</a>: 짧은 강의로 맛을 본 기능을 긴 강의로 이어서</li>
+              <li><a href="chatgpt-data-analysis-prompts.html">챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</a>: 이 글 1번 강의에서 본 가드레일 질문을 업무 데이터에 맞추는 법</li>
+            </ul>
+          </div>
+
+          <h2 id="sources">어디까지 확인한 내용인가요?</h2>
+          <p class="answer-lead">유튜브 공개 정보와 각 영상 설명란을 2027년 1월 2일 오전에 확인했어요. 확인한 값과 확인하지 않은 값을 나눠 두었어요.</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table src-table">
+              <caption>유튜브 5편 실측 교차 확인 결과 (2027-01-02)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순서</th>
+                  <th scope="col">채널</th>
+                  <th scope="col">원문 제목</th>
+                  <th scope="col">실측 길이</th>
+                  <th scope="col">업로드일</th>
+                  <th scope="col">확인 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>Leila Gharani</td><td>I Gave ChatGPT a Messy Excel File. Here's What Happened</td><td>10:31</td><td>2026-07-07</td><td>공개 · 제목·채널 일치</td></tr>
+                <tr><th scope="row">2</th><td>Stewart Gauld</td><td>Master Gemini Notebook in 11 Minutes | Massive Updates</td><td>12:12</td><td>2026-07-29</td><td>공개 · 제목·채널 일치</td></tr>
+                <tr><th scope="row">3</th><td>Mike Dion | AI For Finance</td><td>I Still Can't Believe How Easy Power BI Copilot Was To Set Up</td><td>15:36</td><td>2026-09-07</td><td>공개 · 제목·채널 일치</td></tr>
+                <tr><th scope="row">4</th><td>Thu Vu</td><td>Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis</td><td>17:14</td><td>2026-11-05</td><td>공개 · 제목·채널 일치</td></tr>
+                <tr><th scope="row">5</th><td>Kevin Stratvert</td><td>Automate Everything with Zapier AI Agents (Step-by-Step Beginner Guide)</td><td>12:29</td><td>2025-08-25</td><td>공개 · 제목·채널 일치</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표를 옆으로 넘기면 전체 열이 보입니다.</p>
+
+          <div class="callout">
+            <p class="callout-title">확인한 것과 확인하지 않은 것</p>
+            <p>확인한 것: 5개 영상의 공개 여부와 제목·채널(oEmbed 응답과 유튜브 시청 페이지), 실측 길이(유튜브 검색·시청 페이지에 표시된 재생 시간)와 업로드일(시청 페이지의 날짜 표시), 설명란의 챕터·요약·실습 자료 링크, 시청 페이지의 전사(Transcript) 패널 연결 여부(5편 모두 있음). 이번 5편은 2027년 1월 2일 공개 YouTube 검색에서 새로 골랐어요(1~3편·긴 강의 1편에서 소개한 20개 영상과 중복 0건). 확인하지 않은 것: 조회수·좋아요(시점마다 달라 적지 않음), 자막 트랙의 언어 목록(이번 확인 환경에서 유튜브가 로그인을 요구해 자막 트랙 목록을 직접 읽지 못했고, 전사 패널 연결만 확인), 한국어 자막 지원 여부(단정하지 않음), 영상 속 세부 수치(설명란과 챕터에서 확인한 범위만 소개). 강의 내용 중 설명란에 없는 기능이나 수치는 소개하지 않았어요. 영상을 직접 보며 세부 내용을 확인해 주세요.</p>
+          </div>
+
+          <div class="callout">
+            <p class="callout-title">참고 자료</p>
+            <ul>
+              <li>1편 원본: <a href="https://www.youtube.com/watch?v=0PzmVXPdkuk" target="_blank" rel="noopener">I Gave ChatGPT a Messy Excel File. Here's What Happened (Leila Gharani)</a></li>
+              <li>2편 원본: <a href="https://www.youtube.com/watch?v=ETBy8riF4Lo" target="_blank" rel="noopener">Master Gemini Notebook in 11 Minutes | Massive Updates (Stewart Gauld)</a></li>
+              <li>3편 원본: <a href="https://www.youtube.com/watch?v=OBFN32SxAcU" target="_blank" rel="noopener">I Still Can't Believe How Easy Power BI Copilot Was To Set Up (Mike Dion | AI For Finance)</a></li>
+              <li>4편 원본: <a href="https://www.youtube.com/watch?v=IPKOx66fogE" target="_blank" rel="noopener">Don't Give AI Your Data: How I (Actually) Use Claude Code for Data Analysis (Thu Vu)</a></li>
+              <li>5편 원본: <a href="https://www.youtube.com/watch?v=avQMU1yJkyY" target="_blank" rel="noopener">Automate Everything with Zapier AI Agents (Step-by-Step Beginner Guide) (Kevin Stratvert)</a></li>
+              <li>뜰랩 매거진: <a href="short-ai-free-lectures-ep3.html">틈틈이 15분 AI 강의 3편 · 10~20분 짧은 무료 AI 강의 5선</a></li>
+              <li>뜰랩 매거진: <a href="short-ai-free-lectures-ep2.html">틈틈이 15분 AI 강의 2편 · 10~20분 짧은 무료 AI 강의 5선</a></li>
+              <li>뜰랩 매거진: <a href="short-ai-free-lectures-5.html">틈틈이 15분 AI 강의 1편 · 10~15분 짧은 무료 AI 강의 5선</a></li>
+              <li>뜰랩 매거진: <a href="long-ai-free-lectures-5.html">날 잡고 정주행 AI 강의 추천 1편 · 1~2시간 무료 AI 강의 5선</a></li>
+              <li>뜰랩 매거진: <a href="chatgpt-data-analysis-prompts.html">챗GPT에 "분석해줘" 하면 망하는 이유, 데이터별 프롬프트 7가지</a></li>
+              <li>뜰랩 실무 사례 100 Quiz: <a href="../quiz.html">quiz.html</a></li>
+              <li>뜰랩 무료 포트폴리오 진단: <a href="../portfolio.html#diagnose">portfolio.html#diagnose</a></li>
+              <li>뜰랩 질문 서비스: <a href="../questions.html">questions.html</a></li>
+              <li>뜰랩스토어: <a href="../store.html">store.html</a></li>
+              <li>뜰랩 카페 무료 자료: <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">cafe.naver.com/ddlelab</a></li>
+            </ul>
+          </div>
+          <p>이 글은 2027년 1월 2일 기준으로 유튜브 공개 정보와 각 영상 설명란을 확인해 정리한 무료 강의 소개 글이에요. 특정 강좌나 유료 구독을 권하는 광고가 아니며, 1편은 설명란에 무료 프롬프트 템플릿과 강좌·뉴스레터 링크가, 2편은 제휴 도구 링크와 자체 CRM 홍보가, 3편은 무료 프롬프트 모음·뉴스레터 안내가, 4편은 Claude Code 링크와 실습 저장소·뉴스레터가, 5편은 “Sponsor: Zapier” 표기와 제휴 링크가 있어요. 강의를 보고 내 업무에 적용하다 막히면 아래 문의 채널이나 뜰랩 카페를 이용해 주세요.</p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>다섯 편을 다 보려면 시간이 얼마나 걸리나요?</summary>
+              <p>실측 길이를 더하면 10분 31초 + 12분 12초 + 15분 36초 + 17분 14초 + 12분 29초 = 1시간 8분 2초예요. 하루 15분씩 5일이면 75분이라, 다섯 편을 다 보고도 6분 58초가 남아요. 평균 길이는 13분 36초예요.</p>
+            </details>
+            <details class="faq">
+              <summary>1~3편을 안 봤는데 4편부터 봐도 되나요?</summary>
+              <p>네. 4편은 1~3편의 다음 이야기가 아니라 새로 고른 5편이에요. 1편(짧은 강의 5선), 2편(틈틈이 15분 AI 강의 2편), 3편(틈틈이 15분 AI 강의 3편), 긴 강의 1편에서 소개한 20개 영상과 URL이 하나도 겹치지 않아서 순서와 상관없이 볼 수 있어요.</p>
+            </details>
+            <details class="faq">
+              <summary>어떤 도구와 요금제가 필요한가요?</summary>
+              <p>강의는 모두 유튜브에 무료로 공개돼 있어요. 1편은 엑셀과 챗GPT(영상은 무료·유료 차이와 Thinking 모드를 설명), 2편은 구글 계정으로 쓰는 제미나이 노트북(구 NotebookLM), 3편은 Power BI와 코파일럿(유료 Microsoft Fabric 용량 F2 이상 필요, Power BI Pro나 Microsoft 365 코파일럿 라이선스로는 안 됨), 4편은 클로드 코드와 로컬 파이썬 환경(SDV), 5편은 Zapier 에이전트(무료·유료 플랜 차이 있음)와 Google Sheets·Gmail 연결이에요. 요금제와 기능 조건은 바뀔 수 있으니 각 영상 설명란과 공식 안내에서 확인하세요.</p>
+            </details>
+            <details class="faq">
+              <summary>챗GPT에 엑셀 파일을 그냥 올려도 되나요?</summary>
+              <p>영상은 “Analyze this” 한 줄로 던지는 대신 가드레일 규칙을 먼저 주고 파일을 점검하게 하는 워크플로를 보여 줘요. 다만 설명란과 03:09 구간에서 민감한 회사 데이터는 올리지 말고 익명화한 사본으로 연습하고 사내 AI 가이드를 따르라고 강조해요. 고객 이름·연락처·계약 금액이 든 파일은 사내 규정을 먼저 확인하세요.</p>
+            </details>
+            <details class="faq">
+              <summary>제미나이 노트북(NotebookLM)은 무료인가요?</summary>
+              <p>이 영상은 제미나이 노트북의 기능과 사용법을 다루고, 요금제 조건은 설명란에 따로 적혀 있지 않아요. 계정과 요금제에 따라 쓸 수 있는 기능과 한도가 달라질 수 있으니, 노트북을 만들기 전에 내 구글 계정의 사용 조건을 먼저 확인하세요.</p>
+            </details>
+            <details class="faq">
+              <summary>Power BI 코파일럿은 Power BI Pro만 있으면 되나요?</summary>
+              <p>아니요. 영상 설명란 기준으로 코파일럿은 Power BI Pro에 포함되지 않고 유료 Microsoft Fabric 용량(F2 이상, 월 수백 달러 수준)이 필요하며, Microsoft 365 코파일럿 라이선스로도 쓸 수 없어요. 영상 00:57~02:56에서 비용과 용량 만들기, 테넌트 설정 두 가지를 먼저 확인한 뒤 도입을 판단하세요.</p>
+            </details>
+            <details class="faq">
+              <summary>클로드 코드로 회사 데이터를 분석해도 안전한가요?</summary>
+              <p>영상의 방법은 원본 데이터를 클라우드 AI에 올리지 않고, 로컬에서 만든 합성 데이터로 분석 코드와 대시보드를 만든 뒤 검토한 코드만 실제 데이터에 실행하는 순서예요. 그래도 합성 데이터가 원본의 통계 구조를 담을 수 있고, 실행 단계에서는 내 환경에서 코드가 돌아가니 사내 AI·개인정보 규정을 먼저 확인하고 승인된 범위에서 연습하세요.</p>
+            </details>
+            <details class="faq">
+              <summary>Zapier AI 에이전트는 무료로 쓸 수 있나요?</summary>
+              <p>영상 11:19에서 무료와 유료 Zapier 플랜의 차이를 다뤄요. 어떤 기능과 실행 횟수가 무료 범위에 들어가는지는 영상과 Zapier 공식 요금 안내에서 확인하고, 내 계정의 플랜 한도를 먼저 확인한 뒤 테스트 데이터로 충분히 시험한 다음 자동 실행을 켜세요. 이 영상은 Zapier 후원 강의예요.</p>
+            </details>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <p class="eyebrow">다음 단계</p>
+              <h3>강의를 보고 끝내지 말고, 내 업무 데이터로 한 번 따라 해 볼까요?</h3>
+              <p>실무 사례 100 Quiz에서 실제 기업·기관 100사례를 놓고 어떤 데이터를 보고 어떻게 결정할지 골라 보거나, 포트폴리오 무료 진단으로 내 분석 문서의 약한 곳을 확인해 보세요.</p>
+            </div>
+            <a class="btn btn-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">카카오톡으로 문의</a>
+          </div>
+
+          <a class="mag-banner" href="../quiz.html">
+            <span class="mag-banner-body">
+              <b>강의에서 본 AI 기능이 실무에서 통하는지 확인하고 싶다면?</b>
+              실제 기업·기관 100사례 × 질문 300개로 데이터를 보고 판단하는 감각을 무료로 연습해 보세요.
+            </span>
+            <span class="mag-banner-cta">실무 사례 100 Quiz <span aria-hidden="true">→</span></span>
+          </a>
+
+          <nav class="article-tags" aria-label="이 글의 해시태그">
+            <span class="article-tags-label">해시태그</span>
+            <a class="article-tag" href="/magazine.html?tag=%EB%AC%B4%EB%A3%8CAI%EA%B0%95%EC%9D%98%EC%B6%94%EC%B2%9C">#무료AI강의추천</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%B1%97GPT">#챗GPT</a>
+            <a class="article-tag" href="/magazine.html?tag=%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4%EB%85%B8%ED%8A%B8%EB%B6%81">#제미나이노트북</a>
+            <a class="article-tag" href="/magazine.html?tag=PowerBI">#PowerBI</a>
+            <a class="article-tag" href="/magazine.html?tag=%ED%81%B4%EB%A1%9C%EB%93%9C">#클로드</a>
+          </nav>
+
+          <div class="guide-next">
+            <h2>같이 보면 좋은 글과 도구</h2>
+            <a class="next-card" href="short-ai-free-lectures-ep3.html">
+              <div>
+                <span class="chip chip-static">무료 AI 강의 추천</span>
+                <h3>[무료 AI 강의 추천] 챗GPT 데이터 분석·클로드 대시보드·AI 에이전트, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 3편</h3>
+                <p>클로드 for Excel 재무 테스트, 챗GPT 데이터 분석 DIG 3단계, 구글 시트 제미나이 피드백 분석, 클로드 데이터 대시보드, n8n AI 에이전트까지 3편에서 고른 5선이에요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="short-ai-free-lectures-ep2.html">
+              <div>
+                <span class="chip chip-static">무료 AI 강의 추천</span>
+                <h3>[무료 AI 강의 추천] 클로드 스킬·구글 시트 AI 분석, 10~20분 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 2편</h3>
+                <p>클로드 데이터 분석 6단계, 클로드 in Google Sheets, 클로드 스킬·플러그인, 클로드 채팅·코워크·코드, 제미나이 in Google Sheets까지 2편에서 고른 5선이에요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="short-ai-free-lectures-5.html">
+              <div>
+                <span class="chip chip-static">무료 AI 강의 추천</span>
+                <h3>[무료 AI 강의 추천] 10~15분 짧은 무료 AI 강의 5선, 뭘 먼저 볼까? · 틈틈이 15분 AI 강의 1편</h3>
+                <p>클로드 for Excel, 엑셀 코파일럿, 인터랙티브 대시보드, AI 데이터 분석 로드맵, 구글 제미나이까지 1편에서 고른 5선이에요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="next-card" href="../quiz.html">
+              <div>
+                <span class="chip chip-static">무료 도구</span>
+                <h3>실무 사례 100 Quiz: 실제 기업·기관 100사례 × 질문 300개 무료 퀴즈</h3>
+                <p>어떤 데이터를 보고, 어떻게 쪼개 비교해, 어떤 결정을 내렸는지 골라 보며 데이터 → 분석 → 의사결정 감각을 연습해요.</p>
+              </div>
+              <span class="next-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <section class="mag-steps" id="next-steps" aria-labelledby="next-steps-title" data-cta="bottom-steps">
+            <p class="mag-steps-eyebrow">이 글을 읽고 나서</p>
+            <h2 id="next-steps-title">다음으로 바로 해 볼 3가지</h2>
+            <p class="mag-steps-desc">강의를 본 것으로 끝내지 말고, 오늘 10분 안에 바로 이어서 해 볼 수 있는 것 세 가지예요.</p>
+            <div class="mag-steps-grid">
+              <a class="mag-step" href="short-ai-free-lectures-ep3.html" data-cta="bottom-ep3">
+                <span class="mag-step-num">01</span>
+                <span class="mag-step-kicker">틈틈이 15분 AI 강의 3편</span>
+                <span class="mag-step-title">챗GPT 데이터 분석·클로드 대시보드 5선</span>
+                <span class="mag-step-desc">클로드 for Excel 재무 테스트·챗GPT 데이터 분석 DIG·n8n AI 에이전트 5선, 합계 1시간 17분 38초를 이어서 보세요.</span>
+                <span class="mag-step-go">3편 보러 가기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="mag-step" href="short-ai-free-lectures-ep2.html" data-cta="bottom-ep2">
+                <span class="mag-step-num">02</span>
+                <span class="mag-step-kicker">틈틈이 15분 AI 강의 2편</span>
+                <span class="mag-step-title">클로드 스킬·구글 시트 AI 분석 5선</span>
+                <span class="mag-step-desc">클로드 데이터 분석 6단계·클로드 in Google Sheets·스킬과 플러그인 5선, 합계 1시간 21분 21초를 이어서 보세요.</span>
+                <span class="mag-step-go">2편 보러 가기 <span aria-hidden="true">→</span></span>
+              </a>
+              <a class="mag-step" href="../portfolio.html#diagnose" data-cta="bottom-portfolio-diagnosis">
+                <span class="mag-step-num">03</span>
+                <span class="mag-step-kicker">무료 도구</span>
+                <span class="mag-step-title">무료 포트폴리오 진단</span>
+                <span class="mag-step-desc">포트폴리오 본문을 붙여넣거나 PDF로 올리면 항목별 진단과 면접 질문까지 받아요.</span>
+                <span class="mag-step-go">무료로 진단받기 <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 콘텐츠 댓글 (로그인 없이 닉네임 + 내용) -->
+    <section class="section section-comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap wrap-narrow">
+        <div class="comments" data-comments data-page="magazine/short-ai-free-lectures-ep4">
+          <div class="comments-head">
+            <p class="eyebrow">댓글</p>
+            <h2 id="comments-title">이 글에 대한 생각 <span class="comments-count" data-comments-count></span></h2>
+            <p class="comments-desc">로그인 없이 닉네임과 내용만으로 남길 수 있습니다. 이름·이메일·전화번호 같은 개인정보는 받지 않습니다.</p>
+          </div>
+          <form class="comments-form" data-comments-form novalidate>
+            <div class="comments-row">
+              <label class="comments-field">
+                <span>닉네임 <em>20자 이내</em></span>
+                <input type="text" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 뜰랩 러버" required>
+              </label>
+            </div>
+            <label class="comments-field">
+              <span>댓글 <em data-comments-remaining>0 / 500</em></span>
+              <textarea name="content" maxlength="500" rows="4" placeholder="이 글에서 도움이 된 점, 궁금한 점, 다른 경험을 남겨 주세요." required></textarea>
+            </label>
+            <div class="comments-hp" aria-hidden="true">
+              <label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="comments-actions">
+              <p class="comments-note">서로에게 도움이 되는 말을 남겨 주세요. 광고·비방 글은 예고 없이 정리할 수 있습니다.</p>
+              <button type="submit" class="btn btn-primary">댓글 등록</button>
+            </div>
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+          </form>
+          <ul class="comments-list" data-comments-list aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">문의</p>
+          <h2>강의에서 본 기능을 내 업무에<br>어떻게 붙일지 같이 짚어 볼까요?</h2>
+          <p>강의 요약부터 업무 적용, 포트폴리오 프로젝트 주제 잡기까지 함께 점검해요.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-primary" href="https://open.kakao.com/o/shuRn7Zi" target="_blank" rel="noopener">
+            <span class="contact-label">1:1 카카오톡 오픈채팅</span>
+            <span class="contact-action">바로 문의하기 <span aria-hidden="true">→</span></span>
+          </a>
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">이메일</span>
+              <a href="mailto:datapd@ddlelab.com" class="contact-email">datapd@ddlelab.com</a>
+            </div>
+          </div>
+          <a class="contact-link" href="../magazine.html">
+            <span class="contact-label">매거진</span>
+            <span class="contact-action">다른 아티클 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <p class="contact-note">남겨주시면 확인하는 대로 답변드립니다. 상담 가능 시간은 협의로 정합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img class="dl-footer-logo" src="/assets/ddlelab-mark.png" width="36" height="36" alt="">
+        <div>
+          <p class="footer-name">뜰랩(ddlelab)</p>
+          <p class="footer-desc">소상공인·취준생을 위한 데이터 실무 스튜디오</p>
+        </div>
+      </div>
+      <div class="footer-links"><a href="/about.html">뜰랩 소개</a>
+        <a href="../magazine.html">매거진</a>
+        <a href="/store.html">뜰랩스토어</a>
+        <a href="/store-diagnosis.html#diagnosis">무료 진단</a>
+        <a href="../portfolio.html">취준생 포트폴리오 진단</a>
+        <a href="../guides/restaurant-cafe-review-profit.html">음식점·카페 가이드</a>
+        <a href="../rss.xml">RSS</a>
+        <a href="https://cafe.naver.com/ddlelab" target="_blank" rel="noopener">뜰랩 카페</a>
+        <a href="mailto:datapd@ddlelab.com">이메일</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>이 사이트는 진단·계산기 입력값을 서버로 보내지 않습니다. 댓글에 남긴 닉네임과 내용만 댓글 표시를 위해 저장하며, 개인정보는 받지 않습니다.</p>
+      <p>© 2026 뜰랩(ddlelab). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <script>
+    /* 상단 전환 동선 GA4: 세 링크 클릭을 기존 cta_click 스키마(cta_type·page_path·link_url·link_text)로 보냄 */
+    (function () {
+      var links = document.querySelectorAll("[data-top-cta]");
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener("click", function () {
+          var params = {
+            cta_type: this.getAttribute("data-top-cta") || "top_cta",
+            page_path: location.pathname,
+            link_url: this.getAttribute("href") || "",
+            link_text: (this.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60)
+          };
+          if (typeof window.ddlelabTrack === "function") window.ddlelabTrack("cta_click", params);
+          else if (typeof window.gtag === "function") window.gtag("event", "cta_click", params);
+        });
+      }
+    })();
+  </script>
+  <script src="../magazine.js"></script>
+  <script src="../nav.js?v=20261226tools" defer></script>
+  <script src="../comments.js?v=20261217" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c3ef05287634153807d65bf2c7cd7b1"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
